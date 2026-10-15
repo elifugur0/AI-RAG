@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Eğitim Mevzuatı Asistanı</title>
+<style>
+body{font-family:-apple-system,Segoe UI,sans-serif;max-width:820px;margin:40px auto;padding:0 16px;color:#222;line-height:1.6}
+form{display:flex;gap:8px}
+input[type=text]{flex:1;padding:10px;font-size:16px;border:1px solid #bbb;border-radius:8px}
+button{padding:10px 18px;font-size:16px;border:0;border-radius:8px;background:#2f5bd3;color:#fff;cursor:pointer}
+.cevap{margin-top:24px;padding:16px;border:1px solid #ddd;border-radius:10px;white-space:pre-wrap}
+.kaynak{margin-top:10px;padding:10px;background:#f5f5f5;border-radius:8px;font-size:14px}
+.kaynak summary{cursor:pointer}
+.not{color:#a33}
+</style>
+</head>
+<body>
+<h1>Eğitim Mevzuatı Asistanı</h1>
+<form method="post">
+  <input type="text" name="question" value="{{ question }}" placeholder="Sorunu yaz..." autofocus>
+  <button type="submit">Sor</button>
+</form>
+{% if result %}
+<div class="cevap">{{ result.answer }}</div>
+{% if not result.answerable and result.reason %}<p class="not">Neden: {{ result.reason }}</p>{% endif %}
+{% if result.sources %}
+<h3>Kaynaklar</h3>
+{% for s in result.sources %}
+<details class="kaynak">
+  <summary>{{ s.law_name }} – Madde {{ s.article_number }}{% if s.article_title %} ({{ s.article_title }}){% endif %}{% if s.start_page %}, s. {{ s.start_page }}{% endif %}</summary>
+  <p>{{ s.text }}</p>
+</details>
+{% endfor %}
+{% endif %}
+{% endif %}
+</body>
+</html>

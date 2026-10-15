@@ -1,0 +1,9 @@
+pymupdf
+sentence-transformers
+qdrant-client
+rank-bm25
+openai
+python-dotenv
+flask
+chonkie
+langchain-text-splitters

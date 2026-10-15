@@ -1,0 +1,20 @@
+# Sanal ortamlar
+venv/
+venv_mac/
+.venv/
+
+# Gizli anahtarlar
+.env
+
+# Python önbellek
+__pycache__/
+*.pyc
+
+# Yerel Qdrant veritabanı (kur.sh / app.py ile yeniden oluşur)
+qdrant_data/
+
+# Eski dosya yedekleri
+_yedek/
+
+# macOS
+.DS_Store
