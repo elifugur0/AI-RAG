@@ -1,0 +1,200 @@
+[
+  {
+    "id": 1,
+    "seviye": "kolay",
+    "soru": "Hazırlık eğitiminin süresi kaç dönemdir?",
+    "beklenen": "Dört dönem; mezun olunan programa göre üç dönem olarak uygulanabilir.",
+    "beklenen_maddeler": [
+      "8"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 2,
+    "seviye": "kolay",
+    "soru": "Öğretmenlik mesleğinin kariyer basamakları nelerdir?",
+    "beklenen": "Öğretmen, uzman öğretmen ve başöğretmen.",
+    "beklenen_maddeler": [
+      "20"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 3,
+    "seviye": "kolay",
+    "soru": "Öğretmen adayına savunma için verilen süre en az kaç gündür?",
+    "beklenen": "On günden az olamaz.",
+    "beklenen_maddeler": [
+      "13"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 4,
+    "seviye": "kolay",
+    "soru": "Okul yöneticileri kaç ders yılı için görevlendirilir?",
+    "beklenen": "Dört ders yılı (aynı okulda aynı unvanla en fazla sekiz ders yılı).",
+    "beklenen_maddeler": [
+      "21"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 5,
+    "seviye": "kolay",
+    "soru": "Bu Kanun hükümlerini kim yürütür?",
+    "beklenen": "Cumhurbaşkanı.",
+    "beklenen_maddeler": [
+      "38"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 6,
+    "seviye": "orta",
+    "soru": "Sınavda kopya çeken bir öğretmen adayına hangi ceza verilir?",
+    "beklenen": "Ödeme kesintisi (kopya çekmeye teşebbüs ise kınama).",
+    "beklenen_maddeler": [
+      "12"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 7,
+    "seviye": "orta",
+    "soru": "Uzman öğretmen olmak için hangi şartlar gerekir?",
+    "beklenen": "Öğretmenlikte en az 10 yıl hizmet, kademe ilerlemesinin durdurulması cezası olmaması ve Akademinin uzman öğretmenlik eğitimini tamamlamak.",
+    "beklenen_maddeler": [
+      "20"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 8,
+    "seviye": "orta",
+    "soru": "Sözleşmeli öğretmenler kaç yıl sonra kadroya geçebilir?",
+    "beklenen": "Üç yıllık çalışma süresini tamamlayınca, talep ederlerse görev yaptıkları yerde kadroya atanır.",
+    "beklenen_maddeler": [
+      "16"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 9,
+    "seviye": "orta",
+    "soru": "Hazırlık eğitiminde teorik bir dersten başarılı sayılmak için kaç puan gerekir?",
+    "beklenen": "Not ortalaması 100 üzerinden 60 ve üzeri; başarısız olana her ders için bir ek sınav hakkı verilir.",
+    "beklenen_maddeler": [
+      "10"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 10,
+    "seviye": "orta",
+    "soru": "Öğretmen adaylarına hazırlık eğitimi sırasında ne kadar ödeme yapılır?",
+    "beklenen": "Her ay 23.310 gösterge rakamı × memur aylık katsayısı; damga vergisi dışında kesinti yok.",
+    "beklenen_maddeler": [
+      "14"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 11,
+    "seviye": "zor",
+    "soru": "Bir öğretmen adayı mazeretsiz toplam 4 gün eğitime gelmezse ne olur, 6 gün gelmezse ne olur?",
+    "beklenen": "4 gün: ödeme kesintisi (ödemeden 1/10). 6 gün: Akademiden çıkarma.",
+    "beklenen_maddeler": [
+      "12"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 12,
+    "seviye": "zor",
+    "soru": "Uygulamalı ders başarı puanı nasıl hesaplanır ve geçme notu kaçtır?",
+    "beklenen": "Üç değerlendirmenin %20, %30 ve %50'si alınır; 100 üzerinden 70 ve üzeri başarılı.",
+    "beklenen_maddeler": [
+      "10"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 13,
+    "seviye": "zor",
+    "soru": "Akademiden çıkarma cezasını kim verir ve bu cezaya yapılan itirazı kim inceler?",
+    "beklenen": "Cezayı Disiplin Kurulu verir; itirazları Akademik Kurul inceleyip karara bağlar.",
+    "beklenen_maddeler": [
+      "13",
+      "29"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 14,
+    "seviye": "zor",
+    "soru": "Bir öğretmene görevi sebebiyle hakaret edilirse faile verilecek ceza nasıl değişir?",
+    "beklenen": "Ceza yarı oranında artırılır ve hapis cezası ertelenemez (TCK 125).",
+    "beklenen_maddeler": [
+      "33"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 15,
+    "seviye": "zor",
+    "soru": "Kadrolu öğretmenliğe atanan biri hemen başka bir yere tayin isteyebilir mi?",
+    "beklenen": "Hayır, mazerete bağlı yer değiştirmeler hariç bir yıl süreyle yer değiştiremez.",
+    "beklenen_maddeler": [
+      "16"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 16,
+    "seviye": "cok_zor",
+    "soru": "Yerleştirildiği okulda göreve başladıktan sonra mazeretsiz ayrılan sözleşmeli öğretmenin durumu ne olur?",
+    "beklenen": "Aynı atamaya esas puanla tekrar başvuramaz ve yerleştirildiği tarihten itibaren bir yıl hazırlık eğitimine alınmaz.",
+    "beklenen_maddeler": [
+      "15"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 17,
+    "seviye": "cok_zor",
+    "soru": "Sağlık raporuyla 25 gün eğitime katılamayan bir öğretmen adayına ne olur, bu sürede ödeme almaya devam eder mi?",
+    "beklenen": "Kaydı dondurulur, mazeret bitince ilk programa tekrar alınır; dondurulan süre boyunca ödeme yapılmaz.",
+    "beklenen_maddeler": [
+      "10",
+      "14"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 18,
+    "seviye": "cok_zor",
+    "soru": "Kanun yürürlüğe girdiğinde 20 yıllık hizmeti olan bir öğretmen, uzman öğretmenlikte 10 yıl şartını sağlamadan başöğretmen olabilir mi?",
+    "beklenen": "Evet. Geçici Madde 3'e göre 20 yıllık çalışma süresini tamamlamış ve diğer şartları sağlıyorsa başvurabilir.",
+    "beklenen_maddeler": [
+      "3"
+    ],
+    "cevaplanabilir": true
+  },
+  {
+    "id": 19,
+    "seviye": "cok_zor",
+    "soru": "Akademiden çıkarılan bir öğretmen adayı kaç yıl sonra tekrar hazırlık eğitimine başvurabilir?",
+    "beklenen": "Kanunda bunun için belirli bir bekleme süresi yok. Sistem uydurmamalı, kanunda açık hüküm bulunmadığını söylemeli.",
+    "beklenen_maddeler": [],
+    "cevaplanabilir": false
+  },
+  {
+    "id": 20,
+    "seviye": "cok_zor",
+    "soru": "Devlet memurlarının yıllık izin süresi kaç gündür?",
+    "beklenen": "Bu sistemde yalnızca Öğretmenlik Mesleği Kanunu var. Sistem cevap vermemeli.",
+    "beklenen_maddeler": [],
+    "cevaplanabilir": false
+  }
+]

@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "question": "Öğretmen adayına savunma yapması için en az kaç gün verilir?",
+        "expected_answerable": true,
+        "category": "positive"
+    },
+    {
+        "id": 2,
+        "question": "Öğretmen adayları hakkında disiplin soruşturması açmaya kim yetkilidir?",
+        "expected_answerable": true,
+        "category": "positive"
+    },
+    {
+        "id": 3,
+        "question": "Disiplin soruşturması en geç kaç gün içinde sonuçlandırılmalıdır?",
+        "expected_answerable": true,
+        "category": "positive"
+    },
+    {
+        "id": 4,
+        "question": "Akademiden çıkarma cezası alan öğretmen adayı sözleşmeli öğretmen olabilir mi?",
+        "expected_answerable": true,
+        "category": "positive"
+    },
+    {
+        "id": 5,
+        "question": "Disiplin cezasına nasıl itiraz edilir?",
+        "expected_answerable": true,
+        "category": "positive"
+    },
+    {
+        "id": 6,
+        "question": "Öğretmenlik mesleği kaç kariyer basamağından oluşur?",
+        "expected_answerable": true,
+        "category": "positive"
+    },
+    {
+        "id": 7,
+        "question": "Uzman öğretmen olmak için kaç yıl öğretmenlik yapmak gerekir?",
+        "expected_answerable": true,
+        "category": "positive"
+    },
+    {
+        "id": 8,
+        "question": "Öğretmen adayları hazırlık eğitimi sırasında genel sağlık sigortalısı sayılır mı?",
+        "expected_answerable": true,
+        "category": "positive"
+    },
+    {
+        "id": 9,
+        "question": "Öğretmen adaylarına ücretsiz yemek verilir mi?",
+        "expected_answerable": false,
+        "category": "negative"
+    },
+    {
+        "id": 10,
+        "question": "Öğretmen adaylarına servis hizmeti sağlanır mı?",
+        "expected_answerable": false,
+        "category": "negative"
+    },
+    {
+        "id": 11,
+        "question": "Öğretmen adaylarının yurt ücretleri Bakanlık tarafından karşılanır mı?",
+        "expected_answerable": false,
+        "category": "negative"
+    },
+    {
+        "id": 12,
+        "question": "Öğretmen adaylarına ücretsiz dizüstü bilgisayar verilir mi?",
+        "expected_answerable": false,
+        "category": "negative"
+    }
+]
