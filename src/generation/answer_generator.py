@@ -31,6 +31,7 @@ if not OPENAI_API_KEY:
 # --------------------------------------------------
 
 client = OpenAI(
+    timeout=60, max_retries=2,  # takılırsa 60 sn sonra tekrar dener
     api_key=OPENAI_API_KEY
 )
 
@@ -60,6 +61,7 @@ def prepare_sources(retrieval_results):
             "law_name": payload.get(
                 "law_name"
             ),
+            "article_label": payload.get("article_label") or f"Madde {payload.get('article_number')}",
             "article_number": payload.get(
                 "article_number"
             ),
@@ -125,6 +127,29 @@ sana verilen kaynaklara dayanarak cevaplamaktır.
 10. Kaynaklar arasında ilgisiz metinler
     bulunabilir. Soruyu cevaplayan kaynakları
     kullan, ilgisiz kaynakları cevaba dahil etme.
+
+11. CEVAP BİÇİMİ:
+    - İlk cümle tek başına net hükümdür.
+      Evet/hayır sorusuysa "**Evet.**" veya
+      "**Hayır.**" ile başla; sayı/süre soruluyorsa
+      ilk cümlede o sayıyı/süreyi ver.
+      "Genel olarak", "duruma göre" gibi kaçamak
+      girişler kullanma.
+    - İkinci cümlede bu hükmü DOĞRUDAN söyleyen
+      maddeyi yaz (ör. "7528 sayılı Kanun m.16").
+      Bir kanun maddesi ile yönetmelik maddesi aynı
+      şeyi söylüyorsa ikisini de yaz.
+    - Sonra varsa istisnaları kısa madde işaretleriyle
+      ver (en fazla 3).
+    - Hüküm sadece belli bir durum için geçerliyse
+      (ör. sadece sözleşmeliden kadroya geçenler)
+      bunu ilk cümlede belirt: "Hayır, sözleşmeli
+      öğretmenlikten kadroya geçtiyseniz ...".
+      Diğer durumlar için kaynakta hüküm yoksa bunu
+      tek cümleyle söyle.
+    - Soruyu doğrudan cevaplayan bir hüküm yerine
+      dolaylı kurallardan sonuç çıkarıyorsan bunu
+      açıkça söyle.
 
 
 KULLANICI SORUSU:
