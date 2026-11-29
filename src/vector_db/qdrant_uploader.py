@@ -10,12 +10,30 @@ QDRANT_HOST = "localhost"
 QDRANT_PORT = 6333
 
 MODEL_NAME = "mixedbread-ai/mxbai-embed-large-v1"
+BGE_M3 = "BAAI/bge-m3"   # çok dilli, Türkçe dahil, ~2.3 GB
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 
 DATASETS = {
+
+    "mevzuat_bge": {
+        "collection": "education_mevzuat_bge",
+        "file": "mevzuat_chunks.json",
+        "model": BGE_M3
+    },
+
+    "semantic_ctx_bge": {
+        "collection": "education_semantic_ctx_bge",
+        "file": "ogretmenlikKanunu_semantic_ctx_chunks.json",
+        "model": BGE_M3
+    },
+
+    "semantic_ctx": {
+        "collection": "education_semantic_ctx",
+        "file": "ogretmenlikKanunu_semantic_ctx_chunks.json"
+    },
 
     "semantic": {
         "collection": "education_semantic",
@@ -53,13 +71,22 @@ client = QdrantClient(
 )
 
 
-print("mxbai modeli yükleniyor...")
 
-model = SentenceTransformer(
-    MODEL_NAME
-)
+# Adım 5: model artık her veri setinde ayrı seçilebiliyor.
+# Modeller ilk kullanıldığında yüklenir (ikisini birden açmaz).
+_MODELLER = {}
 
-print("Model başarıyla yüklendi.")
+
+def get_model(name):
+    if name not in _MODELLER:
+        print(f"{name} modeli yükleniyor...")
+        m = SentenceTransformer(name)
+        m.max_seq_length = 512   # parçalarımız kısa, hız için yeterli
+        _MODELLER[name] = m
+        print("Model başarıyla yüklendi.")
+    return _MODELLER[name]
+
+model = None  # aşağıda her veri seti için seçiliyor
 
 
 def load_chunks(file_name):
@@ -112,55 +139,30 @@ def upload_chunks(
         "embedding ve yükleme başlıyor..."
     )
 
-    for index, chunk in enumerate(
-        chunks,
-        start=1
-    ):
-
-        text = chunk.get(
-            "text",
-            ""
-        ).strip()
-
-        if not text:
-
-            print(
-                f"{index}. chunk boş olduğu için atlandı."
+    # 32'şerli gruplar hâlinde: tek tek yüklemekten çok daha hızlı.
+    # id = sıra numarası (1'den başlar); BM25 tarafı da aynı numarayı kullanır.
+    GRUP = 32
+    kayitlar = [
+        (index, chunk) for index, chunk in enumerate(chunks, start=1)
+        if chunk.get("text", "").strip()
+    ]
+    for bas in range(0, len(kayitlar), GRUP):
+        grup = kayitlar[bas: bas + GRUP]
+        vektorler = model.encode(
+            [chunk["text"].strip() for _, chunk in grup],
+            normalize_embeddings=True,
+            batch_size=GRUP
+        )
+        points = [
+            PointStruct(
+                id=index,
+                vector=vektor.tolist(),
+                payload=create_payload(chunk, chunking_method)
             )
-
-            continue
-
-
-        embedding = model.encode(
-            text,
-            normalize_embeddings=True
-        )
-
-
-        point = PointStruct(
-
-            id=index,
-
-            vector=embedding.tolist(),
-
-            payload=create_payload(
-                chunk,
-                chunking_method
-            )
-        )
-
-
-        client.upsert(
-
-            collection_name=collection_name,
-
-            points=[point]
-        )
-
-        print(
-            f"{index}/{len(chunks)} "
-            f"Qdrant'a yüklendi."
-        )
+            for (index, chunk), vektor in zip(grup, vektorler)
+        ]
+        client.upsert(collection_name=collection_name, points=points)
+        print(f"{min(bas + GRUP, len(kayitlar))}/{len(kayitlar)} Qdrant'a yüklendi.", flush=True)
 
     print(
         f"\n'{collection_name}' yükleme işlemi tamamlandı."
@@ -203,6 +205,19 @@ if __name__ == "__main__":
         dataset = DATASETS[
             chunking_method
         ]
+
+        model = get_model(dataset.get("model", MODEL_NAME))
+
+        if not client.collection_exists(dataset["collection"]):
+            from qdrant_client.models import Distance, VectorParams
+            client.create_collection(
+                collection_name=dataset["collection"],
+                vectors_config=VectorParams(
+                    size=model.get_embedding_dimension(),
+                    distance=Distance.COSINE,
+                ),
+            )
+            print(f"'{dataset['collection']}' oluşturuldu.")
 
         if client.get_collection(dataset["collection"]).points_count:
             print(f"\n'{dataset['collection']}' zaten dolu, atlanıyor.")

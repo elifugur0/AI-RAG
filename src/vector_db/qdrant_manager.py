@@ -11,6 +11,9 @@ VECTOR_SIZE = 1024
 
 
 COLLECTIONS = [
+    "education_mevzuat_bge",
+    "education_semantic_ctx_bge",
+    "education_semantic_ctx",
     "education_semantic",
     "education_chonkie",
     "education_langchain"

@@ -17,4 +17,5 @@ Notlar
 - Qdrant artık varsayılan olarak Docker'sız çalışır, veriler `qdrant_data/` klasörüne yazılır.
   Docker'daki Qdrant'ı kullanmak istersen: `export QDRANT_MODE=docker`
 - `.env` içinde geçerli bir OPENAI_API_KEY olmalı.
-- Değiştirilen dosyaların orijinalleri `_yedek/` klasöründe.
+- İlk soruda reranker modeli (bge-reranker-v2-m3, ~2.3 GB) bir kez iner; ilk cevap birkaç dakika sürebilir.
+- Test ya da yükleme yapmadan önce `app.py`'yi kapat (Qdrant klasörü kilitlenir).

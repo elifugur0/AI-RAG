@@ -14,8 +14,8 @@ pip install -r requirements.txt -q
 echo "3/4 Qdrant koleksiyonları oluşturuluyor..."
 python src/vector_db/qdrant_manager.py
 
-echo "4/4 Parçalar vektöre çevrilip yükleniyor (ilk seferde model iner, ~700 MB)..."
-python src/vector_db/qdrant_uploader.py
+echo "4/4 Mevzuat parçaları vektöre çevrilip yükleniyor (ilk seferde bge-m3 modeli iner, ~2.3 GB)..."
+python src/vector_db/qdrant_uploader.py mevzuat_bge
 
 echo ""
 echo "Kurulum bitti."
