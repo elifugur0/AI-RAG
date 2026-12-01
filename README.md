@@ -1,52 +1,75 @@
-# Öğretmen Mevzuat Asistanı
+# Yapay Zeka Kaynak Asistanı (AI-RAG)
 
-Öğretmenlerle ilgili kanun ve yönetmeliklerden, günlük dille sorulan sorulara **madde numarası göstererek** cevap veren Türkçe bir RAG (Retrieval-Augmented Generation) sohbet asistanı. Cevabı kaynaklarda bulamazsa uydurmak yerine reddeder.
+Makine öğrenmesi, derin öğrenme ve büyük dil modelleri (LLM) hakkında **Türkçe ya da İngilizce** sorulan sorulara, ders kitapları ve makalelerden **kaynak göstererek** cevap veren bir RAG (Retrieval-Augmented Generation) sohbet asistanı. Cevabı kaynaklarda bulamazsa uydurmak yerine reddeder.
+
+Arama modeli (bge-m3), kendi kaynaklarımızdan üretilen ~6400 soruyla **fine-tune** edildi.
 
 Bitirme projesi — Ankara Bilim Üniversitesi.
 
 ## Ne yapıyor?
 
-- **37 belge:** 31 kanun (7528 Öğretmenlik Mesleği Kanunu, 657 Devlet Memurları Kanunu, 1739 Millî Eğitim Temel Kanunu vb.), 5 MEB yönetmeliği ve 8. Dönem Toplu Sözleşme
-- **1865 parça:** Belgeler madde, fıkra ve bent sınırlarından bölünür; her parça hangi belgenin hangi maddesi olduğunu bilir
-- **Madde atıflı cevap:** İlk cümle net hüküm (Evet / Hayır / sayı), ardından dayanak madde
-- **Takip soruları:** "Peki mazeret varsa?" gibi sorular önceki soruya bakılarak anlaşılır
-- **Uydurma yok:** Kaynakta cevap yoksa sistem reddeder ve hangi maddelere baktığını gösterir
+- **30 kaynak, 3242 parça:** Dive into Deep Learning (7 bölüm), Jurafsky & Martin – *Speech and Language Processing* (7 bölüm), Stanford CS229 ders notları ve 17 temel makale (Attention Is All You Need, BERT, GPT-1/2/3/4, Scaling Laws, Chinchilla, RAG, LoRA, InstructGPT, Let's Verify Step by Step, RLHF, Constitutional AI …)
+- **İki dilli:** Kaynaklar İngilizce; soru Türkçe gelirse aramadan önce İngilizce teknik terimlere çevrilir, cevap sorunun dilinde yazılır. Türkçe cevapta teknik terimin İngilizcesi parantez içinde verilir.
+- **Kaynak gösterme:** Cevaptaki her bilgi `[1]`, `[3]` gibi numaralarla kaynağa bağlanır; numaraya tıklayınca kaynak, bölüm ve sayfa açılır.
+- **Takip soruları:** "Peki BERT'te nasıl?" gibi sorular önceki soruya bakılarak anlaşılır.
+- **Uydurma yok:** Kaynakta cevap yoksa sistem reddeder (ör. "GPT-5'in fiyatı ne?").
+- **Soru önbelleği:** Anlamca aynı bir soru daha önce sorulduysa kayıtlı cevap saniyeler içinde döner.
 
 ## Nasıl çalışıyor?
 
 ```
-Hazırlık (bir kez)                         Her soruda
-──────────────────                         ──────────
-PDF'ler (mevzuat.gov.tr)                   Soru
-   ↓  pdfplumber / Tesseract OCR              ↓  soruyu tamamla (son 2 soru-cevap, GPT)
-Madde bazlı parçalayıcı                       ↓  mevzuat diline çevir (GPT)
-   ↓  1865 parça                              ↓  hibrit arama: bge-m3 + BM25 → RRF → 30 aday
-bge-m3 vektörleri (Qdrant) + BM25  ───────►   ↓  reranker (bge-reranker-v2-m3) → en iyi 8 parça
-                                              ↓  cevaplanabilir mi? (GPT)
-                                           Cevap (hüküm + madde no)  /  Ret (neden + bakılan maddeler)
+Hazırlık (bir kez)                           Her soruda
+──────────────────                           ──────────
+Kitap bölümleri + makaleler (PDF)            Soru (TR / EN)
+   ↓  başlık/bölüm bazlı parçalayıcı            ↓  soruyu tamamla (son 2 soru-cevap, GPT)
+   ↓  3242 parça (kaynak + bölüm + sayfa)       ↓  İngilizce teknik arama metni yaz (GPT)
+bge-m3 vektörleri (Qdrant) + BM25  ─────────►   ↓  hibrit arama: bge-m3 + BM25 → RRF → 30 aday
+                                                ↓  reranker (bge-reranker-v2-m3) → en iyi 8 parça
+                                                ↓  cevaplanabilir mi? (GPT)
+                                             Cevap ([n] kaynaklı)  /  Ret (neden + bakılan kaynaklar)
 ```
-
-Aynı anlamda bir soru daha önce cevaplandıysa arama ve GPT adımları atlanır, kayıtlı cevap döner (soru önbelleği).
 
 | Katman | Kullanılan |
 | --- | --- |
-| PDF okuma | pdfplumber (dipnotlar yazı boyutundan ayıklanır), Tesseract OCR (taranmış PDF) |
-| Parçalama | Kendi madde bazlı parçalayıcımız: `src/mevzuat_hazirla.py` |
-| Anlam araması | BAAI/bge-m3 embedding + Qdrant (yerel mod, Docker gerekmez) |
-| Kelime araması | BM25 + Türkçe kök bulma + rakam→yazı (19 → on dokuz) |
+| PDF okuma ve parçalama | Kendi başlık/bölüm bazlı parçalayıcımız (`src/kaynak_hazirla.py`): iki sütunlu makaleler, kaynakça/dipnot temizliği |
+| Anlam araması | BAAI/bge-m3 (fine-tune edilmiş sürümü de var) + Qdrant (Docker) |
+| Kelime araması | BM25, Türkçe ve İngilizce kök bulma |
 | Birleştirme | Reciprocal Rank Fusion (RRF) |
 | Yeniden sıralama | BAAI/bge-reranker-v2-m3 (cross-encoder) |
 | Sorgu dönüştürme, kontrol, cevap | OpenAI GPT |
 | Arayüz | Flask REST API + HTML/CSS/JavaScript |
 | Soru önbelleği | SQLite + bge-m3 benzerliği (ayrıntı: `docs/SORU_ONBELLEGI.md`) |
 
+## Fine-tuning
+
+Arama modeli bge-m3, kendi kaynaklarımızla iki şekilde eğitildi:
+
+1. **Eğitim verisi:** GPT her parça için 1 Türkçe + 1 İngilizce soru yazdı (6402 soru, `src/finetune/veri_uret.py`). Test sorularına çok benzeyen 16 soru eğitimden çıkarıldı (sızıntı önlemi).
+2. **Kısmi fine-tuning (Mac, Apple GPU):** son 4/24 katman, `src/finetune/mac_egitim.py`
+3. **Tam fine-tuning (Google Colab, T4):** 24/24 katman, kelime tablosu donuk, `src/finetune/colab_egitim.py`
+
+Tam sistem sonuçları (33 soruluk test seti; 29 ölçülen soru + 4 tuzak soru):
+
+| Ölçüm | Hazır bge-m3 | Kısmi FT | Tam FT |
+| --- | --- | --- | --- |
+| Hit@8 (doğru kaynak GPT'ye giden 8 parçada) | %97 | **%100** | %97 |
+| Hit@3 | %76 | %76 | %76 |
+| MRR | 0.638 | 0.646 | **0.654** |
+| Tuzak sorularda doğru ret | %100 | %100 | %100 |
+
+Fine-tuning, doğru kaynağın her soruda reranker'a giden 30 adayın içine girmesini sağladı; son sıralamayı büyük ölçüde reranker belirliyor. Ayrıntılı rapor, grafikler ve süreç: [`docs/sunum_materyali/Fine_Tuning_Raporu.pdf`](docs/sunum_materyali/Fine_Tuning_Raporu.pdf)
+
 ## Kurulum (Mac)
+
+Gereken: Docker Desktop (açık), Python 3, bir OpenAI API anahtarı.
 
 ```bash
 cd education-RAG
 cp .env.example .env        # .env içine OPENAI_API_KEY yaz
-bash kur.sh                 # sanal ortam + paketler + Qdrant yüklemesi (bir kez)
+bash kur.sh                 # Qdrant (Docker) + sanal ortam + paketler + parçalama + Qdrant yüklemesi
 ```
+
+> **Not:** Kaynak PDF'ler telifli olduğu için repoda yok. Çalıştırmadan önce `data/pdfs/` klasörüne konmaları gerekir (ekip içinde ayrıca paylaşılıyor).
 
 İlk kurulumda bge-m3 (~2.3 GB), ilk soruda reranker (~2.3 GB) modeli bir kez iner. Ayrıntılar: [KURULUM.md](KURULUM.md)
 
@@ -57,66 +80,55 @@ source venv_mac/bin/activate
 python app.py
 ```
 
-Tarayıcıda: http://127.0.0.1:5001
+Tarayıcıda: http://127.0.0.1:5001 · Qdrant paneli: http://localhost:6333/dashboard
 
-API olarak da kullanılabilir:
+API olarak:
 
 ```bash
 curl -X POST http://127.0.0.1:5001/api/sor \
   -H "Content-Type: application/json" \
-  -d '{"soru": "Okul müdürü kaç yıllığına görevlendirilir?"}'
+  -d '{"soru": "LoRA ince ayar yaparken hangi ağırlıkları eğitir?"}'
 ```
 
 ## Test
 
 ```bash
-python tests/zorluk_testi.py mevzuat_bge
+python tests/ai_test.py once --tam                                # hazır bge-m3
+python tests/ai_test.py sonra --tam --yontem ai_kaynaklar_ft      # fine-tune edilmiş model
 ```
 
-`tests/zorluk_sorulari.json` içinde kolaydan çok zora 27 soru var: cevabı mevzuatta olan 25 soru ve cevabı olmayan 2 **tuzak soru** (sistemin bunları reddetmesi gerekir). Sonuçlar `tests/zorluk_sonuclari_<yöntem>.json` dosyasına yazılır.
-
-| Aşama | Sonuç |
-| --- | --- |
-| mxbai embedding (sadece 7528) | 16/18 |
-| bge-m3 embedding (sadece 7528) | 18/18 |
-| 37 belge, yeni soru seti | 22/25 |
-| Rakam→yazı, kardeş parça ekleme | 24/25 |
-| Sorgu dönüştürme + reranker + sohbet hafızası | 25/25, tuzak sorular reddedildi |
-
-Test ya da Qdrant yüklemesi yapmadan önce `app.py`'yi kapatın: yerel Qdrant klasörü aynı anda tek programa açılabilir.
-
-## Mevzuatı güncelleme
-
-1. Yeni PDF'i `data/pdfs/` klasörüne koyun (yönetmelikler `Y_` ile başlar, ör. `Y_atama_yer_degistirme.pdf`).
-2. Parçaları yeniden üretin: `python src/mevzuat_hazirla.py` → `data/chunks/mevzuat_chunks.json` ve `mevzuat_rapor.txt`
-3. Qdrant'a yükleyin: `python src/vector_db/qdrant_uploader.py mevzuat_bge`
+`tests/ai_test_seti.json` içinde 33 soru var: 27 normal, 2 takip ve 4 **tuzak soru** (cevabı kaynaklarda yok, sistemin reddetmesi gerekir). Her sorunun doğru kaynağı (belge + bölüm) işaretli. Sonuçlar `tests/sonuclar/` klasörüne yazılır.
 
 ## Klasör yapısı
 
 ```
 app.py                          Flask sunucusu ve /api/sor uç noktası
+docker-compose.yml              Qdrant (Docker)
+kur.sh                          Tek seferlik kurulum
 templates/index.html            Sohbet arayüzü
 templates/db.html               Soru önbelleği tablo görünümü (/db)
-src/mevzuat_hazirla.py          PDF → madde bazlı parçalar
+src/kaynak_hazirla.py           PDF → başlık/bölüm bazlı parçalar
 src/retrieval/
   retrieval_pipeline.py         Arama + cevap akışının tamamı (ask_question)
-  turkce.py                     Türkçe küçültme, kök, rakam→yazı
-  sorgu_donustur.py             Günlük dil → mevzuat dili; takip sorusunu tamamlama
+  turkce.py                     Türkçe + İngilizce kelime ayırma ve kök bulma (BM25)
+  sorgu_donustur.py             İngilizce teknik arama metni; takip sorusunu tamamlama
   reranker.py                   Cross-encoder ile yeniden sıralama
   answerability.py              Kaynaklarda cevap var mı kontrolü
-  soru_onbellek.py              Soru önbelleği: benzer eski soruya kayıtlı cevap
-src/generation/answer_generator.py   Madde atıflı cevap üretimi
+  soru_onbellek.py              Soru önbelleği
+src/generation/answer_generator.py   [n] kaynaklı cevap üretimi
 src/vector_db/                  Qdrant koleksiyonları ve yükleme
-src/chunking/                   Karşılaştırma için denenen parçalayıcılar (LangChain, Chonkie, semantic)
-data/pdfs/                      Kaynak PDF'ler
+src/finetune/                   Eğitim verisi üretimi, Mac / Colab / Kaggle eğitim betikleri
+tests/                          Test seti, test betiği ve sonuçlar
+docs/                           Soru önbelleği dokümanı, fine-tuning raporu ve sunum materyali
+data/pdfs/                      Kaynak PDF'ler (repoda yok)
 data/chunks/                    Üretilen parçalar
-tests/                          Zorluk testi ve sonuçları
-docs/                           Ek dokümanlar (soru önbelleği)
+models/                         Fine-tune edilmiş modeller (repoda yok, ~1.1 GB her biri)
 ```
 
 ## Sınırlamalar
 
 - Sorgu dönüştürme, kontrol ve cevap adımları OpenAI API'ye bağlıdır (internet ve maliyet).
-- Mevzuat güncellemesi elle yapılır; sadece `data/pdfs` içindeki belgeler bilinir.
-- Bir soru yaklaşık 10-25 saniye sürer.
-- Cevaplar bilgilendirme amaçlıdır, hukuki danışmanlık yerine geçmez. Resmî Gazete ve mevzuat.gov.tr'deki metinler esastır.
+- Sistem sadece `data/pdfs` içindeki kaynakları bilir; kaynaklarda olmayan güncel gelişmeleri kapsamaz.
+- PDF'ten çıkarılan formüller bozuk olabilir; sistem formülleri kaynaktaki açıklamaya dayanarak sözle anlatır.
+- Test seti küçük (29 ölçülen soru); 0.01'den küçük MRR farkları anlamlı sayılmamalı.
+- Bir soru yaklaşık 5-25 saniye sürer (önbellekten gelen cevaplar 1-2 saniye).
