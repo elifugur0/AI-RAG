@@ -1,0 +1,71 @@
+ac) elif@db01 education-RAG % 
+(venv_mac) elif@db01 education-RAG % 
+(venv_mac) elif@db01 education-RAG % 
+(venv_mac) elif@db01 education-RAG % 
+(venv_mac) elif@db01 education-RAG % python src/finetune/mac_egitim.py
+W1201 13:39:44.289000 12178 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+/Users/elif/Desktop/education-RAG/src/finetune/mac_egitim.py:36: DeprecationWarning: Importing from 'sentence_transformers.losses' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.losses' instead.
+  from sentence_transformers.losses import CachedMultipleNegativesRankingLoss  # noqa: E402
+/Users/elif/Desktop/education-RAG/src/finetune/mac_egitim.py:37: DeprecationWarning: Importing from 'sentence_transformers.training_args' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.training_args' instead.
+  from sentence_transformers.training_args import BatchSamplers  # noqa: E402
+Cihaz: mps  (Apple GPU)
+3242 parça | 6402 üretilmiş soru | 33 test sorusu
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|███████████████████████████████████████| 391/391 [00:00<00:00, 54388.38it/s]
+Batches: 100%|██████████████████████████████████████████████████| 101/101 [01:06<00:00,  1.51it/s]
+Test sorularına çok benzeyen 16 soru elendi. Eğitimde kalan: 6386
+   elenen: Retrieval-augmented generation (RAG) sisteminde retriever ile generator nasıl birlikte çalışır?
+        ~ RAG modelinde retriever ve generator nasıl birlikte çalışır?
+   elenen: RAG-Sequence ile RAG-Token arasındaki temel fark nedir ve iki dokümanın cevabın farklı token'larını desteklediği durumda hangisi avantajlıdır?
+        ~ RAG-Sequence ile RAG-Token modelleri arasındaki fark nedir?
+   elenen: Bir RAG sistemindeki retriever ve generator bileşenlerinin görevleri nelerdir?
+        ~ RAG modelinde retriever ve generator nasıl birlikte çalışır?
+   elenen: Transformer'da multi-head attention kullanmanın tek bir attention head kullanmaya göre avantajı nedir?
+        ~ Why does the Transformer use multi-head attention instead of a single attention head?
+   elenen: GPT-3'te in-context learning ne demektir ve model bunu ne zaman gerçekleştirir?
+        ~ In-context learning nedir, GPT-3 birkaç örnekle görevi nasıl öğrenir?
+Batches: 100%|██████████████████████████████████████████████████| 102/102 [12:13<00:00,  7.20s/it]
+
+[ÖNCE] sadece-arama  Hit@8 %90 | Hit@30 %97 | MRR 0.642
+
+Eğitilen parametre: 312M
+  0%|▎                                                        | 1/200 [03:36<11:57:56, 216.46s/it]Traceback (most recent call last):
+  File "/Users/elif/Desktop/education-RAG/src/finetune/mac_egitim.py", line 171, in <module>
+    main()
+    ~~~~^^
+  File "/Users/elif/Desktop/education-RAG/src/finetune/mac_egitim.py", line 147, in main
+    SentenceTransformerTrainer(model=model, args=targs, train_dataset=veri, loss=kayip).train()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/trainer.py", line 1576, in train
+    return inner_training_loop(
+        args=args,
+    ...<2 lines>...
+        ignore_keys_for_eval=ignore_keys_for_eval,
+    )
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/trainer.py", line 1660, in _inner_training_loop
+    self._run_epoch(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<9 lines>...
+        steps_trained_in_current_epoch=steps_trained_in_current_epoch,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/trainer.py", line 1881, in _run_epoch
+    batch_samples, num_items_in_batch = self.get_batch_samples(epoch_iterator, num_batches, self.args.device)
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/trainer.py", line 2299, in get_batch_samples
+    batch_samples.append(next(epoch_iterator))
+                         ~~~~^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/accelerate/data_loader.py", line 585, in __iter__
+    current_batch = send_to_device(current_batch, self.device, non_blocking=self._non_blocking)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/accelerate/utils/operations.py", line 172, in send_to_device
+    k: t if k in skip_keys else send_to_device(t, device, non_blocking=non_blocking, skip_keys=skip_keys)
+                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/accelerate/utils/operations.py", line 158, in send_to_device
+    return tensor.to(device, non_blocking=non_blocking)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: MPS command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory). This error may have been asynchronously reported, so the stack trace below might be incorrect.
+  0%|▎                                                        | 1/200 [04:13<14:00:01, 253.27s/it]
+(venv_mac) elif@db01 education-RAG % 

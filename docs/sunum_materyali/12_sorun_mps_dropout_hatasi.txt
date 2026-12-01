@@ -1,0 +1,189 @@
+(venv_mac) elif@db01 education-RAG % python src/finetune/mac_egitim.py
+W1201 13:22:56.784000 11207 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+/Users/elif/Desktop/education-RAG/src/finetune/mac_egitim.py:36: DeprecationWarning: Importing from 'sentence_transformers.losses' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.losses' instead.
+  from sentence_transformers.losses import CachedMultipleNegativesRankingLoss  # noqa: E402
+/Users/elif/Desktop/education-RAG/src/finetune/mac_egitim.py:37: DeprecationWarning: Importing from 'sentence_transformers.training_args' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.training_args' instead.
+  from sentence_transformers.training_args import BatchSamplers  # noqa: E402
+Cihaz: mps  (Apple GPU)
+3242 parça | 6402 üretilmiş soru | 33 test sorusu
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|███████████████████████████████████████| 391/391 [00:00<00:00, 44864.39it/s]
+Batches: 100%|██████████████████████████████████████████████████| 101/101 [01:04<00:00,  1.58it/s]
+Test sorularına çok benzeyen 16 soru elendi. Eğitimde kalan: 6386
+   elenen: Retrieval-augmented generation (RAG) sisteminde retriever ile generator nasıl birlikte çalışır?
+        ~ RAG modelinde retriever ve generator nasıl birlikte çalışır?
+   elenen: RAG-Sequence ile RAG-Token arasındaki temel fark nedir ve iki dokümanın cevabın farklı token'larını desteklediği durumda hangisi avantajlıdır?
+        ~ RAG-Sequence ile RAG-Token modelleri arasındaki fark nedir?
+   elenen: Bir RAG sistemindeki retriever ve generator bileşenlerinin görevleri nelerdir?
+        ~ RAG modelinde retriever ve generator nasıl birlikte çalışır?
+   elenen: Transformer'da multi-head attention kullanmanın tek bir attention head kullanmaya göre avantajı nedir?
+        ~ Why does the Transformer use multi-head attention instead of a single attention head?
+   elenen: GPT-3'te in-context learning ne demektir ve model bunu ne zaman gerçekleştirir?
+        ~ In-context learning nedir, GPT-3 birkaç örnekle görevi nasıl öğrenir?
+Batches: 100%|██████████████████████████████████████████████████| 102/102 [09:03<00:00,  5.33s/it]
+
+[ÖNCE] sadece-arama  Hit@8 %90 | Hit@30 %97 | MRR 0.642
+
+Eğitilen parametre: 312M
+The `warmup_ratio` argument is deprecated in Transformers v5+, and will also be removed from Sentence Transformers once support for Transformers v4 is dropped. Since you're using Transformers v5+, please use `warmup_steps` (as a float) to specify the warmup ratio instead.
+  0%|                                                                     | 0/200 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "/Users/elif/Desktop/education-RAG/src/finetune/mac_egitim.py", line 161, in <module>
+    main()
+    ~~~~^^
+  File "/Users/elif/Desktop/education-RAG/src/finetune/mac_egitim.py", line 137, in main
+    SentenceTransformerTrainer(model=model, args=targs, train_dataset=veri, loss=kayip).train()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/trainer.py", line 1576, in train
+    return inner_training_loop(
+        args=args,
+    ...<2 lines>...
+        ignore_keys_for_eval=ignore_keys_for_eval,
+    )
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/trainer.py", line 1660, in _inner_training_loop
+    self._run_epoch(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<9 lines>...
+        steps_trained_in_current_epoch=steps_trained_in_current_epoch,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/trainer.py", line 1917, in _run_epoch
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/trainer.py", line 2090, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/sentence_transformers/base/trainer.py", line 512, in compute_loss
+    loss = loss_fn(features, labels)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/sentence_transformers/sentence_transformer/losses/cached_multiple_negatives_ranking.py", line 378, in forward
+    return self.forward_cached(sentence_features, labels)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/sentence_transformers/base/losses/gradcache.py", line 504, in forward_cached
+    for reps_mb, random_state in self.embed_minibatch_iter(
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sentence_feature=sentence_feature,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ranges=column_ranges,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/sentence_transformers/base/losses/gradcache.py", line 476, in embed_minibatch_iter
+    yield self.embed_minibatch(
+          ~~~~~~~~~~~~~~~~~~~~^
+        sentence_feature=sentence_feature,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        random_state=None if random_states is None else random_states[i],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/sentence_transformers/base/losses/gradcache.py", line 455, in embed_minibatch
+    reps = self.model(sentence_feature_minibatch)["sentence_embedding"]  # (mini_batch_size, dim)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/sentence_transformers/base/model.py", line 642, in forward
+    input = module(input, **module_kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/sentence_transformers/base/modules/transformer.py", line 1692, in forward
+    model_output = model_method(**filtered_kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/utils/generic.py", line 1186, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/utils/output_capturing.py", line 361, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/models/xlm_roberta/modeling_xlm_roberta.py", line 639, in forward
+    encoder_outputs = self.encoder(
+        embedding_output,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/models/xlm_roberta/modeling_xlm_roberta.py", line 532, in forward
+    hidden_states = layer_module(
+        hidden_states,
+    ...<4 lines>...
+        **kwargs,
+    )
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/models/xlm_roberta/modeling_xlm_roberta.py", line 431, in forward
+    self_attention_output, _ = self.attention(
+                               ~~~~~~~~~~~~~~^
+        hidden_states,
+        ^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/models/xlm_roberta/modeling_xlm_roberta.py", line 361, in forward
+    attention_output, attn_weights = self.self(
+                                     ~~~~~~~~~^
+        hidden_states,
+        ^^^^^^^^^^^^^^
+    ...<3 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/models/xlm_roberta/modeling_xlm_roberta.py", line 239, in forward
+    attn_output, attn_weights = attention_interface(
+                                ~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/Users/elif/Desktop/education-RAG/venv_mac/lib/python3.13/site-packages/transformers/integrations/sdpa_attention.py", line 182, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+        query,
+    ...<6 lines>...
+        **sdpa_kwargs,
+    )
+NotImplementedError: scaled_dot_product_attention for MPS does not support dropout.
+  0%|                                                                     | 0/200 [00:00<?, ?it/s]
+(venv_mac) elif@db01 education-RAG % 

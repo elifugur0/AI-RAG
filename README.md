@@ -26,6 +26,8 @@ bge-m3 vektörleri (Qdrant) + BM25  ───────►   ↓  reranker (bg
                                            Cevap (hüküm + madde no)  /  Ret (neden + bakılan maddeler)
 ```
 
+Aynı anlamda bir soru daha önce cevaplandıysa arama ve GPT adımları atlanır, kayıtlı cevap döner (soru önbelleği).
+
 | Katman | Kullanılan |
 | --- | --- |
 | PDF okuma | pdfplumber (dipnotlar yazı boyutundan ayıklanır), Tesseract OCR (taranmış PDF) |
@@ -36,6 +38,7 @@ bge-m3 vektörleri (Qdrant) + BM25  ───────►   ↓  reranker (bg
 | Yeniden sıralama | BAAI/bge-reranker-v2-m3 (cross-encoder) |
 | Sorgu dönüştürme, kontrol, cevap | OpenAI GPT |
 | Arayüz | Flask REST API + HTML/CSS/JavaScript |
+| Soru önbelleği | SQLite + bge-m3 benzerliği (ayrıntı: `docs/SORU_ONBELLEGI.md`) |
 
 ## Kurulum (Mac)
 
@@ -93,6 +96,7 @@ Test ya da Qdrant yüklemesi yapmadan önce `app.py`'yi kapatın: yerel Qdrant k
 ```
 app.py                          Flask sunucusu ve /api/sor uç noktası
 templates/index.html            Sohbet arayüzü
+templates/db.html               Soru önbelleği tablo görünümü (/db)
 src/mevzuat_hazirla.py          PDF → madde bazlı parçalar
 src/retrieval/
   retrieval_pipeline.py         Arama + cevap akışının tamamı (ask_question)
@@ -100,12 +104,14 @@ src/retrieval/
   sorgu_donustur.py             Günlük dil → mevzuat dili; takip sorusunu tamamlama
   reranker.py                   Cross-encoder ile yeniden sıralama
   answerability.py              Kaynaklarda cevap var mı kontrolü
+  soru_onbellek.py              Soru önbelleği: benzer eski soruya kayıtlı cevap
 src/generation/answer_generator.py   Madde atıflı cevap üretimi
 src/vector_db/                  Qdrant koleksiyonları ve yükleme
 src/chunking/                   Karşılaştırma için denenen parçalayıcılar (LangChain, Chonkie, semantic)
 data/pdfs/                      Kaynak PDF'ler
 data/chunks/                    Üretilen parçalar
 tests/                          Zorluk testi ve sonuçları
+docs/                           Ek dokümanlar (soru önbelleği)
 ```
 
 ## Sınırlamalar

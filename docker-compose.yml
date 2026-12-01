@@ -1,0 +1,14 @@
+# Qdrant vektör veritabanı (Docker)
+# Başlatma:  docker compose up -d
+# Durdurma:  docker compose down        (veriler qdrant_storage/ klasöründe kalır)
+# Panel:     http://localhost:6333/dashboard
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: ai_rag_qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # REST API + panel
+      - "6334:6334"   # gRPC
+    volumes:
+      - ./qdrant_storage:/qdrant/storage

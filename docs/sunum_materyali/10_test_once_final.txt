@@ -1,0 +1,52 @@
+(venv_mac) elif@db01 education-RAG % python tests/ai_test.py once --tam
+W1201 11:16:38.110000 7273 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Test: once | yöntem: ai_kaynaklar | arama + cevap
+
+BAAI/bge-m3 modeli yükleniyor...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|█████████████████████████████████████████████████████████████████████████| 391/391 [00:00<00:00, 48619.16it/s]
+Model başarıyla yüklendi.
+BAAI/bge-reranker-v2-m3 yükleniyor...
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████| 393/393 [00:00<00:00, 6559.29it/s]
+Reranker hazır.
+ 1 [normal tr] 6. sırada ✓                  Transformer'daki dikkat mekanizması nasıl çalışır, formülü nedir?
+ 2 [normal tr] 4. sırada ✓                  Attention hesaplanırken skorlar neden anahtar boyutunun kareköküne böl
+ 3 [normal en] 1. sırada ✓                  Why does the Transformer use multi-head attention instead of a single 
+ 4 [normal tr] 5. sırada ✓                  Transformer kelimelerin cümledeki sırasını nasıl bilir?
+ 5 [normal tr] 7. sırada ✓                  BERT ön eğitimde hangi iki görevi kullanır?
+ 6 [takip  tr] 2. sırada ✓                  peki maskeleme oranı neden %15 seçilmiş, maskelenen kelimelerin hepsi 
+ 7 [normal en] 1. sırada ✓                  How is BERT fine-tuned for downstream tasks?
+ 8 [normal tr] 3. sırada ✓                  LoRA ince ayar yaparken hangi ağırlıkları eğitir, hangilerini dondurur
+ 9 [takip  tr] 1. sırada ✓                  peki bu yöntem çıkarım sırasında ek gecikme yaratıyor mu?
+10 [normal tr] 2. sırada ✓                  Model eğitim verisini ezberlerse ne olur, bunu nasıl anlarız?
+11 [normal tr] 2. sırada ✓                  Dropout nedir, neden kullanılır?
+12 [normal en] 4. sırada ✓                  What is weight decay and how does it help against overfitting?
+13 [normal tr] 6. sırada ✓                  Adam optimizasyon algoritması SGD'den nasıl farklıdır?
+14 [normal tr] BULUNAMADI ✗                 Öğrenme oranı çok büyük seçilirse eğitimde ne olur?
+15 [normal en] 1. sırada ✓                  How does backpropagation compute the gradients of a neural network?
+16 [normal tr] 1. sırada ✓                  Byte-Pair Encoding (BPE) tokenizasyonu nasıl çalışır?
+17 [normal tr] 1. sırada ✓                  word2vec skip-gram modeli kelime vektörlerini nasıl öğrenir?
+18 [normal tr] 2. sırada ✓                  Metin üretirken temperature ve top-p örnekleme ne işe yarar?
+19 [normal tr] 1. sırada ✓                  In-context learning nedir, GPT-3 birkaç örnekle görevi nasıl öğrenir?
+20 [normal en] 1. sırada ✓                  What did GPT-2 show about zero-shot task transfer?
+21 [normal tr] 2. sırada ✓                  Scaling laws makalesine göre model performansı parametre sayısıyla nas
+22 [normal tr] 1. sırada ✓                  Chinchilla'ya göre sabit bir hesaplama bütçesinde model boyutu ve eğit
+23 [normal tr] 2. sırada ✓                  InstructGPT'nin eğitimindeki üç adım nedir?
+24 [normal en] 2. sırada ✓                  How does Constitutional AI reduce the need for human feedback labels?
+25 [normal tr] 2. sırada ✓                  RAG modelinde retriever ve generator nasıl birlikte çalışır?
+26 [normal tr] 1. sırada ✓                  RAG-Sequence ile RAG-Token modelleri arasındaki fark nedir?
+27 [normal tr] 1. sırada ✓                  BM25 ile dense retrieval arasındaki fark nedir?
+28 [normal en] 1. sırada ✓                  What is the difference between process supervision and outcome supervi
+29 [normal tr] 1. sırada ✓                  Instruction tuning nedir, modele nasıl öğretilir?
+30 [tuzak  tr] REDDETTİ ✓                   GPT-5'in API fiyatı ne kadar?
+31 [tuzak  tr] REDDETTİ ✓                   AlphaFold protein yapısını tahmin ederken hangi mimariyi kullanır?
+32 [tuzak  en] REDDETTİ ✓                   How many parameters does Claude 3 Opus have?
+33 [tuzak  tr] REDDETTİ ✓                   Türkiye'de yapay zeka mühendisleri ortalama ne kadar maaş alır?
+
+============================================================
+Hit@8: 28/29 (%97)   Hit@3: 22/29 (%76)   MRR: 0.638
+Cevaplanan normal soru: %100   Tuzakta doğru ret: %100
+Doğru kaynağı bulunamayan sorular: [14]
+Sonuç dosyası: tests/sonuclar/ai_test_once_20261201_1128.json
+(venv_mac) elif@db01 education-RAG % 

@@ -12,9 +12,23 @@ __pycache__/
 
 # Yerel Qdrant veritabanı (kur.sh / app.py ile yeniden oluşur)
 qdrant_data/
+qdrant_storage/
+
+# Parçalayıcının belge başına ara kayıtları
+data/chunks/belgeler/
 
 # Eski dosya yedekleri
 _yedek/
 
 # macOS
 .DS_Store
+data/soru_onbellek.sqlite3*
+
+# Fine-tuning: üretilen eğitim verisi ve eğitilmiş modeller (büyük dosyalar)
+data/finetune/
+models/
+
+# Kaynak kitap/makale PDF'leri ve onlardan çıkarılan tam metin.
+# Telifli içerik + repo herkese açık -> GitHub'a konmuyor (ekip arasında ayrıca paylaşılır).
+data/pdfs/*.pdf
+data/chunks/kaynak_chunks.json

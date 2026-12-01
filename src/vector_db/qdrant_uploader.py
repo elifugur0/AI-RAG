@@ -18,37 +18,31 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DATASETS = {
 
-    "mevzuat_bge": {
-        "collection": "education_mevzuat_bge",
-        "file": "mevzuat_chunks.json",
+    # Yapay zeka kaynakları (kitap bölümleri, ders notu, makaleler)
+    # Parçalar: python src/kaynak_hazirla.py
+    "kaynak_bge": {
+        "collection": "ai_kaynaklar_bge",
+        "file": "kaynak_chunks.json",
         "model": BGE_M3
     },
 
-    "semantic_ctx_bge": {
-        "collection": "education_semantic_ctx_bge",
-        "file": "ogretmenlikKanunu_semantic_ctx_chunks.json",
-        "model": BGE_M3
+    # Aynı parçalar, kendi kaynaklarımızla fine-tune edilmiş bge-m3 ile
+    # (src/finetune/mac_egitim.py -> models/bge-m3-ai). Model değişince bütün
+    # parçaların vektörleri de yeniden hesaplanmalı, o yüzden ayrı koleksiyon.
+    # Yükleme: python src/vector_db/qdrant_uploader.py kaynak_bge_ft
+    "kaynak_bge_ft": {
+        "collection": "ai_kaynaklar_bge_ft",
+        "file": "kaynak_chunks.json",
+        "model": str(PROJECT_ROOT / "models" / "bge-m3-ai")
     },
 
-    "semantic_ctx": {
-        "collection": "education_semantic_ctx",
-        "file": "ogretmenlikKanunu_semantic_ctx_chunks.json"
+    # Tam fine-tuning (Colab T4, 24/24 katman, kelime tablosu donuk) -> models/bge-m3-ai-tam
+    # Yükleme: python src/vector_db/qdrant_uploader.py kaynak_bge_ft_tam
+    "kaynak_bge_ft_tam": {
+        "collection": "ai_kaynaklar_bge_ft_tam",
+        "file": "kaynak_chunks.json",
+        "model": str(PROJECT_ROOT / "models" / "bge-m3-ai-tam")
     },
-
-    "semantic": {
-        "collection": "education_semantic",
-        "file": "ogretmenlikKanunu_semantic_chunks.json"
-    },
-
-    "chonkie": {
-        "collection": "education_chonkie",
-        "file": "ogretmenlikKanunu_chonkie_token_256_chunks.json"
-    },
-
-    "langchain": {
-        "collection": "education_langchain",
-        "file": "ogretmenlikKanunu_langchain_chunks.json"
-    }
 }
 
 
@@ -59,9 +53,10 @@ from pathlib import Path as _Path
 
 
 def _qdrant_ayarlari():
-    # Varsayılan: Docker gerektirmeyen yerel mod (veriler proje/qdrant_data klasöründe).
-    # Docker'daki Qdrant'ı kullanmak için terminalde: export QDRANT_MODE=docker
-    if _os.environ.get("QDRANT_MODE") == "docker":
+    # Varsayılan: Docker'da çalışan Qdrant sunucusu (docker compose up -d).
+    # Docker'sız yerel mod için terminalde: export QDRANT_MODE=yerel
+    #   (veriler proje/qdrant_data klasörüne yazılır)
+    if _os.environ.get("QDRANT_MODE", "docker") != "yerel":
         return {"host": QDRANT_HOST, "port": QDRANT_PORT}
     return {"path": str(_Path(__file__).resolve().parents[2] / "qdrant_data")}
 
@@ -205,6 +200,10 @@ if __name__ == "__main__":
         dataset = DATASETS[
             chunking_method
         ]
+
+        if dataset.get("model", "").startswith("/") and not Path(dataset["model"]).exists():
+            print(f"\n'{chunking_method}' atlanıyor: model klasörü yok ({dataset['model']})")
+            continue
 
         model = get_model(dataset.get("model", MODEL_NAME))
 

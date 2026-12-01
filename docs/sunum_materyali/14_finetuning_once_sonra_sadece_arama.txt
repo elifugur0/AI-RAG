@@ -1,0 +1,90 @@
+(venv_mac) elif@db01 education-RAG % 
+(venv_mac) elif@db01 education-RAG % python src/finetune/mac_egitim.py
+W1201 14:01:14.346000 13375 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+/Users/elif/Desktop/education-RAG/src/finetune/mac_egitim.py:39: DeprecationWarning: Importing from 'sentence_transformers.losses' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.losses' instead.
+  from sentence_transformers.losses import MultipleNegativesRankingLoss  # noqa: E402
+/Users/elif/Desktop/education-RAG/src/finetune/mac_egitim.py:40: DeprecationWarning: Importing from 'sentence_transformers.training_args' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.training_args' instead.
+  from sentence_transformers.training_args import BatchSamplers  # noqa: E402
+Cihaz: mps  (Apple GPU)
+3242 parça | 6402 üretilmiş soru | 33 test sorusu
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|███████████████████████████████████████| 391/391 [00:00<00:00, 57961.86it/s]
+Batches: 100%|██████████████████████████████████████████████████| 101/101 [01:06<00:00,  1.51it/s]
+Test sorularına çok benzeyen 16 soru elendi. Eğitimde kalan: 6386
+   elenen: Retrieval-augmented generation (RAG) sisteminde retriever ile generator nasıl birlikte çalışır?
+        ~ RAG modelinde retriever ve generator nasıl birlikte çalışır?
+   elenen: RAG-Sequence ile RAG-Token arasındaki temel fark nedir ve iki dokümanın cevabın farklı token'larını desteklediği durumda hangisi avantajlıdır?
+        ~ RAG-Sequence ile RAG-Token modelleri arasındaki fark nedir?
+   elenen: Bir RAG sistemindeki retriever ve generator bileşenlerinin görevleri nelerdir?
+        ~ RAG modelinde retriever ve generator nasıl birlikte çalışır?
+   elenen: Transformer'da multi-head attention kullanmanın tek bir attention head kullanmaya göre avantajı nedir?
+        ~ Why does the Transformer use multi-head attention instead of a single attention head?
+   elenen: GPT-3'te in-context learning ne demektir ve model bunu ne zaman gerçekleştirir?
+        ~ In-context learning nedir, GPT-3 birkaç örnekle görevi nasıl öğrenir?
+
+[ÖNCE] (kayıttan) sadece-arama  Hit@8 %90 | Hit@30 %97 | MRR 0.642
+
+Eğitilen: son 4/24 katman = 50M parametre (toplam 568M)
+{'loss': '0.4786', 'grad_norm': '4.45', 'learning_rate': '9.5e-06', 'epoch': '0.05'}              
+{'loss': '0.3384', 'grad_norm': '4.188', 'learning_rate': '1.95e-05', 'epoch': '0.1'}             
+{'loss': '0.249', 'grad_norm': '5.252', 'learning_rate': '1.894e-05', 'epoch': '0.15'}            
+{'loss': '0.2508', 'grad_norm': '3.659', 'learning_rate': '1.783e-05', 'epoch': '0.2'}            
+{'loss': '0.1915', 'grad_norm': '7.786', 'learning_rate': '1.672e-05', 'epoch': '0.25'}           
+{'loss': '0.1873', 'grad_norm': '3.302', 'learning_rate': '1.561e-05', 'epoch': '0.3'}            
+{'loss': '0.1659', 'grad_norm': '4.246', 'learning_rate': '1.45e-05', 'epoch': '0.35'}            
+{'loss': '0.206', 'grad_norm': '1.353', 'learning_rate': '1.339e-05', 'epoch': '0.4'}             
+{'loss': '0.2009', 'grad_norm': '4.94', 'learning_rate': '1.228e-05', 'epoch': '0.45'}            
+{'loss': '0.2109', 'grad_norm': '1.805', 'learning_rate': '1.117e-05', 'epoch': '0.5'}            
+{'loss': '0.1647', 'grad_norm': '3.014', 'learning_rate': '1.006e-05', 'epoch': '0.55'}           
+{'loss': '0.1619', 'grad_norm': '4.69', 'learning_rate': '8.944e-06', 'epoch': '0.6'}             
+{'loss': '0.2188', 'grad_norm': '4.683', 'learning_rate': '7.833e-06', 'epoch': '0.65'}           
+{'loss': '0.1839', 'grad_norm': '7.16', 'learning_rate': '6.722e-06', 'epoch': '0.7'}             
+{'loss': '0.1809', 'grad_norm': '4.008', 'learning_rate': '5.611e-06', 'epoch': '0.75'}           
+{'loss': '0.1728', 'grad_norm': '6.39', 'learning_rate': '4.5e-06', 'epoch': '0.8'}               
+{'loss': '0.1721', 'grad_norm': '6.333', 'learning_rate': '3.389e-06', 'epoch': '0.85'}           
+{'loss': '0.1912', 'grad_norm': '4.203', 'learning_rate': '2.278e-06', 'epoch': '0.9'}            
+{'loss': '0.1507', 'grad_norm': '4.287', 'learning_rate': '1.167e-06', 'epoch': '0.95'}           
+{'loss': '0.2256', 'grad_norm': '0.02988', 'learning_rate': '5.556e-08', 'epoch': '1'}            
+{'train_runtime': '1474', 'train_samples_per_second': '4.332', 'train_steps_per_second': '0.271', 'train_loss': '0.2151', 'epoch': '1'}
+100%|███████████████████████████████████████████████████████████| 400/400 [24:34<00:00,  3.69s/it]
+
+Eğitim bitti: 24.6 dk
+Batches: 100%|██████████████████████████████████████████████████| 102/102 [11:47<00:00,  6.93s/it]
+
+[SONRA] sadece-arama  Hit@8 %86 | Hit@30 %100 | MRR 0.640
+
+Soru bazında doğru kaynağın sırası (önce -> sonra), '-' = ilk 30'da yok:
+   1:  17 ->   8 ↑
+   2:   1 ->   5 ↓
+   3:   4 ->   1 ↑
+   4:  14 ->   7 ↑
+   5:   7 ->   8 ↓
+   6:   4 ->   3 ↑
+   7:   1 ->   2 ↓
+   8:   1 ->   1  
+   9:   2 ->   3 ↓
+  10:   - ->  15 ↑
+  11:   2 ->   1 ↑
+  12:   1 ->   1  
+  13:   7 ->  17 ↓
+  14:   2 ->   9 ↓
+  15:   1 ->   1  
+  16:   1 ->   1  
+  17:   1 ->   1  
+  18:   1 ->   1  
+  19:   2 ->   1 ↑
+  20:   1 ->   1  
+  21:   3 ->   4 ↓
+  22:   8 ->   9 ↓
+  23:   1 ->   1  
+  24:   4 ->   5 ↓
+  25:   1 ->   1  
+  26:   1 ->   1  
+  27:   1 ->   1  
+  28:   1 ->   1  
+  29:   1 ->   1  
+Writing model shards: 100%|█████████████████████████████████████████| 1/1 [00:01<00:00,  1.50s/it]
+
+Model kaydedildi: models/bge-m3-ai
+Özet: data/finetune/egitim_sonucu.json  | toplam 37.7 dk
+(venv_mac) elif@db01 education-RAG % 

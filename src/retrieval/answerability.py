@@ -28,29 +28,38 @@ MODEL_NAME = "gpt-5.6"
 
 
 
+def kaynaklari_hazirla(retrieval_results):
+    """GPT'ye gidecek kaynak listesi: numara, kaynak adı, bölüm, sayfa ve metin."""
+    sources = []
+    for rank, result in enumerate(retrieval_results, start=1):
+        payload = result.get("payload", {})
+        bas, son = payload.get("page_start"), payload.get("page_end")
+        sayfa = "" if not bas else (f"s. {bas}" if not son or son == bas else f"s. {bas}-{son}")
+        sources.append({
+            "no": rank,
+            "kaynak": payload.get("source_name") or payload.get("doc_id"),
+            "tur": payload.get("source_type"),
+            "bolum": payload.get("section"),
+            "sayfa": sayfa,
+            "metin": payload.get("raw_text") or payload.get("text", ""),
+        })
+    return sources
+
+
 def check_answerability(question, retrieval_results):
 
-    sources = []
-
-    for rank, result in enumerate(retrieval_results, start=1):
-
-        payload = result.get("payload", {})
-
-        source = {
-            "rank": rank,
-            "law_name": payload.get("law_name"),
-            "article_label": payload.get("article_label") or f"Madde {payload.get('article_number')}",
-            "article_number": payload.get("article_number"),
-            "article_title": payload.get("article_title"),
-            "text": payload.get("text", "")
-        }
-
-        sources.append(source)
+    sources = kaynaklari_hazirla(retrieval_results)
 
 
     prompt = f"""
-Sen bir Türk eğitim mevzuatı RAG sisteminde
-answerability kontrolü yapan bir değerlendirme katmanısın.
+Sen yapay zeka (makine öğrenmesi, derin öğrenme, büyük dil modelleri)
+konusunda çalışan bir RAG sisteminde answerability kontrolü yapan
+bir değerlendirme katmanısın.
+
+Kaynaklar İngilizce ders kitabı bölümleri, ders notları ve makalelerdir.
+Soru Türkçe ya da İngilizce olabilir; dil farkı tek başına ret sebebi değildir.
+PDF'ten çıkarıldıkları için formüller bozuk görünebilir; formülün yanındaki
+açıklama metni yeterliyse kaynak kullanılabilir.
 
 Görevin:
 
@@ -78,6 +87,13 @@ açıkça çıkarılıp çıkarılamayacağını belirlemek.
    Bu durumda reason alanına kapsamı yaz.
 9. Sadece hiçbir kaynak sorunun hiçbir durumunu
    açıkça cevaplamıyorsa false ver.
+10. Kavram soruları ("X nedir?", "X nasıl çalışır?",
+    "X ile Y farkı ne?") için kaynaklarda kavramın
+    tanımı ya da açıklaması varsa true ver.
+11. Kaynaklarda olmayan güncel bilgiler (en yeni model,
+    bugünkü fiyat, belirli bir şirketin son sürümü vb.)
+    soruluyorsa false ver.
+12. reason alanını Türkçe yaz.
 
 KULLANICI SORUSU:
 
@@ -127,45 +143,16 @@ Sadece aşağıdaki JSON formatında cevap ver:
 
 if __name__ == "__main__":
 
-    print("=" * 80)
-    print("ANSWERABILITY TEST")
-    print("=" * 80)
-
-    test_question = (
-        "Öğretmen adaylarına ücretsiz yemek verilir mi?"
-    )
-
-
-    test_results = [
-        {
-            "payload": {
-                "law_name": "ogretmenlikKanunu.pdf",
-                "article_number": "14",
-                "article_title":
-                    "Öğretmen adaylarına ilişkin mali ve sosyal hükümler",
-                "text": (
-                    "Öğretmen adaylarından askerlik yükümlülüğü "
-                    "bulunanların askerlik hizmetleri, Akademideki "
-                    "eğitimleri süresince ertelenir. "
-                    "Öğretmen adayları hazırlık eğitim sürelerinde "
-                    "genel sağlık sigortalısı sayılırlar."
-                )
-            }
-        }
-    ]
-
-
-    result = check_answerability(
-        question=test_question,
-        retrieval_results=test_results
-    )
-
-
-    print("\nSoru:")
-    print(test_question)
-
-    print("\nAnswerable:")
-    print(result.get("answerable"))
-
-    print("\nReason:")
-    print(result.get("reason"))
+    test_question = "LoRA neden tam fine-tuning'den daha az bellek kullanır?"
+    test_results = [{"payload": {
+        "source_name": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "section": "1 Introduction", "page_start": 1, "page_end": 2,
+        "raw_text": ("We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained "
+                     "model weights and injects trainable rank decomposition matrices into each "
+                     "layer of the Transformer architecture, greatly reducing the number of "
+                     "trainable parameters for downstream tasks."),
+    }}]
+    result = check_answerability(question=test_question, retrieval_results=test_results)
+    print("Soru:", test_question)
+    print("Answerable:", result.get("answerable"))
+    print("Reason:", result.get("reason"))

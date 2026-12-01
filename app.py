@@ -1,5 +1,5 @@
 """
-Öğretmen Mevzuat Asistanı – web sunucusu
+Yapay Zeka Kaynak Asistanı – web sunucusu
 
 Çalıştırma (proje klasöründe, venv açıkken):
     python app.py
@@ -7,11 +7,12 @@ Tarayıcıda:  http://127.0.0.1:5001
 
 - "/"         -> sohbet ekranı (templates/index.html, düz HTML + JavaScript)
 - "/api/sor"  -> soruyu alır, RAG sistemine sorar, cevabı JSON olarak döner
+- "/db"       -> soru önbelleği veritabanının içeriği (tablo görünümü, kayıt silme)
 """
 import sys
 from pathlib import Path
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, redirect, render_template, request, send_from_directory
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 for alt in ("src/retrieval", "src/generation"):
@@ -19,13 +20,14 @@ for alt in ("src/retrieval", "src/generation"):
     if yol not in sys.path:
         sys.path.append(yol)
 
-from retrieval_pipeline import DEFAULT_METHOD, ask_question  # noqa: E402
+from retrieval_pipeline import DEFAULT_METHOD, ask_question, on_yukle  # noqa: E402
+import soru_onbellek  # noqa: E402
 
 app = Flask(__name__)
 
 # Arayüze gönderilecek kaynak alanları (skorlar vb. gerekmez)
-KAYNAK_ALANLARI = ("law_name", "law_number", "doc_id", "doc_type", "rg_tarih", "rg_sayi",
-                   "article_label", "article_number", "article_title", "part", "text")
+KAYNAK_ALANLARI = ("doc_id", "source_name", "source_type", "section", "section_id",
+                   "page_start", "page_end", "part", "part_count", "text")
 
 
 @app.get("/")
@@ -63,11 +65,33 @@ def sor():
         "retrieved_labels": sonuc.get("retrieved_labels", []),
         "arama_sorgusu": sonuc.get("arama_sorgusu"),
         "tam_soru": sonuc.get("tam_soru"),
+        "onbellek": sonuc.get("onbellek"),  # kayıtlı cevaptan geldiyse dolu
     })
+
+
+@app.get("/db")
+def db_sayfasi():
+    return render_template("db.html", kayitlar=soru_onbellek.listele(),
+                           db_yolu=soru_onbellek.DB_YOLU.relative_to(PROJECT_ROOT),
+                           esik=soru_onbellek.ADAY_ESIGI, acik=soru_onbellek.acik_mi())
+
+
+@app.post("/db/sil/<int:kayit_id>")
+def db_kayit_sil(kayit_id):
+    soru_onbellek.sil(kayit_id)
+    return redirect("/db")
+
+
+@app.post("/db/temizle")
+def db_temizle():
+    soru_onbellek.sil()
+    return redirect("/db")
 
 
 if __name__ == "__main__":
     print(f"Yöntem: {DEFAULT_METHOD}")
+    on_yukle()  # embedding modelini şimdi yükle, ilk soru hızlı olsun
     print("Tarayıcıda aç: http://127.0.0.1:5001")
+    print("Soru önbelleği:  http://127.0.0.1:5001/db")
     # Mac'te 5000 portunu AirPlay kullandığı için 5001
     app.run(debug=True, use_reloader=False, port=5001)

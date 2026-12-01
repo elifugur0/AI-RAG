@@ -1,0 +1,217 @@
+Transformer mimarisindeki Attention (Dikkat) mekanizması, modelin bir cümledeki kelimelerin birbirleriyle olan ilişkilerini öğrenmesini ve o an işlediği kelime için hangi kelimelerin daha önemli olduğuna karar vermesini sağlayan mekanizmadır.
+En önemli fikir şudur:
+Model, bir kelimeyi anlamlandırırken yalnızca o kelimeye değil, cümledeki diğer kelimelere de bakar.
+Bunu adım adım inceleyelim.
+1. Attention neden gereklidir?
+Şu cümleyi düşünelim:
+Ali kitabı Mehmet'e verdi çünkü o okumak istiyordu.
+Buradaki "o" kelimesinin kime işaret ettiğini anlamak için modelin cümledeki diğer kelimelerle ilişkileri değerlendirmesi gerekir.
+Attention mekanizması, "o" kelimesini işlerken "Ali", "kitabı", "Mehmet" ve diğer kelimelere farklı önem ağırlıkları verebilir.
+Örneğin (temsili değerler):
+"o" kelimesinin diğer kelimelere attention ağırlıkları
+Ali
+75%
+kitabı
+5%
+Mehmet
+15%
+verdi
+5%
+Bu değerler mekanizmayı açıklamak için oluşturulmuş varsayımsal değerlerdir.
+Model, ilişkileri değerlendirerek kelimelerin bağlamını oluşturur.
+2. Query, Key ve Value (Q, K, V)
+Attention mekanizmasının kalbinde üç temel kavram vardır:
+Query (Q): Şu anda hangi bilgiyi arıyorum?
+Key (K): Bu kelime hangi bilgiyi temsil ediyor?
+Value (V): Bu kelimenin taşıdığı asıl bilgi nedir?
+Bunu bir kütüphane örneğiyle düşünelim:
+Query: Aradığın kitabın özellikleri.
+Key: Kütüphanedeki kitapların katalog bilgileri.
+Value: Kitapların içerikleri.
+Model, Query ile diğer kelimelerin Key değerlerini karşılaştırır. Böylece hangi kelimelerin daha alakalı olduğunu bulur.
+Sonra ilgili kelimelerin Value değerlerini ağırlıklı olarak birleştirir.
+3. Matematiksel olarak Attention nasıl hesaplanır?
+Transformer'daki temel Scaled Dot-Product Attention formülü şöyledir:
+A
+t
+t
+e
+n
+t
+i
+o
+n
+(
+Q
+,
+K
+,
+V
+)
+=
+S
+o
+f
+t
+m
+a
+x
+(
+Q
+K
+T
+d
+k
+)
+V
+Attention(Q,K,V)=Softmax( 
+d 
+k
+​	
+ 
+​	
+ 
+QK 
+T
+ 
+​	
+ )V
+Formülü parçalara ayıralım:
+1. Adım
+Q ile K'nın çarpılması
+Q
+K
+T
+QK 
+T
+ 
+Kelimeler arasındaki benzerlik ve ilişki skorları hesaplanır.
+2. Adım
+Ölçeklendirme
+Q
+K
+T
+d
+k
+d 
+k
+​	
+ 
+​	
+ 
+QK 
+T
+ 
+​	
+ 
+Skorların büyüklüğü kontrol edilir. Burada 
+d
+k
+d 
+k
+​	
+ , Key vektörünün boyutudur.
+3. Adım
+Softmax
+S
+o
+f
+t
+m
+a
+x
+(
+s
+c
+o
+r
+e
+s
+)
+Softmax(scores)
+Skorlar, toplamı 1 olan olasılık benzeri ağırlıklara dönüştürülür.
+4. Adım
+Value vektörlerinin ağırlıklı toplamı
+A
+t
+t
+e
+n
+t
+i
+o
+n
+ 
+W
+e
+i
+g
+h
+t
+s
+×
+V
+Attention Weights×V
+Her kelimenin bağlamdan aldığı bilgi birleştirilir.
+Sonuçta her kelime, diğer kelimelerden aldığı bağlamsal bilgiyi içeren yeni bir vektörle temsil edilir.
+4. Multi-Head Attention nedir?
+Transformer yalnızca tek bir attention hesabı yapmaz. Aynı anda birden fazla attention mekanizması çalıştırabilir.
+Buna Multi-Head Attention denir.
+LLM Tokenizers, Semantic Search Course, And book update #2
+
+ 
+Örneğin farklı attention head'leri şunları öğrenebilir:
+Bir head özne ile fiil arasındaki ilişkiye odaklanabilir.
+Bir head zamirlerin hangi isimlere işaret ettiğini öğrenebilir.
+Bir head yakın kelimeler arasındaki ilişkilere odaklanabilir.
+Bir head daha uzak bağlamları değerlendirebilir.
+Bunlar kesin görev dağılımları değildir; attention head'leri eğitim sırasında farklı örüntüler öğrenir.
+Birden fazla head'in çıktısı birleştirilerek modelin daha zengin ilişkiler öğrenmesi sağlanır.
+5. Self-Attention ile Cross-Attention farkı
+İki önemli attention türü vardır:
+Mekanizma
+Çalışma şekli
+Self-Attention
+Bir dizideki kelimeler birbirlerine dikkat eder.
+Cross-Attention
+Bir dizideki sorgular başka bir dizideki bilgilere dikkat eder.
+Örneğin:
+Self-Attention: Bir Türkçe cümledeki kelimelerin birbirleriyle ilişkisi.
+Cross-Attention: Bir çeviri modelinin İngilizce çıktı üretirken Türkçe kaynak cümleye bakması.
+6. Causal Attention nedir?
+GPT gibi metin üreten modellerde önemli bir kısıtlama vardır:
+Model, gelecekteki kelimeleri göremez.
+Örneğin:
+"Bugün hava çok ..."
+Model sıradaki kelimeyi tahmin ederken henüz üretilmemiş sonraki kelimelere erişemez.
+Bunu sağlamak için Causal Masking kullanılır.
+Imad Dabbura - The Transformer Architecture: A Deep Dive
+
+ 
+Örneğin:
+İşlenen kelime
+Görebildiği kelimeler
+Bugün
+Bugün
+hava
+Bugün, hava
+çok
+Bugün, hava, çok
+Bu sayede model soldan sağa, otoregresif biçimde metin üretebilir.
+7. Bütün mekanizmayı tek bir akışta düşünelim
+Girdi cümlesi
+"Ben yapay zekâ öğreniyorum."
+Token Embeddings + Positional Information
+Kelimeler sayısal vektörlere dönüştürülür.
+Multi-Head Self-Attention
+Q, K, V hesaplanır ve ilişkiler öğrenilir.
+Feed Forward Network
+Her token'ın temsili doğrusal olmayan dönüşümlerle işlenir.
+Tekrarlanan Transformer katmanları
+Output / Next Token Prediction
+Sıradaki token tahmin edilir.
+Özetle: Attention, Transformer'ın bağlamı anlamasını sağlayan temel mekanizmadır. Q, K ve V üzerinden kelimeler arasındaki ilişkileri hesaplar, önemli bilgileri ağırlıklı biçimde birleştirir ve her token için bağlamsal temsiller üretir.
+Bir sonraki adım
+Bence konuyu gerçekten anlamanın en iyi yolu, küçük sayısal bir örnek üzerinden Q, K, V matrislerini kendimiz hesaplamak.
+İstersen 3 kelimelik bir cümle kullanarak Q × Kᵀ → Softmax → Attention × V işlemlerini gerçek sayılarla adım adım yapabiliriz.
+

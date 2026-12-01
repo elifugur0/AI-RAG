@@ -8,3 +8,5 @@ flask
 chonkie
 langchain-text-splitters
 pdfplumber
+datasets
+accelerate

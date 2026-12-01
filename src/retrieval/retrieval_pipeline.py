@@ -8,9 +8,10 @@ from sentence_transformers import SentenceTransformer
 from qdrant_client import QdrantClient
 
 from answerability import check_answerability
-from turkce import tokenize, sorgu_genislet  # Türkçe küçültme + kök + rakam/eş anlam
-from sorgu_donustur import mevzuat_diline_cevir, soruyu_tamamla  # arama için çeviri + sohbet bağlamı
+from turkce import tokenize  # Türkçe + İngilizce kelime ayırma
+from sorgu_donustur import arama_sorgusu_yaz, soruyu_tamamla  # arama için İngilizce teknik sorgu + sohbet bağlamı
 from reranker import yeniden_sirala  # cross-encoder ile adayları yeniden sırala
+import soru_onbellek  # anlamca aynı eski soruya kayıtlı cevabı döndür
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -39,9 +40,10 @@ from pathlib import Path as _Path
 
 
 def _qdrant_ayarlari():
-    # Varsayılan: Docker gerektirmeyen yerel mod (veriler proje/qdrant_data klasöründe).
-    # Docker'daki Qdrant'ı kullanmak için terminalde: export QDRANT_MODE=docker
-    if _os.environ.get("QDRANT_MODE") == "docker":
+    # Varsayılan: Docker'da çalışan Qdrant sunucusu (docker compose up -d).
+    # Docker'sız yerel mod için terminalde: export QDRANT_MODE=yerel
+    #   (veriler proje/qdrant_data klasörüne yazılır)
+    if _os.environ.get("QDRANT_MODE", "docker") != "yerel":
         return {"host": QDRANT_HOST, "port": QDRANT_PORT}
     return {"path": str(_Path(__file__).resolve().parents[2] / "qdrant_data")}
 
@@ -82,23 +84,26 @@ FINAL_TOP_K = 8   # reranker sonrası GPT'ye giden parça sayısı
 RRF_K = 60
 
 
-DEFAULT_METHOD = "mevzuat_bge"   # 29.11 testi: 23/24 + tuzak (37 belge). Eski: semantic_ctx_bge (sadece 7528)
+DEFAULT_METHOD = "ai_kaynaklar"
 
 
 DATASETS = {
 
-    # 31 kanun + 6 yönetmelik/sözleşme (src/mevzuat_hazirla.py ile hazırlandı)
-    "mevzuat_bge": {
+    # Yapay zeka kaynakları: d2l ve Jurafsky bölümleri, CS229 notları, 17 makale
+    # Parçalar: python src/kaynak_hazirla.py  ->  data/chunks/kaynak_chunks.json
+    # Yükleme:  python src/vector_db/qdrant_uploader.py  (Qdrant: ai_kaynaklar_bge)
+    "ai_kaynaklar": {
         "collection":
-            "education_mevzuat_bge",
+            "ai_kaynaklar_bge",
 
         "file":
-            "mevzuat_chunks.json",
+            "kaynak_chunks.json",
 
         "model":
             BGE_M3,
 
-        # aramadan önce soruyu GPT ile mevzuat diline çevir
+        # aramadan önce soruyu GPT ile İngilizce teknik arama metnine çevir
+        # (kaynaklar İngilizce, soru Türkçe de gelebilir)
         "sorgu_donustur":
             True,
 
@@ -107,48 +112,24 @@ DATASETS = {
             True
     },
 
-    "semantic_ctx_bge": {
-        "collection":
-            "education_semantic_ctx_bge",
-
-        "file":
-            "ogretmenlikKanunu_semantic_ctx_chunks.json",
-
-        "model":
-            BGE_M3
+    # Aynısı, ama arama modeli kendi kaynaklarımızla fine-tune edilmiş bge-m3
+    # (models/bge-m3-ai, src/finetune/mac_egitim.py). Qdrant: ai_kaynaklar_bge_ft
+    "ai_kaynaklar_ft": {
+        "collection": "ai_kaynaklar_bge_ft",
+        "file": "kaynak_chunks.json",
+        "model": str(PROJECT_ROOT / "models" / "bge-m3-ai"),
+        "sorgu_donustur": True,
+        "rerank": True
     },
 
-    "semantic_ctx": {
-        "collection":
-            "education_semantic_ctx",
-
-        "file":
-            "ogretmenlikKanunu_semantic_ctx_chunks.json"
+    # Tam fine-tuning: Colab T4, 24/24 katman (kelime tablosu donuk). Qdrant: ai_kaynaklar_bge_ft_tam
+    "ai_kaynaklar_ft_tam": {
+        "collection": "ai_kaynaklar_bge_ft_tam",
+        "file": "kaynak_chunks.json",
+        "model": str(PROJECT_ROOT / "models" / "bge-m3-ai-tam"),
+        "sorgu_donustur": True,
+        "rerank": True
     },
-
-    "semantic": {
-        "collection":
-            "education_semantic",
-
-        "file":
-            "ogretmenlikKanunu_semantic_chunks.json"
-    },
-
-    "chonkie": {
-        "collection":
-            "education_chonkie",
-
-        "file":
-            "ogretmenlikKanunu_chonkie_token_256_chunks.json"
-    },
-
-    "langchain": {
-        "collection":
-            "education_langchain",
-
-        "file":
-            "ogretmenlikKanunu_langchain_chunks.json"
-    }
 }
 
 
@@ -252,9 +233,8 @@ def bm25_search(
     top_k=BM25_TOP_K
 ):
 
-    # soruya kanun dilindeki karşılıkları da ekle (ör. "tayin" -> "yer değiştirme")
     tokenized_question = tokenize(
-        sorgu_genislet(question)
+        question
     )
 
 
@@ -437,7 +417,7 @@ def reciprocal_rank_fusion(
 
 _BM25_CACHE = {}
 
-# son aramada kullanılan mevzuat dilindeki sorgu (arayüz/test göstersin diye)
+# son aramada kullanılan İngilizce teknik arama metni (arayüz/test göstersin diye)
 SON_ARAMA_SORGUSU = {"metin": None}
 
 
@@ -487,11 +467,11 @@ def hybrid_retrieve(
 
     dense_results, bm25_results = ara(question)
 
-    # Sorgu yeniden yazma: günlük dil -> mevzuat dili. İki sorgunun
-    # 4 sonuç listesi RRF ile birleştirilir.
+    # Sorgu yeniden yazma: Türkçe / günlük dil -> İngilizce teknik terimler.
+    # İki sorgunun 4 sonuç listesi RRF ile birleştirilir.
     SON_ARAMA_SORGUSU["metin"] = None
     if dataset.get("sorgu_donustur"):
-        cevrilmis = mevzuat_diline_cevir(question)
+        cevrilmis = arama_sorgusu_yaz(question)
         if cevrilmis:
             SON_ARAMA_SORGUSU["metin"] = cevrilmis
             dense2, bm25_2 = ara(cevrilmis)
@@ -500,7 +480,7 @@ def hybrid_retrieve(
                 secilenler = yeniden_sirala(question, hybrid_results[:ADAY_SAYISI], FINAL_TOP_K)
             else:
                 secilenler = hybrid_results[:FINAL_TOP_K]
-            return madde_butunle(secilenler, chunks)
+            return komsu_parcalari_ekle(secilenler, chunks)
 
     hybrid_results = (
         reciprocal_rank_fusion(
@@ -518,34 +498,60 @@ def hybrid_retrieve(
         secilenler = yeniden_sirala(question, hybrid_results[:ADAY_SAYISI], FINAL_TOP_K)
     else:
         secilenler = hybrid_results[:FINAL_TOP_K]
-    return madde_butunle(secilenler, chunks)
+    return komsu_parcalari_ekle(secilenler, chunks)
 
 
-# Bir maddenin bir parçası bulunduysa aynı maddenin diğer parçalarını da ekle.
-# Örn. 7528 Madde 12'nin 2. parçası (4 gün) bulununca 3. parça (6 gün) da gelsin.
-# Toplam parça sayısı AZAMI_PARCA ile sınırlı.
+# Bir bölüm birden fazla parçaya bölündüyse, bulunan parçanın hemen önceki ve
+# sonraki parçasını da ekle. Örn. bir paragraf "Attention is computed as ..."
+# diye bitip devamı sonraki parçadaysa cevap yarım kalmasın.
+# Bölümler 30 parçaya kadar uzayabildiği için tüm bölümü değil, sadece komşuları
+# ekliyoruz. Toplam parça sayısı AZAMI_PARCA ile sınırlı; en iyi sıradaki
+# parçaların komşuları önce eklenir.
 AZAMI_PARCA = 12
 
 
-def madde_butunle(sonuclar, chunks):
-    if not chunks or "doc_id" not in chunks[0]:
-        return sonuclar          # eski tek-kanunlu veri setleri: dokunma
-    gruplar = {}
+def komsu_parcalari_ekle(sonuclar, chunks):
+    if not chunks or "section_id" not in chunks[0]:
+        return sonuclar
+    konum = {}
     for i, c in enumerate(chunks, start=1):
-        gruplar.setdefault((c.get("doc_id"), c.get("article_label")), []).append((i, c))
+        konum[(c.get("section_id"), c.get("part"))] = (i, c)
     secili = {r["id"] for r in sonuclar}
+    eklenecek = []
+    for r in sonuclar:
+        p = r.get("payload", {})
+        bolum, parca = p.get("section_id"), p.get("part")
+        if not bolum or not parca:
+            continue
+        for komsu in (parca - 1, parca + 1):
+            if len(sonuclar) + len(eklenecek) >= AZAMI_PARCA:
+                break
+            bulunan = konum.get((bolum, komsu))
+            if bulunan and bulunan[0] not in secili:
+                secili.add(bulunan[0])
+                eklenecek.append((r["id"], {"id": bulunan[0], "payload": bulunan[1], "rrf_score": 0.0,
+                                            "dense_rank": None, "dense_score": None, "bm25_rank": None,
+                                            "bm25_score": None, "kardes_parca": True}))
+    # komşu parçayı, bulunan parçanın hemen yanına koy (okuma sırası korunsun)
     cikti = []
     for r in sonuclar:
         cikti.append(r)
-        p = r.get("payload", {})
-        for i, c in gruplar.get((p.get("doc_id"), p.get("article_label")), []):
-            if len(sonuclar) + (len(cikti) - len([x for x in cikti if x["id"] in secili])) >= AZAMI_PARCA:
-                break
-            if i not in secili and all(x["id"] != i for x in cikti):
-                cikti.append({"id": i, "payload": c, "rrf_score": 0.0, "dense_rank": None,
-                              "dense_score": None, "bm25_rank": None, "bm25_score": None,
-                              "kardes_parca": True})
+        cikti.extend(k for sahip, k in eklenecek if sahip == r["id"])
     return cikti
+
+
+def sayfa_etiketi(p):
+    bas, son = p.get("page_start"), p.get("page_end")
+    if not bas:
+        return ""
+    return f"s. {bas}" if not son or son == bas else f"s. {bas}-{son}"
+
+
+def kaynak_etiketi(p):
+    """Örn. "BERT | 3 BERT > 3.1 Pre-training BERT | s. 4-5" """
+    parcalar = [p.get("source_name") or p.get("doc_id") or "Kaynak",
+                p.get("section") or "", sayfa_etiketi(p)]
+    return " | ".join(x for x in parcalar if x)
 
 
 def ask_question(
@@ -555,19 +561,6 @@ def ask_question(
 ):
 
     question = question.strip()
-
-    # Sohbet bağlamı: "peki mazeret varsa?" gibi eksik soruyu önceki
-    # soru-cevaplara bakarak tek başına anlaşılır hale getir. Sonraki tüm
-    # adımlar (arama, cevaplanabilirlik, cevap) bu tam soruyla çalışır.
-    tam_soru = None
-    if question and gecmis:
-        tam_soru = soruyu_tamamla(question, gecmis)
-        if tam_soru and tam_soru.strip() != question:
-            question = tam_soru.strip()
-        else:
-            tam_soru = None
-
-
 
     if not question:
 
@@ -580,7 +573,51 @@ def ask_question(
             "sources": []
         }
 
+    # Soru önbelleği. Anahtar, tek başına anlaşılır tam sorudur: arama, kontrol
+    # ve cevap adımları yalnızca bu soruyla çalıştığı için aynı tam soru her zaman
+    # aynı cevaba gider. Hız için önce soru olduğu gibi aranır (GPT çağrısı yok);
+    # bulunamazsa sohbet bağlamıyla tamamlanıp bir kez daha aranır.
+    onbellek_kullan = soru_onbellek.acik_mi() and chunking_method in DATASETS
+    if onbellek_kullan:
+        _ds = DATASETS[chunking_method]
+        _surum = soru_onbellek.surum_etiketi(
+            chunking_method, PROJECT_ROOT / "data" / "chunks" / _ds["file"])
+        _model = get_model(_ds.get("model", MODEL_NAME))
+        _vektor = _model.encode(question, normalize_embeddings=True)
+        _kayitli = soru_onbellek.ara(question, _vektor, _surum)
+        if _kayitli:
+            _kayitli["tam_soru"] = None
+            return _kayitli
 
+    # Sohbet bağlamı: "peki mazeret varsa?" gibi eksik soruyu önceki
+    # soru-cevaplara bakarak tek başına anlaşılır hale getir. Sonraki tüm
+    # adımlar (arama, cevaplanabilirlik, cevap) bu tam soruyla çalışır.
+    tam_soru = None
+    if gecmis:
+        tam_soru = soruyu_tamamla(question, gecmis)
+        if tam_soru and tam_soru.strip() != question:
+            question = tam_soru.strip()
+            if onbellek_kullan:
+                _vektor = _model.encode(question, normalize_embeddings=True)
+                _kayitli = soru_onbellek.ara(question, _vektor, _surum)
+                if _kayitli:
+                    _kayitli["tam_soru"] = tam_soru   # arayüz bu isteğin tam sorusunu görsün
+                    return _kayitli
+        else:
+            tam_soru = None
+
+    sonuc = _cevapla(question, chunking_method, tam_soru)
+    if onbellek_kullan:
+        soru_onbellek.kaydet(question, _vektor, sonuc, _surum)
+    return sonuc
+
+
+def on_yukle(chunking_method=DEFAULT_METHOD):
+    """Sunucu açılırken embedding modelini yükle; ilk soru beklemesin."""
+    get_model(DATASETS[chunking_method].get("model", MODEL_NAME))
+
+
+def _cevapla(question, chunking_method, tam_soru):
 
     retrieval_results = (
         hybrid_retrieve(
@@ -632,11 +669,9 @@ def ask_question(
             "reason":
                 reason,
             "sources": [],
-            # teşhis için: reddedilse de hangi maddeler gelmişti
+            # teşhis için: reddedilse de hangi kaynaklar gelmişti
             "retrieved_labels": [
-                (str(r.get("payload", {}).get("law_number") or r.get("payload", {}).get("doc_id") or "") + " "
-                 + (r.get("payload", {}).get("article_label")
-                    or f"Madde {r.get('payload', {}).get('article_number')}")).strip()
+                kaynak_etiketi(r.get("payload", {}))
                 for r in retrieval_results
             ]
         }
@@ -663,73 +698,22 @@ def ask_question(
 
 
         source = {
-            "law_name":
-                payload.get(
-                    "law_name"
-                ),
-
-            "law_number":
-                payload.get("law_number"),
-
-            "doc_id":
-                payload.get("doc_id"),
-
-            "doc_type":
-                payload.get("doc_type"),
-
-            "rg_tarih":
-                payload.get("rg_tarih"),
-
-            "rg_sayi":
-                payload.get("rg_sayi"),
-
-            "article_label":
-                payload.get("article_label")
-                or f"Madde {payload.get('article_number')}",
-
-            "article_number":
-                payload.get(
-                    "article_number"
-                ),
-
-            "article_title":
-                payload.get(
-                    "article_title"
-                ),
-
-            "part":
-                payload.get("part"),
-
-            "start_page":
-                payload.get(
-                    "start_page"
-                ),
-
-            "end_page":
-                payload.get(
-                    "end_page"
-                ),
-
-            "text":
-                payload.get(
-                    "text",
-                    ""
-                ),
-
-            "rrf_score":
-                result.get(
-                    "rrf_score"
-                ),
-
-            "dense_score":
-                result.get(
-                    "dense_score"
-                ),
-
-            "bm25_score":
-                result.get(
-                    "bm25_score"
-                )
+            "doc_id": payload.get("doc_id"),
+            "source_name": payload.get("source_name"),
+            "source_type": payload.get("source_type"),
+            "author": payload.get("author"),
+            "year": payload.get("year"),
+            "section": payload.get("section"),
+            "section_id": payload.get("section_id"),
+            "page_start": payload.get("page_start"),
+            "page_end": payload.get("page_end"),
+            "part": payload.get("part"),
+            "part_count": payload.get("part_count"),
+            "text": payload.get("raw_text") or payload.get("text", ""),
+            "rrf_score": result.get("rrf_score"),
+            "dense_score": result.get("dense_score"),
+            "bm25_score": result.get("bm25_score"),
+            "rerank_score": result.get("rerank_score"),
         }
 
 
@@ -850,26 +834,7 @@ def print_answer(result):
                 f"Kaynak {index}"
             )
 
-            print(
-                "Kanun:",
-                source.get(
-                    "law_name"
-                )
-            )
-
-            print(
-                "Madde:",
-                source.get(
-                    "article_number"
-                )
-            )
-
-            print(
-                "Başlık:",
-                source.get(
-                    "article_title"
-                )
-            )
+            print(kaynak_etiketi(source))
 
 
 

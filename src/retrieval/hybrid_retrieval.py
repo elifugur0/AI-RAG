@@ -59,9 +59,10 @@ from pathlib import Path as _Path
 
 
 def _qdrant_ayarlari():
-    # Varsayılan: Docker gerektirmeyen yerel mod (veriler proje/qdrant_data klasöründe).
-    # Docker'daki Qdrant'ı kullanmak için terminalde: export QDRANT_MODE=docker
-    if _os.environ.get("QDRANT_MODE") == "docker":
+    # Varsayılan: Docker'da çalışan Qdrant sunucusu (docker compose up -d).
+    # Docker'sız yerel mod için terminalde: export QDRANT_MODE=yerel
+    #   (veriler proje/qdrant_data klasörüne yazılır)
+    if _os.environ.get("QDRANT_MODE", "docker") != "yerel":
         return {"host": QDRANT_HOST, "port": QDRANT_PORT}
     return {"path": str(_Path(__file__).resolve().parents[2] / "qdrant_data")}
 

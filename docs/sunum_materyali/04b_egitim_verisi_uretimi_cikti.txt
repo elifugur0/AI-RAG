@@ -1,0 +1,26 @@
+=== Deneme (50 parça, gpt-5.6 = Sol) ===
+Toplam uygun parça: 3233 | biten: 0 | bu çalıştırmada: 50 (10 istek)
+Bitti: 100 soru üretildi, 0 grup hatalı. Süre: 14 sn
+Token kullanımı: girdi 16,654 | çıktı 4,750
+Tüm 3233 parça için tahmin: girdi ~1,076,847 | çıktı ~307,135 token
+
+=== Deneme (50 parça, gpt-5.6-luna) ===
+Toplam uygun parça: 3233 | biten: 50 | bu çalıştırmada: 50 (10 istek)
+Bitti: 98 soru üretildi, 0 grup hatalı. Süre: 22 sn
+Token kullanımı: girdi 17,143 | çıktı 5,666
+Örnek sorular:
+  [tr] Adam'da ε parametresi maksimum etkin coordinate learning rate'i nasıl sınırlar ve hangi durumda optimizer SGD with momentum'a yaklaşır?   <- d2l_4_optimizasyon
+  [en] Why can a small β₂ cause Adam to fail on some problems, and how is this pathology usually avoided in practice?   <- d2l_4_optimizasyon
+  [tr] Open-book QA ile closed-book QA arasındaki temel fark nedir ve Natural Questions hangi koşullarda bu iki türden biri sayılabilir?   <- jurafsky_11_bilgi_erisimi_ve_rag
+  [en] What variations in answer format and prompting does MMLU support?   <- jurafsky_11_bilgi_erisimi_ve_rag
+
+=== Tamamı (gpt-5.6-luna) ===
+python src/finetune/veri_uret.py --model gpt-5.6-luna
+Toplam uygun parça: 3233 | biten: 100 | bu çalıştırmada: 3133 (627 istek)
+  ...
+  627/627 istek | 6204 soru | 925 sn
+Bitti: 6204 soru üretildi, 2 grup hatalı. Süre: 925 sn
+Token kullanımı: girdi 1,064,284 | çıktı 340,945
+
+Toplam eğitim verisi: 6402 soru (3201 Türkçe + 3201 İngilizce)
+Test sorularına çok benzediği için elenen: 16  ->  eğitimde kalan: 6386

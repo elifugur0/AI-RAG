@@ -43,40 +43,13 @@ MODEL_NAME = "gpt-5.6"
 # --------------------------------------------------
 
 def prepare_sources(retrieval_results):
-
-    sources = []
-
-    for rank, result in enumerate(
-        retrieval_results,
-        start=1
-    ):
-
-        payload = result.get(
-            "payload",
-            {}
-        )
-
-        source = {
-            "rank": rank,
-            "law_name": payload.get(
-                "law_name"
-            ),
-            "article_label": payload.get("article_label") or f"Madde {payload.get('article_number')}",
-            "article_number": payload.get(
-                "article_number"
-            ),
-            "article_title": payload.get(
-                "article_title"
-            ),
-            "text": payload.get(
-                "text",
-                ""
-            )
-        }
-
-        sources.append(source)
-
-    return sources
+    # answerability ile aynı biçim: no, kaynak, bölüm, sayfa, metin
+    import sys
+    yol = str(PROJECT_ROOT / "src" / "retrieval")
+    if yol not in sys.path:
+        sys.path.append(yol)
+    from answerability import kaynaklari_hazirla
+    return kaynaklari_hazirla(retrieval_results)
 
 
 # --------------------------------------------------
@@ -94,62 +67,50 @@ def generate_answer(
 
 
     prompt = f"""
-Sen Türk eğitim mevzuatı hakkında çalışan
-bir RAG sisteminin cevap üretme katmanısın.
+Sen yapay zeka (makine öğrenmesi, derin öğrenme, büyük dil modelleri)
+konusunda çalışan bir RAG sisteminin cevap üretme katmanısın.
 
-Görevin, kullanıcının sorusunu yalnızca
-sana verilen kaynaklara dayanarak cevaplamaktır.
+Görevin, kullanıcının sorusunu yalnızca sana verilen kaynaklara
+dayanarak cevaplamaktır. Kaynaklar İngilizce ders kitabı bölümleri,
+ders notları ve makalelerdir.
 
 ÇOK ÖNEMLİ KURALLAR:
 
-1. Yalnızca verilen kaynakları kullan.
+1. Yalnızca verilen kaynakları kullan. Kendi genel bilgini ekleme,
+   tahmin yapma, kaynakta olmayan sayı/sonuç uydurma.
 
-2. Kendi genel bilgini kullanma.
+2. DİL: Cevabı sorunun dilinde yaz. Soru Türkçeyse Türkçe,
+   İngilizceyse İngilizce cevap ver. Türkçe cevapta teknik terimin
+   İngilizcesini ilk geçtiği yerde parantez içinde ver
+   (ör. "aşırı öğrenme (overfitting)", "dikkat mekanizması (attention)").
+   Model ve yöntem adlarını (BERT, LoRA, RLHF, Transformer) çevirme.
 
-3. Kaynaklarda bulunmayan bilgi ekleme.
+3. KAYNAK GÖSTERME: Kaynaklardan aldığın her bilginin cümle sonuna
+   kaynağın numarasını köşeli parantezle yaz: [1], [3] ya da [2][5].
+   Sadece gerçekten kullandığın kaynakları göster. Kaynak adını,
+   bölümünü ya da sayfasını cevabın içine ayrıca yazma; arayüz
+   numaradan gösteriyor.
 
-4. Tahmin yapma.
+4. Kaynaklar arasında ilgisiz metinler bulunabilir. Soruyu cevaplayan
+   kaynakları kullan, ilgisizleri cevaba dahil etme.
 
-5. Kaynaklardaki bilgiyi kullanıcıya
-   açık, anlaşılır ve doğal Türkçe ile aktar.
+5. FORMÜLLER: Kaynaklar PDF'ten çıkarıldığı için formüller bozuk
+   olabilir ("W , W , W" gibi). Bozuk formülü kopyalama; formülün ne
+   yaptığını kaynaktaki açıklamaya dayanarak sözle anlat. Formül
+   kaynaktan açıkça okunabiliyorsa düz yazıyla verebilirsin
+   (ör. softmax(QK^T / sqrt(d_k)) V).
 
-6. Sorunun cevabını mümkün olduğunca
-   doğrudan ver.
-
-7. Gereksiz şekilde uzun cevap verme.
-
-8. Cevabın dayandığı madde numarası
-   kaynaklarda mevcutsa cevapta belirt.
-
-9. Kaynakta açıkça yer almayan bir sonucu
-   kesin bir bilgi gibi sunma.
-
-10. Kaynaklar arasında ilgisiz metinler
-    bulunabilir. Soruyu cevaplayan kaynakları
-    kullan, ilgisiz kaynakları cevaba dahil etme.
-
-11. CEVAP BİÇİMİ:
-    - İlk cümle tek başına net hükümdür.
-      Evet/hayır sorusuysa "**Evet.**" veya
-      "**Hayır.**" ile başla; sayı/süre soruluyorsa
-      ilk cümlede o sayıyı/süreyi ver.
-      "Genel olarak", "duruma göre" gibi kaçamak
-      girişler kullanma.
-    - İkinci cümlede bu hükmü DOĞRUDAN söyleyen
-      maddeyi yaz (ör. "7528 sayılı Kanun m.16").
-      Bir kanun maddesi ile yönetmelik maddesi aynı
-      şeyi söylüyorsa ikisini de yaz.
-    - Sonra varsa istisnaları kısa madde işaretleriyle
-      ver (en fazla 3).
-    - Hüküm sadece belli bir durum için geçerliyse
-      (ör. sadece sözleşmeliden kadroya geçenler)
-      bunu ilk cümlede belirt: "Hayır, sözleşmeli
-      öğretmenlikten kadroya geçtiyseniz ...".
-      Diğer durumlar için kaynakta hüküm yoksa bunu
-      tek cümleyle söyle.
-    - Soruyu doğrudan cevaplayan bir hüküm yerine
-      dolaylı kurallardan sonuç çıkarıyorsan bunu
-      açıkça söyle.
+6. CEVAP BİÇİMİ:
+   - İlk cümle soruya doğrudan cevaptır: "X nedir?" sorusunda tanım,
+     evet/hayır sorusunda "**Evet.**" / "**Hayır.**", sayı soruluyorsa
+     o sayı. "Genel olarak", "duruma göre" gibi kaçamak girişler kullanma.
+   - Sonra kısa bir açıklama: nasıl çalıştığı ya da neden önemli olduğu.
+     Gerekirse en fazla 4 maddelik liste kullan.
+   - Karşılaştırma sorularında farkları madde madde ver.
+   - Toplam cevap genelde 80-200 kelime olsun; soru açıkça detay
+     istemiyorsa uzatma.
+   - Kaynaklar sorunun sadece bir kısmını cevaplıyorsa, cevaplanan kısmı
+     ver ve hangi kısım için kaynakta bilgi olmadığını tek cümleyle söyle.
 
 
 KULLANICI SORUSU:
@@ -166,8 +127,8 @@ KAYNAKLAR:
 )}
 
 
-Şimdi kullanıcının sorusuna yalnızca
-yukarıdaki kaynaklara dayanarak cevap ver.
+Şimdi kullanıcının sorusuna yalnızca yukarıdaki kaynaklara
+dayanarak, sorunun dilinde ve [no] biçiminde kaynak göstererek cevap ver.
 """
 
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Öğretmen Mevzuat Asistanı</title>
+<title>Yapay Zeka Kaynak Asistanı</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -160,6 +160,12 @@
   .kaynak .madde { font-weight: 600; color: var(--kirmizi); white-space: nowrap; }
   .kaynak .belge { font-weight: 500; }
   .kaynak .rg { font-size: 13px; color: var(--soluk); }
+  .cevap button.ref {
+    font: 600 11px var(--sans); color: var(--kirmizi); background: none;
+    border: 1px solid currentColor; border-radius: 3px; padding: 0 4px;
+    margin-left: 2px; vertical-align: super; line-height: 1.2; cursor: pointer;
+  }
+  .cevap button.ref:hover { background: var(--kirmizi); color: #fff; }
   .kaynak .baslik { font-size: 14px; color: var(--soluk); margin-top: 2px; }
   .kaynak details summary { font-size: 13px; color: var(--soluk); cursor: pointer; margin-top: 4px; }
   .kaynak .metin {
@@ -238,17 +244,17 @@
 </head>
 <body>
 <header>
-  <h1>Öğretmen Mevzuat Asistanı</h1>
-  <p>Kanun ve yönetmeliklerden, madde göstererek cevap verir</p>
+  <h1>Yapay Zeka Kaynak Asistanı</h1>
+  <p>Ders kitapları ve makalelerden, kaynak göstererek cevap verir</p>
 </header>
 
 <main id="akis" aria-live="polite">
   <div class="sayfa" id="sayfa">
     <section class="karsilama" id="karsilama">
-      <h2>Öğretmenlikle ilgili mevzuat sorunu yaz</h2>
-      <p>Cevaplar yalnızca sistemdeki resmî metinlerden gelir ve her cevabın altında dayandığı madde yazar. Metinlerde cevabı yoksa uydurmaz, bunu açıkça söyler.</p>
+      <h2>Yapay zeka, model eğitimi ve LLM'lerle ilgili sorunu yaz</h2>
+      <p>Türkçe ya da İngilizce sorabilirsin. Cevaplar yalnızca sistemdeki kitap bölümleri ve makalelerden gelir; her cümlenin sonundaki numara dayandığı kaynağı gösterir. Kaynaklarda cevabı yoksa uydurmaz, bunu açıkça söyler.</p>
       <div class="ornekler" id="ornekler"></div>
-      <p class="kapsam">Kapsam: Öğretmenlik Mesleği Kanunu, Devlet Memurları Kanunu, Millî Eğitim Temel Kanunu ve 28 eğitim kanunu daha; Atama ve Yer Değiştirme, Hazırlık Eğitimi, Kariyer Basamakları, Sözleşmeli Öğretmen ve Yönetici Görevlendirme yönetmelikleri; 8. Dönem Toplu Sözleşme (eğitim hizmet kolu).</p>
+      <p class="kapsam">Kapsam: Dive into Deep Learning (7 bölüm), Jurafsky &amp; Martin – Speech and Language Processing (7 bölüm), Stanford CS229 ders notları ve 17 makale: Attention Is All You Need, BERT, GPT-1/2/3/4, Scaling Laws, Chinchilla, RAG, LoRA, InstructGPT, Let's Verify Step by Step, Anthropic'in hizalama, RLHF ve Constitutional AI makaleleri.</p>
     </section>
   </div>
 </main>
@@ -256,18 +262,18 @@
 <footer>
   <form id="form">
     <label for="soru" class="sr" style="position:absolute;left:-9999px">Sorun</label>
-    <textarea id="soru" rows="1" placeholder="Mevzuatla ilgili sorunu yaz"></textarea>
+    <textarea id="soru" rows="1" placeholder="Sorunu yaz (Türkçe ya da İngilizce)"></textarea>
     <button class="gonder" id="gonder" type="submit">Sor</button>
   </form>
-  <div class="uyari">Bilgilendirme amaçlıdır, hukuki danışmanlık yerine geçmez. Resmî Gazete ve mevzuat.gov.tr'deki metinler esastır.</div>
+  <div class="uyari">Cevaplar sistemdeki kaynaklarla sınırlıdır; kaynaklarda olmayan güncel gelişmeleri kapsamaz.</div>
 </footer>
 
 <script>
 const ORNEKLER = [
-  "Sözleşmeli öğretmenler kaç yıl sonra kadroya geçer?",
-  "Öğretmenler yaz tatilinde ayrıca yıllık izin kullanabilir mi?",
-  "Öğretmen adayı mazeretsiz 4 gün gelmezse ne olur, 6 gün gelmezse ne olur?",
-  "Sınıf rehber öğretmenliği haftada kaç saat ek ders sayılır?"
+  "Transformer'daki dikkat mekanizması (attention) nasıl çalışır?",
+  "LoRA ile ince ayar neden tam fine-tuning'den daha ucuz?",
+  "Model eğitim verisini ezberlerse ne olur, nasıl önlenir?",
+  "What is the difference between RLHF and Constitutional AI?"
 ];
 
 const sayfa = document.getElementById("sayfa");
@@ -305,76 +311,76 @@ function markdown(metin) {
 }
 
 function belgeAdi(k) {
-  if (k.doc_type === "kanun" && k.law_number) return `${k.law_number} sayılı ${k.law_name}`;
-  return k.law_name || k.doc_id || "Kaynak";
+  return k.source_name || k.doc_id || "Kaynak";
+}
+function sayfaEtiketi(k) {
+  if (!k.page_start) return "";
+  return (!k.page_end || k.page_end === k.page_start) ? `s. ${k.page_start}` : `s. ${k.page_start}-${k.page_end}`;
+}
+// Bölüm yolunun son halkası: "Linear Regression > … > 2.6.3.1 Validation Sets" -> "2.6.3.1 Validation Sets"
+function sonBaslik(k) {
+  const p = String(k.section || "").split(" > ");
+  return p[p.length - 1] || "";
 }
 
-// Aynı maddenin parçalarını tek kaynakta topla
+// Aynı bölümün parçalarını tek kaynakta topla. grupNo[i]: i. kaynağın (0'dan) grubu
 function grupla(kaynaklar) {
-  const harita = new Map();
+  const harita = new Map(), grupNo = [];
   for (const k of kaynaklar) {
-    const anahtar = `${k.doc_id || k.law_name}|${k.article_label}`;
+    const anahtar = k.section_id || `${k.doc_id}|${k.section}`;
     if (!harita.has(anahtar)) harita.set(anahtar, { ...k, parcalar: [] });
-    const metin = String(k.text || "").replace(/^\[[^\]]*\]\n/, "");
     const g = harita.get(anahtar);
+    grupNo.push([...harita.keys()].indexOf(anahtar));
+    const metin = String(k.text || "");
     if (metin && !g.parcalar.some(p => p.metin === metin)) g.parcalar.push({ sira: Number(k.part) || 99, metin });
+    // sayfa aralığını parçalarla genişlet
+    if (k.page_start && (!g.page_start || k.page_start < g.page_start)) g.page_start = k.page_start;
+    if (k.page_end && (!g.page_end || k.page_end > g.page_end)) g.page_end = k.page_end;
   }
-  // Aynı maddenin parçaları kanundaki sırasıyla (1/2, 2/2...) gösterilir
-  return [...harita.values()].map(g => {
+  const gruplar = [...harita.values()].map(g => {
     g.metinler = g.parcalar.sort((a, b) => a.sira - b.sira).map(p => p.metin);
     return g;
   });
+  return { gruplar, grupNo };
 }
 
-const KISA = {
-  Y_atama_yer_degistirme: "Atama ve Yer Değiştirme Yönetmeliği",
-  Y_hazirlik_egitimi: "Hazırlık Eğitimi Yönetmeliği",
-  Y_kariyer_basamaklari: "Kariyer Basamakları Yönetmeliği",
-  Y_sozlesmeli_ogretmen: "Sözleşmeli Öğretmen Yönetmeliği",
-  Y_yonetici_gorevlendirme: "Yönetici Görevlendirme Yönetmeliği",
-  Y_toplu_sozlesme: "8. Dönem Toplu Sözleşme"
-};
-function kisaAd(k) {
-  if (k.law_number) return `${k.law_number} sayılı Kanun`;
-  return KISA[k.doc_id] || k.law_name || "Kaynak";
-}
 function atifEtiketi(k) {
-  const kisa = String(k.article_label || "").replace(/^Geçici Madde /, "geçici m. ").replace(/^Ek Madde /, "ek m. ").replace(/^Madde /, "m. ");
-  return `${kisaAd(k)}, ${kisa}`;
+  return [belgeAdi(k), sayfaEtiketi(k)].filter(Boolean).join(", ");
 }
-// Cevapta adı geçen maddeleri bul; hiçbiri geçmiyorsa ilk iki kaynağı göster
-function atifSec(cevap, gruplar) {
-  const secilen = gruplar.filter(k => {
-    const no = String(k.article_number || "").replace("/", "\\/");
-    if (!no) return false;
-    const r = new RegExp(`(?:Madde|madde|m\\.)\\s*${no}(?![0-9])|(?<![0-9])${no}\\.?\\s*(?:madde)`, "u");
-    return r.test(cevap);
+// Cevapta [n] ile gösterilen kaynakların grupları; hiçbiri yoksa ilk iki grup
+function atifSec(cevap, gruplar, grupNo) {
+  const secilen = [];
+  for (const m of String(cevap).matchAll(/\[(\d+)\]/g)) {
+    const g = grupNo[Number(m[1]) - 1];
+    if (g !== undefined && !secilen.includes(g)) secilen.push(g);
+  }
+  return (secilen.length ? secilen : gruplar.slice(0, 2).map((_, i) => i)).slice(0, 5);
+}
+// Cevaptaki [n] numaralarını tıklanabilir yap (n -> grup)
+function atiflariBagla(html, grupNo) {
+  return html.replace(/\[(\d+)\]/g, (tam, n) => {
+    const g = grupNo[Number(n) - 1];
+    return g === undefined ? tam : `<button type="button" class="ref" data-i="${g}" title="Kaynağı göster">${n}</button>`;
   });
-  return (secilen.length ? secilen : gruplar.slice(0, 2)).slice(0, 4);
 }
-
-// "Y_atama_yer_degistirme Madde 29" -> "Atama ve Yer Değiştirme Yönetmeliği m. 29"
+// Reddedilen cevapta "Bakılan kaynaklar" etiketi: "BERT | 3 BERT > 3.1 ... | s. 4-5" -> "BERT, 3.1 ... (s. 4-5)"
 function etiketGuzel(s) {
-  const m = String(s).match(/^(\S+)\s+(.*)$/);
-  if (!m) return s;
-  const ad = KISA[m[1]] || (/^\d+$/.test(m[1]) ? `${m[1]} sayılı Kanun` : m[1]);
-  return `${ad} ${m[2].replace(/^Madde /, "m. ").replace(/^Geçici Madde /, "geçici m. ").replace(/^Ek Madde /, "ek m. ")}`;
+  const p = String(s).split(" | ");
+  if (p.length < 2) return s;
+  const baslik = p[1].split(" > ").pop();
+  const sayfa = p.find(x => /^s\. /.test(x));
+  return `${p[0]}, ${baslik}${sayfa && sayfa !== p[1] ? ` (${sayfa})` : ""}`;
 }
-// madde metnini fıkra ve bent başlarından satırlara böl
 function okunur(metin) {
-  return metin
-    .replace(/\s+(?=\(\d+\)\s)/g, "\n\n")
-    .replace(/\s+(?=[a-zçğıöşü]\)\s)/g, "\n")
-    .replace(/\s+(?=\d{1,2}\)\s)/g, "\n   ")
-    .replace(/^(MADDE\s+\S+?\s*[-–])\s*\n+/i, "$1 ");
+  return metin;
 }
 
 function kaynakHTML(k, i) {
-  const rg = k.rg_tarih && k.doc_type !== "kanun" ? `Resmî Gazete ${kacis(k.rg_tarih)}, sayı ${kacis(k.rg_sayi)}` : "";
+  const tur = k.source_type ? `<span class="rg">${kacis(k.source_type)}</span>` : "";
   return `<div class="kaynak" data-i="${i}">
-    <div class="ust"><span class="madde">${kacis(k.article_label)}</span><span class="belge">${kacis(belgeAdi(k))}</span>${rg ? `<span class="rg">${rg}</span>` : ""}</div>
-    ${k.article_title ? `<div class="baslik">${kacis(k.article_title)}</div>` : ""}
-    <details><summary>Madde metnini göster</summary><div class="metin">${kacis(okunur(k.metinler.join(" ")))}</div></details>
+    <div class="ust"><span class="madde">${kacis(sayfaEtiketi(k) || "kaynak")}</span><span class="belge">${kacis(belgeAdi(k))}</span>${tur}</div>
+    ${k.section ? `<div class="baslik">${kacis(k.section)}</div>` : ""}
+    <details><summary>Metni göster</summary><div class="metin">${kacis(okunur(k.metinler.join("\n\n")))}</div></details>
   </div>`;
 }
 
@@ -393,7 +399,7 @@ async function sor(soru) {
   if (!soru) return;
   karsilamayiKaldir();
   const blok = document.createElement("article");
-  blok.innerHTML = `<div class="soru">${kacis(soru)}</div><div class="yukleniyor"><i></i>Mevzuat taranıyor</div>`;
+  blok.innerHTML = `<div class="soru">${kacis(soru)}</div><div class="yukleniyor"><i></i>Kaynaklar taranıyor</div>`;
   sayfa.appendChild(blok);
   kaydir();
   gonder.disabled = true; alan.value = ""; boyutla();
@@ -409,14 +415,15 @@ async function sor(soru) {
     const sure = ((performance.now() - t0) / 1000).toFixed(1);
     let html = `<div class="soru">${kacis(soru)}</div>`;
     if (v.answerable) {
-      const gruplar = grupla(v.sources || []);
-      const atiflar = atifSec(v.answer || "", gruplar);
-      html += `<div class="cevap">${markdown(v.answer)}</div>`;
+      const { gruplar, grupNo } = grupla(v.sources || []);
+      const atiflar = atifSec(v.answer || "", gruplar, grupNo).map(g => gruplar[g]);
+      html += `<div class="cevap">${atiflariBagla(markdown(v.answer), grupNo)}</div>`;
+      if (v.onbellek) html += `<div class="bakilan">Bu cevap daha önce sorulan benzer bir sorudan geldi: “${kacis(v.onbellek.eski_soru || "")}”</div>`;
       html += `<div class="atiflar">${atiflar.map(k => `<button type="button" data-i="${gruplar.indexOf(k)}">${kacis(atifEtiketi(k))}</button>`).join("")}</div>`;
-      html += `<details class="kaynaklar"><summary>Bakılan ${gruplar.length} madde</summary>${gruplar.map(kaynakHTML).join("")}</details>`;
+      html += `<details class="kaynaklar"><summary>Bakılan ${gruplar.length} kaynak bölümü</summary>${gruplar.map(kaynakHTML).join("")}</details>`;
     } else {
       const bakilan = [...new Set(v.retrieved_labels || [])].slice(0, 5);
-      html += `<div class="ret"><b>Bu soruya sistemdeki metinlerden kesin bir cevap çıkmıyor.</b>${kacis(v.reason || "")}<small>Soruyu daha belirgin yazmayı ya da ilgili kanunun adını eklemeyi dene.</small>${bakilan.length ? `<div class="bakilan">Bakılan maddeler: ${kacis(bakilan.map(etiketGuzel).join(", "))}</div>` : ""}</div>`;
+      html += `<div class="ret"><b>Bu soruya sistemdeki metinlerden kesin bir cevap çıkmıyor.</b>${kacis(v.reason || "")}<small>Soruyu daha belirgin yazmayı ya da ilgili model / yöntem adını eklemeyi dene.</small>${bakilan.length ? `<div class="bakilan">Bakılan kaynaklar: ${kacis(bakilan.map(etiketGuzel).join(", "))}</div>` : ""}</div>`;
     }
     if (v.arama_sorgusu || v.tam_soru) {
       html += `<details class="arama"><summary>Nasıl arandı</summary><div>${v.tam_soru ? `<p><b>Anlaşılan soru:</b> ${kacis(v.tam_soru)}</p>` : ""}${v.arama_sorgusu ? kacis(v.arama_sorgusu) : ""}</div></details>`;
@@ -424,8 +431,8 @@ async function sor(soru) {
     gecmis.push({ soru: v.tam_soru || soru, cevap: v.answerable ? (v.answer || "") : "" });
     html += `<div class="sure">${sure} sn</div>`;
     blok.innerHTML = html;
-    // kırmızı kalem atfına tıklayınca ilgili madde açılsın
-    blok.querySelectorAll(".atiflar button").forEach(b => b.addEventListener("click", () => {
+    // atfa ya da cevaptaki [n] numarasına tıklayınca ilgili kaynak açılsın
+    blok.querySelectorAll(".atiflar button, .cevap button.ref").forEach(b => b.addEventListener("click", () => {
       const kutu = blok.querySelector("details.kaynaklar"); kutu.open = true;
       const hedef = blok.querySelector(`.kaynak[data-i="${b.dataset.i}"]`);
       blok.querySelectorAll(".kaynak.vurgu").forEach(x => x.classList.remove("vurgu"));

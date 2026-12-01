@@ -1,0 +1,129 @@
+(venv_mac) elif@db01 education-RAG % python src/vector_db/qdrant_uploader.py kaynak_bge_ft kaynak_bge_ft_tam
+
+W1201 16:02:55.439000 18367 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+/Users/elif/Desktop/education-RAG/models/bge-m3-ai modeli yükleniyor...
+Loading weights: 100%|████████████████████████████████████████| 391/391 [00:00<00:00, 5321.24it/s]
+Model başarıyla yüklendi.
+
+'ai_kaynaklar_bge_ft' zaten dolu, atlanıyor.
+/Users/elif/Desktop/education-RAG/models/bge-m3-ai-tam modeli yükleniyor...
+Loading weights: 100%|████████████████████████████████████████| 391/391 [00:00<00:00, 3284.75it/s]
+Model başarıyla yüklendi.
+'ai_kaynaklar_bge_ft_tam' oluşturuldu.
+
+Chunk dosyası okunuyor:
+/Users/elif/Desktop/education-RAG/data/chunks/kaynak_chunks.json
+Toplam chunk sayısı: 3242
+
+'ai_kaynaklar_bge_ft_tam' için embedding ve yükleme başlıyor...
+32/3242 Qdrant'a yüklendi.
+64/3242 Qdrant'a yüklendi.
+96/3242 Qdrant'a yüklendi.
+128/3242 Qdrant'a yüklendi.
+160/3242 Qdrant'a yüklendi.
+192/3242 Qdrant'a yüklendi.
+224/3242 Qdrant'a yüklendi.
+256/3242 Qdrant'a yüklendi.
+288/3242 Qdrant'a yüklendi.
+320/3242 Qdrant'a yüklendi.
+352/3242 Qdrant'a yüklendi.
+384/3242 Qdrant'a yüklendi.
+416/3242 Qdrant'a yüklendi.
+448/3242 Qdrant'a yüklendi.
+480/3242 Qdrant'a yüklendi.
+512/3242 Qdrant'a yüklendi.
+544/3242 Qdrant'a yüklendi.
+576/3242 Qdrant'a yüklendi.
+608/3242 Qdrant'a yüklendi.
+640/3242 Qdrant'a yüklendi.
+672/3242 Qdrant'a yüklendi.
+704/3242 Qdrant'a yüklendi.
+736/3242 Qdrant'a yüklendi.
+768/3242 Qdrant'a yüklendi.
+800/3242 Qdrant'a yüklendi.
+832/3242 Qdrant'a yüklendi.
+864/3242 Qdrant'a yüklendi.
+896/3242 Qdrant'a yüklendi.
+928/3242 Qdrant'a yüklendi.
+960/3242 Qdrant'a yüklendi.
+992/3242 Qdrant'a yüklendi.
+1024/3242 Qdrant'a yüklendi.
+1056/3242 Qdrant'a yüklendi.
+1088/3242 Qdrant'a yüklendi.
+1120/3242 Qdrant'a yüklendi.
+1152/3242 Qdrant'a yüklendi.
+1184/3242 Qdrant'a yüklendi.
+1216/3242 Qdrant'a yüklendi.
+1248/3242 Qdrant'a yüklendi.
+1280/3242 Qdrant'a yüklendi.
+1312/3242 Qdrant'a yüklendi.
+1344/3242 Qdrant'a yüklendi.
+1376/3242 Qdrant'a yüklendi.
+1408/3242 Qdrant'a yüklendi.
+1440/3242 Qdrant'a yüklendi.
+1472/3242 Qdrant'a yüklendi.
+1504/3242 Qdrant'a yüklendi.
+1536/3242 Qdrant'a yüklendi.
+1568/3242 Qdrant'a yüklendi.
+1600/3242 Qdrant'a yüklendi.
+1632/3242 Qdrant'a yüklendi.
+1664/3242 Qdrant'a yüklendi.
+1696/3242 Qdrant'a yüklendi.
+1728/3242 Qdrant'a yüklendi.
+1760/3242 Qdrant'a yüklendi.
+1792/3242 Qdrant'a yüklendi.
+1824/3242 Qdrant'a yüklendi.
+1856/3242 Qdrant'a yüklendi.
+1888/3242 Qdrant'a yüklendi.
+1920/3242 Qdrant'a yüklendi.
+1952/3242 Qdrant'a yüklendi.
+1984/3242 Qdrant'a yüklendi.
+2016/3242 Qdrant'a yüklendi.
+2048/3242 Qdrant'a yüklendi.
+2080/3242 Qdrant'a yüklendi.
+2112/3242 Qdrant'a yüklendi.
+2144/3242 Qdrant'a yüklendi.
+2176/3242 Qdrant'a yüklendi.
+2208/3242 Qdrant'a yüklendi.
+2240/3242 Qdrant'a yüklendi.
+2272/3242 Qdrant'a yüklendi.
+2304/3242 Qdrant'a yüklendi.
+2336/3242 Qdrant'a yüklendi.
+2368/3242 Qdrant'a yüklendi.
+2400/3242 Qdrant'a yüklendi.
+2432/3242 Qdrant'a yüklendi.
+2464/3242 Qdrant'a yüklendi.
+2496/3242 Qdrant'a yüklendi.
+2528/3242 Qdrant'a yüklendi.
+2560/3242 Qdrant'a yüklendi.
+2592/3242 Qdrant'a yüklendi.
+2624/3242 Qdrant'a yüklendi.
+2656/3242 Qdrant'a yüklendi.
+2688/3242 Qdrant'a yüklendi.
+2720/3242 Qdrant'a yüklendi.
+2752/3242 Qdrant'a yüklendi.
+2784/3242 Qdrant'a yüklendi.
+2816/3242 Qdrant'a yüklendi.
+2848/3242 Qdrant'a yüklendi.
+2880/3242 Qdrant'a yüklendi.
+2912/3242 Qdrant'a yüklendi.
+2944/3242 Qdrant'a yüklendi.
+2976/3242 Qdrant'a yüklendi.
+3008/3242 Qdrant'a yüklendi.
+3040/3242 Qdrant'a yüklendi.
+3072/3242 Qdrant'a yüklendi.
+3104/3242 Qdrant'a yüklendi.
+3136/3242 Qdrant'a yüklendi.
+3168/3242 Qdrant'a yüklendi.
+3200/3242 Qdrant'a yüklendi.
+3232/3242 Qdrant'a yüklendi.
+3242/3242 Qdrant'a yüklendi.
+
+'ai_kaynaklar_bge_ft_tam' yükleme işlemi tamamlandı.
+
+============================================================
+QDRANT YÜKLEME SONUCU
+============================================================
+Collection: ai_kaynaklar_bge_ft_tam
+Point sayısı: 3242
+(venv_mac) elif@db01 education-RAG % 

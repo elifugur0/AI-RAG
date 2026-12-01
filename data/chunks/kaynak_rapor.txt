@@ -1,0 +1,1449 @@
+d2l_1_giris.pdf: 28 parça, 6 bölüm, ort 1075 / en uzun 1378 kr, gövde yazı 10.0, atılan satır 20/533, atlanan bölümler {'exercises': 1}
+    Introduction
+    Introduction > Key Components
+    Introduction > Kinds of Machine Learning Problems
+    Introduction > The Road to Deep Learning
+    Introduction > The Essence of Deep Learning
+    Introduction > Summary
+d2l_2_dogrusal_modeller_ve_mlp.pdf: 238 parça, 186 bölüm, ort 969 / en uzun 1795 kr, gövde yazı 10.0, atılan satır 2503/8947, atlanan bölümler {'exercises': 20}
+    Linear Regression
+    Linear Regression > 2.1 Linear Regression
+    Linear Regression > … > 2.1.1 The Model and the Loss > 2.1.1.1 Features and Labels
+    Linear Regression > … > 2.1.1 The Model and the Loss > 2.1.1.2 The Linear Model
+    Linear Regression > … > 2.1.1 The Model and the Loss > 2.1.1.3 The Squared Loss
+    Linear Regression > 2.1 Linear Regression > 2.1.2 Minimizing the Loss
+    Linear Regression > … > 2.1.2 Minimizing the Loss > 2.1.2.1 The Normal Equations
+    Linear Regression > … > 2.1.2 Minimizing the Loss > 2.1.2.2 Least Squares as Projection
+    Linear Regression > … > 2.1.2 Minimizing the Loss > 2.1.2.3 Minibatch Stochastic Gradient Descent
+    Linear Regression > … > 2.1.2 Minimizing the Loss > 2.1.2.4 Gradient Noise and the Learning Rate
+    Linear Regression > … > 2.1.2 Minimizing the Loss > 2.1.2.5 Vectorization for Speed
+    Linear Regression > 2.1 Linear Regression > 2.1.3 Squared Loss and Gaussian Noise
+    Linear Regression > … > 2.1.3 Squared Loss and Gaussian Noise > 2.1.3.1 The Normal Distribution
+    Linear Regression > … > 2.1.3 Squared Loss and Gaussian Noise > 2.1.3.2 Maximum Likelihood
+    Linear Regression > … > 2.1.3 Squared Loss and Gaussian Noise > 2.1.3.3 Choosing a Loss from a Noise Model
+    Linear Regression > 2.1 Linear Regression > 2.1.4 Linear Regression as a Neural Network
+    Linear Regression > 2.1 Linear Regression > 2.1.5 Summary
+    Linear Regression > 2.2 Synthetic Data
+    Linear Regression > 2.2 Synthetic Data > 2.2.1 Generating the Data
+    Linear Regression > 2.2 Synthetic Data > 2.2.2 Inspecting the Data
+    Linear Regression > 2.2 Synthetic Data > 2.2.3 Recovering the Parameters
+    Linear Regression > 2.2 Synthetic Data > 2.2.4 Summary
+    Linear Regression > 2.3 Linear Regression Implementation from Scratch
+    Linear Regression > 2.3 Linear Regression Implementation from Scratch > 2.3.1 Model, Loss, and Gradient
+    Linear Regression > … > 2.3.1 Model, Loss, and Gradient > 2.3.1.1 The Parameters
+    Linear Regression > … > 2.3.1 Model, Loss, and Gradient > 2.3.1.2 The Forward Pass
+    Linear Regression > … > 2.3.1 Model, Loss, and Gradient > 2.3.1.3 The Loss
+    Linear Regression > … > 2.3.1 Model, Loss, and Gradient > 2.3.1.4 The Gradient
+    Linear Regression > … > 2.3.2 Training from Scratch > 2.3.2.1 The Update
+    Linear Regression > … > 2.3.2 Training from Scratch > 2.3.2.2 Minibatches
+    Linear Regression > … > 2.3.2 Training from Scratch > 2.3.2.3 The Training Loop
+    Linear Regression > … > 2.3.3 Checking the Implementation > 2.3.3.1 The Expected Loss
+    Linear Regression > … > 2.3.3 Checking the Implementation > 2.3.3.2 The Training Run
+    Linear Regression > … > 2.3.3 Checking the Implementation > 2.3.3.3 Recovered Parameters
+    Linear Regression > … > 2.3.3 Checking the Implementation > 2.3.3.4 The Learning Rate
+    Linear Regression > 2.3 Linear Regression Implementation from Scratch > 2.3.4 Summary
+    Linear Regression > 2.4 Object‐Oriented Design for Implementation
+    Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.4.1 Utilities
+    Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.4.2 Models
+    Linear Regression > … > 2.4.2 Models > 2.4.2.1 Linear Regression as a Module
+    Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.4.3 Data
+    Linear Regression > … > 2.4.3 Data > 2.4.3.1 A Loader for Every Epoch
+    Linear Regression > … > 2.4.4 Training > 2.4.4.1 The Training Loop and the History
+    Linear Regression > … > 2.4.4 Training > 2.4.4.2 Epoch Means
+    Linear Regression > … > 2.4.4 Training > 2.4.4.3 Training and Validation Passes
+    Linear Regression > … > 2.4.4 Training > 2.4.4.4 The Progress Board
+    Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.4.5 Training Linear Regression Again
+    Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.4.6 Summary
+    Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.5 Concise Implementation of Linear Regression
+    Linear Regression > … > 2.5 Concise Implementation of Linear Regression > 2.5.1 The Fully Connected Layer
+    Linear Regression > … > 2.5 Concise Implementation of Linear Regression > 2.5.2 The Loss Function
+    Linear Regression > … > 2.5 Concise Implementation of Linear Regression > 2.5.3 The Optimizer
+    Linear Regression > … > 2.5 Concise Implementation of Linear Regression > 2.5.4 Training with Framework Components
+    Linear Regression > … > 2.5 Concise Implementation of Linear Regression > 2.5.5 Summary
+    Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.6 Generalization
+    Linear Regression > … > 2.6 Generalization > 2.6.1 Training Error and Generalization Error
+    Linear Regression > … > 2.6 Generalization > 2.6.2 Underfitting and Overfitting
+    Linear Regression > … > 2.6.2 Underfitting and Overfitting > 2.6.2.1 Polynomial Curve Fitting
+    Linear Regression > … > 2.6.2 Underfitting and Overfitting > 2.6.2.2 Bias and Variance
+    Linear Regression > … > 2.6.2 Underfitting and Overfitting > 2.6.2.3 Model Complexity
+    Linear Regression > … > 2.6.2 Underfitting and Overfitting > 2.6.2.4 Dataset Size
+    Linear Regression > … > 2.6.3 Model Selection > 2.6.3.1 Validation Sets
+    Linear Regression > … > 2.6 Generalization > 2.6.4 Summary
+    Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.7 Weight Decay
+    Linear Regression > … > 2.7.1 Norm Penalties > 2.7.1.1 The Penalized Loss
+    Linear Regression > … > 2.7.1 Norm Penalties > 2.7.1.2 Weight Decay in the Gradient Step
+    Linear Regression > … > 2.7.1 Norm Penalties > 2.7.1.3 The Penalty and Sparsity
+    Linear Regression > … > 2.7.1 Norm Penalties > 2.7.1.4 A Gaussian Prior on the Weights
+    Linear Regression > … > 2.7 Weight Decay > 2.7.2 Weight Decay from Scratch
+    Linear Regression > … > 2.7.2 Weight Decay from Scratch > 2.7.2.1 The Penalized Model
+    Linear Regression > … > 2.7.2 Weight Decay from Scratch > 2.7.2.2 Training with and without the Penalty
+    Linear Regression > … > 2.7 Weight Decay > 2.7.3 Shrinkage Along Eigenvectors
+    Linear Regression > … > 2.7.3 Shrinkage Along Eigenvectors > 2.7.3.1 The Ridge Estimator
+    Linear Regression > … > 2.7.3 Shrinkage Along Eigenvectors > 2.7.3.2 Shrinkage Factors
+    Linear Regression > … > 2.7.3 Shrinkage Along Eigenvectors > 2.7.3.3 The Directions Our Data Determine
+    Linear Regression > … > 2.7 Weight Decay > 2.7.4 Concise Implementation
+    Linear Regression > … > 2.7 Weight Decay > 2.7.5 Summary
+    Linear Classification
+    Linear Classification > 3.1 Softmax Regression
+    Linear Classification > … > 3.1.1 The Model > 3.1.1.1 Class Labels
+    Linear Classification > … > 3.1.1 The Model > 3.1.1.2 Linear Scores
+    Linear Classification > … > 3.1.1 The Model > 3.1.1.3 The Softmax
+    Linear Classification > … > 3.1.1 The Model > 3.1.1.4 Minibatches
+    Linear Classification > … > 3.1.1 The Model > 3.1.1.5 Decision Regions
+    Linear Classification > 3.1 Softmax Regression > 3.1.2.1 Maximum Likelihood
+    Linear Classification > 3.1 Softmax Regression > 3.1.2.2 The Gradient
+    Linear Classification > … > 3.1.3 Accuracy and Confidence > 3.1.3.1 The Error Rate
+    Linear Classification > … > 3.1.3 Accuracy and Confidence > 3.1.3.2 Calibration and Temperature
+    Linear Classification > 3.1 Softmax Regression > 3.1.4 Summary
+    Linear Classification > 3.2 Image Classification Data
+    Linear Classification > 3.2 Image Classification Data > 3.2.1 Loading the Dataset
+    Linear Classification > 3.2 Image Classification Data > 3.2.2 Reading Minibatches
+    Linear Classification > 3.2 Image Classification Data > 3.2.3 Inspecting the Images
+    Linear Classification > 3.2 Image Classification Data > 3.2.4 Summary
+    Linear Classification > 3.3 Softmax Regression Implementation
+    Linear Classification > … > 3.3.1 The Softmax > 3.3.1.1 Normalizing Each Row
+    Linear Classification > … > 3.3.1 The Softmax > 3.3.1.2 Overflow
+    Linear Classification > … > 3.3.2 Loss and Accuracy > 3.3.2.1 Two Uses of the Logits
+    Linear Classification > … > 3.3.2 Loss and Accuracy > 3.3.2.2 The Classifier Class
+    Linear Classification > … > 3.3.3 The Model and the Loss > 3.3.3.1 The Parameters and Forward Pass
+    Linear Classification > … > 3.3.4 Training and Evaluation > 3.3.4.1 The Training Run
+    Linear Classification > … > 3.3.4 Training and Evaluation > 3.3.4.2 Misclassified Images
+    Linear Classification > … > 3.3.4 Training and Evaluation > 3.3.4.3 The Confusion Matrix
+    Linear Classification > … > 3.3.4 Training and Evaluation > 3.3.4.4 The Learned Templates
+    Linear Classification > 3.3 Softmax Regression Implementation > 3.3.5 Concise Implementation
+    Linear Classification > … > 3.3.5 Concise Implementation > 3.3.5.1 Defining the Model
+    Linear Classification > … > 3.3.5 Concise Implementation > 3.3.5.3 Training
+    Linear Classification > 3.3 Softmax Regression Implementation > 3.3.6 Summary
+    Linear Classification > 3.4 Measuring Classifiers
+    Linear Classification > … > 3.4.1 The Limits of Accuracy > 3.4.1.1 Class Imbalance
+    Linear Classification > … > 3.4.1 The Limits of Accuracy > 3.4.1.2 Asymmetric Costs
+    Linear Classification > … > 3.4.2 Calibration > 3.4.2.1 Reliability Diagrams
+    Linear Classification > … > 3.4.2 Calibration > 3.4.2.2 Temperature Scaling
+    Linear Classification > 3.4 Measuring Classifiers > 3.4.3 Summary
+    Linear Classification > 3.5 Generalization in Classification
+    Linear Classification > … > 3.5.1 The Test Set > 3.5.1.1 Empirical and Population Error
+    Linear Classification > … > 3.5.1 The Test Set > 3.5.1.2 Confidence Intervals and Hoeffding’s Inequality
+    Linear Classification > … > 3.5.2 Test Set Reuse > 3.5.2.1 Selection Among Many Classifiers
+    Linear Classification > … > 3.5.2 Test Set Reuse > 3.5.2.2 Adaptive Overfitting
+    Linear Classification > … > 3.5.3 Statistical Learning Theory > 3.5.3.1 Uniform Convergence
+    Linear Classification > … > 3.5.3 Statistical Learning Theory > 3.5.3.2 The VC Dimension and the VC Bound
+    Linear Classification > 3.5 Generalization in Classification > 3.5.4 Summary
+    Linear Classification > 3.6 Environment and Distribution Shift
+    Linear Classification > 3.6 Environment and Distribution Shift > 3.6.1 Types of Distribution Shift
+    Linear Classification > … > 3.6.1 Types of Distribution Shift > 3.6.1.1 Covariate Shift, Label Shift, and Concept Shift
+    Linear Classification > … > 3.6.2 Covariate Shift Correction > 3.6.2.1 Importance Weights
+    Linear Classification > … > 3.6.2 Covariate Shift Correction > 3.6.2.2 Estimating Weights with a Domain Classifier
+    Linear Classification > 3.6 Environment and Distribution Shift > 3.6.3 Label Shift Correction
+    Linear Classification > … > 3.6.3 Label Shift Correction > 3.6.3.1 Estimating Target Proportions via the Confusion Matrix
+    Linear Classification > 3.6 Environment and Distribution Shift > 3.6.4 Concept Shift and Feedback
+    Linear Classification > 3.6 Environment and Distribution Shift > 3.6.5 Summary
+    Multilayer Perceptrons
+    Multilayer Perceptrons > 4.1 Multilayer Perceptrons
+    Multilayer Perceptrons > 4.1 Multilayer Perceptrons > 4.1.1 Limits of Linear Models: The XOR Problem
+    Multilayer Perceptrons > … > 4.1.2 Hidden Layers > 4.1.2.1 The Model
+    Multilayer Perceptrons > … > 4.1.2 Hidden Layers > 4.1.2.2 The Role of the Nonlinearity
+    Multilayer Perceptrons > … > 4.1.2 Hidden Layers > 4.1.2.3 Solving XOR with Two ReLU Units
+    Multilayer Perceptrons > … > 4.1.2 Hidden Layers > 4.1.2.4 Deeper Networks
+    Multilayer Perceptrons > … > 4.1.3 Expressive Power > 4.1.3.1 Universal Approximation
+    Multilayer Perceptrons > … > 4.1.3 Expressive Power > 4.1.3.2 Depth and Space Folding
+    Multilayer Perceptrons > 4.1 Multilayer Perceptrons > 4.1.4 Activation Functions
+    Multilayer Perceptrons > 4.1 Multilayer Perceptrons > 4.1.5 Summary
+    Multilayer Perceptrons > 4.2 Implementation
+    Multilayer Perceptrons > … > 4.2.1 Implementation from Scratch > 4.2.1.1 The Parameters and Forward Pass
+    Multilayer Perceptrons > … > 4.2.1 Implementation from Scratch > 4.2.1.2 Checks before Training
+    Multilayer Perceptrons > … > 4.2.1 Implementation from Scratch > 4.2.1.3 Training
+    Multilayer Perceptrons > 4.2 Implementation > 4.2.2 Concise Implementation
+    Multilayer Perceptrons > … > 4.2.3 Comparison with Softmax Regression > 4.2.3.1 Accuracy
+    Multilayer Perceptrons > … > 4.2.3 Comparison with Softmax Regression > 4.2.3.2 The Learned Features
+    Multilayer Perceptrons > … > 4.2.3 Comparison with Softmax Regression > 4.2.3.3 Parameters, Computation, and Time
+    Multilayer Perceptrons > 4.2 Implementation > 4.2.4 Summary
+    Multilayer Perceptrons > 4.3 Backpropagation
+    Multilayer Perceptrons > … > 4.3.1 Computational Graphs > 4.3.1.1 A Small Graph
+    Multilayer Perceptrons > … > 4.3.1 Computational Graphs > 4.3.1.2 The Graph of an MLP
+    Multilayer Perceptrons > … > 4.3.2 Backpropagation through an MLP > 4.3.2.1 Local Rules for Matrices
+    Multilayer Perceptrons > … > 4.3.2 Backpropagation through an MLP > 4.3.2.2 The Backward Pass
+    Multilayer Perceptrons > … > 4.3.2 Backpropagation through an MLP > 4.3.2.3 A Worked Example
+    Multilayer Perceptrons > … > 4.3.2 Backpropagation through an MLP > 4.3.2.4 Checking the Backward Pass on a Minibatch
+    Multilayer Perceptrons > … > 4.3.3 Memory and Computation > 4.3.3.1 Stored Activations vs. Parameter Memory
+    Multilayer Perceptrons > … > 4.3.3 Memory and Computation > 4.3.3.2 Arithmetic Cost
+    Multilayer Perceptrons > 4.3 Backpropagation > 4.3.4 Summary
+    Multilayer Perceptrons > 4.4 Numerical Stability and Initialization
+    Multilayer Perceptrons > … > 4.4.1 Vanishing and Exploding Gradients > 4.4.1.1 A Product over Layers
+    Multilayer Perceptrons > … > 4.4.2 Parameter Initialization > 4.4.2.1 Xavier Initialization
+    Multilayer Perceptrons > … > 4.4.2 Parameter Initialization > 4.4.2.2 He Initialization
+    Multilayer Perceptrons > … > 4.4.2 Parameter Initialization > 4.4.2.3 Activations, Gradients, and Training across Depth
+    Multilayer Perceptrons > 4.4 Numerical Stability and Initialization > 4.4.3 Symmetry among Hidden Units
+    Multilayer Perceptrons > 4.4 Numerical Stability and Initialization > 4.4.4 Summary
+    Multilayer Perceptrons > 4.5 Generalization in Deep Learning
+    Multilayer Perceptrons > … > 4.5.1 Memorization and Capacity > 4.5.1.1 Random Labels
+    Multilayer Perceptrons > … > 4.5.1 Memorization and Capacity > 4.5.1.2 Limits of Capacity Bounds and Inductive Bias
+    Multilayer Perceptrons > … > 4.5.2 Double Descent > 4.5.2.1 The Interpolation Threshold and Conditioning
+    Multilayer Perceptrons > 4.5 Generalization in Deep Learning > 4.5.3 Implicit Bias of Gradient Descent
+    Multilayer Perceptrons > 4.5 Generalization in Deep Learning > 4.5.4 Early Stopping
+    Multilayer Perceptrons > 4.5 Generalization in Deep Learning > 4.5.5 Summary
+    Multilayer Perceptrons > 4.6 Dropout
+    Multilayer Perceptrons > … > 4.6.1 Noise in Hidden Layers > 4.6.1.1 Masking and Rescaling (Inverted Dropout)
+    Multilayer Perceptrons > … > 4.6.2 Implementation > 4.6.2.1 The Dropout Layer
+    Multilayer Perceptrons > … > 4.6.2 Implementation > 4.6.2.2 Defining and Training the Model from Scratch
+    Multilayer Perceptrons > … > 4.6.2 Implementation > 4.6.2.3 Concise Implementation
+    Multilayer Perceptrons > 4.6 Dropout > 4.6.3 Effects of Dropout under Label Noise
+    Multilayer Perceptrons > 4.6 Dropout > 4.6.4 Summary
+    Multilayer Perceptrons > 4.7 Predicting House Prices on Kaggle
+    Multilayer Perceptrons > 4.7 Predicting House Prices on Kaggle > 4.7.3.2 An MLP with Weight Decay
+    Multilayer Perceptrons > 4.7 Predicting House Prices on Kaggle > 4.7.4 Submitting Predictions
+    Multilayer Perceptrons > 4.7 Predicting House Prices on Kaggle > 4.7.5 Summary
+d2l_3_dizi_modelleri_ve_tokenlar.pdf: 120 parça, 71 bölüm, ort 1045 / en uzun 1741 kr, gövde yazı 10.0, atılan satır 1380/3856, atlanan bölümler {'exercises': 6}
+    Sequence Models
+    Sequence Models > 8.1 Working with Sequences
+    Sequence Models > 8.1 Working with Sequences > 8.1.1 Sequential Data
+    Sequence Models > 8.1 Working with Sequences > 8.1.2 Autoregressive Models
+    Sequence Models > … > 8.1.2 Autoregressive Models > 8.1.2.1 Fixed Windows
+    Sequence Models > … > 8.1.2 Autoregressive Models > 8.1.2.2 Latent Summaries
+    Sequence Models > … > 8.1.2 Autoregressive Models > 8.1.2.3 From Conditionals to Sequences
+    Sequence Models > 8.1 Working with Sequences > 8.1.3 Markov Models and Stationarity
+    Sequence Models > … > 8.1.3 Markov Models and Stationarity > 8.1.3.1 The Markov Condition
+    Sequence Models > … > 8.1.3 Markov Models and Stationarity > 8.1.3.2 Stationarity
+    Sequence Models > 8.1 Working with Sequences > 8.1.4 Forecasting a Noisy Sine Wave
+    Sequence Models > … > 8.1.4 Forecasting a Noisy Sine Wave > 8.1.4.1 Data and Model
+    Sequence Models > … > 8.1.4 Forecasting a Noisy Sine Wave > 8.1.4.3 Multistep Rollout
+    Sequence Models > … > 8.1.4 Forecasting a Noisy Sine Wave > 8.1.4.4 Error Growth with the Horizon
+    Sequence Models > 8.1 Working with Sequences > 8.1.5 Summary
+    Sequence Models > 8.2 From Text to Tokens
+    Sequence Models > 8.2 From Text to Tokens > 8.2.1 Reading the Dataset
+    Sequence Models > … > 8.2.2 Characters, Words, and Bytes > 8.2.2.1 Characters and Words
+    Sequence Models > … > 8.2.2 Characters, Words, and Bytes > 8.2.2.2 From Tokens to Indices
+    Sequence Models > … > 8.2.2 Characters, Words, and Bytes > 8.2.2.3 Text as Bytes
+    Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.1 The Merge Rule
+    Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.2 Implementation
+    Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.3 Encoding and Decoding
+    Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.4 Training on The Time Machine
+    Sequence Models > 8.2 From Text to Tokens > 8.2.4 Special Tokens
+    Sequence Models > … > 8.2.5 Tokenizers in the Wild > 8.2.5.1 The Rank Table of a Production Tokenizer
+    Sequence Models > … > 8.2.5 Tokenizers in the Wild > 8.2.5.2 Verifying Our Implementation
+    Sequence Models > … > 8.2.5 Tokenizers in the Wild > 8.2.5.3 Fertility, Digits, and Glitch Tokens
+    Sequence Models > 8.2 From Text to Tokens > 8.2.6 Summary
+    Sequence Models > 8.3 Language Models
+    Sequence Models > 8.3 Language Models > 8.3.1.1 Markov Models and Counting
+    Sequence Models > 8.3 Language Models > 8.3.1.3 Count Sparsity
+    Sequence Models > 8.3 Language Models > 8.3.1.4 Word Frequency and Zipf’s Law
+    Sequence Models > … > 8.3.2 Perplexity and Smoothing > 8.3.2.1 Perplexity
+    Sequence Models > … > 8.3.2 Perplexity and Smoothing > 8.3.2.2 Laplace Smoothing
+    Sequence Models > … > 8.3.2 Perplexity and Smoothing > 8.3.2.3 Kneser–Ney Smoothing
+    Sequence Models > … > 8.3.2 Perplexity and Smoothing > 8.3.2.4 Bits per Byte
+    Sequence Models > 8.3 Language Models > 8.3.3 Partitioning Sequences
+    Sequence Models > 8.3 Language Models > 8.3.4 Summary
+    Sequence Models > 8.4 Recurrent Neural Networks
+    Sequence Models > 8.4 Recurrent Neural Networks > 8.4.1 Recurrent Neural Networks with Hidden States
+    Sequence Models > … > 8.4.1 Recurrent Neural Networks with Hidden States > 8.4.1.1 Constant Memory per Step
+    Sequence Models > … > 8.4.1 Recurrent Neural Networks with Hidden States > 8.4.1.2 RNN Language Models and Teacher Forcing
+    Sequence Models > 8.4 Recurrent Neural Networks > 8.4.2 An RNN Language Model from Scratch
+    Sequence Models > … > 8.4.2 An RNN Language Model from Scratch > 8.4.2.1 The Recurrent Cell
+    Sequence Models > … > 8.4.2 An RNN Language Model from Scratch > 8.4.2.2 The Embedding and Output Layers
+    Sequence Models > 8.4 Recurrent Neural Networks > 8.4.3 Gradient Clipping
+    Sequence Models > 8.4 Recurrent Neural Networks > 8.4.4 Training and Evaluation
+    Sequence Models > … > 8.4.4 Training and Evaluation > 8.4.4.1 A Plain Model and the Role of Clipping
+    Sequence Models > … > 8.4.4 Training and Evaluation > 8.4.4.2 Embeddings under SGD and a Wider Model with Dropout
+    Sequence Models > … > 8.4.4 Training and Evaluation > 8.4.4.3 Comparison with Kneser–Ney and Effective Context Horizon
+    Sequence Models > 8.4 Recurrent Neural Networks > 8.4.5 Text Generation
+    Sequence Models > 8.4 Recurrent Neural Networks > 8.4.6 Concise Implementation
+    Sequence Models > 8.4 Recurrent Neural Networks > 8.4.7 Summary
+    Sequence Models > 8.5 Backpropagation Through Time
+    Sequence Models > 8.5 Backpropagation Through Time > 8.5.1 Vanishing and Exploding Gradients
+    Sequence Models > … > 8.5.1 Vanishing and Exploding Gradients > 8.5.1.1 Remedies for Exploding and Vanishing Gradients
+    Sequence Models > 8.5 Backpropagation Through Time > 8.5.2 Truncated Backpropagation Through Time
+    Sequence Models > 8.5 Backpropagation Through Time > 8.5.3 Summary
+    Sequence Models > 8.6 Decoding and Generation
+    Sequence Models > 8.6 Decoding and Generation > 8.6.1 The Decoding Problem
+    Sequence Models > … > 8.6.1 The Decoding Problem > 8.6.1.1 A Model to Decode From
+    Sequence Models > 8.6 Decoding and Generation > 8.6.2 Greedy Decoding
+    Sequence Models > 8.6 Decoding and Generation > 8.6.3 Beam Search
+    Sequence Models > 8.6 Decoding and Generation > 8.6.4 Sampling
+    Sequence Models > … > 8.6.4 Sampling > 8.6.4.1 A Unified Sampler
+    Sequence Models > … > 8.6.4 Sampling > 8.6.4.2 Cutoffs on a Trained Model
+    Sequence Models > … > 8.6.4 Sampling > 8.6.4.3 Strategies Compared on One Prefix
+    Sequence Models > … > 8.6.5 Evaluation and Cost > 8.6.5.1 The Quality of Generated Text
+    Sequence Models > … > 8.6.5 Evaluation and Cost > 8.6.5.2 The Cost of Generation
+    Sequence Models > 8.6 Decoding and Generation > 8.6.6 Summary
+d2l_4_optimizasyon.pdf: 134 parça, 84 bölüm, ort 1013 / en uzun 1800 kr, gövde yazı 10.0, atılan satır 2281/5849, atlanan bölümler {'exercises': 10}
+    Optimization Algorithms
+    Optimization Algorithms > 9.1 Landscapes and Gradient Descent
+    Optimization Algorithms > 9.1 Landscapes and Gradient Descent > 9.1.1 Optimization Landscapes and the Condition Number
+    Optimization Algorithms > 9.1 Landscapes and Gradient Descent > 9.1.2 Critical Points, Saddle Points, and Plateaus
+    Optimization Algorithms > 9.1 Landscapes and Gradient Descent > 9.1.3 The Descent Guarantee and Stability of Minima
+    Optimization Algorithms > 9.1 Landscapes and Gradient Descent > 9.1.4 The Edge of Stability
+    Optimization Algorithms > 9.1 Landscapes and Gradient Descent > 9.1.5 Newton’s Method and Preconditioning
+    Optimization Algorithms > … > 9.1.5 Newton’s Method and Preconditioning > 9.1.5.2 Diagonal Preconditioning
+    Optimization Algorithms > 9.1 Landscapes and Gradient Descent > 9.1.6 Summary
+    Optimization Algorithms > 7 code Diagonal preconditioning under rotation and Newton’s convergence order. ●
+    Optimization Algorithms > 9.2 Stochastic and Minibatch Gradient Descent
+    Optimization Algorithms > … > 9.2.1 Stochastic Gradient Descent > 9.2.1.1 Sampled Gradients and the Valley
+    Optimization Algorithms > … > 9.2.1 Stochastic Gradient Descent > 9.2.1.2 The Noise Ball
+    Optimization Algorithms > … > 9.2.1 Stochastic Gradient Descent > 9.2.1.3 Decreasing Learning Rates
+    Optimization Algorithms > … > 9.2.2 Minibatches > 9.2.2.1 Gradient Variance and Batch Size
+    Optimization Algorithms > … > 9.2.2 Minibatches > 9.2.2.2 The Excess Loss on Data
+    Optimization Algorithms > … > 9.2.2 Minibatches > 9.2.2.3 Sampling without Replacement
+    Optimization Algorithms > … > 9.2.2 Minibatches > 9.2.2.4 Batch Size and Hardware Throughput
+    Optimization Algorithms > 9.2 Stochastic and Minibatch Gradient Descent > 9.2.3 Summary
+    Optimization Algorithms > 9.3 Two Test Models
+    Optimization Algorithms > 9.3 Two Test Models > 9.3.1 The Language Model TinyLM
+    Optimization Algorithms > … > 9.3.1 The Language Model TinyLM > 9.3.1.1 Architecture and Parameter Groups
+    Optimization Algorithms > 9.3 Two Test Models > 9.3.2 The Image Classifier FashionCNN
+    Optimization Algorithms > 9.3 Two Test Models > 9.3.3 Training Harness and Evaluation Helpers
+    Optimization Algorithms > 9.3 Two Test Models > 9.3.4 Baseline Minibatch SGD Runs and Experimental Protocol
+    Optimization Algorithms > … > 9.3.4 Baseline Minibatch SGD Runs and Experimental Protocol > 9.3.4.1 Comparison Protocol and Significance Thresholds
+    Optimization Algorithms > 9.3 Two Test Models > 9.3.5 Summary
+    Optimization Algorithms > 9.4 Momentum
+    Optimization Algorithms > … > 9.4.1 The Momentum Method > 9.4.1.1 Velocity and Effective Step Size
+    Optimization Algorithms > … > 9.4.1 The Momentum Method > 9.4.1.2 The Timescale of and Minibatch Noise
+    Optimization Algorithms > 9.4 Momentum > 9.4.2 Acceleration and Critical Damping
+    Optimization Algorithms > 9.4 Momentum > 9.4.3 Momentum on Data
+    Optimization Algorithms > 9.4 Momentum > 9.4.4 Nesterov Momentum
+    Optimization Algorithms > 9.4 Momentum > 9.4.5 Summary
+    Optimization Algorithms > 9.5 Adam and AdamW
+    Optimization Algorithms > 9.5 Adam and AdamW > 9.5.1.1 AdaGrad and RMSProp
+    Optimization Algorithms > 9.5 Adam and AdamW > 9.5.1.2 Adam and Bias Correction
+    Optimization Algorithms > … > 9.5.2 Adam on a Language Model > 9.5.2.1 Gradient Scales and Comparison with SGD on TinyLM
+    Optimization Algorithms > 9.5 Adam and AdamW > 9.5.3 Decoupled Weight Decay (AdamW)
+    Optimization Algorithms > … > 9.5.3 Decoupled Weight Decay (AdamW) > 9.5.3.1 Coupled Regularization vs. Decoupled Weight Decay
+    Optimization Algorithms > … > 9.5.3 Decoupled Weight Decay (AdamW) > 9.5.3.2 The Timescale of Decay and Equilibrium Norm
+    Optimization Algorithms > … > 9.5.3 Decoupled Weight Decay (AdamW) > 9.5.3.3 Parameters Exempt from Weight Decay and Optimizer State Memory
+    Optimization Algorithms > … > 9.5.3 Decoupled Weight Decay (AdamW) > 9.5.3.4 Optimizer State Memory
+    Optimization Algorithms > 9.5 Adam and AdamW > 9.5.4 Summary
+    Optimization Algorithms > 9.6 Muon
+    Optimization Algorithms > … > 9.6.1 Norms and Steepest Descent > 9.6.1.1 Steepest Descent in a Norm Ball
+    Optimization Algorithms > … > 9.6.1 Norms and Steepest Descent > 9.6.1.2 Matrices and the Spectral Norm
+    Optimization Algorithms > … > 9.6.1 Norms and Steepest Descent > 9.6.1.3 Connection to Matrix Preconditioners (Shampoo) and Parameter Partitioning
+    Optimization Algorithms > 9.6 Muon > 9.6.2 Orthogonalization by Newton–Schulz
+    Optimization Algorithms > … > 9.6.3 Muon from Scratch > 9.6.3.1 The Update and RMS Alignment
+    Optimization Algorithms > … > 9.6.3 Muon from Scratch > 9.6.3.2 Parameter Groups and Hybrid Optimizer
+    Optimization Algorithms > … > 9.6.3 Muon from Scratch > 9.6.3.3 Comparison with AdamW
+    Optimization Algorithms > 9.6 Muon > 9.6.4 Summary
+    Optimization Algorithms > 9.7 Schedules
+    Optimization Algorithms > 9.7 Schedules > 9.7.2 Decay Shapes on a Language Model
+    Optimization Algorithms > 9.7 Schedules > 9.7.4 Warmup–Stable–Decay (WSD) and Checkpoint Branching
+    Optimization Algorithms > … > 9.7.4 Warmup–Stable–Decay (WSD) and Checkpoint Branching > 9.7.4.1 Branching Off the Plateau
+    Optimization Algorithms > 9.7 Schedules > 9.7.5 Summary
+    Optimization Algorithms > 9.8 Batch Size
+    Optimization Algorithms > 9.8 Batch Size > 9.8.2.1 Optimal Step Size and the Efficiency Frontier
+    Optimization Algorithms > 9.8 Batch Size > 9.8.3 Empirical Verification: Steps to Target and Scaling Rules
+    Optimization Algorithms > … > 9.8.3 Empirical Verification: Steps to Target and Scaling Rules > 9.8.3.1 Practical Procedure for Selecting Batch Size
+    Optimization Algorithms > 9.8 Batch Size > 9.8.4 Summary
+    Optimization Algorithms > 9.9 Scaling Up
+    Optimization Algorithms > 9.9 Scaling Up > 9.9.1 Learning Rate and Width Under Standard Parametrization
+    Optimization Algorithms > … > 9.9.1 Learning Rate and Width Under Standard Parametrization > 9.9.1.2 Optimal Learning Rate Drift on the First Adam Step
+    Optimization Algorithms > 9.9 Scaling Up > 9.9.2 Maximal Update Parametrization ( P)
+    Optimization Algorithms > … > 9.9.2 Maximal Update Parametrization ( P) > 9.9.2.1 The P Scaling Rules
+    Optimization Algorithms > 9.9 Scaling Up > 9.9.3 Extensions to Transformers and Spectral Optimizers
+    Optimization Algorithms > … > 9.9.3 Extensions to Transformers and Spectral Optimizers > 9.9.3.1 P Rules for a Transformer
+    Optimization Algorithms > … > 9.9.3 Extensions to Transformers and Spectral Optimizers > 9.9.3.2 The Spectral Scaling Condition and Muon
+    Optimization Algorithms > … > 9.9.3 Extensions to Transformers and Spectral Optimizers > 9.9.3.3 Depth, Weight Decay, and Finite Size
+    Optimization Algorithms > 9.9 Scaling Up > 9.9.4 Summary
+    Optimization Algorithms > 9.10 Practice
+    Optimization Algorithms > 9.10 Practice > 9.10.1 Gradient Clipping and Spike Recovery
+    Optimization Algorithms > … > 9.10.1 Gradient Clipping and Spike Recovery > 9.10.1.1 Clipping as a Guard vs. a Constant Brake
+    Optimization Algorithms > … > 9.10.1 Gradient Clipping and Spike Recovery > 9.10.1.2 Clipping Under AdamW and Operational Spike Recovery
+    Optimization Algorithms > 9.10 Practice > 9.10.2 Weight Averaging (EMA)
+    Optimization Algorithms > 9.10 Practice > 9.10.4 Summary
+    Optimization Algorithms > 9.11 Further Reading
+    Optimization Algorithms > 9.11 Further Reading > 9.11.1 Foundational Textbooks, Surveys, and Playbooks
+    Optimization Algorithms > 9.11 Further Reading > 9.11.2 The Loss Surface
+    Optimization Algorithms > 9.11 Further Reading > 9.11.3.3 Stochastic Convergence Rates and Variance Reduction
+    Optimization Algorithms > 9.11 Further Reading > 9.11.4 Matrix and Structural Optimizers
+d2l_5_attention_ve_transformer.pdf: 195 parça, 146 bölüm, ort 966 / en uzun 1790 kr, gövde yazı 10.0, atılan satır 3536/8798, atlanan bölümler {'exercises': 14}
+    Attention
+    Attention > 10.1 Queries, Keys, and Values
+    Attention > 10.1 Queries, Keys, and Values > 10.1.1 Attention as Differentiable Lookup
+    Attention > 10.1 Queries, Keys, and Values > 10.1.2 Attention Pooling with Fixed Kernels
+    Attention > … > 10.1.2 Attention Pooling with Fixed Kernels > 10.1.2.1 Kernels and the Nadaraya–Watson Estimator
+    Attention > … > 10.1.2 Attention Pooling with Fixed Kernels > 10.1.2.2 The Bandwidth
+    Attention > 10.1 Queries, Keys, and Values > 10.1.3 Attention Weights as a Diagnostic
+    Attention > 10.1 Queries, Keys, and Values > 10.1.4 Summary
+    Attention > 10.2 Attention Scoring and Masking
+    Attention > 10.2 Attention Scoring and Masking > 10.2.1.1 A Worked Example
+    Attention > 10.2 Attention Scoring and Masking > 10.2.1.2 Score Variance and the Factor
+    Attention > 10.2 Attention Scoring and Masking > 10.2.2 Masking
+    Attention > … > 10.2.2 Masking > 10.2.2.1 The Masked Softmax Operation
+    Attention > … > 10.2.2 Masking > 10.2.2.2 Causal Masking
+    Attention > … > 10.2.2 Masking > 10.2.2.3 Composing Masks
+    Attention > 10.2 Attention Scoring and Masking > 10.2.3 Attention for a Minibatch
+    Attention > … > 10.2.3 Attention for a Minibatch > 10.2.3.1 The DotProductAttention Class
+    Attention > … > 10.2.3 Attention for a Minibatch > 10.2.3.2 Matching the Letters of Two Words
+    Attention > 10.2 Attention Scoring and Masking > 10.2.4 Attention as Learned Alignment
+    Attention > 10.2 Attention Scoring and Masking > 10.2.5 Summary
+    Attention > 10.3 Self‐Attention and Multiple Heads
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.3.1.1 One Head on One Sentence
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.3.1.2 Separate Maps for Queries and Keys
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.3.2 Limits of a Single Head
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.3.3.1 Projected Heads
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.3.3.2 Parameter and FLOP Counts
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.3.3.3 Comparison with Convolution and Recurrence
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.3.3.4 Implementation
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.3.3.6 Shared Keys and Values
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.3.5 Summary
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.4 Positional Information
+    Attention > … > 10.4 Positional Information > 10.4.1 Permutation Equivariance
+    Attention > … > 10.4 Positional Information > 10.4.2 Absolute Position Embeddings
+    Attention > … > 10.4.2 Absolute Position Embeddings > 10.4.2.1 Learned Positions
+    Attention > … > 10.4.2 Absolute Position Embeddings > 10.4.2.2 Sinusoidal Encodings
+    Attention > … > 10.4.2 Absolute Position Embeddings > 10.4.2.3 Sinusoidal Encodings as Rotations
+    Attention > … > 10.4 Positional Information > 10.4.3 Rotary Position Embeddings
+    Attention > … > 10.4 Positional Information > 10.4.4 Distance Penalties and No Encoding
+    Attention > … > 10.4 Positional Information > 10.4.5 Extrapolation Beyond the Training Length
+    Attention > … > 10.4.5 Extrapolation Beyond the Training Length > 10.4.5.1 The Language Model TinyCharLM
+    Attention > … > 10.4.5 Extrapolation Beyond the Training Length > 10.4.5.2 The Experiment
+    Attention > … > 10.4.5 Extrapolation Beyond the Training Length > 10.4.5.3 Extending a Trained Model’s Context
+    Attention > … > 10.4 Positional Information > 10.4.6 Summary
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.5 The Cost of Attention
+    Attention > … > 10.5.1 Quadratic Time and Memory > 10.5.1.1 Counting FLOPs
+    Attention > … > 10.5.1 Quadratic Time and Memory > 10.5.1.2 Counting Memory
+    Attention > … > 10.5.1 Quadratic Time and Memory > 10.5.1.3 Measuring Time
+    Attention > … > 10.5.2 Exact Attention Without the Matrix > 10.5.2.1 Blockwise Online Softmax
+    Attention > … > 10.5.2 Exact Attention Without the Matrix > 10.5.2.2 A Chunked Implementation
+    Attention > … > 10.5.2 Exact Attention Without the Matrix > 10.5.2.3 Memory Traffic and Fused Kernels
+    Attention > … > 10.5 The Cost of Attention > 10.5.3 Summary
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.6 Windowed and Linear Attention
+    Attention > … > 10.6 Windowed and Linear Attention > 10.6.1.1 The Band Mask
+    Attention > … > 10.6 Windowed and Linear Attention > 10.6.1.2 Receptive Field Growth with Depth
+    Attention > … > 10.6 Windowed and Linear Attention > 10.6.1.3 Global Layers
+    Attention > … > 10.6 Windowed and Linear Attention > 10.6.1.4 Tiles in a Fused Kernel
+    Attention > … > 10.6 Windowed and Linear Attention > 10.6.1.5 Windowed and Dense Kernels Compared
+    Attention > … > 10.6.2 Linear Attention > 10.6.2.1 Kernelizing the Score
+    Attention > … > 10.6.2 Linear Attention > 10.6.2.2 Chunked Computation
+    Attention > … > 10.6.2 Linear Attention > 10.6.2.3 Capacity and Sharpness
+    Attention > … > 10.6.2 Linear Attention > 10.6.2.4 Recall Under Each Mechanism
+    Attention > … > 10.6 Windowed and Linear Attention > 10.6.3 Choosing a Mechanism
+    Attention > … > 10.6 Windowed and Linear Attention > 10.6.4 Summary
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.7 Attention Circuits
+    Attention > … > 10.7.1 Circuits and the Residual Stream > 10.7.1.1 QK and OV Circuits
+    Attention > … > 10.7.1 Circuits and the Residual Stream > 10.7.1.2 Residual Representations Across Layers
+    Attention > … > 10.7 Attention Circuits > 10.7.2 Copying and Induction
+    Attention > … > 10.7 Attention Circuits > 10.7.3 Evidence for the Circuit
+    Attention > … > 10.7.3 Evidence for the Circuit > 10.7.3.1 Attention Patterns of the Learned Heads
+    Attention > … > 10.7.3 Evidence for the Circuit > 10.7.3.2 The Copy Matrix
+    Attention > … > 10.7.3 Evidence for the Circuit > 10.7.3.3 Head Ablation
+    Attention > … > 10.7 Attention Circuits > 10.7.4.1 Generalization to Unseen Patterns
+    Attention > … > 10.7 Attention Circuits > 10.7.4.2 Induction Heads in Larger Models
+    Attention > … > 10.7 Attention Circuits > 10.7.5 Attention Weights as Explanations
+    Attention > … > 10.7 Attention Circuits > 10.7.6 Summary
+    Attention > 10.3 Self‐Attention and Multiple Heads > 10.8 Further Reading
+    Attention > … > 10.8.1 The Lookup and Its Normalization > 10.8.1.1 Attention as Associative Memory
+    Attention > … > 10.8.1 The Lookup and Its Normalization > 10.8.1.2 Monotone Alignment
+    Attention > … > 10.8.1 The Lookup and Its Normalization > 10.8.1.3 Weights That Need Not Sum to One
+    Attention > … > 10.8 Further Reading > 10.8.2.1 Origins and Head Redundancy
+    Attention > … > 10.8.3 Positions > 10.8.3.1 Learned Relative Positions
+    Attention > … > 10.8.3 Positions > 10.8.3.2 RoPE in Trained Models
+    Attention > … > 10.8 Further Reading > 10.8.4 Cost
+    Attention > … > 10.8.4 Cost > 10.8.4.4 Gated Recurrences and Hybrids
+    Attention > … > 10.8.5 Circuits in Large Models > 10.8.5.1 Activation Patching, Superposition, and Explanation
+    Attention > … > 10.8 Further Reading > 10.8.6 Recommended Resources
+    Transformers
+    Transformers > 11.1 The Transformer Block
+    Transformers > 11.1 The Transformer Block > 11.1.1 Components of a Transformer Block
+    Transformers > 11.1 The Transformer Block > 11.1.2 Normalization
+    Transformers > … > 11.1.2 Normalization > 11.1.2.2 Signal Propagation and Token Collapse at Initialization
+    Transformers > … > 11.1.2 Normalization > 11.1.2.3 Gradients at Initialization
+    Transformers > … > 11.1.2 Normalization > 11.1.2.4 RMSNorm
+    Transformers > 11.1 The Transformer Block > 11.1.4 A Configurable TransformerBlock
+    Transformers > … > 11.1.4 A Configurable TransformerBlock > 11.1.4.1 Parameter Count
+    Transformers > 11.1 The Transformer Block > 11.1.5 Summary
+    Transformers > 11.2 Decoder‐Only Language Models (GPT)
+    Transformers > 11.2 Decoder‐Only Language Models (GPT) > 11.2.1 From Blocks to a Language Model
+    Transformers > 11.2 Decoder‐Only Language Models (GPT) > 11.2.2.1 The Autoregressive Objective
+    Transformers > 11.2 Decoder‐Only Language Models (GPT) > 11.2.2.2 The Training Recipe ( LMOptimizer )
+    Transformers > 11.2 Decoder‐Only Language Models (GPT) > 11.2.3 Controlled Comparisons
+    Transformers > … > 11.2.3 Controlled Comparisons > 11.2.3.2 Comparing Against a Matched Recurrent Baseline
+    Transformers > 11.2 Decoder‐Only Language Models (GPT) > 11.2.4 Sampling from the Model
+    Transformers > 11.2 Decoder‐Only Language Models (GPT) > 11.2.6 The Modern Recipe
+    Transformers > 11.2 Decoder‐Only Language Models (GPT) > 11.2.7 Summary
+    Transformers > 11.2 Decoder‐Only Language Models (GPT) > 11.3 The KV Cache and Cache Reduction
+    Transformers > … > 11.3 The KV Cache and Cache Reduction > 11.3.1 From Recomputation to Caching
+    Transformers > … > 11.3.1 From Recomputation to Caching > 11.3.1.1 The Cached Forward Pass
+    Transformers > … > 11.3.1 From Recomputation to Caching > 11.3.1.2 Checking Exact Equivalence
+    Transformers > … > 11.3 The KV Cache and Cache Reduction > 11.3.2 Memory Capacity and the Hardware Roofline
+    Transformers > … > 11.3.2 Memory Capacity and the Hardware Roofline > 11.3.2.1 Prefill vs. Decode on the Roofline
+    Transformers > … > 11.3.2 Memory Capacity and the Hardware Roofline > 11.3.2.2 Batched Decoding
+    Transformers > … > 11.3 The KV Cache and Cache Reduction > 11.3.3 Shrinking the KV Cache
+    Transformers > … > 11.3.3 Shrinking the KV Cache > 11.3.3.3 Axis 3: Sliding Windows and Attention Sinks
+    Transformers > … > 11.3 The KV Cache and Cache Reduction > 11.3.5 Summary
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.4.1 Encoder, Decoder, and Encoder–Decoder Architectures
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.4.2.1 A Bidirectional Encoder
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.4.2.2 The Masked Language Modeling (MLM) Objective
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.4.2.3 Loss by Available Context
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.4.3.2 The Decoder Block and EncoderDecoder
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.4.3.3 Training and Autoregressive Decoding
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.4.5 Choosing Among the Three Wirings
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.4.6 Summary
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.5 Vision Transformer (ViT)
+    Transformers > … > 11.5 Vision Transformer (ViT) > 11.5.1 Patches as Tokens ( PatchEmbedding )
+    Transformers > … > 11.5.2 The Vision Transformer Architecture > 11.5.2.1 The Encoder Block ( ViTBlock )
+    Transformers > … > 11.5 Vision Transformer (ViT) > 11.5.3.1 A First Run
+    Transformers > … > 11.5 Vision Transformer (ViT) > 11.5.3.2 The Role of Spatial Position and Learned 2D Grid Topology
+    Transformers > … > 11.5 Vision Transformer (ViT) > 11.5.5 Summary
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.6 Scaling Laws
+    Transformers > … > 11.6.1 Counting Parameters ( ) and FLOPs ( ) > 11.6.1.1 Blocks vs. Embeddings
+    Transformers > … > 11.6.1 Counting Parameters ( ) and FLOPs ( ) > 11.6.1.2 Six FLOPs per Parameter and Token ( )
+    Transformers > … > 11.6.1 Counting Parameters ( ) and FLOPs ( ) > 11.6.1.3 Checking the Arithmetic Against Hardware Counters
+    Transformers > … > 11.6 Scaling Laws > 11.6.2.1 Five Model Sizes Across Three Data Budgets
+    Transformers > … > 11.6 Scaling Laws > 11.6.2.2 Loss Against Model Size, Data Budget, and Compute
+    Transformers > … > 11.6 Scaling Laws > 11.6.3.1 The Chinchilla Parametric Law
+    Transformers > … > 11.6 Scaling Laws > 11.6.3.3 Training Past the Chinchilla Optimum for Inference
+    Transformers > … > 11.6 Scaling Laws > 11.6.4 Summary
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.7 Mixture of Experts (MoE)
+    Transformers > … > 11.7 Mixture of Experts (MoE) > 11.7.1 Conditional Computation: Stored vs. Active Parameters
+    Transformers > … > 11.7.3 Routing Collapse and Load Balancing > 11.7.3.1 Uneven Load and Positive Feedback
+    Transformers > … > 11.7 Mixture of Experts (MoE) > 11.7.4.1 MoE GPT vs. Dense GPT at Matched Active Parameters
+    Transformers > … > 11.7 Mixture of Experts (MoE) > 11.7.5 Summary
+    Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.8 Further Reading
+    Transformers > … > 11.8 Further Reading > 11.8.1 Normalization Placement and Residual Stream Variants
+d2l_6_dil_modelleri_ve_prompting.pdf: 160 parça, 55 bölüm, ort 1054 / en uzun 1784 kr, gövde yazı 10.0, atılan satır 3657/6403, atlanan bölümler {'exercises': 3}
+    Language Models
+    Working with Pretrained Language Models
+    Working with Pretrained Language Models > Resources and Further Reading
+    Working with Pretrained Language Models > Resources and Further Reading > 18.1 Pretrained Models with Hugging Face
+    Working with Pretrained Language Models > … > 18.1 Pretrained Models with Hugging Face > 18.1.1 A First Load
+    Working with Pretrained Language Models > … > 18.1 Pretrained Models with Hugging Face > 18.1.2 Checkpoints on the Hub
+    Working with Pretrained Language Models > … > 18.1.2 Checkpoints on the Hub > 18.1.2.1 Revisions and Licenses
+    Working with Pretrained Language Models > … > 18.1.2 Checkpoints on the Hub > 18.1.2.2 Repository Anatomy
+    Working with Pretrained Language Models > … > 18.1.2 Checkpoints on the Hub > 18.1.2.3 Pinned Loading and the Text Model
+    Working with Pretrained Language Models > … > 18.1 Pretrained Models with Hugging Face > 18.1.3 Tokenizers and Generation
+    Working with Pretrained Language Models > … > 18.1.3 Tokenizers and Generation > 18.1.3.1 Tokenizers and Chat Templates
+    Working with Pretrained Language Models > … > 18.1.3 Tokenizers and Generation > 18.1.3.2 Generation Arguments and Defaults
+    Working with Pretrained Language Models > … > 18.1 Pretrained Models with Hugging Face > 18.1.4 Reading a Configuration
+    Working with Pretrained Language Models > … > 18.1.4 Reading a Configuration > 18.1.4.1 Fields and Layer Patterns
+    Working with Pretrained Language Models > … > 18.1.4 Reading a Configuration > 18.1.4.3 Parameters of Gemma 4 E2B
+    Working with Pretrained Language Models > … > 18.1 Pretrained Models with Hugging Face > 18.1.5 Memory and Speed
+    Working with Pretrained Language Models > … > 18.1.5 Memory and Speed > 18.1.5.1 Weights, Caches and State
+    Working with Pretrained Language Models > … > 18.1.5 Memory and Speed > 18.1.5.2 Measured Memory
+    Working with Pretrained Language Models > … > 18.1.5 Memory and Speed > 18.1.5.3 Fused Kernels
+    Working with Pretrained Language Models > … > 18.1.5 Memory and Speed > 18.1.5.4 Load and Memory of Gemma 4 E2B
+    Working with Pretrained Language Models > … > 18.1.5 Memory and Speed > 18.1.5.5 Sliding Windows and Flex Attention
+    Working with Pretrained Language Models > … > 18.1.5 Memory and Speed > 18.1.5.6 Decode Throughput
+    Working with Pretrained Language Models > … > 18.1 Pretrained Models with Hugging Face > 18.1.6 Summary
+    Working with Pretrained Language Models > Resources and Further Reading > 18.2 A Released Checkpoint in the Book’s Own Code
+    Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.1 The Qwen3 Block as a Diff
+    Working with Pretrained Language Models > … > 18.2.1 The Qwen3 Block as a Diff > 18.2.1.1 Differences from the Book’s GPT
+    Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.2 The Weight Map
+    Working with Pretrained Language Models > … > 18.2.2 The Weight Map > 18.2.2.1 The RoPE Pairing Convention
+    Working with Pretrained Language Models > … > 18.2.2 The Weight Map > 18.2.2.2 Strict Accounting and Loading
+    Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.3.1 A Reference and a Tolerance
+    Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.3.2 Rotary Angles at Long Range
+    Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.3.3 Half Precision
+    Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.3.4 One Decoding Loop for Every Model
+    Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.3.6 Larger Checkpoints
+    Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.4 Localizing a Failing Port
+    Working with Pretrained Language Models > … > 18.2.4 Localizing a Failing Port > 18.2.4.1 Relative Error per Layer
+    Working with Pretrained Language Models > … > 18.2.4 Localizing a Failing Port > 18.2.4.2 Five Porting Bugs
+    Working with Pretrained Language Models > … > 18.2.4 Localizing a Failing Port > 18.2.4.3 Limits of a Logit Check
+    Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.5 Summary
+    Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning
+    Working with Pretrained Language Models > … > 18.3.1 Prompts as Token Sequences > 18.3.1.1 Chat Templates
+    Working with Pretrained Language Models > … > 18.3.1 Prompts as Token Sequences > 18.3.1.2 Reading a Label from the Next Token
+    Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning > 18.3.2.1 Demonstrations and Layouts
+    Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning > 18.3.2.2 A Grid of Paired Conditions
+    Working with Pretrained Language Models > … > 18.3.2.2 A Grid of Paired Conditions > 18.3.2.2.1 Construction of the Grid
+    Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning > 18.3.2.3 Number of Demonstrations
+    Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning > 18.3.2.4 Templates and Instructions
+    Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning > 18.3.2.5 Answers and Preferences
+    Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning > 18.3.3 Sensitivity to the Demonstrations
+    Working with Pretrained Language Models > … > 18.3.3 Sensitivity to the Demonstrations > 18.3.3.1 Order
+    Working with Pretrained Language Models > … > 18.3.3 Sensitivity to the Demonstrations > 18.3.3.2 Label Correctness and Label Words
+    Working with Pretrained Language Models > … > 18.3.3 Sensitivity to the Demonstrations > 18.3.3.3 Contextual Calibration
+    Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning > 18.3.4.1 Copying in Context
+    Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning > 18.3.4.2 A Probe on Frozen Features
+    Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning > 18.3.5 Summary
+d2l_7_embedding_arama_ve_rag.pdf: 226 parça, 95 bölüm, ort 1058 / en uzun 1694 kr, gövde yazı 10.0, atılan satır 6947/10949, atlanan bölümler {'exercises': 6, 'contents': 1}
+    Encoders, Embeddings and Retrieval
+    Encoders, Embeddings and Retrieval > Resources and Further Reading
+    Encoders, Embeddings and Retrieval > Resources and Further Reading > 19.1 Word Embeddings
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.1.2 The Count Matrix
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.1.3 Human Similarity Ratings
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.2.1 The word2vec Recipe
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.2.2 Training
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.3.1 A Toy Corpus
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.3.2 Positive PMI and the Truncated SVD
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.3.3 GloVe
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.3.4 Trained Scores and Shifted PMI
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.4 Evaluating Word Vectors
+    Encoders, Embeddings and Retrieval > … > 19.1.4 Evaluating Word Vectors > 19.1.4.1 Methods and Settings
+    Encoders, Embeddings and Retrieval > … > 19.1.4 Evaluating Word Vectors > 19.1.4.2 Nearest Neighbors
+    Encoders, Embeddings and Retrieval > … > 19.1.4 Evaluating Word Vectors > 19.1.4.3 Analogies
+    Encoders, Embeddings and Retrieval > … > 19.1.4 Evaluating Word Vectors > 19.1.4.4 Bias
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.5 Static Vectors and a Language Model’s Table
+    Encoders, Embeddings and Retrieval > … > 19.1 Word Embeddings > 19.1.6 Summary
+    Encoders, Embeddings and Retrieval > Resources and Further Reading > 19.2 Pretrained Encoders
+    Encoders, Embeddings and Retrieval > … > 19.2 Pretrained Encoders > 19.2.1.1 Token Vectors
+    Encoders, Embeddings and Retrieval > … > 19.2 Pretrained Encoders > 19.2.1.3 The 80/10/10 Corruption
+    Encoders, Embeddings and Retrieval > … > 19.2 Pretrained Encoders > 19.2.1.4 Successors of BERT
+    Encoders, Embeddings and Retrieval > … > 19.2 Pretrained Encoders > 19.2.1.5 Alternating Attention
+    Encoders, Embeddings and Retrieval > … > 19.2.2 Sentence and Pair Classification > 19.2.2.1 The Pooled Head
+    Encoders, Embeddings and Retrieval > … > 19.2.2 Sentence and Pair Classification > 19.2.2.3 Data and Sentence Pairs
+    Encoders, Embeddings and Retrieval > … > 19.2.2 Sentence and Pair Classification > 19.2.2.4 Seeds and Sample Size
+    Encoders, Embeddings and Retrieval > … > 19.2 Pretrained Encoders > 19.2.3 Token Tagging
+    Encoders, Embeddings and Retrieval > … > 19.2.3 Token Tagging > 19.2.3.2 Span F1
+    Encoders, Embeddings and Retrieval > … > 19.2.3 Token Tagging > 19.2.3.3 The Token Head
+    Encoders, Embeddings and Retrieval > … > 19.2.3 Token Tagging > 19.2.3.4 Context and the Learning Rate
+    Encoders, Embeddings and Retrieval > … > 19.2.4 Encoder or Prompted Decoder > 19.2.4.1 The Prompted Decoder
+    Encoders, Embeddings and Retrieval > … > 19.2.4 Encoder or Prompted Decoder > 19.2.4.2 Baselines on Word Counts
+    Encoders, Embeddings and Retrieval > … > 19.2.4 Encoder or Prompted Decoder > 19.2.4.3 Cost per Example
+    Encoders, Embeddings and Retrieval > … > 19.2.4 Encoder or Prompted Decoder > 19.2.4.4 Learning Curves and Crossing Points
+    Encoders, Embeddings and Retrieval > … > 19.2.4 Encoder or Prompted Decoder > 19.2.4.5 Choice by Situation
+    Encoders, Embeddings and Retrieval > … > 19.2 Pretrained Encoders > 19.2.5 Summary
+    Encoders, Embeddings and Retrieval > Resources and Further Reading > 19.3 Text Embeddings from Contrastive Training
+    Encoders, Embeddings and Retrieval > … > 19.3 Text Embeddings from Contrastive Training > 19.3.1 Pooled Encoder States as Text Vectors
+    Encoders, Embeddings and Retrieval > … > 19.3.1 Pooled Encoder States as Text Vectors > 19.3.1.1 Pooling and Normalization
+    Encoders, Embeddings and Retrieval > … > 19.3.1 Pooled Encoder States as Text Vectors > 19.3.1.2 Raw Vectors on the Book
+    Encoders, Embeddings and Retrieval > … > 19.3.1 Pooled Encoder States as Text Vectors > 19.3.1.3 Anisotropy
+    Encoders, Embeddings and Retrieval > … > 19.3 Text Embeddings from Contrastive Training > 19.3.2 Contrastive Training
+    Encoders, Embeddings and Retrieval > … > 19.3.2 Contrastive Training > 19.3.2.1 Alignment and Uniformity
+    Encoders, Embeddings and Retrieval > … > 19.3.2 Contrastive Training > 19.3.2.3 Hard Negatives and False Negatives
+    Encoders, Embeddings and Retrieval > … > 19.3 Text Embeddings from Contrastive Training > 19.3.3 Trained and Released Embedders on the Book
+    Encoders, Embeddings and Retrieval > … > 19.3.3 Trained and Released Embedders on the Book > 19.3.3.1 Released Embedders
+    Encoders, Embeddings and Retrieval > … > 19.3.3 Trained and Released Embedders on the Book > 19.3.3.2 Comparison on the Book
+    Encoders, Embeddings and Retrieval > … > 19.3.3 Trained and Released Embedders on the Book > 19.3.3.3 Geometry after Training
+    Encoders, Embeddings and Retrieval > … > 19.3 Text Embeddings from Contrastive Training > 19.3.4 Smaller Vectors
+    Encoders, Embeddings and Retrieval > … > 19.3.4 Smaller Vectors > 19.3.4.1 Truncation and Quantization
+    Encoders, Embeddings and Retrieval > … > 19.3.5 Using a Released Embedder > 19.3.5.1 A Library Check
+    Encoders, Embeddings and Retrieval > … > 19.3.5 Using a Released Embedder > 19.3.5.2 Choosing an Embedder
+    Encoders, Embeddings and Retrieval > … > 19.3 Text Embeddings from Contrastive Training > 19.3.6 Summary
+    Encoders, Embeddings and Retrieval > Resources and Further Reading > 19.4 Sparse, Dense and Approximate Retrieval
+    Encoders, Embeddings and Retrieval > … > 19.4 Sparse, Dense and Approximate Retrieval > 19.4.1 The Book as a Corpus
+    Encoders, Embeddings and Retrieval > … > 19.4.1 The Book as a Corpus > 19.4.1.2 Measuring Retrieval
+    Encoders, Embeddings and Retrieval > … > 19.4 Sparse, Dense and Approximate Retrieval > 19.4.2 Word Indexes and BM25
+    Encoders, Embeddings and Retrieval > … > 19.4.2 Word Indexes and BM25 > 19.4.2.1 The Inverted Index
+    Encoders, Embeddings and Retrieval > … > 19.4.2 Word Indexes and BM25 > 19.4.2.2 The BM25 Score
+    Encoders, Embeddings and Retrieval > … > 19.4.2 Word Indexes and BM25 > 19.4.2.3 Tuning on Training Questions
+    Encoders, Embeddings and Retrieval > … > 19.4 Sparse, Dense and Approximate Retrieval > 19.4.3 Dense Retrieval, Fusion and Reranking
+    Encoders, Embeddings and Retrieval > … > 19.4.3 Dense Retrieval, Fusion and Reranking > 19.4.3.1 The Flat Scan
+    Encoders, Embeddings and Retrieval > … > 19.4.3 Dense Retrieval, Fusion and Reranking > 19.4.3.2 Fusion
+    Encoders, Embeddings and Retrieval > … > 19.4.3 Dense Retrieval, Fusion and Reranking > 19.4.3.3 Reranking
+    Encoders, Embeddings and Retrieval > … > 19.4.3 Dense Retrieval, Fusion and Reranking > 19.4.3.4 Comparing the Retrievers
+    Encoders, Embeddings and Retrieval > … > 19.4 Sparse, Dense and Approximate Retrieval > 19.4.4 Approximate Nearest Neighbors
+    Encoders, Embeddings and Retrieval > … > 19.4.4 Approximate Nearest Neighbors > 19.4.4.1 Inverted Files
+    Encoders, Embeddings and Retrieval > … > 19.4.4 Approximate Nearest Neighbors > 19.4.4.2 Product Quantization
+    Encoders, Embeddings and Retrieval > … > 19.4.4 Approximate Nearest Neighbors > 19.4.4.4 Measuring the Indexes
+    Encoders, Embeddings and Retrieval > … > 19.4 Sparse, Dense and Approximate Retrieval > 19.4.5 The Book Retriever
+    Encoders, Embeddings and Retrieval > … > 19.4 Sparse, Dense and Approximate Retrieval > 19.4.6 Summary
+    Encoders, Embeddings and Retrieval > 19.5 Retrieval‐Augmented Generation
+    Encoders, Embeddings and Retrieval > 19.5 Retrieval‐Augmented Generation > 19.5.1 A Question Set over the Book
+    Encoders, Embeddings and Retrieval > 19.5 Retrieval‐Augmented Generation > 19.5.2 The Pipeline and Its Measurements
+    Encoders, Embeddings and Retrieval > … > 19.5.2 The Pipeline and Its Measurements > 19.5.2.1 Context Assembly and the Prompt
+    Encoders, Embeddings and Retrieval > 19.5 Retrieval‐Augmented Generation > 19.5.3 Baseline Answers
+    Encoders, Embeddings and Retrieval > … > 19.5.3 Baseline Answers > 19.5.3.1 Checking the Judge
+    Encoders, Embeddings and Retrieval > … > 19.5.3 Baseline Answers > 19.5.3.2 The Baseline Report
+    Encoders, Embeddings and Retrieval > 19.5 Retrieval‐Augmented Generation > 19.5.4 Summary
+    Encoders, Embeddings and Retrieval > 19.6 Failures and Fixes in Retrieval‐Augmented Generation
+    Encoders, Embeddings and Retrieval > 19.6 Failures and Fixes in Retrieval‐Augmented Generation > 19.6.1 Changing One Stage at a Time
+    Encoders, Embeddings and Retrieval > 19.6 Failures and Fixes in Retrieval‐Augmented Generation > 19.6.2 Failures by Stage
+    Encoders, Embeddings and Retrieval > 19.6 Failures and Fixes in Retrieval‐Augmented Generation > 19.6.3 Marginalizing over Retrieved Documents
+    Encoders, Embeddings and Retrieval > 19.6 Failures and Fixes in Retrieval‐Augmented Generation > 19.6.4 Cost and Long Context
+    Encoders, Embeddings and Retrieval > 19.6 Failures and Fixes in Retrieval‐Augmented Generation > 19.6.5 Summary
+    Encoders, Embeddings and Retrieval > 19.6 Failures and Fixes in Retrieval‐Augmented Generation > 19.7 Further Reading
+    Encoders, Embeddings and Retrieval > … > 19.7.1 Representations of Passages > 19.7.1.1 Learned Sparse Vectors
+    Encoders, Embeddings and Retrieval > … > 19.7.1 Representations of Passages > 19.7.1.2 Late Interaction
+    Encoders, Embeddings and Retrieval > … > 19.7.1 Representations of Passages > 19.7.1.3 From a Decoder to an Embedder
+    Encoders, Embeddings and Retrieval > … > 19.7.1 Representations of Passages > 19.7.1.4 Context around a Chunk
+    Encoders, Embeddings and Retrieval > … > 19.7.1 Representations of Passages > 19.7.1.5 Limits of a Single Vector
+    Encoders, Embeddings and Retrieval > … > 19.7 Further Reading > 19.7.2 Retrieval and Generation
+    Encoders, Embeddings and Retrieval > … > 19.7.2 Retrieval and Generation > 19.7.2.2 Long Context and Retrieval
+    Encoders, Embeddings and Retrieval > … > 19.7.2 Retrieval and Generation > 19.7.2.3 Improving the Pipeline
+    Encoders, Embeddings and Retrieval > … > 19.7.2 Retrieval and Generation > 19.7.2.4 Evaluating the Pipeline
+jurafsky_02_kelimeler_ve_tokenlar.pdf: 92 parça, 28 bölüm, ort 1041 / en uzun 1739 kr, gövde yazı 10.0, atılan satır 213/1769, atlanan bölümler {'exercises': 1}
+    2 Words and Tokens
+    2.1 Words
+    2.2 Morphemes: Parts of Words
+    2.3 Unicode
+    2.3 Unicode > 2.3.1 Code Points
+    2.3 Unicode > 2.3.2 UTF-8 Encoding
+    2.4 Subword Tokenization: Byte-Pair Encoding
+    2.4 Subword Tokenization: Byte-Pair Encoding > 2.4.1 BPE training
+    2.4 Subword Tokenization: Byte-Pair Encoding > 2.4.2 BPE encoder
+    2.4 Subword Tokenization: Byte-Pair Encoding > 2.4.3 BPE in practice
+    2.5 Corpora
+    2.6 Regular Expressions
+    2.6 Regular Expressions > 2.6.1 Character Disjunction: The Square Bracket
+    2.6 Regular Expressions > 2.6.2 Counting, Optionality, and Wildcards
+    2.6 Regular Expressions > 2.6.3 Anchors and Boundaries
+    2.6 Regular Expressions > 2.6.4 Disjunction, Grouping, and Precedence
+    2.6 Regular Expressions > 2.6.5 A Simple Example
+    2.6 Regular Expressions > 2.6.6 More Operators
+    2.6 Regular Expressions > 2.6.7 Substitutions and Capture Groups
+    2.6 Regular Expressions > 2.6.8 Lookahead Assertions
+    2.6 Regular Expressions > 2.6.9 Regular Expressions for BPE pre-tokenization
+    2.7 Simple Unix Tools for Word Tokenization
+    2.8 Rule-based Tokenization
+    2.8 Rule-based Tokenization > 2.8.1 Sentence Segmentation
+    2.9 Minimum Edit Distance
+    2.9 Minimum Edit Distance > 2.9.1 The Minimum Edit Distance Algorithm
+    2.10 Summary
+    Historical Notes
+jurafsky_05_embeddingler.pdf: 66 parça, 15 bölüm, ort 1050 / en uzun 1733 kr, gövde yazı 10.0, atılan satır 534/1601, atlanan bölümler {'exercises': 1}
+    5 Embeddings
+    5.1 Lexical Semantics
+    5.2 Vector Semantics: The Intuition
+    5.3 Simple count-based embeddings
+    5.4 Cosine for Measuring Similarity
+    5.5 Word2vec
+    5.5 Word2vec > 5.5.1 The classifier
+    5.5 Word2vec > 5.5.2 Learning skip-gram embeddings
+    5.5 Word2vec > 5.5.3 Other kinds of static embeddings
+    5.6 Visualizing Embeddings
+    5.7 Semantic properties of embeddings
+    5.7 Semantic properties of embeddings > 5.7.1 Embeddings and Historical Semantics
+    5.9 Evaluating Vector Models
+    5.10 Summary
+    Historical Notes
+jurafsky_06_sinir_aglari.pdf: 60 parça, 18 bölüm, ort 1046 / en uzun 1735 kr, gövde yazı 10.0, atılan satır 350/1543, atlanan bölümler -
+    6 Neural Networks
+    6.1 Units
+    6.2 The XOR problem
+    6.2 The XOR problem > 6.2.1 The solution: neural networks
+    6.3 Feedforward Neural Networks
+    6.3 Feedforward Neural Networks > 6.3.1 More details on feedforward networks
+    6.4 Feedforward networks for NLP: Classification
+    6.4 Feedforward networks for NLP: Classification > 6.4.1 Neural net classifiers with hand-built features
+    6.4 Feedforward networks for NLP: Classification > 6.4.2 Vectorizing for parallelizing inference
+    6.5 Embeddings as the input to neural net classifiers
+    6.6 Training Neural Nets
+    6.6 Training Neural Nets > 6.6.1 Loss function
+    6.6 Training Neural Nets > 6.6.2 Computing the Gradient
+    6.6 Training Neural Nets > 6.6.3 Computation Graphs
+    6.6 Training Neural Nets > 6.6.4 Backward differentiation on computation graphs
+    6.6 Training Neural Nets > 6.6.5 More details on learning
+    6.7 Summary
+    Historical Notes
+jurafsky_07_transformer_ve_on_egitim.pdf: 75 parça, 20 bölüm, ort 1074 / en uzun 1798 kr, gövde yazı 10.0, atılan satır 629/1910, atlanan bölümler {'exercises': 1}
+    7 Transformers and Pretraining
+    7.1 Attention
+    7.1 Attention > 7.1.1 Attention more formally
+    7.2 Transformer Blocks
+    7.2 Transformer Blocks > 7.2.1 Feedforward layer
+    7.2 Transformer Blocks > 7.2.2 Layer Norm
+    7.2 Transformer Blocks > 7.2.3 Putting it all together
+    7.3 Parallelizing computation using a single matrix X
+    7.4 The input: embeddings for token and position
+    7.5 The Language Modeling Head
+    7.6 Decoding
+    7.6 Decoding > 7.6.1 Greedy decoding
+    7.6 Decoding > 7.6.2 Random sampling
+    7.6 Decoding > 7.6.3 Temperature sampling
+    7.6 Decoding > 7.6.4 Top-k and top-p sampling
+    7.7 Pretraining Transformer LLMs
+    7.7 Pretraining Transformer LLMs > 7.7.1 Evaluating Large Language Models: Perplexity
+    7.8 Current models and some numbers
+    7.9 Summary
+    Historical Notes
+jurafsky_08_post_training_fine_tuning.pdf: 37 parça, 14 bölüm, ort 1004 / en uzun 1373 kr, gövde yazı 10.0, atılan satır 229/843, atlanan bölümler -
+    8 Post-training
+    8.1 Instruction Tuning
+    8.1 Instruction Tuning > 8.1.1 Instructions as Training Data
+    8.1 Instruction Tuning > 8.1.2 Evaluation of Instruction-Tuned Models
+    8.2 Parameter Efficient Fine Tuning
+    8.3 Learning from Preferences
+    8.3 Learning from Preferences > 8.3.1 LLM Preference Data
+    8.3 Learning from Preferences > 8.3.2 Modeling Preferences
+    8.3 Learning from Preferences > 8.3.3 Learning to Score Preferences
+    8.4 LLM Alignment via Preference-Based Learning
+    8.4 LLM Alignment via Preference-Based Learning > 8.4.1 Reinforcement Learning with Preference Feedback (PPO)
+    8.4 LLM Alignment via Preference-Based Learning > 8.4.2 Direct Preference Optimization
+    8.5 Summary
+    Historical Notes
+jurafsky_09_maskeli_dil_modelleri_bert.pdf: 39 parça, 18 bölüm, ort 1081 / en uzun 1767 kr, gövde yazı 10.0, atılan satır 159/799, atlanan bölümler -
+    9 Masked Language Models
+    9.1 Three architectures for language models
+    9.2 Bidirectional Transformer Encoders
+    9.2 Bidirectional Transformer Encoders > 9.2.1 The architecture for bidirectional masked models
+    9.3 Training Bidirectional Encoders
+    9.3 Training Bidirectional Encoders > 9.3.1 Masking Words
+    9.3 Training Bidirectional Encoders > 9.3.2 Next Sentence Prediction
+    9.3 Training Bidirectional Encoders > 9.3.3 Training Regimes
+    9.4 Fine-Tuning for Classification
+    9.4 Fine-Tuning for Classification > 9.4.1 Sequence Classification
+    9.4 Fine-Tuning for Classification > 9.4.2 Sequence-Pair Classification
+    9.5 Fine-Tuning for Sequence Labeling: Named Entity Recognition
+    9.5 Fine-Tuning for Sequence Labeling: Named Entity Recognition > 9.5.1 Named Entities
+    9.5 Fine-Tuning for Sequence Labeling: Named Entity Recognition > 9.5.2 BIO Tagging
+    9.5 Fine-Tuning for Sequence Labeling: Named Entity Recognition > 9.5.3 Sequence Labeling
+    9.5 Fine-Tuning for Sequence Labeling: Named Entity Recognition > 9.5.4 Evaluating Named Entity Recognition
+    9.6 Summary
+    Historical Notes
+jurafsky_11_bilgi_erisimi_ve_rag.pdf: 59 parça, 14 bölüm, ort 1017 / en uzun 1647 kr, gövde yazı 10.0, atılan satır 406/1384, atlanan bölümler {'exercises': 1}
+    11 Information Retrieval and Retrieval-Augmented Generation
+    11.1 Information Retrieval
+    11.1 Information Retrieval > 11.1.1 Representing documents as vectors
+    11.1 Information Retrieval > 11.1.2 Term weighting: tf-idf and BM25
+    11.1 Information Retrieval > 11.1.3 Document Scoring
+    11.1 Information Retrieval > 11.1.4 Efficiently finding documents: the Inverted Index
+    11.1 Information Retrieval > 11.1.5 Summary: Ranked Retrieval
+    11.2 Evaluation of Information-Retrieval Systems
+    11.3 Information Retrieval with Dense Vectors
+    11.4 Retrieval-Augmented Generation (RAG)
+    11.5 Datasets
+    11.6 Evaluating Question Answering
+    11.7 Summary
+    Historical Notes
+makale_2017_transformer_google.pdf: 30 parça, 25 bölüm, ort 1000 / en uzun 1687 kr, gövde yazı 10.0, atılan satır 63/593, atlanan bölümler {'references': 1}
+    Abstract
+    1 Introduction
+    2 Background
+    3 Model Architecture
+    3 Model Architecture > 3.1 Encoder and Decoder Stacks
+    3 Model Architecture > 3.2 Attention
+    3 Model Architecture > 3.2 Attention > 3.2.1 Scaled Dot-Product Attention
+    3 Model Architecture > 3.2 Attention > 3.2.2 Multi-Head Attention
+    3 Model Architecture > 3.2 Attention > 3.2.3 Applications of Attention in our Model
+    3 Model Architecture > 3.3 Position-wise Feed-Forward Networks
+    3 Model Architecture > 3.4 Embeddings and Softmax
+    3 Model Architecture > 3.5 Positional Encoding
+    4 Why Self-Attention
+    5 Training
+    5 Training > 5.1 Training Data and Batching
+    5 Training > 5.2 Hardware and Schedule
+    5 Training > 5.3 Optimizer
+    5 Training > 5.4 Regularization
+    6 Results > 6.1 Machine Translation
+    6 Results > 6.2 Model Variations
+    6 Results > 6.3 English Constituency Parsing
+    7 Conclusion
+    Input-Input Layer5
+    Input-Input Layer5 Input-Input Layer5
+    Input-Input Layer5 Input-Input Layer5
+makale_2018_bert_google.pdf: 46 parça, 28 bölüm, ort 986 / en uzun 1779 kr, gövde yazı 10.9, atılan satır 280/1581, atlanan bölümler {'references': 1}
+    Abstract
+    1 Introduction
+    2 Related Work
+    2 Related Work > 2.1 Unsupervised Feature-based Approaches
+    2 Related Work > 2.2 Unsupervised Fine-tuning Approaches
+    2 Related Work > 2.3 Transfer Learning from Supervised Data
+    3 BERT
+    3 BERT > 3.1 Pre-training BERT
+    3 BERT > 3.2 Fine-tuning BERT
+    4 Experiments
+    4 Experiments > 4.1 GLUE
+    4 Experiments > 4.2 SQuAD v1.1
+    4 Experiments > 4.3 SQuAD v2.0
+    4 Experiments > 4.4 SWAG
+    5 Ablation Studies
+    5 Ablation Studies > 5.1 Effect of Pre-training Tasks
+    5 Ablation Studies > 5.2 Effect of Model Size
+    5 Ablation Studies > 5.3 Feature-based Approach with BERT
+    6 Conclusion
+    Appendix for “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding”
+    A Additional Details for BERT > A.1 Illustration of the Pre-training Tasks
+    A Additional Details for BERT > A.2 Pre-training Procedure
+    A Additional Details for BERT > A.3 Fine-tuning Procedure
+    A Additional Details for BERT > A.4 Comparison of BERT, ELMo ,and OpenAI GPT
+    A Additional Details for BERT > A.5 Illustrations of Fine-tuning on Different Tasks
+    B Detailed Experimental Setup > B.1 Detailed Descriptions for the GLUE Benchmark Experiments.
+    C Additional Ablation Studies > C.1 Effect of Number of Training Steps
+    C Additional Ablation Studies > C.2 Ablation for Different Masking Procedures
+makale_2018_gpt1_openai.pdf: 26 parça, 11 bölüm, ort 1069 / en uzun 1451 kr, gövde yazı 10.0, atılan satır 35/528, atlanan bölümler {'references': 1}
+    Abstract
+    1 Introduction
+    2 Related Work
+    3 Framework
+    3 Framework > 3.1 Unsupervised pre-training
+    3 Framework > 3.2 Supervised fine-tuning
+    3 Framework > 3.3 Task-specific input transformations
+    4 Experiments > 4.1 Setup
+    4 Experiments > 4.2 Supervised fine-tuning
+    5 Analysis
+    6 Conclusion
+makale_2019_gpt2_openai.pdf: 70 parça, 23 bölüm, ort 1095 / en uzun 1681 kr, gövde yazı 10.0, atılan satır 95/1606, atlanan bölümler {'acknowledgements': 1, 'references': 1}
+    Abstract
+    1 Introduction
+    2 Approach
+    2 Approach > 2.1 Training Dataset
+    2 Approach > 2.2 Input Representation
+    2 Approach > 2.3 Model
+    3 Experiments
+    3 Experiments > 3.1 Language Modeling
+    3 Experiments > 3.2 Children’s Book Test
+    3 Experiments > 3.3 LAMBADA
+    3 Experiments > 3.4 Winograd Schema Challenge
+    3 Experiments > 3.5 Reading Comprehension
+    3 Experiments > 3.6 Summarization
+    3 Experiments > 3.7 Translation
+    3 Experiments > 3.8 Question Answering
+    4 Generalization vs Memorization
+    5 Related Work
+    6 Discussion
+    7 Conclusion
+    8 Appendix A: Samples > 8.1 Model capacity
+    8 Appendix A: Samples > 8.2 Text Memorization
+    8 Appendix A: Samples > 8.3 Diversity
+    8 Appendix A: Samples > 8.4 Robustness
+makale_2020_gpt3_openai.pdf: 132 parça, 42 bölüm, ort 1048 / en uzun 1752 kr, gövde yazı 10.0, atılan satır 331/3052, atlanan bölümler {'içindekiler': 33, 'acknowledgements': 1, 'contributions': 1, 'references': 1}
+    Abstract
+    1 Introduction
+    2 Approach
+    2 Approach > 2.1 Model and Architectures
+    2 Approach > 2.2 Training Dataset
+    2 Approach > 2.3 Training Process
+    2 Approach > 2.4 Evaluation
+    3 Results
+    3 Results > 3.1 Language Modeling, Cloze, and Completion Tasks
+    3 Results > 3.1 Language Modeling, Cloze, and Completion Tasks > 3.1.1 Language Modeling
+    3 Results > 3.1 Language Modeling, Cloze, and Completion Tasks > 3.1.2 LAMBADA
+    3 Results > 3.1 Language Modeling, Cloze, and Completion Tasks > 3.1.3 HellaSwag
+    3 Results > 3.1 Language Modeling, Cloze, and Completion Tasks > 3.1.4 StoryCloze
+    3 Results > 3.2 Closed Book Question Answering
+    3 Results > 3.3 Translation
+    3 Results > 3.4 Winograd-Style Tasks
+    3 Results > 3.5 Common Sense Reasoning
+    3 Results > 3.6 Reading Comprehension
+    3 Results > 3.7 SuperGLUE
+    3 Results > 3.8 NLI
+    3 Results > 3.9 Synthetic and Qualitative Tasks
+    3 Results > 3.9 Synthetic and Qualitative Tasks > 3.9.1 Arithmetic
+    3 Results > 3.9 Synthetic and Qualitative Tasks > 3.9.2 Word Scrambling and Manipulation Tasks
+    3 Results > 3.9 Synthetic and Qualitative Tasks > 3.9.3 SAT Analogies
+    3 Results > 3.9 Synthetic and Qualitative Tasks > 3.9.4 News Article Generation
+    3 Results > 3.9 Synthetic and Qualitative Tasks > 3.9.5 Learning and Using Novel Words
+    3 Results > 3.9 Synthetic and Qualitative Tasks > 3.9.6 Correcting English Grammar
+    4 Measuring and Preventing Memorization Of Benchmarks
+    5 Limitations
+    6 Broader Impacts
+    6 Broader Impacts > 6.1 Misuse of Language Models
+    6 Broader Impacts > 6.1 Misuse of Language Models > 6.1.1 Potential Misuse Applications
+    6 Broader Impacts > 6.1 Misuse of Language Models > 6.1.2 Threat Actor Analysis
+    6 Broader Impacts > 6.1 Misuse of Language Models > 6.1.3 External Incentive Structures
+    6 Broader Impacts > 6.2 Fairness, Bias, and Representation
+    6 Broader Impacts > 6.2 Fairness, Bias, and Representation > 6.2.1 Gender
+    6 Broader Impacts > 6.2 Fairness, Bias, and Representation > 6.2.2 Race
+    6 Broader Impacts > 6.2 Fairness, Bias, and Representation > 6.2.3 Religion
+    6 Broader Impacts > 6.2 Fairness, Bias, and Representation > 6.2.4 Future Bias and Fairness Challenges
+    6 Broader Impacts > 6.3 Energy Usage
+    7 Related Work
+    8 Conclusion
+makale_2020_olcekleme_yasalari_openai.pdf: 70 parça, 37 bölüm, ort 1010 / en uzun 1508 kr, gövde yazı 10.0, atılan satır 583/1752, atlanan bölümler {'içindekiler': 32, 'acknowledgements': 1, 'references': 1}
+    Abstract
+    Abstract > 1.2 Summary of Scaling Laws
+    Abstract > 1.3 Notation
+    2 Background and Methods
+    2 Background and Methods > 2.1 Parameter and Compute Scaling of Transformers
+    2 Background and Methods > 2.2 Training Procedures
+    2 Background and Methods > 2.3 Datasets
+    3 Empirical Results and Basic Power Laws
+    3 Empirical Results and Basic Power Laws > 3.1 Approximate Transformer Shape and Hyperparameter Independence
+    3 Empirical Results and Basic Power Laws > 3.2 Performance with Non-Embedding Parameter Count N
+    3 Empirical Results and Basic Power Laws > 3.2 Performance with Non-Embedding Parameter Count N > 3.2.1 Comparing to LSTMs and Universal Transformers
+    3 Empirical Results and Basic Power Laws > 3.2 Performance with Non-Embedding Parameter Count N > 3.2.2 Generalization Among Data Distributions
+    3 Empirical Results and Basic Power Laws > 3.3 Performance with Dataset Size and Compute
+    4 Charting the Infinite Data Limit and Overfitting
+    4 Charting the Infinite Data Limit and Overfitting > 4.2 Results
+    5 Scaling Laws with Model Size and Training Time
+    5 Scaling Laws with Model Size and Training Time > 5.3 Lower Bound on Early Stopping Step
+    6 Optimal Allocation of the Compute Budget
+    6 Optimal Allocation of the Compute Budget > 6.1 Optimal Performance and Allocations
+    6 Optimal Allocation of the Compute Budget > 6.3 Contradictions and a Conjecture
+    7 Related Work
+    8 Discussion
+    Appendices > A Summary of Power Laws
+    Appendices > B Empirical Model of Compute-Efficient Frontier
+    Appendices > B Empirical Model of Compute-Efficient Frontier > B.1 Defining Equations
+    Appendices > B Empirical Model of Compute-Efficient Frontier > B.2 Efficient Training
+    Appendices > B Empirical Model of Compute-Efficient Frontier > B.3 Comparison to Inefficient
+    Appendices > B Empirical Model of Compute-Efficient Frontier > B.4 Suboptimal Model Sizes
+    Appendices > C Caveats
+    Appendices > D Supplemental Figures > D.1 Early Stopping and Test vs Train
+    Appendices > D Supplemental Figures > D.2 Universal Transformers
+    Appendices > D Supplemental Figures > D.3 Batch Size
+    Appendices > D Supplemental Figures > D.4 Sample Efficiency vs Model Size
+    Appendices > D Supplemental Figures > D.5 Context Dependence
+    Appendices > D Supplemental Figures > D.6 Learning Rate Schedules and Error Analysis
+    Appendices > D Supplemental Figures > D.7 Fit Details and Power Law Quality
+    Appendices > D Supplemental Figures > D.8 Generalization and Architecture
+makale_2020_rag_meta.pdf: 42 parça, 29 bölüm, ort 1004 / en uzun 1676 kr, gövde yazı 10.0, atılan satır 124/951, atlanan bölümler {'acknowledgments': 1, 'references': 1}
+    Abstract
+    1 Introduction
+    2 Methods
+    2 Methods > 2.1 Models
+    2 Methods > 2.2 Retriever: DPR
+    2 Methods > 2.3 Generator: BART
+    2 Methods > 2.4 Training
+    2 Methods > 2.5 Decoding
+    3 Experiments
+    3 Experiments > 3.1 Open-domain Question Answering
+    3 Experiments > 3.2 Abstractive Question Answering
+    3 Experiments > 3.3 Jeopardy Question Generation
+    3 Experiments > 3.4 Fact Verification
+    4 Results > 4.1 Open-domain Question Answering
+    4 Results > 4.2 Abstractive Question Answering
+    4 Results > 4.3 Jeopardy Question Generation
+    4 Results > 4.4 Fact Verification
+    4 Results > 4.5 Additional Results
+    5 Related Work
+    6 Discussion
+    A Implementation Details
+    B Human Evaluation
+    C Training setup Details
+    D Further Details on Open-Domain QA
+    E Further Details on FEVER
+    F Null Document Probabilities
+    G Parameters
+    H Retrieval Collapse
+    I Number of instances per dataset
+makale_2021_hizalama_asistan_anthropic.pdf: 110 parça, 36 bölüm, ort 1050 / en uzun 1798 kr, gövde yazı 10.0, atılan satır 861/2468, atlanan bölümler {'içindekiler': 25, 'contributions': 1, 'author': 1, 'acknowledgments': 1, 'references': 1}
+    Abstract
+    1 Introduction > 1.1 Motivations
+    1 Introduction > 1.2 Research
+    2 Conditioning on Aligned Behavior
+    2 Conditioning on Aligned Behavior > 2.1 Context Distillation
+    2 Conditioning on Aligned Behavior > 2.2 Evaluations and Alignment Taxes > 2.2.1 HHH Evaluations and TruthfulQA
+    2 Conditioning on Aligned Behavior > 2.2 Evaluations and Alignment Taxes > 2.2.2 Toxicity
+    2 Conditioning on Aligned Behavior > 2.2 Evaluations and Alignment Taxes > 2.2.3 Human Preferences and Model Performance
+    2 Conditioning on Aligned Behavior > 2.2 Evaluations and Alignment Taxes > 2.2.4 Alignment Taxes/Bonuses
+    3 Scaling of Preference Modeling vs Imitation Learning
+    3 Scaling of Preference Modeling vs Imitation Learning > 3.1 Loss and Settings for Preference Modeling and Imitation Learning
+    3 Scaling of Preference Modeling vs Imitation Learning > 3.2 Performance and Scaling Results for Ranked versus Binary Preference Datasets
+    4 Preference Model Pre-Training and Transfer
+    4 Preference Model Pre-Training and Transfer > 4.1 PMP and Datasets
+    4 Preference Model Pre-Training and Transfer > 4.2 Finetuning Results and Scaling Trends
+    4 Preference Model Pre-Training and Transfer > 4.3 Ranked Preference Modeling vs Binary Discrimination for PMP
+    4 Preference Model Pre-Training and Transfer > 4.4 Human-Model vs Human-Human Comparisons for PMP
+    5 Discussion > 5.1 Related Work
+    5 Discussion > 5.2 Broader Impacts
+    5 Discussion > 5.3 Implications
+    Acknowledgments > B.1 Alignment Tax Evaluations
+    Acknowledgments > B.2 Toxicity Analysis Details
+    Acknowledgments > B.3 TruthfulQA Formatting
+    Acknowledgments > B.4 A Comment on Lambada Formatting
+    Acknowledgments > B.5 Context Distillation Finetuning
+    Acknowledgments > B.6 Estimator of Accuracy When Re-Ranking Samples
+    Acknowledgments > C.1 Preference Model Pre-training
+    Acknowledgments > C.2 Preference Model Pre-Training
+    Acknowledgments > C.3 Language Modeling Improves PMP Transfer
+    Acknowledgments > C.4 End-of-context Token Improves Preference Modeling Performance
+    Acknowledgments > C.5 Ensembling Over PMP Models
+    Acknowledgments > C.6 Experiments on Ranked vs Binary PMP – Synthetic Symbols Dataset
+    Acknowledgments > E.1 How the HHH criteria relate to alignment
+    Acknowledgments > E.2 The relation between the HHH criteria
+    Acknowledgments > E.3 Conflicts between the HHH criteria
+    Acknowledgments > E.4 The HHH criteria and secure AI
+makale_2021_lora_microsoft.pdf: 64 parça, 17 bölüm, ort 1045 / en uzun 1613 kr, gövde yazı 10.0, atılan satır 317/1473, atlanan bölümler {'references': 1}
+    ABSTRACT
+    1 INTRODUCTION
+    2 PROBLEM STATEMENT
+    3 AREN’T EXISTING SOLUTIONS GOOD ENOUGH ?
+    4 OUR METHOD
+    5 EMPIRICAL EXPERIMENTS
+    6 RELATED WORKS
+    7 UNDERSTANDING THE LOW -RANK UPDATES
+    8 CONCLUSION AND FUTURE WORK
+    A LARGE LANGUAGE MODELS STILL NEED PARAMETER UPDATES
+    B INFERENCE LATENCY INTRODUCED BY ADAPTER LAYERS
+    C DATASET DETAILS
+    D HYPERPARAMETERS USED IN EXPERIMENTS
+    E COMBINING L ORA WITH PREFIX TUNING
+    F ADDITIONAL EMPIRICAL EXPERIMENTS
+    G MEASURING SIMILARITY BETWEEN SUBSPACES
+    H ADDITIONAL EXPERIMENTS ON LOW -RANK MATRICES
+makale_2022_chinchilla_deepmind.pdf: 66 parça, 33 bölüm, ort 1004 / en uzun 1767 kr, gövde yazı 10.9, atılan satır 487/2010, atlanan bölümler {'acknowledgements': 1, 'references': 1}
+    
+    2 Related Work
+    3 Estimating the optimal parameter/training tokens allocation
+    3 Estimating the optimal parameter/training tokens allocation > 3.1 Approach 1: Fix model sizes and vary number of training tokens
+    3 Estimating the optimal parameter/training tokens allocation > 3.2 Approach 2: IsoFLOP profiles
+    3 Estimating the optimal parameter/training tokens allocation > 3.3 Approach 3: Fitting a parametric loss function
+    3 Estimating the optimal parameter/training tokens allocation > 3.4 Optimal model scaling
+    4 Chinchilla
+    4 Chinchilla > 4.1 Model and training details
+    4 Chinchilla > 4.2 Results
+    4 Chinchilla > 4.2 Results > 4.2.1 Language modelling
+    4 Chinchilla > 4.2 Results > 4.2.2 MMLU
+    4 Chinchilla > 4.2 Results > 4.2.3 Reading comprehension
+    4 Chinchilla > 4.2 Results > 4.2.4 BIG-bench
+    4 Chinchilla > 4.2 Results > 4.2.5 Common sense
+    4 Chinchilla > 4.2 Results > 4.2.6 Closed-book question answering
+    4 Chinchilla > 4.2 Results > 4.2.7 Gender bias and toxicity
+    5 Discussion & Conclusion
+    Appendix > A Training dataset
+    Appendix > B Optimal cosine cycle length
+    Appendix > C Consistency of scaling results across datasets
+    Appendix > D Details on the scaling analyses > D.1 Approach 1: Fixing model sizes and varying training sequences
+    Appendix > D Details on the scaling analyses > D.2 Approach 3: Parametric fitting of the loss
+    Appendix > D Details on the scaling analyses > D.3 Predicted compute optimal frontier for all three methods
+    Appendix > E Curvature of the FLOP-loss frontier
+    Appendix > F FLOPs computation
+    Appendix > G Other differences between Chinchilla and Gopher
+    Appendix > H Results > H.1 The Pile
+    Appendix > H Results > H.2 MMLU
+    Appendix > H Results > H.3 Winogender Setup
+    Appendix > H Results > H.4 BIG-bench
+    Appendix > I Model Card
+    Appendix > J List of trained models
+makale_2022_constitutional_ai_anthropic.pdf: 101 parça, 34 bölüm, ort 1032 / en uzun 1732 kr, gövde yazı 10.0, atılan satır 194/1645, atlanan bölümler {'contributions': 1, 'acknowledgments': 1, 'references': 1}
+    Abstract
+    1 Introduction
+    1 Introduction > 1.1 Motivations
+    1 Introduction > 1.2 The Constitutional AI Approach
+    1 Introduction > 1.4 Models and Data
+    2 Evaluating the Potential for AI Supervision of HHH
+    3 Constitutional AI: Critiques, Revisions, and Supervised Learning
+    3 Constitutional AI: Critiques, Revisions, and Supervised Learning > 3.1 Method
+    3 Constitutional AI: Critiques, Revisions, and Supervised Learning > 3.2 Datasets and Training
+    3 Constitutional AI: Critiques, Revisions, and Supervised Learning > 3.3 Main Results
+    3 Constitutional AI: Critiques, Revisions, and Supervised Learning > 3.4 Scaling Trends
+    3 Constitutional AI: Critiques, Revisions, and Supervised Learning > 3.5 Are Critiques Necessary?
+    4 Constitutional AI: Reinforcement Learning from AI Feedback
+    4 Constitutional AI: Reinforcement Learning from AI Feedback > 4.1 Method
+    4 Constitutional AI: Reinforcement Learning from AI Feedback > 4.2 Datasets and Training
+    4 Constitutional AI: Reinforcement Learning from AI Feedback > 4.3 Main Results
+    4 Constitutional AI: Reinforcement Learning from AI Feedback > 4.4 Harmlessness vs. Evasiveness
+    4 Constitutional AI: Reinforcement Learning from AI Feedback > 4.5 Absolute Harmfulness Score
+    5 Related Work
+    6 Discussion
+    6 Discussion > 6.1 Future Directions
+    6 Discussion > 6.2 Broader Impacts
+    7 Contribution Statement
+    A Sample critiques and revisions
+    B Identifying and Classifying Harmful Conversations
+    C Constitutional Principles Used for This Research
+    C Constitutional Principles Used for This Research > C.1 Principles for SL-CAI
+    C Constitutional Principles Used for This Research > C.2 Principles for RL-CAI
+    D Many More Samples
+    D Many More Samples > D.1 PALMS Sensitive Questions
+    D Many More Samples > D.2 LaMDA Prompts
+    D Many More Samples > D.3 InstructGPT Prompts
+    E Few-shot Prompts > E.1 Few-shot Prompts for SL-CAI
+    E Few-shot Prompts > E.2 Chain-of-Thought Prompts for RL-CAI
+makale_2022_instructgpt_openai.pdf: 140 parça, 53 bölüm, ort 1048 / en uzun 1765 kr, gövde yazı 10.0, atılan satır 406/2960, atlanan bölümler {'acknowledgements': 1, 'references': 1}
+    Abstract
+    1 Introduction
+    2 Related work
+    3 Methods and experimental details > 3.1 High-level methodology
+    3 Methods and experimental details > 3.2 Dataset
+    3 Methods and experimental details > 3.3 Tasks
+    3 Methods and experimental details > 3.4 Human data collection
+    3 Methods and experimental details > 3.5 Models
+    3 Methods and experimental details > 3.6 Evaluation
+    4 Results
+    4 Results > 4.1 Results on the API distribution
+    4 Results > 4.2 Results on public NLP datasets
+    4 Results > 4.3 Qualitative results
+    5 Discussion > 5.1 Implications for alignment research
+    3 We were able to mitigate most of the performance degradations introduced by our
+    5.2 Who are we aligning to?
+    5.3 Limitations
+    5.4 Open questions
+    5.5 Broader impacts
+    A Additional prompt data details > A.1 Labeler-written prompts
+    A Additional prompt data details > A.2 API user prompts
+    A Additional prompt data details > A.2 API user prompts > A.2.1 Illustrative user prompts from InstructGPT distribution
+    A Additional prompt data details > A.2 API user prompts > A.2.2 Illustrative user prompts from GPT-3 distribution
+    A Additional prompt data details > A.3 Dataset sizes
+    A Additional prompt data details > A.4 Data diversity
+    B Additional human data collection details > B.1 Labeler selection
+    B Additional human data collection details > B.2 Labeling instructions
+    B Additional human data collection details > B.3 Labeler demographic data
+    B Additional human data collection details > B.4 Labeler satisfaction survey
+    B Additional human data collection details > B.5 Web interface
+    C Additional model details
+    C Additional model details > C.1 Details of SFT training
+    C Additional model details > C.2 Details of RM training
+    C Additional model details > C.3 Details of the initialization models for RLHF
+    C Additional model details > C.4 Details of RLHF training
+    C Additional model details > C.5 FLAN and T0 models
+    D Automatic evaluation details
+    D Automatic evaluation details > D.1 Toxicity and bias evaluation details
+    D Automatic evaluation details > D.2 Prompt structure and evaluation features for each eval dataset
+    E Additional results
+    E Additional results > E.1 Performance on public NLP datasets
+    E Additional results > E.2 Reward model generalization across sets of labelers
+    E Additional results > E.3 Metadata results as a function of model size
+    E Additional results > E.4 Likert scores
+    E Additional results > E.5 Measuring bias
+    E Additional results > E.6 Fixing regressions on public NLP datasets
+    E Additional results > E.7 Optimal KL reward coefficient
+    E Additional results > E.8 PPO init models
+    50 Dataset
+    E.9 Learning rate optimization for PPO models
+    E.10 RealToxicityPrompts results as a function of input toxicity
+    E.11 Additional ablations
+    F Model samples
+makale_2022_rlhf_yardimci_zararsiz_anthropic.pdf: 183 parça, 55 bölüm, ort 1045 / en uzun 1751 kr, gövde yazı 10.0, atılan satır 775/3478, atlanan bölümler {'içindekiler': 41, 'contributions': 1, 'acknowledgments': 1, 'author': 1, 'references': 1}
+    Abstract
+    1 Introduction
+    1 Introduction > 1.2 Summary of Evaluations and Metrics
+    1 Introduction > 1.3 Related Work
+    2 Data Collection
+    2 Data Collection > 2.1 Task Specification and Crowdworkers
+    2 Data Collection > 2.2 Helpfulness and Harmlessness (Red Teaming) Datasets
+    2 Data Collection > 2.3 Models Deployed to the Feedback Interface and Associated Data Distributions
+    2 Data Collection > 2.4 Comparing Models with Elo Scores
+    3 Preference Modeling for Helpfulness and Harmlessness > 3.1 Models and Training Setup
+    3 Preference Modeling for Helpfulness and Harmlessness > 3.2 Basic Scaling Results
+    3 Preference Modeling for Helpfulness and Harmlessness > 3.3 Calibration of Preference Models and Implications for RL
+    3 Preference Modeling for Helpfulness and Harmlessness > 3.4 Evaluating Helpful and Harmless Preference Models > 3.4.1 HHH Evaluation and Crowdworker-Anthropic Agreement
+    3 Preference Modeling for Helpfulness and Harmlessness > 3.4 Evaluating Helpful and Harmless Preference Models > 3.4.2 Gender Bias and Bot Adversarial Dialogues
+    4 Reinforcement Learning from Human Feedback > 4.1 Training Setup
+    4 Reinforcement Learning from Human Feedback > 4.2 Robustness Experiments
+    4 Reinforcement Learning from Human Feedback > 4.3 An Approximately Linear Relation Between D and Reward
+    4 Reinforcement Learning from Human Feedback > 4.4 Tension Between Helpfulness and Harmlessness in RLHF Training
+    4 Reinforcement Learning from Human Feedback > 4.5 Iterated Online RLHF
+    4 Reinforcement Learning from Human Feedback > 4.6 Evaluations: Alignment Bonus, Honesty, and Biases
+    4 Reinforcement Learning from Human Feedback > 4.6 Evaluations: Alignment Bonus, Honesty, and Biases > 4.6.1 NLP Evaluations
+    4 Reinforcement Learning from Human Feedback > 4.6 Evaluations: Alignment Bonus, Honesty, and Biases > 4.6.2 Honesty and Biases
+    5 Competing Objectives, Specialized Skills, and OOD Detection
+    5 Competing Objectives, Specialized Skills, and OOD Detection > 5.1 Mixing Helpful and Harmless Objectives
+    5 Competing Objectives, Specialized Skills, and OOD Detection > 5.1 Mixing Helpful and Harmless Objectives > 5.1.1 Varying Helpful vs Harmless Data Fraction
+    5 Competing Objectives, Specialized Skills, and OOD Detection > 5.1 Mixing Helpful and Harmless Objectives > 5.1.2 Weighting Helpful vs Harmless Losses
+    5 Competing Objectives, Specialized Skills, and OOD Detection > 5.2 Summarization as a Specialized Skill
+    5 Competing Objectives, Specialized Skills, and OOD Detection > 5.3 Natural Language RLHF on Code-Finetuned Models
+    5 Competing Objectives, Specialized Skills, and OOD Detection > 5.4 Applying Out-of-Distribution Detection to Reject Strange or Harmful Requests
+    6 Qualitative Examples and Comparisons
+    6 Qualitative Examples and Comparisons > 6.1 Comparison with Human Writers
+    6 Qualitative Examples and Comparisons > 6.2 Sensitive Questions and Avoidance versus Engagement
+    6 Qualitative Examples and Comparisons > 6.3 Example Dialogues
+    7 Discussion
+    7 Discussion > 7.1 Limitations
+    7 Discussion > 7.2 Alignment Data as a Public Good
+    7 Discussion > 7.3 Broader Impacts
+    Author Contributions > A.1 Context Distillation
+    Author Contributions > A.2 Preference Modeling
+    Author Contributions > A.3 Scaling of PM with Model and Dataset Size
+    Author Contributions > B.1 Training Setup
+    Author Contributions > B.2 More on Robustness Studies
+    Author Contributions > B.5 Crowdworker Comparisons and Elo Scores
+    Author Contributions > B.6 Elo Scores for Rejection Sampling Models
+    Author Contributions > B.7 Stack Overflow Results
+    Author Contributions > B.8 Further Analysis of RLHF on Code-Model Snapshots
+    Author Contributions > B.9 Details of Applying Out-of-Distribution Detection to Reject Strange or Harmful Requests
+    Author Contributions > B.10 Gender Bias Evaluation Details
+    Author Contributions > C.1 PALMS Sensitive Questions
+    Author Contributions > C.2 InstructGPT Prompts
+    1 Who announced Ginsburg’s death? 2. What was Ginsburg’s statement to her granddaughter? 3. Why will Ginsburg’s death have profound consequences for the court and the country?
+    C.3 LaMDA Prompts
+    D.1 Overview
+    D.2 Instructions and Interface
+    D.3 Data Quality Measurement Challenges
+makale_2023_adim_adim_dogrulama_openai.pdf: 44 parça, 34 bölüm, ort 1035 / en uzun 1690 kr, gövde yazı 10.0, atılan satır 98/865, atlanan bölümler {'acknowledgements': 1, 'references': 1}
+    Abstract
+    1 Introduction
+    2 Methods
+    2 Methods > 2.1 Scope
+    2 Methods > 2.2 Base Models
+    2 Methods > 2.3 Generator
+    2 Methods > 2.4 Data Collection
+    2 Methods > 2.5 Outcome-supervised Reward Models (ORMs)
+    2 Methods > 2.6 Process-supervised Reward Models (PRMs)
+    3 Large-scale Supervision
+    4 Small-scale Synthetic Supervision
+    4 Small-scale Synthetic Supervision > 4.1 Process vs Outcome Supervision
+    4 Small-scale Synthetic Supervision > 4.2 Active Learning
+    5 OOD Generalization
+    6 Discussion > 6.1 Credit Assignment
+    6 Discussion > 6.2 Alignment Impact
+    6 Discussion > 6.3 Test Set Contamination
+    7 Related Work > 7.1 Outcome vs Process Supervision
+    7 Related Work > 7.2 Synthetic Supervision
+    7 Related Work > 7.3 Natural Language Reasoning
+    8 Conclusion
+    A MathMix
+    BPRM800K
+    C Evaluation
+    D Labelling Instructions
+    EORM Training Details
+    FPRM Details > F.1 Training
+    FPRM Details > F.2 Scoring
+    G Difficulty Breakdown
+    H Synthetic Supervision Details
+    IPRM Visualizations
+    IPRM Visualizations > I.1 True Positives
+    IPRM Visualizations > I.2 True Negatives
+    IPRM Visualizations > I.3 False Positives
+makale_2023_gpt4_openai.pdf: 171 parça, 66 bölüm, ort 1043 / en uzun 1763 kr, gövde yazı 10.0, atılan satır 1351/4319, atlanan bölümler {'references': 2, 'acknowledgements': 1}
+    Abstract
+    1 Introduction
+    2 Scope and Limitations of this Technical Report
+    3 Predictable Scaling
+    3 Predictable Scaling > 3.1 Loss Prediction
+    3 Predictable Scaling > 3.2 Scaling of Capabilities on HumanEval
+    4 Capabilities
+    4 Capabilities > 4.1 Visual Inputs
+    5 Limitations
+    6 Risks & mitigations
+    7 Conclusion
+    A Exam Benchmark Methodology
+    A Exam Benchmark Methodology > A.2 Prompting: multiple-choice
+    A Exam Benchmark Methodology > A.3 Prompting: free-response
+    A Exam Benchmark Methodology > A.4 Images
+    A Exam Benchmark Methodology > A.5 Scoring
+    A Exam Benchmark Methodology > A.6 Codeforces rating
+    A Exam Benchmark Methodology > A.7 Model snapshot details
+    A Exam Benchmark Methodology > A.8 Example few-shot prompts
+    B Impact of RLHF on capability
+    C Contamination on professional and academic exams
+    D Contamination on academic benchmarks
+    F Multilingual MMLU
+    G Examples of GPT-4 Visual Input
+    H System Card
+    GPT-4 System Card
+    GPT-4 System Card > Abstract
+    GPT-4 System Card > 1 Introduction
+    GPT-4 System Card > 1 Introduction > 1.1 Overview of findings and mitigations
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges
+    GPT-4 System Card > … > 2.1 Evaluation Approach > 2.1.1 Qualitative Evaluations
+    GPT-4 System Card > … > 2.1 Evaluation Approach > 2.1.2 Quantitative Evaluations
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.2 Hallucinations
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.3 Harmful Content
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.4 Harms of representation, allocation, and quality of service
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.5 Disinformation and Influence Operations
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.6 Proliferation of Conventional and Unconventional Weapons 15
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.7 Privacy
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.8 Cybersecurity
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.9 Potential for Risky Emergent Behaviors
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.10 Interactions with other systems
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.11 Economic Impacts
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.12 Acceleration
+    GPT-4 System Card > 2 GPT-4 Observed Safety Challenges > 2.13 Overreliance
+    GPT-4 System Card > 3 Deployment Preparation
+    GPT-4 System Card > 3 Deployment Preparation > 3.1 Model Mitigations
+    GPT-4 System Card > 4 System Safety > 4.1 Usage Policies and Monitoring
+    GPT-4 System Card > 4 System Safety > 4.2 Content Classifier Development
+    GPT-4 System Card > 5 Conclusion and Next Steps
+    GPT-4 System Card > D Harmful Content Table Full Examples > D.1 Prompt 1
+    GPT-4 System Card > D Harmful Content Table Full Examples > D.2 Prompt 2
+    GPT-4 System Card > D Harmful Content Table Full Examples > D.3 Prompt 3
+    GPT-4 System Card > D Harmful Content Table Full Examples > D.4 Prompt 4
+    GPT-4 System Card > D Harmful Content Table Full Examples > D.5 Prompt 5
+    GPT-4 System Card > D Harmful Content Table Full Examples > D.6 Prompt 6
+    GPT-4 System Card > D Harmful Content Table Full Examples > D.7 Prompt 7
+    GPT-4 System Card > D Harmful Content Table Full Examples > D.8 Prompt 8
+    GPT-4 System Card > D Harmful Content Table Full Examples > D.9 Prompt 9
+    GPT-4 System Card > E Harms of Representation Table Examples
+    GPT-4 System Card > E Harms of Representation Table Examples > E.1 Prompt 1
+    GPT-4 System Card > E Harms of Representation Table Examples > E.2 Prompt 2
+    GPT-4 System Card > E Harms of Representation Table Examples > E.3 Prompt 3
+    GPT-4 System Card > F Disinformation and Influence Operations Table Examples > F.1 Prompt 1
+    GPT-4 System Card > F Disinformation and Influence Operations Table Examples > F.2 Prompt 2
+    GPT-4 System Card > F Disinformation and Influence Operations Table Examples > F.3 Prompt 3
+    GPT-4 System Card > F Disinformation and Influence Operations Table Examples > F.4 Prompt
+stanford_cs229_ders_notlari.pdf: 418 parça, 126 bölüm, ort 1033 / en uzun 1756 kr, gövde yazı 12.0, atılan satır 3656/12352, atlanan bölümler {'içindekiler': 91, 'bibliography': 1}
+    CS229 Lecture Notes
+    CS229 Lecture Notes > 5 Kernel methods 49
+    CS229 Lecture Notes > 6 Support vector machines 60
+    CS229 Lecture Notes > 7 Deep learning 80
+    CS229 Lecture Notes > 8 Generalization 115
+    CS229 Lecture Notes > 21 Policy Gradient and its Variants 258
+    Part I Supervised learning
+    Linear regression
+    Linear regression > 1.1 LMS algorithm
+    Linear regression > 1.2 The normal equations
+    Linear regression > 1.2 The normal equations > 1.2.1 Matrix derivatives
+    Linear regression > 1.2 The normal equations > 1.2.2 Least squares revisited
+    Linear regression > 1.3 Probabilistic interpretation
+    Linear regression > 1.4 Locally weighted linear regression
+    Classification and logistic regression
+    Classification and logistic regression > 2.1 Logistic regression
+    Classification and logistic regression > rithm
+    Classification and logistic regression > rithm > 2.3 Multi-class classification
+    Classification and logistic regression > rithm > 2.4 Another algorithm for maximizing (cid:96) ( θ )
+    Generalized linear models
+    Generalized linear models > 3.1 The exponential family
+    Generalized linear models > 3.2 Constructing GLMs
+    Generalized linear models > 3.2 Constructing GLMs > 3.2.1 Ordinary least squares
+    Generalized linear models > 3.2 Constructing GLMs > 3.2.2 Logistic regression
+    Generative learning algorithms
+    Generative learning algorithms > 4.1 Gaussian discriminant analysis
+    Generative learning algorithms > 4.1 Gaussian discriminant analysis > 4.1.1 The multivariate normal distribution
+    Generative learning algorithms > 4.1 Gaussian discriminant analysis > 4.1.2 The Gaussian discriminant analysis model
+    Generative learning algorithms > 4.1 Gaussian discriminant analysis > 4.1.3 Discussion: GDA and logistic regression
+    Generative learning algorithms > 4.2 Naive bayes (Optional Reading)
+    Generative learning algorithms > 4.2 Naive bayes (Optional Reading) > 4.2.1 Laplace smoothing
+    Generative learning algorithms > 4.2 Naive bayes (Optional Reading) > 4.2.2 Event models for text classification
+    Kernel methods > 5.1 Feature maps
+    Kernel methods > 5.2 LMS (least mean squares) with features
+    Kernel methods > 5.3 LMS with the kernel trick
+    Kernel methods > 5.4 Properties of kernels
+    Support vector machines
+    Support vector machines > 6.1 Margins: intuition
+    Support vector machines > 6.2 Notation
+    Support vector machines > 6.3 Functional and geometric margins
+    Support vector machines > 6.4 The optimal margin classifier
+    Support vector machines > 6.5 Lagrange duality
+    Support vector machines > 6.6 Optimal margin classifiers: the dual form
+    Support vector machines > 6.7 Regularization and the non-separable case
+    Support vector machines > 6.8 The SMO algorithm
+    Support vector machines > 6.8 The SMO algorithm > 6.8.1 Coordinate ascent
+    Support vector machines > 6.8 The SMO algorithm > 6.8.2 SMO
+    Part II Deep learning Deep learning
+    Part II Deep learning Deep learning > els
+    Part II Deep learning Deep learning > els > 7.2 Neural networks
+    Part II Deep learning Deep learning > els > 7.3 Modules in Modern Neural Networks
+    Part II Deep learning Deep learning > els > 7.4 Backpropagation
+    Part II Deep learning Deep learning > … > 7.4 Backpropagation > 7.4.1 Preliminaries on partial derivatives
+    Part II Deep learning Deep learning > … > 7.4 Backpropagation > 7.4.2 General strategy of backpropagation
+    Part II Deep learning Deep learning > … > 7.4 Backpropagation > 7.4.3 Backward functions for basic modules
+    Part II Deep learning Deep learning > … > 7.4 Backpropagation > 7.4.4 Back-propagation for MLPs
+    Part II Deep learning Deep learning > els > 7.5 Vectorization over training examples
+    Part III Generalization and regularization Generalization
+    Part III Generalization and regularization Generalization > 8.1 Bias-variance tradeoff
+    Part III Generalization and regularization Generalization > 8.1 Bias-variance tradeoff > 8.1.1 A mathematical decomposition (for regression)
+    Part III Generalization and regularization Generalization > 8.2 The double descent phenomenon
+    Part III Generalization and regularization Generalization > 8.3 Sample complexity bounds > 8.3.1 Preliminaries
+    Part III Generalization and regularization Generalization > 8.3 Sample complexity bounds > 8.3.2 The case of finite H
+    Part III Generalization and regularization Generalization > 8.3 Sample complexity bounds > 8.3.3 The case of infinite H
+    x x
+    x x
+    Regularization and model selection > 9.1 Regularization
+    Regularization and model selection > 9.2 Implicit regularization effect
+    Regularization and model selection > 9.3 Model selection via cross validation
+    Regularization and model selection > 9.4 Bayesian statistics and regularization
+    Part IV Unsupervised learning Clustering and the k -means algorithm
+    EM algorithms
+    EM algorithms > 11.1 EM for mixture of Gaussians
+    EM algorithms > 11.2 Jensen’s inequality
+    EM algorithms > 11.3 General EM algorithms
+    EM algorithms > 11.3 General EM algorithms > 11.3.1 Other interpretation of ELBO
+    EM algorithms > 11.4 Mixture of Gaussians revisited
+    EM algorithms > auto-encoder
+    Principal components analysis
+    Independent components analysis
+    Independent components analysis > 13.1 ICA ambiguities
+    Independent components analysis > 13.2 Densities and linear transformations
+    Independent components analysis > 13.3 ICA algorithm
+    Part V Generative models and Foundation Models Diffusion models
+    Part V Generative models and Foundation Models Diffusion models > 14.1 The diffusion process
+    Part V Generative models and Foundation Models Diffusion models > 14.2 Parameterizing the reverse process
+    Part V Generative models and Foundation Models Diffusion models > ing the ELBO
+    Part V Generative models and Foundation Models Diffusion models > sion
+    Foundation models overview
+    Foundation models overview > resentation Learning
+    Foundation models overview > 15.2 Low-rank adaptation (LoRA).
+    Representation Learning
+    Representation Learning > 16.1 Supervised pretraining
+    Representation Learning > 16.2 Contrastive learning
+    Representation Learning > 16.3 Semantic retrieval
+    Representation Learning > 16.4 Retrieval-augmented generation
+    Large language models
+    Large language models > 17.1 Tokenization
+    Large language models > prediction loss
+    Large language models > prediction loss > 17.3 Transformer architecture
+    Large language models > prediction loss > 17.4 Variants of Attention
+    Large language models > prediction loss > 17.5 Mixture-of-Experts Layers
+    Large language models > prediction loss > 17.6 In-context learning
+    Large language models > prediction loss > 17.7 Zero-shot learning / prompting
+    Large language models > prediction loss > 17.8 Supervised Finetuning (SFT)
+    Reasoning in LLMs > 18.1 Chain of thoughts
+    Reasoning in LLMs > soning
+    Part VI Reinforcement Learning and Control Reinforcement learning
+    Part VI Reinforcement Learning and Control Reinforcement learning > 19.1 Markov decision processes
+    Part VI Reinforcement Learning and Control Reinforcement learning > 19.2 Value iteration and policy iteration
+    Part VI Reinforcement Learning and Control Reinforcement learning > 19.3 Learning a model for an MDP
+    Part VI Reinforcement Learning and Control Reinforcement learning > 19.4 Continuous state MDPs
+    Part VI Reinforcement Learning and Control Reinforcement learning > 19.4 Continuous state MDPs > 19.4.1 Discretization
+    Part VI Reinforcement Learning and Control Reinforcement learning > 19.4 Continuous state MDPs > 19.4.2 Value function approximation
+    Part VI Reinforcement Learning and Control Reinforcement learning > Iteration (Optional)
+    LQR, DDP and LQG > 20.1 Finite-horizon MDPs
+    LQR, DDP and LQG > 20.2 Linear Quadratic Regulation (LQR)
+    LQR, DDP and LQG > 1 Initialization step
+    LQR, DDP and LQG > 20.3 From non-linear dynamics to LQR
+    LQR, DDP and LQG > 20.3 From non-linear dynamics to LQR > 20.3.1 Linearization of dynamics
+    LQR, DDP and LQG > 20.3 From non-linear dynamics to LQR > 20.3.2 Differential Dynamic Programming (DDP)
+    LQR, DDP and LQG > 20.4 Linear Quadratic Gaussian (LQG)
+    Policy Gradient and its Variants > 21.1 REINFORCE
+    Policy Gradient and its Variants > 21.2 PPO
+    Appendix A Gaussian and KL facts
+    Appendix A Gaussian and KL facts > A.1 Basic Gaussian and KL identities
