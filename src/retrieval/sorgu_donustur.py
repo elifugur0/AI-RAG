@@ -28,6 +28,33 @@ load_dotenv(PROJECT_ROOT / ".env", override=True)
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"), timeout=30, max_retries=1)
 MODEL_NAME = "gpt-5.6"
 
+# ---- Disk önbelleği ----
+# Aynı soru için GPT'ye ikinci kez gitmemek için çeviriler bu dosyada saklanır.
+# Faydası: (1) testler tekrar çalıştırıldığında bu adım bedava, (2) farklı arama
+# modelleri karşılaştırılırken hepsi AYNI İngilizce sorguyu kullanır (adil karşılaştırma).
+# API_KAPALI=1 ise GPT hiç çağrılmaz: önbellekte yoksa orijinal soruyla devam edilir.
+import json as _json
+ONBELLEK_DOSYASI = PROJECT_ROOT / "data" / "sorgu_ceviri_onbellek.json"
+
+
+def _onbellek_oku():
+    try:
+        return _json.loads(ONBELLEK_DOSYASI.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _onbellek_yaz(anahtar, deger):
+    if not deger:
+        return
+    veri = _onbellek_oku()
+    veri[anahtar] = deger
+    ONBELLEK_DOSYASI.write_text(_json.dumps(veri, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _api_kapali():
+    return os.getenv("API_KAPALI", "0") == "1"
+
 PROMPT = """You prepare search queries for a retrieval system over English
 textbooks and research papers about machine learning, deep learning and large
 language models (e.g. Dive into Deep Learning, Jurafsky & Martin, Stanford CS229,
@@ -52,9 +79,14 @@ English search text:"""
 
 def arama_sorgusu_yaz(soru):
     """Soruyu İngilizce teknik arama metnine çevirir. Hata olursa None döner."""
+    anahtar = f"cevir|{MODEL_NAME}|{soru}"
+    kayitli = _onbellek_oku().get(anahtar)
+    if kayitli or _api_kapali():
+        return kayitli
     try:
         cevap = client.responses.create(model=MODEL_NAME, input=PROMPT.format(soru=soru))
         metin = (cevap.output_text or "").strip().strip('"').strip()
+        _onbellek_yaz(anahtar, metin)
         return metin or None
     except Exception as hata:  # internet / zaman aşımı vb.: orijinal soruyla devam
         print(f"[sorgu_donustur] çevrilemedi, orijinal soru kullanılacak: {type(hata).__name__}")
@@ -90,10 +122,15 @@ def soruyu_tamamla(soru, gecmis):
             satirlar.append(f"Asistan: {str(t.get('cevap'))[:600]}")
     if not satirlar:
         return None
+    anahtar = f"tamamla|{MODEL_NAME}|{' / '.join(satirlar)}|{soru}"
+    kayitli = _onbellek_oku().get(anahtar)
+    if kayitli or _api_kapali():
+        return kayitli
     try:
         cevap = client.responses.create(model=MODEL_NAME,
                                         input=TAMAMLA_PROMPT.format(gecmis="\n".join(satirlar), soru=soru))
         metin = (cevap.output_text or "").strip().strip('"').strip()
+        _onbellek_yaz(anahtar, metin)
         return metin or None
     except Exception as hata:
         print(f"[sorgu_donustur] soru tamamlanamadı, olduğu gibi kullanılacak: {type(hata).__name__}")

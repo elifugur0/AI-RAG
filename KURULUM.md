@@ -5,7 +5,7 @@
 
 Sonra terminalde:
 
-    cd ~/Desktop/education-RAG
+    cd ~/Desktop/AI-RAG
     bash kur.sh
 
 Sonra siteyi aç:

@@ -64,7 +64,7 @@ Fine-tuning, doğru kaynağın her soruda reranker'a giden 30 adayın içine gir
 Gereken: Docker Desktop (açık), Python 3, bir OpenAI API anahtarı.
 
 ```bash
-cd education-RAG
+cd AI-RAG
 cp .env.example .env        # .env içine OPENAI_API_KEY yaz
 bash kur.sh                 # Qdrant (Docker) + sanal ortam + paketler + parçalama + Qdrant yüklemesi
 ```

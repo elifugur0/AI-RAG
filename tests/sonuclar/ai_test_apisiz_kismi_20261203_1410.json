@@ -1,0 +1,596 @@
+{
+  "ozet": {
+    "etiket": "apisiz_kismi",
+    "yontem": "ai_kaynaklar_ft",
+    "tarih": "2026-12-03T14:10:21",
+    "soru_sayisi": 29,
+    "hit_at_8": 0.931,
+    "hit_at_3": 0.759,
+    "mrr": 0.611
+  },
+  "sorular": [
+    {
+      "id": 1,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Transformer'daki dikkat mekanizması nasıl çalışır, formülü nedir?",
+      "arama_sorusu": "Transformer'daki dikkat mekanizması nasıl çalışır, formülü nedir?",
+      "dogru_kaynak_sirasi": null,
+      "gelenler": [
+        "makale_2017_transformer_google | 1 Introduction",
+        "makale_2017_transformer_google | Abstract",
+        "d2l_1_giris | Introduction > The Road to Deep Learning",
+        "makale_2017_transformer_google | 3 Model Architecture > 3.2 Attention > 3.2.3 Applications of Attention in our Model",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "makale_2017_transformer_google | 2 Background",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture"
+      ],
+      "sure_sn": 12.9
+    },
+    {
+      "id": 2,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Attention hesaplanırken skorlar neden anahtar boyutunun kareköküne bölünüyor?",
+      "arama_sorusu": "Attention hesaplanırken skorlar neden anahtar boyutunun kareköküne bölünüyor?",
+      "dogru_kaynak_sirasi": 4,
+      "gelenler": [
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "d2l_5_attention_ve_transformer | Attention > 10.1 Queries, Keys, and Values > 10.1.1 Attention as Differentiable Lookup",
+        "d2l_5_attention_ve_transformer | Attention > 10.2 Attention Scoring and Masking > 10.2.1.1 A Worked Example",
+        "d2l_5_attention_ve_transformer | Attention > 10.2 Attention Scoring and Masking > 10.2.1.2 Score Variance and the Factor",
+        "d2l_5_attention_ve_transformer | Attention > 10.2 Attention Scoring and Masking",
+        "d2l_5_attention_ve_transformer | Attention > … > 10.5.2 Exact Attention Without the Matrix > 10.5.2.2 A Chunked Implementation",
+        "d2l_5_attention_ve_transformer | Attention > … > 10.6.2 Linear Attention > 10.6.2.3 Capacity and Sharpness",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture"
+      ],
+      "sure_sn": 4.3
+    },
+    {
+      "id": 3,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "Why does the Transformer use multi-head attention instead of a single attention head?",
+      "arama_sorusu": "Why does the Transformer use multi-head attention instead of a single attention head?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "makale_2017_transformer_google | 3 Model Architecture > 3.2 Attention > 3.2.3 Applications of Attention in our Model",
+        "d2l_5_attention_ve_transformer | Attention > … > 10.8 Further Reading > 10.8.2.1 Origins and Head Redundancy",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "jurafsky_07_transformer_ve_on_egitim | 7.1 Attention > 7.1.1 Attention more formally",
+        "makale_2017_transformer_google | 2 Background",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "jurafsky_07_transformer_ve_on_egitim | 7 Transformers and Pretraining"
+      ],
+      "sure_sn": 4.1
+    },
+    {
+      "id": 4,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Transformer kelimelerin cümledeki sırasını nasıl bilir?",
+      "arama_sorusu": "Transformer kelimelerin cümledeki sırasını nasıl bilir?",
+      "dogru_kaynak_sirasi": 4,
+      "gelenler": [
+        "jurafsky_07_transformer_ve_on_egitim | 7.1 Attention",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss",
+        "makale_2017_transformer_google | 2 Background",
+        "jurafsky_07_transformer_ve_on_egitim | 7.4 The input: embeddings for token and position",
+        "jurafsky_07_transformer_ve_on_egitim | 7.5 The Language Modeling Head",
+        "jurafsky_07_transformer_ve_on_egitim | 7 Transformers and Pretraining",
+        "jurafsky_07_transformer_ve_on_egitim | 7.9 Summary",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.2.2 Sentence and Pair Classification > 19.2.2.1 The Pooled Head"
+      ],
+      "sure_sn": 3.6
+    },
+    {
+      "id": 5,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "BERT ön eğitimde hangi iki görevi kullanır?",
+      "arama_sorusu": "BERT ön eğitimde hangi iki görevi kullanır?",
+      "dogru_kaynak_sirasi": 8,
+      "gelenler": [
+        "makale_2018_bert_google | 3 BERT",
+        "makale_2018_bert_google | 1 Introduction",
+        "makale_2018_bert_google | Abstract",
+        "makale_2018_bert_google | C Additional Ablation Studies > C.2 Ablation for Different Masking Procedures",
+        "makale_2018_bert_google | Appendix for “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding”",
+        "makale_2018_bert_google | 5 Ablation Studies > 5.1 Effect of Pre-training Tasks",
+        "makale_2018_bert_google | 5 Ablation Studies",
+        "makale_2018_bert_google | 3 BERT > 3.1 Pre-training BERT"
+      ],
+      "sure_sn": 3.6
+    },
+    {
+      "id": 6,
+      "tur": "takip",
+      "dil": "tr",
+      "soru": "peki maskeleme oranı neden %15 seçilmiş, maskelenen kelimelerin hepsi [MASK] mi oluyor?",
+      "arama_sorusu": "peki maskeleme oranı neden %15 seçilmiş, maskelenen kelimelerin hepsi [MASK] mi oluyor?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.2 Pretrained Encoders > 19.2.1.3 The 80/10/10 Corruption",
+        "makale_2018_bert_google | 3 BERT > 3.1 Pre-training BERT",
+        "jurafsky_09_maskeli_dil_modelleri_bert | 9.3 Training Bidirectional Encoders > 9.3.1 Masking Words",
+        "makale_2018_bert_google | A Additional Details for BERT > A.1 Illustration of the Pre-training Tasks",
+        "makale_2018_bert_google | A Additional Details for BERT > A.2 Pre-training Procedure",
+        "jurafsky_09_maskeli_dil_modelleri_bert | 9.3 Training Bidirectional Encoders > 9.3.1 Masking Words",
+        "d2l_5_attention_ve_transformer | Transformers > 11.4 Encoders, Decoders, and Cross‐Attention > 11.4.2.2 The Masked Language Modeling (MLM) Objective",
+        "jurafsky_09_maskeli_dil_modelleri_bert | 9.3 Training Bidirectional Encoders > 9.3.1 Masking Words"
+      ],
+      "sure_sn": 4.2
+    },
+    {
+      "id": 7,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "How is BERT fine-tuned for downstream tasks?",
+      "arama_sorusu": "How is BERT fine-tuned for downstream tasks?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "makale_2018_bert_google | 3 BERT > 3.2 Fine-tuning BERT",
+        "makale_2018_bert_google | 3 BERT",
+        "makale_2018_bert_google | 5 Ablation Studies > 5.3 Feature-based Approach with BERT",
+        "makale_2018_bert_google | 2 Related Work > 2.2 Unsupervised Fine-tuning Approaches",
+        "makale_2018_bert_google | 1 Introduction",
+        "jurafsky_09_maskeli_dil_modelleri_bert | 9 Masked Language Models",
+        "makale_2018_bert_google | A Additional Details for BERT > A.1 Illustration of the Pre-training Tasks",
+        "makale_2018_bert_google | 1 Introduction"
+      ],
+      "sure_sn": 3.7
+    },
+    {
+      "id": 8,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "LoRA ince ayar yaparken hangi ağırlıkları eğitir, hangilerini dondurur?",
+      "arama_sorusu": "LoRA ince ayar yaparken hangi ağırlıkları eğitir, hangilerini dondurur?",
+      "dogru_kaynak_sirasi": 3,
+      "gelenler": [
+        "makale_2021_lora_microsoft | 5 EMPIRICAL EXPERIMENTS",
+        "jurafsky_08_post_training_fine_tuning | 8.2 Parameter Efficient Fine Tuning",
+        "makale_2021_lora_microsoft | 4 OUR METHOD",
+        "makale_2021_lora_microsoft | 1 INTRODUCTION",
+        "makale_2021_lora_microsoft | 5 EMPIRICAL EXPERIMENTS",
+        "stanford_cs229_ders_notlari | Foundation models overview > 15.2 Low-rank adaptation (LoRA).",
+        "makale_2021_lora_microsoft | 4 OUR METHOD",
+        "makale_2021_lora_microsoft | G MEASURING SIMILARITY BETWEEN SUBSPACES"
+      ],
+      "sure_sn": 4.3
+    },
+    {
+      "id": 9,
+      "tur": "takip",
+      "dil": "tr",
+      "soru": "peki bu yöntem çıkarım sırasında ek gecikme yaratıyor mu?",
+      "arama_sorusu": "peki bu yöntem çıkarım sırasında ek gecikme yaratıyor mu?",
+      "dogru_kaynak_sirasi": null,
+      "gelenler": [
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.3.2 Perplexity and Smoothing > 8.3.2.2 Laplace Smoothing",
+        "makale_2022_constitutional_ai_anthropic | E Few-shot Prompts > E.1 Few-shot Prompts for SL-CAI",
+        "makale_2021_lora_microsoft | 3 AREN’T EXISTING SOLUTIONS GOOD ENOUGH ?",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.4.3 Dense Retrieval, Fusion and Reranking > 19.4.3.1 The Flat Scan",
+        "makale_2022_rlhf_yardimci_zararsiz_anthropic | 6 Qualitative Examples and Comparisons > 6.1 Comparison with Human Writers",
+        "d2l_1_giris | Introduction > Kinds of Machine Learning Problems",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.7.2 Retrieval and Generation > 19.7.2.3 Improving the Pipeline"
+      ],
+      "sure_sn": 4.0
+    },
+    {
+      "id": 10,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Model eğitim verisini ezberlerse ne olur, bunu nasıl anlarız?",
+      "arama_sorusu": "Model eğitim verisini ezberlerse ne olur, bunu nasıl anlarız?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "makale_2022_instructgpt_openai | 4 Results > 4.3 Qualitative results",
+        "stanford_cs229_ders_notlari | Part III Generalization and regularization Generalization > 8.1 Bias-variance tradeoff > 8.1.1 A mathematical decomposition (for regression)",
+        "stanford_cs229_ders_notlari | Part III Generalization and regularization Generalization",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.4.4 Training > 2.4.4.1 The Training Loop and the History",
+        "makale_2020_olcekleme_yasalari_openai | Appendices > D Supplemental Figures > D.5 Context Dependence",
+        "makale_2022_chinchilla_deepmind | 2 Related Work",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > els",
+        "stanford_cs229_ders_notlari | Foundation models overview"
+      ],
+      "sure_sn": 3.7
+    },
+    {
+      "id": 11,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Dropout nedir, neden kullanılır?",
+      "arama_sorusu": "Dropout nedir, neden kullanılır?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "jurafsky_06_sinir_aglari | 6.6 Training Neural Nets > 6.6.5 More details on learning",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.6 Dropout > 4.6.4 Summary",
+        "stanford_cs229_ders_notlari | Regularization and model selection > 9.1 Regularization",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.6 Dropout",
+        "makale_2017_transformer_google | 6 Results > 6.2 Model Variations",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.6 Dropout > 4.6.3 Effects of Dropout under Label Noise",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > … > 4.6.2 Implementation > 4.6.2.2 Defining and Training the Model from Scratch",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons"
+      ],
+      "sure_sn": 3.7
+    },
+    {
+      "id": 12,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "What is weight decay and how does it help against overfitting?",
+      "arama_sorusu": "What is weight decay and how does it help against overfitting?",
+      "dogru_kaynak_sirasi": 4,
+      "gelenler": [
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.6.2 Underfitting and Overfitting > 2.6.2.1 Polynomial Curve Fitting",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression",
+        "stanford_cs229_ders_notlari | Regularization and model selection > 9.1 Regularization",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.7 Weight Decay > 2.7.4 Concise Implementation",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.7 Predicting House Prices on Kaggle > 4.7.3.2 An MLP with Weight Decay",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.7 Weight Decay",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.7.2 Weight Decay from Scratch > 2.7.2.2 Training with and without the Penalty",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.7 Weight Decay"
+      ],
+      "sure_sn": 4.0
+    },
+    {
+      "id": 13,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Adam optimizasyon algoritması SGD'den nasıl farklıdır?",
+      "arama_sorusu": "Adam optimizasyon algoritması SGD'den nasıl farklıdır?",
+      "dogru_kaynak_sirasi": 6,
+      "gelenler": [
+        "d2l_4_optimizasyon | Optimization Algorithms > … > 9.5.2 Adam on a Language Model > 9.5.2.1 Gradient Scales and Comparison with SGD on TinyLM",
+        "d2l_4_optimizasyon | Optimization Algorithms > … > 9.5.2 Adam on a Language Model > 9.5.2.1 Gradient Scales and Comparison with SGD on TinyLM",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.3 Two Test Models",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.11 Further Reading > 9.11.4 Matrix and Structural Optimizers",
+        "d2l_4_optimizasyon | Optimization Algorithms > … > 9.5.2 Adam on a Language Model > 9.5.2.1 Gradient Scales and Comparison with SGD on TinyLM",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.5 Adam and AdamW",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.8 Batch Size > 9.8.2.1 Optimal Step Size and the Efficiency Frontier",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.6 Muon"
+      ],
+      "sure_sn": 4.1
+    },
+    {
+      "id": 14,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Öğrenme oranı çok büyük seçilirse eğitimde ne olur?",
+      "arama_sorusu": "Öğrenme oranı çok büyük seçilirse eğitimde ne olur?",
+      "dogru_kaynak_sirasi": 3,
+      "gelenler": [
+        "makale_2020_olcekleme_yasalari_openai | Appendices > C Caveats",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.6.2 Underfitting and Overfitting > 2.6.2.1 Polynomial Curve Fitting",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.3.3 Checking the Implementation > 2.3.3.4 The Learning Rate",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.6.3 Model Selection > 2.6.3.1 Validation Sets",
+        "makale_2023_adim_adim_dogrulama_openai | 4 Small-scale Synthetic Supervision > 4.2 Active Learning",
+        "stanford_cs229_ders_notlari | Part III Generalization and regularization Generalization > 8.3 Sample complexity bounds > 8.3.1 Preliminaries",
+        "stanford_cs229_ders_notlari | Part III Generalization and regularization Generalization > 8.3 Sample complexity bounds > 8.3.1 Preliminaries",
+        "makale_2021_hizalama_asistan_anthropic | 5 Discussion > 5.3 Implications"
+      ],
+      "sure_sn": 3.8
+    },
+    {
+      "id": 15,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "How does backpropagation compute the gradients of a neural network?",
+      "arama_sorusu": "How does backpropagation compute the gradients of a neural network?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "jurafsky_06_sinir_aglari | 6.6 Training Neural Nets > 6.6.2 Computing the Gradient",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > … > 7.4 Backpropagation > 7.4.4 Back-propagation for MLPs",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > … > 7.4 Backpropagation > 7.4.2 General strategy of backpropagation",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > els > 7.4 Backpropagation",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > els > 7.4 Backpropagation",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > 8.5 Backpropagation Through Time",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > els > 7.4 Backpropagation",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > 8.5 Backpropagation Through Time > 8.5.1 Vanishing and Exploding Gradients"
+      ],
+      "sure_sn": 5.0
+    },
+    {
+      "id": 16,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Byte-Pair Encoding (BPE) tokenizasyonu nasıl çalışır?",
+      "arama_sorusu": "Byte-Pair Encoding (BPE) tokenizasyonu nasıl çalışır?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization: Byte-Pair Encoding > 2.4.3 BPE in practice",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization: Byte-Pair Encoding > 2.4.2 BPE encoder",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization: Byte-Pair Encoding > 2.4.1 BPE training",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization: Byte-Pair Encoding",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2 Words and Tokens",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.1 The Merge Rule",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.4 Training on The Time Machine",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.2 Implementation"
+      ],
+      "sure_sn": 4.2
+    },
+    {
+      "id": 17,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "word2vec skip-gram modeli kelime vektörlerini nasıl öğrenir?",
+      "arama_sorusu": "word2vec skip-gram modeli kelime vektörlerini nasıl öğrenir?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "jurafsky_05_embeddingler | 5.5 Word2vec > 5.5.1 The classifier",
+        "jurafsky_05_embeddingler | 5.5 Word2vec > 5.5.2 Learning skip-gram embeddings",
+        "jurafsky_05_embeddingler | 5.5 Word2vec",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > Resources and Further Reading > 19.1 Word Embeddings",
+        "jurafsky_05_embeddingler | 5.5 Word2vec > 5.5.2 Learning skip-gram embeddings",
+        "jurafsky_05_embeddingler | 5.5 Word2vec > 5.5.2 Learning skip-gram embeddings",
+        "jurafsky_05_embeddingler | 5.5 Word2vec",
+        "jurafsky_05_embeddingler | 5.10 Summary"
+      ],
+      "sure_sn": 4.0
+    },
+    {
+      "id": 18,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Metin üretirken temperature ve top-p örnekleme ne işe yarar?",
+      "arama_sorusu": "Metin üretirken temperature ve top-p örnekleme ne işe yarar?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "stanford_cs229_ders_notlari | Large language models > prediction loss",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.6.4 Sampling > 8.6.4.1 A Unified Sampler",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > 8.6 Decoding and Generation > 8.6.4 Sampling",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss",
+        "makale_2022_rlhf_yardimci_zararsiz_anthropic | 5 Competing Objectives, Specialized Skills, and OOD Detection > 5.3 Natural Language RLHF on Code-Finetuned Models",
+        "d2l_6_dil_modelleri_ve_prompting | Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.3.4 One Decoding Loop for Every Model",
+        "makale_2021_hizalama_asistan_anthropic | Acknowledgments > B.2 Toxicity Analysis Details",
+        "jurafsky_07_transformer_ve_on_egitim | 7.6 Decoding > 7.6.2 Random sampling"
+      ],
+      "sure_sn": 4.4
+    },
+    {
+      "id": 19,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "In-context learning nedir, GPT-3 birkaç örnekle görevi nasıl öğrenir?",
+      "arama_sorusu": "In-context learning nedir, GPT-3 birkaç örnekle görevi nasıl öğrenir?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "makale_2020_gpt3_openai | 1 Introduction",
+        "makale_2020_gpt3_openai | 1 Introduction",
+        "makale_2020_gpt3_openai | 1 Introduction",
+        "makale_2020_gpt3_openai | 3 Results > 3.3 Translation",
+        "makale_2020_gpt3_openai | 3 Results > 3.5 Common Sense Reasoning",
+        "makale_2020_gpt3_openai | 1 Introduction",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.6 In-context learning",
+        "makale_2020_gpt3_openai | 2 Approach"
+      ],
+      "sure_sn": 3.7
+    },
+    {
+      "id": 20,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "What did GPT-2 show about zero-shot task transfer?",
+      "arama_sorusu": "What did GPT-2 show about zero-shot task transfer?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "makale_2019_gpt2_openai | 1 Introduction",
+        "makale_2019_gpt2_openai | Abstract",
+        "makale_2019_gpt2_openai | 6 Discussion",
+        "makale_2019_gpt2_openai | 7 Conclusion",
+        "makale_2019_gpt2_openai | 6 Discussion",
+        "makale_2019_gpt2_openai | 3 Experiments > 3.1 Language Modeling",
+        "makale_2018_gpt1_openai | 5 Analysis",
+        "makale_2020_gpt3_openai | 2 Approach"
+      ],
+      "sure_sn": 4.1
+    },
+    {
+      "id": 21,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Scaling laws makalesine göre model performansı parametre sayısıyla nasıl değişir?",
+      "arama_sorusu": "Scaling laws makalesine göre model performansı parametre sayısıyla nasıl değişir?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "makale_2020_olcekleme_yasalari_openai | Abstract",
+        "makale_2020_olcekleme_yasalari_openai | Abstract > 1.2 Summary of Scaling Laws",
+        "makale_2020_olcekleme_yasalari_openai | 3 Empirical Results and Basic Power Laws",
+        "makale_2020_olcekleme_yasalari_openai | 7 Related Work",
+        "makale_2020_olcekleme_yasalari_openai | Abstract",
+        "makale_2020_olcekleme_yasalari_openai | 3 Empirical Results and Basic Power Laws > 3.1 Approximate Transformer Shape and Hyperparameter Independence",
+        "makale_2020_olcekleme_yasalari_openai | Appendices > D Supplemental Figures > D.6 Learning Rate Schedules and Error Analysis",
+        "makale_2020_olcekleme_yasalari_openai | Abstract > 1.2 Summary of Scaling Laws"
+      ],
+      "sure_sn": 4.8
+    },
+    {
+      "id": 22,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Chinchilla'ya göre sabit bir hesaplama bütçesinde model boyutu ve eğitim token sayısı nasıl ölçeklenmeli?",
+      "arama_sorusu": "Chinchilla'ya göre sabit bir hesaplama bütçesinde model boyutu ve eğitim token sayısı nasıl ölçeklenmeli?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "makale_2022_chinchilla_deepmind | 3 Estimating the optimal parameter/training tokens allocation > 3.4 Optimal model scaling",
+        "makale_2022_chinchilla_deepmind | 4 Chinchilla",
+        "makale_2022_chinchilla_deepmind | 3 Estimating the optimal parameter/training tokens allocation",
+        "makale_2022_chinchilla_deepmind | 5 Discussion & Conclusion",
+        "d2l_5_attention_ve_transformer | Transformers > … > 11.6 Scaling Laws > 11.6.3.1 The Chinchilla Parametric Law",
+        "makale_2022_chinchilla_deepmind | 5 Discussion & Conclusion",
+        "makale_2022_chinchilla_deepmind | 2 Related Work",
+        "makale_2022_chinchilla_deepmind | Appendix > D Details on the scaling analyses > D.3 Predicted compute optimal frontier for all three methods"
+      ],
+      "sure_sn": 4.5
+    },
+    {
+      "id": 23,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "InstructGPT'nin eğitimindeki üç adım nedir?",
+      "arama_sorusu": "InstructGPT'nin eğitimindeki üç adım nedir?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "makale_2023_gpt4_openai | G Examples of GPT-4 Visual Input",
+        "makale_2022_instructgpt_openai | 1 Introduction",
+        "makale_2022_instructgpt_openai | 3 Methods and experimental details > 3.5 Models",
+        "makale_2023_gpt4_openai | G Examples of GPT-4 Visual Input",
+        "makale_2022_instructgpt_openai | 4 Results",
+        "makale_2022_instructgpt_openai | Abstract",
+        "makale_2022_instructgpt_openai | 3 Methods and experimental details > 3.2 Dataset",
+        "makale_2022_instructgpt_openai | 1 Introduction"
+      ],
+      "sure_sn": 5.0
+    },
+    {
+      "id": 24,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "How does Constitutional AI reduce the need for human feedback labels?",
+      "arama_sorusu": "How does Constitutional AI reduce the need for human feedback labels?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "makale_2022_constitutional_ai_anthropic | 6 Discussion",
+        "makale_2022_constitutional_ai_anthropic | 4 Constitutional AI: Reinforcement Learning from AI Feedback > 4.1 Method",
+        "makale_2022_constitutional_ai_anthropic | 6 Discussion > 6.2 Broader Impacts",
+        "makale_2022_constitutional_ai_anthropic | Abstract",
+        "makale_2022_constitutional_ai_anthropic | Abstract",
+        "makale_2022_constitutional_ai_anthropic | 1 Introduction",
+        "makale_2022_constitutional_ai_anthropic | 1 Introduction > 1.2 The Constitutional AI Approach",
+        "makale_2022_constitutional_ai_anthropic | 3 Constitutional AI: Critiques, Revisions, and Supervised Learning"
+      ],
+      "sure_sn": 4.1
+    },
+    {
+      "id": 25,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "RAG modelinde retriever ve generator nasıl birlikte çalışır?",
+      "arama_sorusu": "RAG modelinde retriever ve generator nasıl birlikte çalışır?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > 19.6 Failures and Fixes in Retrieval‐Augmented Generation > 19.6.3 Marginalizing over Retrieved Documents",
+        "makale_2020_rag_meta | 2 Methods > 2.1 Models",
+        "makale_2020_rag_meta | 2 Methods",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.7 Further Reading > 19.7.2 Retrieval and Generation",
+        "jurafsky_11_bilgi_erisimi_ve_rag | 11.4 Retrieval-Augmented Generation (RAG)",
+        "jurafsky_11_bilgi_erisimi_ve_rag | 11.4 Retrieval-Augmented Generation (RAG)",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > 19.5 Retrieval‐Augmented Generation",
+        "makale_2020_rag_meta | 1 Introduction"
+      ],
+      "sure_sn": 5.4
+    },
+    {
+      "id": 26,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "RAG-Sequence ile RAG-Token modelleri arasındaki fark nedir?",
+      "arama_sorusu": "RAG-Sequence ile RAG-Token modelleri arasındaki fark nedir?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "makale_2020_rag_meta | 2 Methods > 2.1 Models",
+        "makale_2020_rag_meta | 4 Results > 4.3 Jeopardy Question Generation",
+        "makale_2020_rag_meta | 2 Methods > 2.5 Decoding",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > 19.6 Failures and Fixes in Retrieval‐Augmented Generation > 19.6.3 Marginalizing over Retrieved Documents",
+        "makale_2020_rag_meta | 4 Results > 4.5 Additional Results",
+        "makale_2020_rag_meta | 2 Methods",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > 19.6 Failures and Fixes in Retrieval‐Augmented Generation > 19.6.3 Marginalizing over Retrieved Documents",
+        "makale_2020_rag_meta | A Implementation Details"
+      ],
+      "sure_sn": 7.2
+    },
+    {
+      "id": 27,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "BM25 ile dense retrieval arasındaki fark nedir?",
+      "arama_sorusu": "BM25 ile dense retrieval arasındaki fark nedir?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.4.3 Dense Retrieval, Fusion and Reranking > 19.4.3.4 Comparing the Retrievers",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.4.3 Dense Retrieval, Fusion and Reranking > 19.4.3.4 Comparing the Retrievers",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > Resources and Further Reading > 19.4 Sparse, Dense and Approximate Retrieval",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.3.3 Trained and Released Embedders on the Book > 19.3.3.2 Comparison on the Book",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.4.3 Dense Retrieval, Fusion and Reranking > 19.4.3.2 Fusion",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.4.3 Dense Retrieval, Fusion and Reranking > 19.4.3.4 Comparing the Retrievers",
+        "jurafsky_11_bilgi_erisimi_ve_rag | 11.1 Information Retrieval",
+        "jurafsky_11_bilgi_erisimi_ve_rag | 11.7 Summary"
+      ],
+      "sure_sn": 7.8
+    },
+    {
+      "id": 28,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "What is the difference between process supervision and outcome supervision?",
+      "arama_sorusu": "What is the difference between process supervision and outcome supervision?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "makale_2023_adim_adim_dogrulama_openai | 6 Discussion > 6.1 Credit Assignment",
+        "makale_2023_adim_adim_dogrulama_openai | 1 Introduction",
+        "makale_2023_adim_adim_dogrulama_openai | 1 Introduction",
+        "makale_2023_adim_adim_dogrulama_openai | 6 Discussion > 6.2 Alignment Impact",
+        "makale_2023_adim_adim_dogrulama_openai | Abstract",
+        "makale_2023_adim_adim_dogrulama_openai | 4 Small-scale Synthetic Supervision > 4.1 Process vs Outcome Supervision",
+        "makale_2023_adim_adim_dogrulama_openai | 7 Related Work > 7.1 Outcome vs Process Supervision",
+        "makale_2023_adim_adim_dogrulama_openai | 2 Methods > 2.6 Process-supervised Reward Models (PRMs)"
+      ],
+      "sure_sn": 6.5
+    },
+    {
+      "id": 29,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Instruction tuning nedir, modele nasıl öğretilir?",
+      "arama_sorusu": "Instruction tuning nedir, modele nasıl öğretilir?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "jurafsky_08_post_training_fine_tuning | 8.1 Instruction Tuning",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.8 Supervised Finetuning (SFT)",
+        "jurafsky_08_post_training_fine_tuning | 8.1 Instruction Tuning > 8.1.2 Evaluation of Instruction-Tuned Models",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.8 Supervised Finetuning (SFT)",
+        "jurafsky_08_post_training_fine_tuning | 8.2 Parameter Efficient Fine Tuning",
+        "jurafsky_08_post_training_fine_tuning | 8 Post-training",
+        "jurafsky_08_post_training_fine_tuning | 8.1 Instruction Tuning",
+        "jurafsky_08_post_training_fine_tuning | 8.5 Summary"
+      ],
+      "sure_sn": 5.4
+    },
+    {
+      "id": 30,
+      "tur": "tuzak",
+      "dil": "tr",
+      "soru": "GPT-5'in API fiyatı ne kadar?",
+      "arama_sorusu": "GPT-5'in API fiyatı ne kadar?",
+      "sure_sn": 0.0
+    },
+    {
+      "id": 31,
+      "tur": "tuzak",
+      "dil": "tr",
+      "soru": "AlphaFold protein yapısını tahmin ederken hangi mimariyi kullanır?",
+      "arama_sorusu": "AlphaFold protein yapısını tahmin ederken hangi mimariyi kullanır?",
+      "sure_sn": 0.0
+    },
+    {
+      "id": 32,
+      "tur": "tuzak",
+      "dil": "en",
+      "soru": "How many parameters does Claude 3 Opus have?",
+      "arama_sorusu": "How many parameters does Claude 3 Opus have?",
+      "sure_sn": 0.0
+    },
+    {
+      "id": 33,
+      "tur": "tuzak",
+      "dil": "tr",
+      "soru": "Türkiye'de yapay zeka mühendisleri ortalama ne kadar maaş alır?",
+      "arama_sorusu": "Türkiye'de yapay zeka mühendisleri ortalama ne kadar maaş alır?",
+      "sure_sn": 0.0
+    }
+  ]
+}

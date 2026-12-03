@@ -35,7 +35,10 @@ client = OpenAI(
     api_key=OPENAI_API_KEY
 )
 
-MODEL_NAME = "gpt-5.6"
+# Düz "gpt-5.6" en pahalı modele (Sol) gidiyor. Bu adım 8 kaynak parçasını
+# GPT'ye gönderdiği için asıl maliyet burada; varsayılan ucuz Luna (~25 kat ucuz).
+# Değiştirmek için .env içine: CEVAP_MODELI=gpt-5.6-terra  (ya da gpt-5.6)
+MODEL_NAME = os.getenv("CEVAP_MODELI", "gpt-5.6-luna")
 
 
 # --------------------------------------------------

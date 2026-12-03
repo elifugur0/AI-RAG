@@ -30,14 +30,15 @@ fi
 echo "4/6 PDF'ler parçalanıyor (data/pdfs -> data/chunks/kaynak_chunks.json)..."
 python src/kaynak_hazirla.py
 
-echo "5/6 Parçalar vektöre çevrilip Qdrant'a yükleniyor (ilk seferde bge-m3 modeli iner, ~2.3 GB)..."
-python src/vector_db/qdrant_uploader.py kaynak_bge
+echo "5/6 Sitenin kullandığı fine-tune model (bge-m3-ai-v2) GitHub Release'ten indiriliyor (~1.1 GB)..."
+bash modelleri_indir.sh bge-m3-ai-v2
 
-echo "6/6 Fine-tune edilmiş modeller GitHub Release'ten indiriliyor (her biri ~1.1 GB)..."
-bash modelleri_indir.sh
+echo "6/6 Parçalar v2 modeliyle vektöre çevrilip Qdrant'a yükleniyor (~12 dk)..."
+python src/vector_db/qdrant_uploader.py kaynak_bge_ft_v2
+
 
 echo ""
 echo "Kurulum bitti."
 echo "Qdrant paneli:  http://localhost:6333/dashboard"
-echo "Fine-tune modelin koleksiyonu: python src/vector_db/qdrant_uploader.py kaynak_bge_ft_tam  (~12 dk)"
-echo "Site için:      source venv_mac/bin/activate && python app.py  ->  http://127.0.0.1:5001"
+echo "Diğer modeller (karşılaştırma için): bash modelleri_indir.sh  +  python src/vector_db/qdrant_uploader.py kaynak_bge / kaynak_bge_ft / kaynak_bge_ft_tam"
+echo "Site için:      venv_mac/bin/python app.py  ->  http://127.0.0.1:5001"

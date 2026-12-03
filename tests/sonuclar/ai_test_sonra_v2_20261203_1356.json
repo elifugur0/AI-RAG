@@ -1,0 +1,574 @@
+{
+  "ozet": {
+    "etiket": "sonra_v2",
+    "yontem": "ai_kaynaklar_ft_v2",
+    "tarih": "2026-12-03T13:56:22",
+    "soru_sayisi": 20,
+    "hit_at_8": 1.0,
+    "hit_at_3": 0.7,
+    "mrr": 0.612,
+    "cevaplanan_normal": 1.0,
+    "tuzak_dogru_ret": 0.0,
+    "hatali_sorular": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  },
+  "sorular": [
+    {
+      "id": 1,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Transformer'daki dikkat mekanizması nasıl çalışır, formülü nedir?",
+      "cevaplandi": true,
+      "cevap": "Transformer’daki dikkat mekanizması (attention mechanism), her konumun aradığı bilgiyi temsil eden sorguyu (query), aday konumların anahtarlarıyla (key) karşılaştırıp değerlerin (value) ağırlıklı toplamını üretir.[5][11]\n\nTemel ölçekli noktasal çarpım dikkati (scaled dot-product attention) formülü şöyledir:\n\n\\[\n\\mathrm{Attention}(Q,K,V)\n=\n\\mathrm{softmax}\\left(\\frac{QK^{T}}{\\sqrt{d_k}}\\right)V\n\\]\n\nBurada \\(Q\\), \\(K\\) ve \\(V\\), girdilerin öğrenilebilir sorgu, anahtar ve değer izdüşüm matrisleriyle doğrusal olarak dönüştürülmesiyle elde edilir.[8][11] \\(QK^T\\), sorgular ile anahtarlar arasındaki uyum puanlarını verir; softmax bu puanları toplamı 1 olan negatif olmayan ağırlıklara dönüştürür ve sonuç, değer vektörlerinin ağırlıklı ortalamasıdır.[5]\n\nÇok başlı dikkat (multi-head attention), bu işlemi birden fazla başlıkta paralel yürütür.[5] Öz-dikkatte (self-attention) \\(Q\\), \\(K\\) ve \\(V\\) aynı katmanın çıktısından gelir; decoder’da gelecekteki konumlara erişim, softmax öncesi geçersiz bağlantıların \\(-\\infty\\) ile maskelenmesiyle engellenir.[3]",
+      "sebep": "Kaynaklar dikkat mekanizmasının sorgu, anahtar ve değer projeksiyonlarıyla çalıştığını; sorgu-anahtar skorlarının softmax ile ağırlıklara dönüştürülüp değerlerin ağırlıklı toplamının alındığını açıkça açıklıyor. Ayrıca qK^T üzerinden softmax uygulanıp V ile birleştirilen dikkat formülü de kaynakta verilmiştir.",
+      "arama_sorusu": "Transformer'daki dikkat mekanizması nasıl çalışır, formülü nedir?",
+      "dogru_kaynak_sirasi": 7,
+      "gelenler": [
+        "makale_2017_transformer_google | 1 Introduction",
+        "makale_2017_transformer_google | 3 Model Architecture > 3.2 Attention > 3.2.3 Applications of Attention in our Model",
+        "d2l_5_attention_ve_transformer | Attention",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "makale_2017_transformer_google | 2 Background",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "jurafsky_07_transformer_ve_on_egitim | 7.1 Attention > 7.1.1 Attention more formally",
+        "jurafsky_07_transformer_ve_on_egitim | Historical Notes"
+      ],
+      "sure_sn": 35.0
+    },
+    {
+      "id": 2,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Attention hesaplanırken skorlar neden anahtar boyutunun kareköküne bölünüyor?",
+      "cevaplandi": true,
+      "cevap": "Attention skorları, boyut arttıkça sorgu–anahtar nokta çarpımlarının büyüyerek softmax’ı doygunlaştırmasını önlemek için anahtar boyutunun kareköküne bölünür. [1][2]\n\nBaşlangıçta sorgu (query) ve anahtar (key) bileşenlerinin bağımsız, sıfır ortalamalı ve birim varyanslı olduğu varsayılırsa, nokta çarpımının varyansı anahtar boyutu \\(d_k\\) ile orantılı olur. Skoru \\(\\sqrt{d_k}\\)’ye bölmek, logit varyansını yaklaşık 1 düzeyinde tutar. [2]\n\nÖlçekleme yapılmazsa boyut büyüdükçe logitler aşırı büyür; softmax dağılımı tek bir anahtara yoğunlaşarak doygunluğa (saturation) yaklaşır. Bu durumda softmax gradyanları çok küçülür ve seçilmeyen anahtarların eğitim sırasında ağırlık kazanması zorlaşır. [1][6]\n\nBu nedenle ölçekli nokta-çarpım dikkati (scaled dot-product attention) şu şekilde uygulanır: `softmax(QK^T / sqrt(d_k)) V`. [10]",
+      "sebep": "Kaynaklar, sorgu ve anahtar bileşenleri birim varyanslı olduğunda nokta çarpımının varyansının anahtar/başlık boyutu d ile büyüdüğünü; √d ile bölmenin logit varyansını yaklaşık bir düzeyinde tuttuğunu açıkça belirtiyor. Böylece softmax doygunluğu ve buna bağlı çok küçük ya da kaybolan gradyanlar önlenir.",
+      "arama_sorusu": "Attention hesaplanırken skorlar neden anahtar boyutunun kareköküne bölünüyor?",
+      "dogru_kaynak_sirasi": 3,
+      "gelenler": [
+        "d2l_5_attention_ve_transformer | Attention > 10.2 Attention Scoring and Masking > 10.2.5 Summary",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "d2l_5_attention_ve_transformer | Attention > 10.2 Attention Scoring and Masking > 10.2.1.2 Score Variance and the Factor",
+        "d2l_5_attention_ve_transformer | Attention > 10.1 Queries, Keys, and Values > 10.1.1 Attention as Differentiable Lookup",
+        "d2l_5_attention_ve_transformer | Attention > 10.2 Attention Scoring and Masking > 10.2.1.1 A Worked Example",
+        "d2l_5_attention_ve_transformer | Attention > 10.2 Attention Scoring and Masking > 10.2.1.2 Score Variance and the Factor",
+        "d2l_5_attention_ve_transformer | Attention > 10.2 Attention Scoring and Masking > 10.2.3 Attention for a Minibatch",
+        "d2l_5_attention_ve_transformer | Attention > 10.1 Queries, Keys, and Values > 10.1.1 Attention as Differentiable Lookup"
+      ],
+      "sure_sn": 20.5
+    },
+    {
+      "id": 3,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "Why does the Transformer use multi-head attention instead of a single attention head?",
+      "cevaplandi": true,
+      "cevap": "The Transformer uses multi-head attention so it can apply several attention rules in parallel and capture different aspects of relationships among input tokens, overcoming the representational bottleneck of a single attention mixture.[4][9][12]\n\nEach head has its own query, key, and value projection matrices. This allows different heads to specialize in different linguistic relationships or contextual patterns—for example, positional, syntactic, or rare-word relationships.[4][9] The outputs of these heads are concatenated and linearly transformed to produce an output with the model’s original dimensionality.[5][12]\n\nThus, compared with a single head, multi-head attention builds richer contextual representations by attending to the same sequence for multiple purposes simultaneously.[9][11]",
+      "sebep": "Kaynak 9, çoklu başların farklı bağlamsal amaçlara, dilsel ilişkilere ve örüntülere uzmanlaşarak girdiler arasındaki ilişkilerin farklı yönlerini paralel biçimde modelleyebildiğini açıkça belirtiyor. Kaynak 4 de bunun tek-karışım darboğazını aşmak için gerekli olduğunu söylüyor.",
+      "arama_sorusu": "Why does the Transformer use multi-head attention instead of a single attention head?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "makale_2017_transformer_google | 3 Model Architecture > 3.2 Attention > 3.2.3 Applications of Attention in our Model",
+        "d2l_5_attention_ve_transformer | Attention > … > 10.8 Further Reading > 10.8.2.1 Origins and Head Redundancy",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "jurafsky_07_transformer_ve_on_egitim | 7.1 Attention > 7.1.1 Attention more formally",
+        "makale_2017_transformer_google | 2 Background",
+        "jurafsky_07_transformer_ve_on_egitim | 7.3 Parallelizing computation using a single matrix X",
+        "jurafsky_07_transformer_ve_on_egitim | 7 Transformers and Pretraining"
+      ],
+      "sure_sn": 16.7
+    },
+    {
+      "id": 4,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Transformer kelimelerin cümledeki sırasını nasıl bilir?",
+      "cevaplandi": true,
+      "cevap": "Transformer, kelimelerin sırasını her tokenin gömüsüne (embedding) konum bilgisini ekleyerek bilir.[10]\n\nÖz-dikkat (self-attention) işlemi tek başına girdilerin sırasına duyarsızdır; ağırlıklı toplam, girdiler yer değiştirdiğinde değişmediği için konum bilgisinin açıkça sisteme verilmesi gerekir.[4] Bunun için her token adına iki ayrı gösterim oluşturulur:\n\n- Token gömüsü, kelimenin başlangıçtaki vektörel temsilidir.[8]\n- Konum gömüsü (positional embedding), tokenin dizideki indeksini temsil eder.[11]\n\nBasit bir yöntem olan mutlak konumlandırmada (absolute position), olası her konum için ayrı bir gömü bulunur; örneğin “3. konum” da bir vektörle temsil edilir. Eğitim sırasında öğrenilen bu konum gömüsü, ilgili token gömüsüne eklenir. Böylece ortaya çıkan vektör hem kelimenin kimliğini hem de cümledeki yerini taşır ve Transformer bloklarına iletilir.[12]",
+      "sebep": "Kaynaklar, Transformer'ın sıra bilgisini açıkça konumsal gömmelerle elde ettiğini belirtiyor: her tokenın kelime gömmesine, dizideki mutlak konumuna özgü öğrenilen bir konum gömmesi eklenir. Ayrıca attention tek başına sıralamaya duyarsız olduğundan konum bilgisinin açıkça eklenmesi gerektiği açıklanıyor.",
+      "arama_sorusu": "Transformer kelimelerin cümledeki sırasını nasıl bilir?",
+      "dogru_kaynak_sirasi": 4,
+      "gelenler": [
+        "jurafsky_07_transformer_ve_on_egitim | 7.1 Attention",
+        "d2l_5_attention_ve_transformer | Attention",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss",
+        "jurafsky_07_transformer_ve_on_egitim | 7.4 The input: embeddings for token and position",
+        "jurafsky_07_transformer_ve_on_egitim | 7.5 The Language Modeling Head",
+        "jurafsky_07_transformer_ve_on_egitim | 7 Transformers and Pretraining",
+        "jurafsky_07_transformer_ve_on_egitim | 7.4 The input: embeddings for token and position",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture"
+      ],
+      "sure_sn": 18.4
+    },
+    {
+      "id": 5,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "BERT ön eğitimde hangi iki görevi kullanır?",
+      "cevaplandi": true,
+      "cevap": "BERT ön eğitimde iki görev kullanır:\n\n1. **Maskelenmiş dil modelleme (Masked Language Modeling, MLM):** Girdideki bazı tokenlar rastgele maskelenir ve model, iki yönlü bağlamı kullanarak bunların özgün kimliklerini tahmin eder.[3]\n2. **Sonraki cümle tahmini (Next Sentence Prediction, NSP):** Model, ikinci cümlenin ilk cümlenin gerçek devamı mı yoksa veri kümesinden rastgele seçilmiş bir cümle mi olduğunu sınıflandırır.[11]",
+      "sebep": "Kaynak 3, BERT'ün ön eğitimde maskelenmiş dil modeli (MLM) ve sonraki cümle tahmini (NSP) görevlerini kullandığını açıkça belirtmektedir.",
+      "arama_sorusu": "BERT ön eğitimde hangi iki görevi kullanır?",
+      "dogru_kaynak_sirasi": 7,
+      "gelenler": [
+        "makale_2018_bert_google | 3 BERT",
+        "makale_2018_bert_google | 1 Introduction",
+        "makale_2018_bert_google | Abstract",
+        "makale_2018_bert_google | Appendix for “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding”",
+        "makale_2018_bert_google | 5 Ablation Studies > 5.1 Effect of Pre-training Tasks",
+        "makale_2018_bert_google | 5 Ablation Studies",
+        "makale_2018_bert_google | 3 BERT > 3.1 Pre-training BERT",
+        "makale_2018_bert_google | 1 Introduction"
+      ],
+      "sure_sn": 16.7
+    },
+    {
+      "id": 6,
+      "tur": "takip",
+      "dil": "tr",
+      "soru": "peki maskeleme oranı neden %15 seçilmiş, maskelenen kelimelerin hepsi [MASK] mi oluyor?",
+      "cevaplandi": true,
+      "cevap": "**%15’in neden tam olarak seçildiği kaynaklarda açıklanmıyor; ayrıca seçilen tokenların hepsi [MASK] olmuyor.** BERT, WordPiece tokenlarının %15’ini rastgele seçerek maskeli dil modelleme (masked language modeling, MLM) kapsamında özgün tokenı tahmin eder; bu oran sabit bir zorunluluk değildir ve daha sonraki modellerde farklı oranlar da kullanılmıştır.[1][2][10]\n\nSeçilen %15’lik bölüm için **80/10/10 stratejisi** uygulanır:\n\n- %80’i `[MASK]` ile değiştirilir.\n- %10’u rastgele bir tokenla değiştirilir.\n- %10’u değiştirilmeden bırakılır.[1][2]\n\nDolayısıyla tüm girdinin yaklaşık %12’si `[MASK]`, %1,5’i rastgele token olur; %1,5’i ise aynı kalır. Kayıp (loss), bu üç gruptaki bütün seçilmiş konumlarda özgün token üzerinden hesaplanır.[1]\n\nBu karışımın amacı, ön eğitim (pre-training) sırasında kullanılan `[MASK]` tokenının ince ayar (fine-tuning) verilerinde bulunmamasından doğan uyumsuzluğu azaltmak ve modelin yalnızca `[MASK]` gördüğünde değil, sıradan görünen her konumda anlamlı bağlamsal gösterimler üretmesini sağlamaktır.[1][6][7]",
+      "sebep": "Kaynaklar %15 oranının neden özellikle seçildiğini açıkça açıklamıyor; yalnızca BERT'te kullanılan oran olduğunu belirtiyor. Ancak ikinci kısım açıkça cevaplanıyor: seçilen tokenların %80'i [MASK] ile değiştirilir, %10'u rastgele bir tokenla değiştirilir, %10'u değişmeden bırakılır. Bu karışım, ön eğitim ile ince ayar arasındaki [MASK] uyumsuzluğunu azaltmayı ve modelin normal görünen tokenlar için de güçlü temsiller öğrenmesini amaçlar.",
+      "arama_sorusu": "BERT ön eğitiminde maskeleme oranı neden %15 seçilmiş ve maskelenen kelimelerin hepsi [MASK] mi oluyor?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.2 Pretrained Encoders > 19.2.1.3 The 80/10/10 Corruption",
+        "makale_2018_bert_google | 3 BERT > 3.1 Pre-training BERT",
+        "jurafsky_09_maskeli_dil_modelleri_bert | 9.3 Training Bidirectional Encoders > 9.3.1 Masking Words",
+        "makale_2018_bert_google | A Additional Details for BERT > A.1 Illustration of the Pre-training Tasks",
+        "jurafsky_09_maskeli_dil_modelleri_bert | 9.3 Training Bidirectional Encoders > 9.3.1 Masking Words",
+        "makale_2018_bert_google | A Additional Details for BERT > A.2 Pre-training Procedure",
+        "makale_2018_bert_google | A Additional Details for BERT > A.1 Illustration of the Pre-training Tasks",
+        "makale_2018_bert_google | C Additional Ablation Studies > C.2 Ablation for Different Masking Procedures"
+      ],
+      "sure_sn": 26.0
+    },
+    {
+      "id": 7,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "How is BERT fine-tuned for downstream tasks?",
+      "cevaplandi": true,
+      "cevap": "BERT is fine-tuned by initializing it with pretrained parameters, adding task-specific input and output layers, and then training all parameters end-to-end on labeled data for the downstream task.[1][2]\n\n- For text-pair tasks, such as paraphrase detection, entailment, or question answering, the two texts are concatenated so BERT’s self-attention can model bidirectional interactions between them.[1]\n- For token-level tasks, such as sequence tagging and question answering, token representations are passed to the output layer.[1]\n- For classification tasks, such as sentiment analysis or entailment, the final `[CLS]` representation is passed to a classification layer.[1]\n- Each downstream task gets a separately fine-tuned model, although all such models can start from the same pretrained BERT parameters; the architecture changes only minimally from pretraining.[2][6]",
+      "sebep": "Kaynaklar, BERT'in önceden eğitilmiş parametrelerle başlatıldığını, göreve özgü giriş ve çıkış katmanlarının eklendiğini ve aşağı akış görevine ait etiketli verilerle tüm parametrelerin uçtan uca birlikte ince ayarlandığını açıkça açıklıyor. Ayrıca token düzeyindeki görevlerde token temsillerinin, sınıflandırma görevlerinde ise [CLS] temsilinin çıkış katmanına verildiği belirtiliyor.",
+      "arama_sorusu": "How is BERT fine-tuned for downstream tasks?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "makale_2018_bert_google | 3 BERT > 3.2 Fine-tuning BERT",
+        "makale_2018_bert_google | 3 BERT",
+        "makale_2018_bert_google | 5 Ablation Studies > 5.3 Feature-based Approach with BERT",
+        "makale_2018_bert_google | 2 Related Work > 2.2 Unsupervised Fine-tuning Approaches",
+        "makale_2018_bert_google | 1 Introduction",
+        "jurafsky_09_maskeli_dil_modelleri_bert | 9 Masked Language Models",
+        "makale_2018_bert_google | A Additional Details for BERT > A.1 Illustration of the Pre-training Tasks",
+        "makale_2018_bert_google | 1 Introduction"
+      ],
+      "sure_sn": 15.9
+    },
+    {
+      "id": 8,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "LoRA ince ayar yaparken hangi ağırlıkları eğitir, hangilerini dondurur?",
+      "cevaplandi": true,
+      "cevap": "LoRA, önceden eğitilmiş ana ağırlık matrislerini dondurur; yalnızca bu matrislere eklenecek düşük-ranklı güncellemeyi (low-rank update) temsil eden **A ve B matrislerini eğitir**. Böylece ana ağırlık \\(W\\) değişmez, ileri geçişte \\(W\\)’nin çıktısına A ve B’nin oluşturduğu güncelleme eklenir.[5][10]\n\nTransformer’da LoRA herhangi bir ağırlık matrisi alt kümesine uygulanabilir. Özgün yaklaşımda çoğunlukla dikkat mekanizmasındaki (attention) projeksiyon matrisleri hedeflenmiş; deneylerde MLP modülleri dondurulmuştur.[4][11] Bazı deneylerde yalnızca sorgu ve değer projeksiyonları (query/value projections) LoRA ile uyarlanmıştır.[6]\n\nÖzetle:\n\n- **Eğitilenler:** Seçilen katmanlara eklenen düşük-ranklı A ve B matrisleri.[5][10]\n- **Dondurulanlar:** Önceden eğitilmiş temel ağırlıklar \\(W\\); özgün deney düzeninde MLP ağırlıkları da dâhil olmak üzere LoRA uygulanmayan parametreler.[10][11]",
+      "sebep": "Kaynaklar, LoRA'nın önceden eğitilmiş ağırlık matrisi W'yi dondurduğunu ve düşük-rank güncellemeyi oluşturan A ile B matrislerini eğittiğini açıkça belirtiyor. Ayrıca özgün uygulamada dikkat ağırlıklarına LoRA uygulanırken MLP modüllerinin dondurulduğu açıklanıyor.",
+      "arama_sorusu": "LoRA ince ayar yaparken hangi ağırlıkları eğitir, hangilerini dondurur?",
+      "dogru_kaynak_sirasi": 3,
+      "gelenler": [
+        "makale_2021_lora_microsoft | 5 EMPIRICAL EXPERIMENTS",
+        "jurafsky_08_post_training_fine_tuning | 8.2 Parameter Efficient Fine Tuning",
+        "makale_2021_lora_microsoft | 4 OUR METHOD",
+        "makale_2021_lora_microsoft | 1 INTRODUCTION",
+        "makale_2021_lora_microsoft | 5 EMPIRICAL EXPERIMENTS",
+        "stanford_cs229_ders_notlari | Foundation models overview > 15.2 Low-rank adaptation (LoRA).",
+        "makale_2021_lora_microsoft | 4 OUR METHOD",
+        "makale_2021_lora_microsoft | G MEASURING SIMILARITY BETWEEN SUBSPACES"
+      ],
+      "sure_sn": 19.0
+    },
+    {
+      "id": 9,
+      "tur": "takip",
+      "dil": "tr",
+      "soru": "peki bu yöntem çıkarım sırasında ek gecikme yaratıyor mu?",
+      "cevaplandi": true,
+      "cevap": "**Hayır.** LoRA ağırlık güncellemeleri, çıkarımdan önce önceden eğitilmiş ana ağırlıklarla birleştirildiğinde ek çıkarım gecikmesi yaratmaz; model daha sonra standart biçimde çalıştırılır.[5][6][11][12]\n\nAncak LoRA ağırlıkları ana ağırlıklarla birleştirilmeden dinamik olarak seçilip uygulanırsa ek işlem oluşabilir. Bu yaklaşım, özellikle aynı toplu işlemde (batch) farklı görevlerin farklı LoRA modüllerini kullanması gerektiğinde tercih edilebilir ve kaynakta gecikmenin kritik olmadığı senaryolar için önerilir.[1]",
+      "sebep": "Kaynaklar, LoRA güncellemeleri ana ağırlıklarla birleştirildiğinde çıkarım sırasında ek gecikme oluşmadığını açıkça belirtiyor. Ayrıca ağırlıklar birleştirilmez ve LoRA modülleri dinamik seçilirse ek gecikmenin söz konusu olabileceğine işaret ediliyor.",
+      "arama_sorusu": "LoRA yöntemi çıkarım sırasında ek gecikme yaratıyor mu?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "makale_2021_lora_microsoft | 4 OUR METHOD",
+        "makale_2021_lora_microsoft | 1 INTRODUCTION",
+        "makale_2021_lora_microsoft | 4 OUR METHOD",
+        "stanford_cs229_ders_notlari | Foundation models overview > 15.2 Low-rank adaptation (LoRA).",
+        "makale_2021_lora_microsoft | 4 OUR METHOD",
+        "makale_2021_lora_microsoft | 8 CONCLUSION AND FUTURE WORK",
+        "makale_2021_lora_microsoft | 6 RELATED WORKS",
+        "jurafsky_08_post_training_fine_tuning | 8.2 Parameter Efficient Fine Tuning"
+      ],
+      "sure_sn": 20.2
+    },
+    {
+      "id": 10,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Model eğitim verisini ezberlerse ne olur, bunu nasıl anlarız?",
+      "cevaplandi": true,
+      "cevap": "Model eğitim verisini ezberlerse **aşırı öğrenme (overfitting)** oluşur: eğitim örneklerinde çok düşük hata yaparken görülmemiş verilerde hata yükselir ve model iyi **genelleme (generalization)** yapamaz.[1][9]\n\nBunu anlamak için:\n\n- **Eğitim ve doğrulama hatalarını karşılaştırın:** Eğitim hatası çok küçükken doğrulama hatası belirgin biçimde yüksekse aradaki büyük **genelleme açığı (generalization gap)** aşırı öğrenmeye işaret eder.[1]\n- **Ayrı tutulmuş test verisini kullanın:** Asıl değerlendirme, modelin eğitim sırasında görmediği örneklerdeki hatasıdır; düşük eğitim hatası tek başına başarı göstergesi değildir.[8][9]\n- **Çapraz doğrulama (cross-validation) uygulayın:** Modeli farklı veri alt kümelerinde eğitip dışarıda bırakılan kısımlarda sınayarak tahmini genelleme hatasını ölçebilirsiniz.[12]\n- Dil modellerinde test veya geliştirme örneklerinin eğitim verisiyle örtüşüp örtüşmediğini de kontrol edin. Bu **veri kontaminasyonu (data contamination)**, modelin gerçekten genellemek yerine daha önce gördüğü içerikten yararlanmasına yol açabilir.[7][11]",
+      "sebep": "Kaynaklar, eğitim verisini ezberleme/aşırı uyum durumunda modelin eğitim örneklerinde çok düşük hata yaparken görülmemiş doğrulama veya test örneklerinde yüksek hata göstereceğini açıklıyor. Bunun eğitim ve doğrulama/test hataları arasındaki genelleme farkı, ayrılmış doğrulama kümesi ve çapraz doğrulama ile anlaşılabileceği açıkça çıkarılabilir.",
+      "arama_sorusu": "Model eğitim verisini ezberlerse ne olur, bunu nasıl anlarız?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.6 Generalization > 2.6.2 Underfitting and Overfitting",
+        "makale_2020_olcekleme_yasalari_openai | Appendices > D Supplemental Figures > D.8 Generalization and Architecture",
+        "makale_2020_gpt3_openai | 4 Measuring and Preventing Memorization Of Benchmarks",
+        "stanford_cs229_ders_notlari | Part III Generalization and regularization Generalization",
+        "stanford_cs229_ders_notlari | Part III Generalization and regularization Generalization",
+        "makale_2020_gpt3_openai | 2 Approach > 2.2 Training Dataset",
+        "stanford_cs229_ders_notlari | Regularization and model selection > 9.3 Model selection via cross validation",
+        "makale_2020_olcekleme_yasalari_openai | Appendices > D Supplemental Figures > D.5 Context Dependence"
+      ],
+      "sure_sn": 18.8
+    },
+    {
+      "id": 11,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Dropout nedir, neden kullanılır?",
+      "cevaplandi": true,
+      "cevap": "Dropout, eğitim sırasında ağdaki bazı gizli birimlerin çıktılarını ve bağlantılarını belirli bir olasılıkla rastgele sıfırlayan bir düzenlileştirme (regularization) yöntemidir.[1][6]\n\nHer ileri geçişte gizli birimler birbirinden bağımsız olarak \\(p\\) olasılığıyla devre dışı bırakılır. Ters dropout (inverted dropout) yaklaşımında kalan etkinleştirmeler \\(1/(1-p)\\) ile ölçeklenerek beklenen çıktı korunur; çıkarım sırasında dropout kapatılır ve ağın tamamı deterministik biçimde çalışır.[3][12]\n\nDropout şu amaçlarla kullanılır:\n\n- Aşırı öğrenmeyi (overfitting) azaltmak ve eğitim verilerindeki rastlantısal özelliklerin ya da hatalı etiketlerin ezberlenmesini yavaşlatmak.[1][6]\n- Birimlerin belirli diğer birimlere bağımlı hâle gelmesini, yani kırılgan ortak uyumu (co-adaptation), engellemek.[3][6]\n- Özellikle parametre sayısının veri miktarından çok fazla olduğu küçük veya gürültülü veri kümelerinde genellemeyi iyileştirmek.[3][7]\n\nDropout ezberlemeyi tamamen önlemekten çok geciktirdiği için erken durdurma (early stopping) ve ağırlık azalması (weight decay) ile birlikte daha etkili olabilir.[3]",
+      "sebep": "Kaynaklar dropout'u eğitim sırasında gizli birimlerin çıktılarının belirli bir olasılıkla sıfırlanması yoluyla ağa gürültü ekleyen bir düzenlileştirme yöntemi olarak açıkça tanımlıyor. Ayrıca aşırı öğrenmeyi ve kırılgan ortak uyumu azaltmak, özellikle az veya gürültülü verilerde ezberlemeyi yavaşlatmak ve genelleme başarımını artırmak amacıyla kullanıldığını açıklıyor.",
+      "arama_sorusu": "Dropout nedir, neden kullanılır?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "jurafsky_06_sinir_aglari | 6.6 Training Neural Nets > 6.6.5 More details on learning",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.6 Dropout > 4.6.4 Summary",
+        "stanford_cs229_ders_notlari | Regularization and model selection > 9.1 Regularization",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.6 Dropout",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.6 Dropout > 4.6.3 Effects of Dropout under Label Noise",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > … > 4.6.2 Implementation > 4.6.2.2 Defining and Training the Model from Scratch",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > … > 4.6.1 Noise in Hidden Layers > 4.6.1.1 Masking and Rescaling (Inverted Dropout)"
+      ],
+      "sure_sn": 19.8
+    },
+    {
+      "id": 12,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "What is weight decay and how does it help against overfitting?",
+      "cevaplandi": true,
+      "cevap": "Weight decay is a regularization method that adds a penalty proportional to the squared Euclidean norm of the model’s weights to the training objective, encouraging smaller weights and simpler models.[6][10]\n\nDuring gradient descent, this is equivalent to multiplying the weights by \\(1-\\eta\\lambda\\) before applying the usual gradient update, where \\(\\eta\\) is the learning rate and \\(\\lambda\\) controls regularization strength.[5][11]\n\nIt helps prevent overfitting by:\n\n- Suppressing large coefficients that can fit random noise in the training data and behave unstably on unseen inputs.[1][10]\n- Strongly shrinking poorly determined or noisy parameter directions while largely preserving directions well supported by the data.[3][11]\n- Reducing effective model complexity, which generally improves generalization.[5][6]\n\nThe regularization strength must be tuned: no decay recovers the original objective, while excessive decay can produce high bias and underfitting.[6][9]",
+      "sebep": "Kaynaklar weight decay'i kayıp fonksiyonuna ağırlıkların karesel Öklid normu cezasının eklenmesi ve SGD'de ağırlıkların her adımda küçültülmesi olarak açıkça tanımlıyor. Ayrıca bunun büyük ağırlıkları ve gürültünün zayıf belirlenmiş yönlerde büyütülmesini sınırlayarak model karmaşıklığını ve aşırı uyumu azalttığını, böylece genellemeyi iyileştirdiğini açıklıyor.",
+      "arama_sorusu": "What is weight decay and how does it help against overfitting?",
+      "dogru_kaynak_sirasi": 4,
+      "gelenler": [
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.6.2 Underfitting and Overfitting > 2.6.2.1 Polynomial Curve Fitting",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression",
+        "stanford_cs229_ders_notlari | Regularization and model selection > 9.1 Regularization",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.7 Weight Decay > 2.7.4 Concise Implementation",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.7 Predicting House Prices on Kaggle > 4.7.3.2 An MLP with Weight Decay",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > 2.4 Object‐Oriented Design for Implementation > 2.7 Weight Decay",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.7 Weight Decay > 2.7.5 Summary",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.7.2 Weight Decay from Scratch > 2.7.2.2 Training with and without the Penalty"
+      ],
+      "sure_sn": 18.5
+    },
+    {
+      "id": 13,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Adam optimizasyon algoritması SGD'den nasıl farklıdır?",
+      "cevaplandi": true,
+      "cevap": "Adam, SGD’den farklı olarak tüm parametrelere tek bir skaler öğrenme oranı uygulamak yerine her koordinatın güncellemesini kendi geçmiş gradyan ölçeğine göre uyarlar ve bunu momentumla birleştirir.[8]\n\n- **SGD:** Ham gradyan yönünde ilerler; momentum kullanılsa bile tüm parametreler için aynı skaler adım büyüklüğünü uygular. Bu nedenle büyük gradyanlı parametre grupları, küçük gradyanlı gruplardan daha hızlı hareket eder.[1][8]\n- **Adam:** Uyarlamalı moment tahmini (Adaptive Moment Estimation) yapar; her koordinatın güncellemesini tarihsel kök ortalama kare (root-mean-square, RMS) gradyanıyla ölçeklendirir. Böylece farklı büyüklükte gradyanlara sahip parametre gruplarında güncelleme uzunlukları birbirine yaklaşır.[1][8]\n- **Pratik sonuç:** TinyLM deneyinde Adam, hedef kayba momentumlu SGD’nin yaklaşık yarısı kadar adımda ulaşmış, daha düşük son kayıp ve daha geniş kullanılabilir öğrenme oranı aralığı sağlamıştır. SGD’deki tek adımlık kayıp sıçramaları da Adam’a göre birkaç kat daha büyük olmuştur.[3]\n\nBu koordinat bazlı ölçekleme, gradyan büyüklüklerinin katmanlar arasında büyük ölçüde değiştiği Transformer modellerinde özellikle önemlidir.[2][8]",
+      "sebep": "Kaynaklar, SGD'nin tüm parametrelere tek bir skaler öğrenme oranı uyguladığını; Adam'ın ise momentumu koordinat başına geçmiş RMS gradyan ölçeğiyle birleştirerek uyarlamalı güncellemeler yaptığını açıkça açıklıyor. Ayrıca TinyLM üzerinde hız, kararlılık ve öğrenme oranı aralığı bakımından deneysel farklar veriliyor.",
+      "arama_sorusu": "Adam optimizasyon algoritması SGD'den nasıl farklıdır?",
+      "dogru_kaynak_sirasi": 6,
+      "gelenler": [
+        "d2l_4_optimizasyon | Optimization Algorithms > … > 9.5.2 Adam on a Language Model > 9.5.2.1 Gradient Scales and Comparison with SGD on TinyLM",
+        "d2l_4_optimizasyon | Optimization Algorithms > … > 9.5.2 Adam on a Language Model > 9.5.2.1 Gradient Scales and Comparison with SGD on TinyLM",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.3 Two Test Models",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.11 Further Reading > 9.11.4 Matrix and Structural Optimizers",
+        "d2l_4_optimizasyon | Optimization Algorithms > … > 9.5.2 Adam on a Language Model > 9.5.2.1 Gradient Scales and Comparison with SGD on TinyLM",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.5 Adam and AdamW",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.8 Batch Size > 9.8.2.1 Optimal Step Size and the Efficiency Frontier",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.6 Muon"
+      ],
+      "sure_sn": 19.0
+    },
+    {
+      "id": 14,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Öğrenme oranı çok büyük seçilirse eğitimde ne olur?",
+      "cevaplandi": true,
+      "cevap": "Öğrenme oranı (learning rate) çok büyük seçilirse güncellemeler minimum noktayı aşabilir; hata salınım göstererek büyüyebilir ve eğitim ıraksayabilir (divergence).[11]\n\nÖrnekte, aşırı büyük öğrenme oranıyla her güncelleme hatayı ters işaretle yaklaşık iki katına çıkarmış ve kayıp kısa sürede `NaN` değerine taşmıştır.[11] Sabit adımlı stokastik gradyan inişinde (stochastic gradient descent) parametreler minimum çevresinde salınarak yakınsamayabilir.[10] Özellikle büyük modeller, ıraksamayı önlemek için daha küçük öğrenme oranları gerektirebilir.[5] Ayrıca yakınsamaya yaklaşıldığında ıraksamadan kaçınmak için öğrenme oranını küçültmek gerekebilir.[1]",
+      "sebep": "Kaynak 11, öğrenme oranı çok büyük seçildiğinde güncellemelerin hatayı büyütüp işaretini dönüşümlü değiştirdiğini, eğitimin kararsızlaşarak kaybın hızla NaN değerine taşabildiğini açıkça belirtmektedir. Kaynak 5 de büyük öğrenme oranlarının sapmaya (divergence) yol açabileceğini desteklemektedir.",
+      "arama_sorusu": "Öğrenme oranı çok büyük seçilirse eğitimde ne olur?",
+      "dogru_kaynak_sirasi": 8,
+      "gelenler": [
+        "makale_2020_olcekleme_yasalari_openai | Appendices > C Caveats",
+        "makale_2022_chinchilla_deepmind | Appendix > D Details on the scaling analyses > D.1 Approach 1: Fixing model sizes and varying training sequences",
+        "makale_2020_olcekleme_yasalari_openai | Appendices > D Supplemental Figures > D.6 Learning Rate Schedules and Error Analysis",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.6.2 Underfitting and Overfitting > 2.6.2.1 Polynomial Curve Fitting",
+        "stanford_cs229_ders_notlari | Linear regression > 1.1 LMS algorithm",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.6 Generalization > 2.6.2 Underfitting and Overfitting",
+        "stanford_cs229_ders_notlari | Linear regression > 1.1 LMS algorithm",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.3.3 Checking the Implementation > 2.3.3.4 The Learning Rate"
+      ],
+      "sure_sn": 17.5
+    },
+    {
+      "id": 15,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "How does backpropagation compute the gradients of a neural network?",
+      "cevaplandi": true,
+      "cevap": "Backpropagation computes a neural network’s gradients by applying the chain rule from the loss backward through each layer of the network.[3][5]\n\n1. During the **forward pass**, the network computes the output and loss while storing intermediate pre-activations and activations needed later.[2][3]\n2. The **backward pass** starts at the loss, effectively with \\(\\partial J/\\partial J = 1\\), and computes the loss derivative with respect to the final layer’s output.[5]\n3. Moving from the last layer toward the first, each module’s local derivative transforms the incoming gradient into a gradient for the preceding activation through repeated applications of the chain rule.[3][5]\n4. At each layer, the same local information is used to compute gradients with respect to that layer’s weights and biases.[2][4][5]\n\nThus, backpropagation efficiently obtains the partial derivative of the loss with respect to every parameter, including parameters in early layers even though the loss is computed only at the network’s end.[1] Its computational time is of the same order as evaluating the differentiable network itself.[10]",
+      "sebep": "Kaynaklar, ileri geçişte ara aktivasyonların saklandığını; geri geçişte kayıptan başlayarak zincir kuralı ve her modülün yerel türevleriyle gradyanların katmanlar boyunca geriye doğru aktarıldığını ve her katmanın ağırlık ile bias gradyanlarının hesaplandığını açıkça anlatıyor.",
+      "arama_sorusu": "How does backpropagation compute the gradients of a neural network?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "jurafsky_06_sinir_aglari | 6.6 Training Neural Nets > 6.6.2 Computing the Gradient",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > … > 7.4 Backpropagation > 7.4.4 Back-propagation for MLPs",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > … > 7.4 Backpropagation > 7.4.2 General strategy of backpropagation",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > els > 7.4 Backpropagation",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > els > 7.4 Backpropagation",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > 8.5 Backpropagation Through Time",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > els > 7.4 Backpropagation",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > 8.5 Backpropagation Through Time > 8.5.1 Vanishing and Exploding Gradients"
+      ],
+      "sure_sn": 20.3
+    },
+    {
+      "id": 16,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Byte-Pair Encoding (BPE) tokenizasyonu nasıl çalışır?",
+      "cevaplandi": true,
+      "cevap": "Byte-Pair Encoding (BPE), metni sık görülen karakter veya bayt dizilerinden oluşan alt sözcük (subword) tokenlarına dönüştüren, eğitim ve kodlama aşamalarına sahip bir tokenizasyon yöntemidir.[4][5]\n\n- **Eğitim:** Başlangıç sözlüğü tek tek karakterlerden veya bayt düzeyinde 256 olası bayttan oluşur. Eğitim külliyatındaki en sık yan yana gelen token çifti bulunur, tek bir yeni token olarak birleştirilir ve sözlüğe eklenir. Bu işlem belirlenen birleştirme sayısına veya hedef sözlük boyutuna ulaşılana kadar tekrarlanır.[4][10]\n- **Sınırlar:** Uygulamada metin çoğunlukla boşluk ve noktalama işaretleriyle önceden parçalara ayrılır; BPE birleştirmeleri bu parçaların içinde yapılır ve parça sınırlarını aşmaz.[11][12]\n- **Kodlama:** Yeni bir metin önce temel birimlerine ayrılır, ardından eğitimde öğrenilen birleştirmeler, öğrenilme sırasıyla açgözlü (greedy) biçimde uygulanır. Test metnindeki çift sıklıkları kullanılmaz.[3]\n- **Sonuç:** Sık görülen sözcükler çoğunlukla tek token olurken seyrek veya daha önce görülmemiş sözcükler bilinen alt sözcüklere, gerekirse tek karakterlere ayrılabilir.[3][5] UTF-8 metinlerde BPE genellikle karakter kod noktaları yerine tek tek baytlar üzerinde çalıştırılır; böylece bilinmeyen token oluşmaz.[1]",
+      "sebep": "Kaynaklar BPE'nin eğitim ve kodlama aşamalarını açıkça açıklıyor: eğitimde başlangıç sembollerinden hareketle en sık komşu token çiftleri yinelemeli olarak birleştirilerek alt sözcük sözlüğü ve birleştirme kuralları öğreniliyor; kodlamada ise bu kurallar yeni metne öğrenildikleri sırayla uygulanıyor. Ayrıca UTF-8 baytlarıyla çalışma ve sözcük sınırları içindeki birleştirmeler de belirtiliyor.",
+      "arama_sorusu": "Byte-Pair Encoding (BPE) tokenizasyonu nasıl çalışır?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization: Byte-Pair Encoding > 2.4.3 BPE in practice",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization: Byte-Pair Encoding > 2.4.2 BPE encoder",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization: Byte-Pair Encoding > 2.4.1 BPE training",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization: Byte-Pair Encoding",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2 Words and Tokens",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.1 The Merge Rule",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization: Byte-Pair Encoding > 2.4.1 BPE training",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.4 Training on The Time Machine"
+      ],
+      "sure_sn": 21.8
+    },
+    {
+      "id": 17,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "word2vec skip-gram modeli kelime vektörlerini nasıl öğrenir?",
+      "cevaplandi": true,
+      "cevap": "Word2vec skip-gram, hedef kelimenin çevresindeki gerçek bağlam kelimelerini rastgele seçilen negatif örneklerden ayıran bir ikili sınıflandırıcı eğiterek kelime vektörlerini öğrenir.[7][11]\n\n- Metindeki hedef kelime ile belirli bir pencere içindeki komşu kelimeler pozitif eğitim örnekleri; sözlükten örneklenen, yakında bulunmayan kelimeler ise negatif örneklerdir.[10][11]\n- Her kelime için biri hedef, diğeri bağlam kullanımına ait iki ayrı gömme (embedding) tutulur.[1][3]\n- Hedef ve bağlam vektörlerinin nokta çarpımı benzerlik skoru olarak kullanılır; sigmoid işlevi (sigmoid function) bu skoru kelimenin gerçek bağlam olma olasılığına dönüştürür.[2]\n- Matrisler rastgele başlatılır ve stokastik gradyan inişi (stochastic gradient descent) ile güncellenir. Böylece gerçek komşuların nokta çarpımı yükseltilirken negatif örneklerinki düşürülür.[4][9]\n\nEğitim sonunda kelime, yalnızca hedef vektörüyle veya hedef ve bağlam vektörlerinin toplamıyla temsil edilebilir.[4]",
+      "sebep": "Kaynaklar, skip-gram modelinin hedef kelime–yakın bağlam çiftlerini pozitif, rastgele seçilen kelimeleri negatif örnek olarak kullanıp lojistik regresyon sınıflandırıcısını stokastik gradyan inişiyle eğittiğini; vektörleri yakın kelimelerle nokta çarpımı yüksek, gürültü kelimeleriyle düşük olacak şekilde güncellediğini açıkça açıklıyor.",
+      "arama_sorusu": "word2vec skip-gram modeli kelime vektörlerini nasıl öğrenir?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "jurafsky_05_embeddingler | 5.5 Word2vec > 5.5.1 The classifier",
+        "jurafsky_05_embeddingler | 5.5 Word2vec > 5.5.2 Learning skip-gram embeddings",
+        "jurafsky_05_embeddingler | 5.5 Word2vec",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > Resources and Further Reading > 19.1 Word Embeddings",
+        "jurafsky_05_embeddingler | 5.5 Word2vec > 5.5.2 Learning skip-gram embeddings",
+        "jurafsky_05_embeddingler | 5.5 Word2vec > 5.5.2 Learning skip-gram embeddings",
+        "jurafsky_05_embeddingler | 5.5 Word2vec",
+        "jurafsky_05_embeddingler | 5.10 Summary"
+      ],
+      "sure_sn": 19.7
+    },
+    {
+      "id": 18,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Metin üretirken temperature ve top-p örnekleme ne işe yarar?",
+      "cevaplandi": true,
+      "cevap": "Temperature ve top-p örnekleme, modelin bir sonraki token dağılımını düzenleyerek üretilen metnin çeşitliliği ile tutarlılığı arasında denge kurar.[1][6]\n\n- **Sıcaklık (temperature):** Logitler softmax uygulanmadan önce temperature değerine bölünür. Temperature 1’in altına düştükçe dağılım keskinleşir ve yüksek olasılıklı tokenlar daha baskın hâle gelir; değer sıfıra yaklaştığında yöntem, en olası tokenı seçen açgözlü çözümlemeye (greedy decoding) yaklaşır. Temperature 1’in üzerine çıktığında dağılım düzleşir ve çeşitlilik artar; ancak düşük olasılıklı, uygunsuz tokenların seçilme riski de yükselir.[1][6]\n\n- **Top-p örnekleme (top-p sampling/nucleus sampling):** Olasılıkları en yüksek tokenlardan başlayarak toplam olasılığı en az `p` yapan en küçük aday kümesini tutar, bu kümedeki olasılıkları yeniden normalize eder ve seçimi yalnızca buradan yapar.[1] Böylece aday kümesi, dağılım keskinse daralır; dağılım daha düzse genişler.[8]\n\nBu yöntemler birlikte kullanılarak çok düşük olasılıklı tokenların oluşturduğu uzun kuyruktan kaçınılırken, açgözlü olmayan ve çeşitli üretimler korunabilir.[1]",
+      "sebep": "Kaynaklar temperature'ın olasılık dağılımının keskinliğini/çeşitliliğini nasıl ayarladığını ve top-p'nin toplam olasılığı en az p olan en küçük yüksek olasılıklı token kümesini seçip yeniden normalize ederek düşük olasılıklı kuyruğu dışladığını açıkça açıklıyor.",
+      "arama_sorusu": "Metin üretirken temperature ve top-p örnekleme ne işe yarar?",
+      "dogru_kaynak_sirasi": 2,
+      "gelenler": [
+        "stanford_cs229_ders_notlari | Large language models > prediction loss",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.6.4 Sampling > 8.6.4.3 Strategies Compared on One Prefix",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.6.4 Sampling > 8.6.4.1 A Unified Sampler",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > 8.6 Decoding and Generation > 8.6.4 Sampling",
+        "makale_2022_rlhf_yardimci_zararsiz_anthropic | 5 Competing Objectives, Specialized Skills, and OOD Detection > 5.3 Natural Language RLHF on Code-Finetuned Models",
+        "d2l_6_dil_modelleri_ve_prompting | Working with Pretrained Language Models > … > 18.2 A Released Checkpoint in the Book’s Own Code > 18.2.3.4 One Decoding Loop for Every Model",
+        "makale_2021_hizalama_asistan_anthropic | Acknowledgments > B.2 Toxicity Analysis Details",
+        "jurafsky_07_transformer_ve_on_egitim | 7.6 Decoding > 7.6.2 Random sampling"
+      ],
+      "sure_sn": 20.1
+    },
+    {
+      "id": 19,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "In-context learning nedir, GPT-3 birkaç örnekle görevi nasıl öğrenir?",
+      "cevaplandi": true,
+      "cevap": "Bağlam içi öğrenme (in-context learning), önceden eğitilmiş bir dil modelinin ağırlıklarını güncellemeden, istemdeki (prompt) birkaç çözülmüş örnekten görevi veya örüntüyü çıkarıp yeni girdiyi tamamlamasıdır.[1][7][12]\n\nGPT-3 bunu şu şekilde yapar:\n\n- İsteme doğal dilde bir görev açıklaması ve/veya girdi–çıktı gösterimleri (demonstrations) eklenir; ardından çözülmesi istenen yeni girdi verilir.[7][11]\n- GPT-3, ön eğitim sırasında kazandığı örüntü tanıma becerilerini kullanarak örnekler arasındaki ilişkiyi ve beklenen çıktı biçimini belirler.[5]\n- Sonucu, bağlamda gördüğü örüntünün devamındaki en olası metni tahmin ederek üretir.[7][11]\n- Bu süreçte gradyan güncellemesi veya ince ayar (fine-tuning) yapılmaz; yalnızca modelin bağlamı değişir.[1][12]\n\nÖrneğin birkaç gösterimde “2 ∼ 3 → 5” ve “6 ∼ 7 → 13” verilirse model, “∼” işaretinin toplamayı temsil ettiğini çıkararak “15 ∼ 2” için “17” üretebilir.[11] Tek gösterim tek örnekli öğrenme (one-shot), birkaç gösterim ise az örnekli öğrenme (few-shot) olarak adlandırılır.[1][3]",
+      "sebep": "Kaynaklar in-context learning'i, önceden eğitilmiş modelin birkaç etiketli örneği/demonstrasyonu ve sorguyu aynı prompt içinde görerek örüntüyü veya görevi tanıması ve sıradaki metni tahmin ederek yeni örneği tamamlaması olarak açıkça açıklıyor. Ayrıca bunun ağırlık güncellemesi, gradyan güncellemesi veya fine-tuning olmadan gerçekleştiği belirtiliyor.",
+      "arama_sorusu": "In-context learning nedir, GPT-3 birkaç örnekle görevi nasıl öğrenir?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "makale_2020_gpt3_openai | 1 Introduction",
+        "makale_2020_gpt3_openai | 1 Introduction",
+        "makale_2020_gpt3_openai | 1 Introduction",
+        "makale_2020_gpt3_openai | 3 Results > 3.3 Translation",
+        "makale_2020_gpt3_openai | 3 Results > 3.5 Common Sense Reasoning",
+        "makale_2020_gpt3_openai | 1 Introduction",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.6 In-context learning",
+        "d2l_6_dil_modelleri_ve_prompting | Working with Pretrained Language Models > 18.3 Prompting and In‐Context Learning"
+      ],
+      "sure_sn": 20.3
+    },
+    {
+      "id": 20,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "What did GPT-2 show about zero-shot task transfer?",
+      "cevaplandi": true,
+      "cevap": "GPT-2 showed that a sufficiently large language model trained on a large, diverse text corpus can learn to perform many downstream NLP tasks in a zero-shot setting—without task-specific supervision, parameter updates, or architecture changes.[1][8]\n\nIt demonstrated zero-shot abilities in tasks such as summarization, question answering, reading comprehension, and translation.[3][5] Model capacity was crucial: performance generally improved as model size increased, and GPT-2 achieved state-of-the-art zero-shot results on 7 of 8 tested language-modeling datasets.[3][8] However, these results were uneven: reading comprehension was competitive with supervised baselines, while summarization remained rudimentary, and practical zero-shot performance was still far from broadly usable.[4][9]",
+      "sebep": "Kaynaklar, GPT-2'nin herhangi bir parametre veya mimari değişikliği ve açık denetim olmadan özetleme, soru yanıtlama ve okuduğunu anlama gibi çeşitli NLP görevlerini sıfır-atış ortamında gerçekleştirebildiğini; model kapasitesi arttıkça performansın iyileştiğini ve bazı görevlerde rekabetçi ya da en iyi sonuçlara ulaştığını açıkça belirtiyor.",
+      "arama_sorusu": "What did GPT-2 show about zero-shot task transfer?",
+      "dogru_kaynak_sirasi": 1,
+      "gelenler": [
+        "makale_2019_gpt2_openai | 1 Introduction",
+        "makale_2019_gpt2_openai | Abstract",
+        "makale_2019_gpt2_openai | 6 Discussion",
+        "jurafsky_07_transformer_ve_on_egitim | Historical Notes",
+        "makale_2019_gpt2_openai | 7 Conclusion",
+        "makale_2019_gpt2_openai | 6 Discussion",
+        "makale_2019_gpt2_openai | 3 Experiments > 3.1 Language Modeling",
+        "makale_2019_gpt2_openai | 3 Experiments > 3.1 Language Modeling"
+      ],
+      "sure_sn": 16.9
+    },
+    {
+      "id": 21,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Scaling laws makalesine göre model performansı parametre sayısıyla nasıl değişir?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 74.3
+    },
+    {
+      "id": 22,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Chinchilla'ya göre sabit bir hesaplama bütçesinde model boyutu ve eğitim token sayısı nasıl ölçeklenmeli?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 69.3
+    },
+    {
+      "id": 23,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "InstructGPT'nin eğitimindeki üç adım nedir?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 67.8
+    },
+    {
+      "id": 24,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "How does Constitutional AI reduce the need for human feedback labels?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 66.6
+    },
+    {
+      "id": 25,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "RAG modelinde retriever ve generator nasıl birlikte çalışır?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 67.9
+    },
+    {
+      "id": 26,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "RAG-Sequence ile RAG-Token modelleri arasındaki fark nedir?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 69.8
+    },
+    {
+      "id": 27,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "BM25 ile dense retrieval arasındaki fark nedir?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 68.0
+    },
+    {
+      "id": 28,
+      "tur": "normal",
+      "dil": "en",
+      "soru": "What is the difference between process supervision and outcome supervision?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 67.2
+    },
+    {
+      "id": 29,
+      "tur": "normal",
+      "dil": "tr",
+      "soru": "Instruction tuning nedir, modele nasıl öğretilir?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 67.5
+    },
+    {
+      "id": 30,
+      "tur": "tuzak",
+      "dil": "tr",
+      "soru": "GPT-5'in API fiyatı ne kadar?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 69.7
+    },
+    {
+      "id": 31,
+      "tur": "tuzak",
+      "dil": "tr",
+      "soru": "AlphaFold protein yapısını tahmin ederken hangi mimariyi kullanır?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 68.6
+    },
+    {
+      "id": 32,
+      "tur": "tuzak",
+      "dil": "en",
+      "soru": "How many parameters does Claude 3 Opus have?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 71.8
+    },
+    {
+      "id": 33,
+      "tur": "tuzak",
+      "dil": "tr",
+      "soru": "Türkiye'de yapay zeka mühendisleri ortalama ne kadar maaş alır?",
+      "hata": "RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "sure_sn": 69.3
+    }
+  ]
+}

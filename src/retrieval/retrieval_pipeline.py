@@ -84,7 +84,7 @@ FINAL_TOP_K = 8   # reranker sonrası GPT'ye giden parça sayısı
 RRF_K = 60
 
 
-DEFAULT_METHOD = "ai_kaynaklar"
+DEFAULT_METHOD = "ai_kaynaklar_ft_v2"   # 3 Ara 2026: çevirisiz testte en iyi (Hit@8 %97, MRR 0.631)
 
 
 DATASETS = {
@@ -132,11 +132,13 @@ DATASETS = {
     },
 
     # v2: zor negatiflerle, 2 tur (src/finetune/colab_egitim_v2.py). Qdrant: ai_kaynaklar_bge_ft_v2
+    # GPT çevirisi KAPALI: fine-tune model Türkçe soruyu doğrudan İngilizce kaynakla eşleştiriyor.
+    # Çevirisiz v2 (Hit@8 %97, MRR 0.631) ~ çevirili orijinal model (Hit@8 %93-97, MRR 0.606-0.638).
     "ai_kaynaklar_ft_v2": {
         "collection": "ai_kaynaklar_bge_ft_v2",
         "file": "kaynak_chunks.json",
         "model": str(PROJECT_ROOT / "models" / "bge-m3-ai-v2"),
-        "sorgu_donustur": True,
+        "sorgu_donustur": False,
         "rerank": True
     },
 }

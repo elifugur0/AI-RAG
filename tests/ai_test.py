@@ -6,6 +6,7 @@ Yapay zeka kaynakları test seti – fine-tuning ÖNCESİ / SONRASI karşılaşt
     python tests/ai_test.py sonra       # fine-tuning sonrası
     python tests/ai_test.py once --tam  # arama + cevaplanabilirlik + cevap (daha yavaş)
     python tests/ai_test.py sonra --tam --yontem ai_kaynaklar_ft   # fine-tune edilmiş model
+    python tests/ai_test.py deneme --apisiz --yontem ai_kaynaklar_ft_v2   # OpenAI'sız, bedava (sadece arama)
 
 Not: app.py açıkken de çalışır (Qdrant Docker'da olduğu için kilit sorunu yok).
 
@@ -149,6 +150,8 @@ def calistir(etiket, tam, yontem=DEFAULT_METHOD):
 
 if __name__ == "__main__":
     argv = sys.argv[1:]
+    if "--apisiz" in argv:   # GPT hiç çağrılmaz (bedava); önbellekte olmayan çeviriler atlanır
+        os.environ["API_KAPALI"] = "1"
     yontem = DEFAULT_METHOD
     if "--yontem" in argv:
         i = argv.index("--yontem")
