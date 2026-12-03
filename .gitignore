@@ -35,3 +35,10 @@ data/chunks/kaynak_chunks.json
 
 # GitHub Release'e yüklenecek zip'ler (repoya girmez)
 release/
+
+# PDF kapak görselleri (app.py ilk açılışta üretir)
+data/kapaklar/
+
+# Kapaklar statik klasörde üretiliyor; PDF klasörü data/pdfs için bağlantı
+static/kapaklar/
+static/pdfs

@@ -8,8 +8,13 @@ Tarayıcıda:  http://127.0.0.1:5001
 - "/"         -> sohbet ekranı (templates/index.html, düz HTML + JavaScript)
 - "/api/sor"  -> soruyu alır, RAG sistemine sorar, cevabı JSON olarak döner
 - "/db"       -> soru önbelleği veritabanının içeriği (tablo görünümü, kayıt silme)
+- "/api/kaynaklar"      -> sistemdeki kaynak PDF'lerin listesi (kitaplık bölümü)
+- "/pdf/<dosya>"        -> kaynak PDF'in kendisi (sunumda açıp birlikte bakmak için)
+- "/kapak/<doc_id>.png" -> PDF'in ilk sayfasından küçük kapak görseli
 """
+import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 from flask import Flask, jsonify, redirect, render_template, request, send_from_directory
@@ -26,7 +31,7 @@ import soru_onbellek  # noqa: E402
 app = Flask(__name__)
 
 # Arayüze gönderilecek kaynak alanları (skorlar vb. gerekmez)
-KAYNAK_ALANLARI = ("doc_id", "source_name", "source_type", "section", "section_id",
+KAYNAK_ALANLARI = ("doc_id", "source_name", "source_type", "file", "section", "section_id",
                    "page_start", "page_end", "part", "part_count", "text")
 
 
@@ -67,6 +72,60 @@ def sor():
         "tam_soru": sonuc.get("tam_soru"),
         "onbellek": sonuc.get("onbellek"),  # kayıtlı cevaptan geldiyse dolu
     })
+
+
+PDF_KLASORU = PROJECT_ROOT / "data" / "pdfs"
+KAPAK_KLASORU = PROJECT_ROOT / "data" / "kapaklar"
+_KAYNAK_LISTESI = None
+
+
+def kaynak_listesi():
+    """Parça dosyasından belge listesini bir kez çıkar (kitaplık bölümü için)."""
+    global _KAYNAK_LISTESI
+    if _KAYNAK_LISTESI is None:
+        parcalar = json.loads((PROJECT_ROOT / "data" / "chunks" / "kaynak_chunks.json").read_text(encoding="utf-8"))
+        belgeler = {}
+        for c in parcalar:
+            b = belgeler.setdefault(c["doc_id"], {
+                "doc_id": c["doc_id"], "ad": c.get("source_name"), "tur": c.get("source_type"),
+                "yazar": c.get("author"), "yil": c.get("year"), "dosya": c.get("file"),
+                "sayfa": 0, "_bolumler": Counter()})
+            b["sayfa"] = max(b["sayfa"], c.get("page_end") or c.get("page_start") or 0)
+            ust = str(c.get("section") or "").split(" > ")[0].strip()
+            if ust and not b["_bolumler"]:
+                b["_bolumler"][ust] += 1   # belgenin ilk başlığı = bölüm adı
+        for b in belgeler.values():
+            # Kitap bölümlerinde (aynı kitabın 7 parçası) hangi bölüm olduğunu göster
+            b["bolum"] = b.pop("_bolumler").most_common(1)[0][0] if b["tur"] != "makale" and b["_bolumler"] else None
+            b.pop("_bolumler", None)
+        sira = {"kitap": 0, "ders notu": 1, "makale": 2}
+        _KAYNAK_LISTESI = sorted(belgeler.values(), key=lambda b: (sira.get(b["tur"], 3), b["yil"] or 0, b["doc_id"]))
+    return _KAYNAK_LISTESI
+
+
+@app.get("/api/kaynaklar")
+def kaynaklar():
+    return jsonify(kaynak_listesi())
+
+
+@app.get("/pdf/<path:dosya>")
+def pdf(dosya):
+    return send_from_directory(PDF_KLASORU, dosya, mimetype="application/pdf")
+
+
+@app.get("/kapak/<doc_id>.png")
+def kapak(doc_id):
+    """PDF'in ilk sayfasını küçük PNG'ye çevirir; bir kez üretip data/kapaklar'da saklar."""
+    belge = next((b for b in kaynak_listesi() if b["doc_id"] == doc_id), None)
+    if not belge or not belge["dosya"]:
+        return "", 404
+    hedef = KAPAK_KLASORU / f"{doc_id}.png"
+    if not hedef.exists():
+        import fitz  # pymupdf
+        KAPAK_KLASORU.mkdir(parents=True, exist_ok=True)
+        with fitz.open(PDF_KLASORU / belge["dosya"]) as d:
+            d[0].get_pixmap(matrix=fitz.Matrix(0.6, 0.6)).save(hedef)
+    return send_from_directory(KAPAK_KLASORU, hedef.name, max_age=86400)
 
 
 @app.get("/db")

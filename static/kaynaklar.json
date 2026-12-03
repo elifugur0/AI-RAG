@@ -1,0 +1,302 @@
+[
+ {
+  "doc_id": "d2l_1_giris",
+  "ad": "Dive into Deep Learning",
+  "tur": "kitap",
+  "yazar": "Zhang, Lipton, Li, Smola",
+  "yil": null,
+  "dosya": "d2l_1_giris.pdf",
+  "sayfa": 15,
+  "bolum": "Introduction"
+ },
+ {
+  "doc_id": "d2l_2_dogrusal_modeller_ve_mlp",
+  "ad": "Dive into Deep Learning",
+  "tur": "kitap",
+  "yazar": "Zhang, Lipton, Li, Smola",
+  "yil": null,
+  "dosya": "d2l_2_dogrusal_modeller_ve_mlp.pdf",
+  "sayfa": 178,
+  "bolum": "Linear Regression"
+ },
+ {
+  "doc_id": "d2l_3_dizi_modelleri_ve_tokenlar",
+  "ad": "Dive into Deep Learning",
+  "tur": "kitap",
+  "yazar": "Zhang, Lipton, Li, Smola",
+  "yil": null,
+  "dosya": "d2l_3_dizi_modelleri_ve_tokenlar.pdf",
+  "sayfa": 88,
+  "bolum": "Sequence Models"
+ },
+ {
+  "doc_id": "d2l_4_optimizasyon",
+  "ad": "Dive into Deep Learning",
+  "tur": "kitap",
+  "yazar": "Zhang, Lipton, Li, Smola",
+  "yil": null,
+  "dosya": "d2l_4_optimizasyon.pdf",
+  "sayfa": 109,
+  "bolum": "Optimization Algorithms"
+ },
+ {
+  "doc_id": "d2l_5_attention_ve_transformer",
+  "ad": "Dive into Deep Learning",
+  "tur": "kitap",
+  "yazar": "Zhang, Lipton, Li, Smola",
+  "yil": null,
+  "dosya": "d2l_5_attention_ve_transformer.pdf",
+  "sayfa": 177,
+  "bolum": "Attention"
+ },
+ {
+  "doc_id": "d2l_6_dil_modelleri_ve_prompting",
+  "ad": "Dive into Deep Learning",
+  "tur": "kitap",
+  "yazar": "Zhang, Lipton, Li, Smola",
+  "yil": null,
+  "dosya": "d2l_6_dil_modelleri_ve_prompting.pdf",
+  "sayfa": 133,
+  "bolum": "Language Models"
+ },
+ {
+  "doc_id": "d2l_7_embedding_arama_ve_rag",
+  "ad": "Dive into Deep Learning",
+  "tur": "kitap",
+  "yazar": "Zhang, Lipton, Li, Smola",
+  "yil": null,
+  "dosya": "d2l_7_embedding_arama_ve_rag.pdf",
+  "sayfa": 223,
+  "bolum": "Encoders, Embeddings and Retrieval"
+ },
+ {
+  "doc_id": "jurafsky_02_kelimeler_ve_tokenlar",
+  "ad": "Speech and Language Processing (Jurafsky & Martin)",
+  "tur": "kitap",
+  "yazar": "Jurafsky, Martin",
+  "yil": null,
+  "dosya": "jurafsky_02_kelimeler_ve_tokenlar.pdf",
+  "sayfa": 34,
+  "bolum": "2 Words and Tokens"
+ },
+ {
+  "doc_id": "jurafsky_05_embeddingler",
+  "ad": "Speech and Language Processing (Jurafsky & Martin)",
+  "tur": "kitap",
+  "yazar": "Jurafsky, Martin",
+  "yil": null,
+  "dosya": "jurafsky_05_embeddingler.pdf",
+  "sayfa": 24,
+  "bolum": "5 Embeddings"
+ },
+ {
+  "doc_id": "jurafsky_06_sinir_aglari",
+  "ad": "Speech and Language Processing (Jurafsky & Martin)",
+  "tur": "kitap",
+  "yazar": "Jurafsky, Martin",
+  "yil": null,
+  "dosya": "jurafsky_06_sinir_aglari.pdf",
+  "sayfa": 27,
+  "bolum": "6 Neural Networks"
+ },
+ {
+  "doc_id": "jurafsky_07_transformer_ve_on_egitim",
+  "ad": "Speech and Language Processing (Jurafsky & Martin)",
+  "tur": "kitap",
+  "yazar": "Jurafsky, Martin",
+  "yil": null,
+  "dosya": "jurafsky_07_transformer_ve_on_egitim.pdf",
+  "sayfa": 31,
+  "bolum": "7 Transformers and Pretraining"
+ },
+ {
+  "doc_id": "jurafsky_08_post_training_fine_tuning",
+  "ad": "Speech and Language Processing (Jurafsky & Martin)",
+  "tur": "kitap",
+  "yazar": "Jurafsky, Martin",
+  "yil": null,
+  "dosya": "jurafsky_08_post_training_fine_tuning.pdf",
+  "sayfa": 17,
+  "bolum": "8 Post-training"
+ },
+ {
+  "doc_id": "jurafsky_09_maskeli_dil_modelleri_bert",
+  "ad": "Speech and Language Processing (Jurafsky & Martin)",
+  "tur": "kitap",
+  "yazar": "Jurafsky, Martin",
+  "yil": null,
+  "dosya": "jurafsky_09_maskeli_dil_modelleri_bert.pdf",
+  "sayfa": 17,
+  "bolum": "9 Masked Language Models"
+ },
+ {
+  "doc_id": "jurafsky_11_bilgi_erisimi_ve_rag",
+  "ad": "Speech and Language Processing (Jurafsky & Martin)",
+  "tur": "kitap",
+  "yazar": "Jurafsky, Martin",
+  "yil": null,
+  "dosya": "jurafsky_11_bilgi_erisimi_ve_rag.pdf",
+  "sayfa": 23,
+  "bolum": "11 Information Retrieval and Retrieval-Augmented Generation"
+ },
+ {
+  "doc_id": "stanford_cs229_ders_notlari",
+  "ad": "Stanford CS229 Ders Notları",
+  "tur": "ders notu",
+  "yazar": "Ma, Ng",
+  "yil": null,
+  "dosya": "stanford_cs229_ders_notlari.pdf",
+  "sayfa": 269,
+  "bolum": "CS229 Lecture Notes"
+ },
+ {
+  "doc_id": "makale_2017_transformer_google",
+  "ad": "Attention Is All You Need",
+  "tur": "makale",
+  "yazar": "Google",
+  "yil": 2017,
+  "dosya": "makale_2017_transformer_google.pdf",
+  "sayfa": 15,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2018_bert_google",
+  "ad": "BERT",
+  "tur": "makale",
+  "yazar": "Google",
+  "yil": 2018,
+  "dosya": "makale_2018_bert_google.pdf",
+  "sayfa": 16,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2018_gpt1_openai",
+  "ad": "Improving Language Understanding by Generative Pre-Training (GPT-1)",
+  "tur": "makale",
+  "yazar": "OpenAI",
+  "yil": 2018,
+  "dosya": "makale_2018_gpt1_openai.pdf",
+  "sayfa": 8,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2019_gpt2_openai",
+  "ad": "Language Models are Unsupervised Multitask Learners (GPT-2)",
+  "tur": "makale",
+  "yazar": "OpenAI",
+  "yil": 2019,
+  "dosya": "makale_2019_gpt2_openai.pdf",
+  "sayfa": 24,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2020_gpt3_openai",
+  "ad": "Language Models are Few-Shot Learners (GPT-3)",
+  "tur": "makale",
+  "yazar": "OpenAI",
+  "yil": 2020,
+  "dosya": "makale_2020_gpt3_openai.pdf",
+  "sayfa": 41,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2020_olcekleme_yasalari_openai",
+  "ad": "Scaling Laws for Neural Language Models",
+  "tur": "makale",
+  "yazar": "OpenAI",
+  "yil": 2020,
+  "dosya": "makale_2020_olcekleme_yasalari_openai.pdf",
+  "sayfa": 28,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2020_rag_meta",
+  "ad": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "tur": "makale",
+  "yazar": "Meta (Facebook AI)",
+  "yil": 2020,
+  "dosya": "makale_2020_rag_meta.pdf",
+  "sayfa": 19,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2021_hizalama_asistan_anthropic",
+  "ad": "A General Language Assistant as a Laboratory for Alignment",
+  "tur": "makale",
+  "yazar": "Anthropic",
+  "yil": 2021,
+  "dosya": "makale_2021_hizalama_asistan_anthropic.pdf",
+  "sayfa": 45,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2021_lora_microsoft",
+  "ad": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "tur": "makale",
+  "yazar": "Microsoft",
+  "yil": 2021,
+  "dosya": "makale_2021_lora_microsoft.pdf",
+  "sayfa": 26,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2022_chinchilla_deepmind",
+  "ad": "Training Compute-Optimal Large Language Models (Chinchilla)",
+  "tur": "makale",
+  "yazar": "DeepMind",
+  "yil": 2022,
+  "dosya": "makale_2022_chinchilla_deepmind.pdf",
+  "sayfa": 36,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2022_constitutional_ai_anthropic",
+  "ad": "Constitutional AI: Harmlessness from AI Feedback",
+  "tur": "makale",
+  "yazar": "Anthropic",
+  "yil": 2022,
+  "dosya": "makale_2022_constitutional_ai_anthropic.pdf",
+  "sayfa": 34,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2022_instructgpt_openai",
+  "ad": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)",
+  "tur": "makale",
+  "yazar": "OpenAI",
+  "yil": 2022,
+  "dosya": "makale_2022_instructgpt_openai.pdf",
+  "sayfa": 68,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2022_rlhf_yardimci_zararsiz_anthropic",
+  "ad": "Training a Helpful and Harmless Assistant with RLHF",
+  "tur": "makale",
+  "yazar": "Anthropic",
+  "yil": 2022,
+  "dosya": "makale_2022_rlhf_yardimci_zararsiz_anthropic.pdf",
+  "sayfa": 70,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2023_adim_adim_dogrulama_openai",
+  "ad": "Let's Verify Step by Step",
+  "tur": "makale",
+  "yazar": "OpenAI",
+  "yil": 2023,
+  "dosya": "makale_2023_adim_adim_dogrulama_openai.pdf",
+  "sayfa": 29,
+  "bolum": null
+ },
+ {
+  "doc_id": "makale_2023_gpt4_openai",
+  "ad": "GPT-4 Technical Report",
+  "tur": "makale",
+  "yazar": "OpenAI",
+  "yil": 2023,
+  "dosya": "makale_2023_gpt4_openai.pdf",
+  "sayfa": 100,
+  "bolum": null
+ }
+]

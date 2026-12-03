@@ -446,7 +446,8 @@ def rrf_coklu(listeler, rrf_k=RRF_K):
 
 def hybrid_retrieve(
     question,
-    chunking_method=DEFAULT_METHOD
+    chunking_method=DEFAULT_METHOD,
+    cevir=None   # None: veri setinin ayarı; True: çeviriyi bu arama için aç (yedek deneme)
 ):
 
     if chunking_method not in DATASETS:
@@ -481,7 +482,7 @@ def hybrid_retrieve(
     # Sorgu yeniden yazma: Türkçe / günlük dil -> İngilizce teknik terimler.
     # İki sorgunun 4 sonuç listesi RRF ile birleştirilir.
     SON_ARAMA_SORGUSU["metin"] = None
-    if dataset.get("sorgu_donustur"):
+    if (dataset.get("sorgu_donustur") if cevir is None else cevir):
         cevrilmis = arama_sorgusu_yaz(question)
         if cevrilmis:
             SON_ARAMA_SORGUSU["metin"] = cevrilmis
@@ -592,7 +593,8 @@ def ask_question(
     if onbellek_kullan:
         _ds = DATASETS[chunking_method]
         _surum = soru_onbellek.surum_etiketi(
-            chunking_method, PROJECT_ROOT / "data" / "chunks" / _ds["file"])
+            chunking_method, PROJECT_ROOT / "data" / "chunks" / _ds["file"]) + ":uslup2"
+        # ":uslupN": cevap üslubu (prompt) değişince numarayı artır; eski cevaplar kullanılmaz
         _model = get_model(_ds.get("model", MODEL_NAME))
         _vektor = _model.encode(question, normalize_embeddings=True)
         _kayitli = soru_onbellek.ara(question, _vektor, _surum)
@@ -666,6 +668,22 @@ def _cevapla(question, chunking_method, tam_soru):
     )
 
 
+    # Yedek deneme: çevirisiz arama yeterli kaynak bulamadıysa (ör. "anlatır mısın" ->
+    # bulundu, "açıklar mısın" -> bulunamadı gibi ifade farkları), soruyu GPT ile
+    # İngilizce teknik sorguya çevirip BİR KEZ daha ara. Çeviri sadece bu durumda
+    # çalıştığı için maliyeti düşük; normal sorular çevirisiz cevaplanır.
+    if (not answerable
+            and not DATASETS[chunking_method].get("sorgu_donustur")
+            and _os.environ.get("API_KAPALI", "0") != "1"):
+        yeni_sonuclar = hybrid_retrieve(question=question, chunking_method=chunking_method, cevir=True)
+        if SON_ARAMA_SORGUSU["metin"]:
+            yeni_kontrol = check_answerability(question=question, retrieval_results=yeni_sonuclar)
+            if yeni_kontrol.get("answerable", False):
+                retrieval_results = yeni_sonuclar
+                answerable = True
+                reason = yeni_kontrol.get("reason", "")
+
+
     if not answerable:
 
         return {
@@ -712,6 +730,7 @@ def _cevapla(question, chunking_method, tam_soru):
             "doc_id": payload.get("doc_id"),
             "source_name": payload.get("source_name"),
             "source_type": payload.get("source_type"),
+            "file": payload.get("file"),
             "author": payload.get("author"),
             "year": payload.get("year"),
             "section": payload.get("section"),

@@ -59,6 +59,19 @@ def prepare_sources(retrieval_results):
 # CEVAP ÜRETME
 # --------------------------------------------------
 
+_TR_HARF = set("çğıöşüÇĞİÖŞÜ")
+_TR_KELIME = {"nedir", "nasıl", "neden", "nelerdir", "hangi", "mı", "mi", "mu", "mü", "ve", "ile",
+              "bir", "bu", "ne", "kaç", "peki", "için", "arasındaki", "fark", "anlat", "açıkla"}
+
+
+def soru_dili(soru):
+    """Sorunun dilini basitçe tespit et: Türkçe harf/kelime varsa 'tr', yoksa 'en'."""
+    if _TR_HARF & set(soru):
+        return "tr"
+    kelimeler = {k.strip("?.,!:;'\"").lower() for k in soru.split()}
+    return "tr" if kelimeler & _TR_KELIME else "en"
+
+
 def generate_answer(
     question,
     retrieval_results
@@ -103,17 +116,29 @@ ders notları ve makalelerdir.
    kaynaktan açıkça okunabiliyorsa düz yazıyla verebilirsin
    (ör. softmax(QK^T / sqrt(d_k)) V).
 
-6. CEVAP BİÇİMİ:
-   - İlk cümle soruya doğrudan cevaptır: "X nedir?" sorusunda tanım,
-     evet/hayır sorusunda "**Evet.**" / "**Hayır.**", sayı soruluyorsa
-     o sayı. "Genel olarak", "duruma göre" gibi kaçamak girişler kullanma.
-   - Sonra kısa bir açıklama: nasıl çalıştığı ya da neden önemli olduğu.
-     Gerekirse en fazla 4 maddelik liste kullan.
-   - Karşılaştırma sorularında farkları madde madde ver.
-   - Toplam cevap genelde 80-200 kelime olsun; soru açıkça detay
-     istemiyorsa uzatma.
-   - Kaynaklar sorunun sadece bir kısmını cevaplıyorsa, cevaplanan kısmı
-     ver ve hangi kısım için kaynakta bilgi olmadığını tek cümleyle söyle.
+6. ÜSLUP (çok önemli): Konuyu iyi bilen, öğrencisine anlatmayı seven
+   genç bir hoca gibi yaz: biraz samimi, biraz akademik, ama asla sert
+   ya da resmi bir rapor gibi değil. Okuyana "sen" diye hitap edebilirsin.
+   - Doğal, akıcı paragraflarla anlat. Düşünce bir paragraftan diğerine
+     bağlansın ("Burada işin püf noktası şu:", "Bunun sebebi de…" gibi
+     yumuşak geçişler kullanabilirsin, ama her cevapta aynı kalıbı kullanma).
+   - İlk cümle soruya doğrudan cevap versin; "Genel olarak", "Kısaca",
+     "Harika bir soru", "Elbette" gibi kalıp girişlerle BAŞLAMA.
+   - Liste kullanma; sadece gerçekten sıralı adımlar (bir sürecin aşamaları)
+     ya da açık bir karşılaştırma varsa en fazla 4 kısa maddelik bir liste
+     kullanabilirsin. Maddelere "**Başlık.**" gibi kalın başlıklar koyma.
+   - Kalın yazıyı (**...**) en fazla bir iki kez, gerçekten akılda kalması
+     gereken bir terim için kullan. Emoji kullanma.
+   - Uygunsa kaynaktaki bilgiye dayanan kısa bir sezgi ya da benzetme ver
+     ("Bunu şöyle düşünebilirsin: …"), ama kaynakta olmayan bilgi ekleme.
+   - "Özetle", "Sonuç olarak", "Bu nedenle X, Y ile Z arasında bir
+     ödünleşimdir" gibi kalıp kapanış cümleleri yazma; söyleyeceğin
+     bitince bitir.
+   - Uzunluk: genelde 100-200 kelime. Soru açıkça detay istemiyorsa uzatma.
+   - Kaynaklar sorunun sadece bir kısmını cevaplıyorsa, cevaplanan kısmı ver
+     ve eksik kalan kısmı tek, sakin bir cümleyle belirt.
+   - İngilizce sorularda aynı üslubu İngilizce kullan (friendly but academic,
+     second person, no bullet-point dumps, no stock openers).
 
 
 KULLANICI SORUSU:
@@ -132,6 +157,8 @@ KAYNAKLAR:
 
 Şimdi kullanıcının sorusuna yalnızca yukarıdaki kaynaklara
 dayanarak, sorunun dilinde ve [no] biçiminde kaynak göstererek cevap ver.
+
+{"CEVAP DİLİ: TÜRKÇE." if soru_dili(question) == "tr" else "ANSWER LANGUAGE: ENGLISH. The question is in English, so write the whole answer in English (not Turkish)."}
 """
 
 
