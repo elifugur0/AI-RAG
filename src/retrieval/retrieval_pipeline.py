@@ -130,6 +130,15 @@ DATASETS = {
         "sorgu_donustur": True,
         "rerank": True
     },
+
+    # v2: zor negatiflerle, 2 tur (src/finetune/colab_egitim_v2.py). Qdrant: ai_kaynaklar_bge_ft_v2
+    "ai_kaynaklar_ft_v2": {
+        "collection": "ai_kaynaklar_bge_ft_v2",
+        "file": "kaynak_chunks.json",
+        "model": str(PROJECT_ROOT / "models" / "bge-m3-ai-v2"),
+        "sorgu_donustur": True,
+        "rerank": True
+    },
 }
 
 

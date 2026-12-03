@@ -43,6 +43,14 @@ DATASETS = {
         "file": "kaynak_chunks.json",
         "model": str(PROJECT_ROOT / "models" / "bge-m3-ai-tam")
     },
+
+    # v2: zor negatiflerle, 2 tur (src/finetune/colab_egitim_v2.py) -> models/bge-m3-ai-v2
+    # Yükleme: python src/vector_db/qdrant_uploader.py kaynak_bge_ft_v2
+    "kaynak_bge_ft_v2": {
+        "collection": "ai_kaynaklar_bge_ft_v2",
+        "file": "kaynak_chunks.json",
+        "model": str(PROJECT_ROOT / "models" / "bge-m3-ai-v2")
+    },
 }
 
 

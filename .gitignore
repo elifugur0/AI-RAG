@@ -32,3 +32,6 @@ models/
 # Telifli içerik + repo herkese açık -> GitHub'a konmuyor (ekip arasında ayrıca paylaşılır).
 data/pdfs/*.pdf
 data/chunks/kaynak_chunks.json
+
+# GitHub Release'e yüklenecek zip'ler (repoya girmez)
+release/
