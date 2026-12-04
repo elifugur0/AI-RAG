@@ -8,29 +8,30 @@
 <link rel="icon" href="/static/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@300;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
   /* Düzen: use.ai tarzı. Koyu nötr zemin, ortada tek büyük soru kutusu ve etrafında mavi ışık.
      Sohbet başlayınca kutu en alta iner, sohbet ortada tek sütunda akar. */
   :root {
-    --gece: #161618; --gece-rgb: 22, 22, 24;
-    --yuzey: #202023; --yuzey-rgb: 32, 32, 35;
-    --yuzey2: #2A2A2E;
-    --murekkep: #ECECEE;
-    --soluk: #9B9BA3;
-    --soluk2: #B9B9C0;
-    --yazi2: #D9D9DE;
-    --yazi-cevap: #E4E4E8;
-    --cizgi: #2F2F35;
-    --vurgu: #5B8CFF; --vurgu-rgb: 91, 140, 255;
-    --vurgu2: #9FBBFF; --vurgu2-rgb: 159, 187, 255;
+    --gece: #07071A; --gece-rgb: 7, 7, 26;
+    --yuzey: #13122E; --yuzey-rgb: 19, 18, 46;
+    --yuzey2: #1F1D48;
+    --murekkep: #F2F2FF;
+    --soluk: #A9A9C8;
+    --soluk2: #C4C4DE;
+    --yazi2: #DCDCF0;
+    --yazi-cevap: #E6E6F5;
+    --cizgi: #26244E;
+    --vurgu: #8E7BFF; --vurgu-rgb: 142, 123, 255;
+    --vurgu2: #C9A3FF; --vurgu2-rgb: 201, 163, 255;
     --vurgu-yazi: #FFFFFF;
-    --vurgu-yumusak: #C9D8FF;
-    --vurgu-acik: rgba(91, 140, 255, .16);
-    --golge-rgb: 8, 8, 10;
+    --vurgu-yumusak: #DCD0FF;
+    --vurgu-acik: rgba(142, 123, 255, .18);
+    --golge-rgb: 3, 3, 12;
     --ret: #F2B36B;
     --serif: "Source Serif 4", Georgia, serif;
-    --sans: "Geist", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --baslik: "Space Grotesk", "Inter", sans-serif;
     --sutun: 760px;
   }
   * { box-sizing: border-box; }
@@ -63,13 +64,13 @@
   .sag-bag:hover { color: var(--murekkep); border-color: var(--soluk); }
 
   /* ---------- akış ---------- */
-  main { flex: 1; overflow-y: auto; position: relative; z-index: 1; }
+  main { flex: 1; overflow-y: auto; position: relative; z-index: 1; overflow-x: hidden; }
   .karsilama-genis { width: min(1120px, calc(100vw - 48px)); }
   .sayfa { max-width: calc(var(--sutun) + 48px); margin: 0 auto; padding: 0 24px 32px; min-height: 100%; display: flex; flex-direction: column; }
 
   /* ---------- karşılama: dikey ve yatay ortada ---------- */
-  .karsilama { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(28px, 8vh, 90px) 0 40px; }
-  .karsilama h1 { margin: 0 0 30px; font: 500 clamp(28px, 3.6vw, 40px)/1.15 var(--sans); letter-spacing: -0.025em; display: flex; align-items: center; gap: 14px; }
+  .karsilama { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(0px, 2vh, 24px) 0 40px; }
+  .karsilama h1 { margin: 0 0 30px; font: 600 clamp(30px, 3.6vw, 46px)/1.08 var(--baslik); letter-spacing: -0.025em; display: flex; align-items: center; gap: 14px; }
   .karsilama h1 svg { width: 30px; height: 30px; color: var(--vurgu); flex: none; }
   .soru-yuvasi { width: 100%; }
   .ornekler { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
@@ -141,6 +142,11 @@
   .okuyucu-bas a, .okuyucu-bas button { font: 500 14px var(--sans); color: var(--murekkep); background: none; border: 1px solid var(--cizgi); border-radius: 999px; padding: 7px 14px; cursor: pointer; text-decoration: none; }
   .okuyucu-bas a:hover, .okuyucu-bas button:hover { border-color: var(--vurgu); }
   .okuyucu iframe { flex: 1; width: 100%; border: 0; background: #E9EEF1; }
+  /* PDF yan panel: sohbet ekranında (geniş ekran) okuyucu sağda açılır, sohbet solda görünür kalır */
+  .okuyucu-arka.yan { inset: auto 0 0 auto; width: min(46vw, 760px); background: transparent; backdrop-filter: none; padding: 0 16px 16px 0; overflow: hidden; }
+  .okuyucu-arka.yan .okuyucu { height: 100%; max-width: none; box-shadow: 0 10px 40px rgba(var(--golge-rgb), .5); }
+  body.panel-acik main, body.panel-acik footer { margin-right: min(46vw, 760px); }
+  main, footer { transition: margin-right .25s ease; }
 
   /* ---------- sohbet ---------- */
   article { margin: 0 auto 40px; width: 100%; max-width: var(--sutun); }
@@ -153,6 +159,7 @@
   .cevap li::marker { color: var(--vurgu2); font-family: var(--sans); font-weight: 600; }
   .cevap strong { font-weight: 600; color: #fff; }
   .cevap code { font: 15px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--yuzey2); padding: 2px 6px; border-radius: 5px; }
+  .cevap button.ref.bekliyor { opacity: .45; cursor: progress; }
   .cevap button.ref { font: 600 11px/1 var(--sans); color: var(--vurgu-yumusak); background: var(--vurgu-acik); border: 0; border-radius: 4px; padding: 2px 5px; margin-left: 2px; vertical-align: super; cursor: pointer; }
   .cevap button.ref:hover { background: var(--vurgu); color: #fff; }
   .atiflar { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
@@ -290,6 +297,53 @@
     .sayfa { padding: 0 14px 24px; }
     footer { padding: 8px 12px 10px; }
   }
+  .sag-baglar { display: flex; gap: 8px; justify-self: end; }
+
+  /* ---------- G tasarımı: koyu zemin, renk ışıkla gelir; ortada parlayan [A1], arkasında kayan kaynak bandı ---------- */
+  @keyframes kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes don { to { transform: rotate(360deg); } }
+  @keyframes nefes { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.08); opacity: 1; } }
+  @keyframes suz { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(40px, 30px); } }
+  body::before, body::after { content: ""; position: fixed; z-index: 0; pointer-events: none; border-radius: 50%; filter: blur(30px); }
+  body::before { width: 720px; height: 720px; left: -240px; top: -280px; background: radial-gradient(circle, rgba(196, 56, 120, .45), transparent 65%); animation: suz 14s ease-in-out infinite; }
+  body::after { width: 820px; height: 820px; right: -320px; bottom: -360px; background: radial-gradient(circle, rgba(64, 92, 255, .38), transparent 65%); animation: suz 18s ease-in-out infinite reverse; }
+  .hero { position: relative; width: 100vw; margin: 0 calc(50% - 50vw) 8px; height: 300px; display: grid; place-items: center; }
+  .hero > * { grid-area: 1 / 1; }
+  .bant { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); overflow: hidden; white-space: nowrap; font: 500 24px var(--baslik); color: rgba(242, 242, 255, .5); }
+  .bant-ic { display: inline-flex; gap: 40px; animation: kay 45s linear infinite; }
+  .bant-ic i { font-style: normal; }
+  .bant-ic i:nth-child(4n+1) { color: #8E9BFF; } .bant-ic i:nth-child(4n+2) { color: #FF6FB1; }
+  .bant-ic i:nth-child(4n+3) { color: #5EE6D6; } .bant-ic i:nth-child(4n) { color: #FFC85C; }
+  .kure-isik { width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(120, 90, 255, .75), transparent 68%); filter: blur(20px); animation: nefes 6s ease-in-out infinite; }
+  .kure-halka { width: 250px; height: 250px; border-radius: 50%; background: conic-gradient(#5B6CFF, #B44CFF, #FF5FA8, #FFB84D, #3FE0D0, #5B6CFF); animation: don 12s linear infinite;
+    -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%, #000 70%, transparent 72%); mask: radial-gradient(circle, transparent 58%, #000 60%, #000 70%, transparent 72%); filter: drop-shadow(0 0 22px rgba(180, 76, 255, .8)); }
+  .kure { position: relative; width: 158px; height: 158px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #3A2C8F, #120F3A 70%);
+    box-shadow: inset 0 0 40px rgba(142, 155, 255, .35), 0 0 60px rgba(120, 90, 255, .5); font: 700 46px var(--baslik); letter-spacing: -0.04em; color: #F2F2FF; }
+  .kure b { font-weight: 400; color: #8E9BFF; }
+  .karsilama .alt-baslik { margin: -16px 0 26px; font-size: 16.5px; line-height: 1.6; color: var(--soluk2); max-width: 600px; }
+  .karsilama h1 { display: block; max-width: 900px; }
+  .karsilama h1 .renkli { color: var(--vurgu2); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .bant-ic, .kure-halka, .kure-isik, body::before, body::after { animation: none; } }
+  @media (max-width: 700px) { .hero { height: 220px; } .kure { width: 120px; height: 120px; font-size: 34px; } .kure-halka { width: 190px; height: 190px; } .kure-isik { width: 240px; height: 240px; } .bant { font-size: 18px; } }
+
+  /* G son hali (tuvaldeki "G · Işık ve hareket"): RAG küresi, renkli başlık, R·A·G akışı, tek satır soru kutusu */
+  .hero { height: 300px; }
+  .kure { width: 200px; height: 200px; font-size: 56px; letter-spacing: -0.02em; }
+  .kure-halka { width: 290px; height: 290px; } .kure-isik { width: 370px; height: 370px; }
+  .karsilama h1 { font-size: clamp(36px, 4.4vw, 60px); margin-bottom: 18px; white-space: normal; }
+  .karsilama h1 .r1 { color: #8E9BFF; } .karsilama h1 .r2 { color: #FF6FB1; } .karsilama h1 .r3 { color: #5EE6D6; }
+  .karsilama h1, .rag-akis { width: min(1100px, calc(100vw - 48px)); max-width: none; flex: none; }
+  .rag-akis { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 13.5px; margin: 0 0 26px; }
+  .rag-akis span { padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); color: #D8D8F0; }
+  .rag-akis i { font-style: normal; color: #6E6E92; }
+  .rag-akis .r1 { background: rgba(142,155,255,.14); border-color: rgba(142,155,255,.45); color: #C9CEFF; } .rag-akis .r1 b { color: #8E9BFF; }
+  .rag-akis .r2 { background: rgba(255,111,177,.12); border-color: rgba(255,111,177,.45); color: #FFC6E0; } .rag-akis .r2 b { color: #FF6FB1; }
+  .rag-akis .r3 { background: rgba(94,230,214,.12); border-color: rgba(94,230,214,.45); color: #BDF5EE; } .rag-akis .r3 b { color: #5EE6D6; }
+  .rag-akis .r4 { background: rgba(255,200,92,.14); border-color: rgba(255,200,92,.5); color: #FFE3A8; }
+  form { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 22px; border-radius: 20px; }
+  textarea { flex: 1; min-width: 0; min-height: 28px; padding: 4px 0; }
+  .kutu-alt .bilgi, .kutu-alt .bosluk, .kutu-alt .model { display: none; }
+  button.gonder { width: 46px; height: 46px; }
 </style>
 </head>
 <body>
@@ -300,16 +354,28 @@
     <button type="button" id="kitaplikAc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/></svg>Library</button>
     <button type="button" id="nasilAc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>How it works</button>
   </nav>
-  <a class="sag-bag" href="https://github.com/elifugur0/AI-RAG" target="_blank" rel="noopener">GitHub</a>
+  <span class="sag-baglar"><a class="sag-bag" href="/db" title="Saved questions (answer cache)">DB</a><a class="sag-bag" href="https://github.com/elifugur0/AI-RAG" target="_blank" rel="noopener">GitHub</a></span>
 </header>
 
 <main id="akis" aria-live="polite">
   <div class="sayfa" id="sayfa">
     <section class="karsilama" id="karsilama">
-      <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/></svg>What do you want to learn about AI?</h1>
+      <div class="hero" aria-hidden="true">
+        <div class="kure-isik"></div>
+        <div class="kure-halka"></div>
+        <div class="kure"><span>RAG</span></div>
+      </div>
+      <h1><span class="r1">Artificial.</span> <span class="r2">Intelligence.</span> <span class="r3">Agent.</span></h1>
+      <div class="rag-akis" aria-label="How an answer is made">
+        <span>Your question</span><i aria-hidden="true">→</i>
+        <span class="r1"><b>R</b> · search 3,242 passages</span><i aria-hidden="true">→</i>
+        <span class="r2"><b>A</b> · best 8 added to the prompt</span><i aria-hidden="true">→</i>
+        <span class="r3"><b>G</b> · cited answer</span><i aria-hidden="true">→</i>
+        <span class="r4">highlighted in the PDF</span>
+      </div>
       <div class="soru-yuvasi" id="soruYuvasi"></div>
       <div class="ornekler" id="ornekler"></div>
-      <p class="dipnot">Answers come only from 30 textbooks, lecture notes and papers, with the page each sentence came from. <button type="button" id="hepsiniGor">Browse the sources</button></p>
+      <p class="dipnot"><button type="button" id="hepsiniGor">Browse all 30 sources →</button></p>
 
 
     </section>
@@ -430,7 +496,7 @@
     <div class="kutu-alt">
       <button type="button" class="bilgi" id="kaynakRozet"><i aria-hidden="true"></i>30 sources ready</button>
       <span class="bosluk"></span>
-      <button class="gonder" id="gonder" type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      <button class="gonder" id="gonder" type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
     </div>
   </form>
   <div class="uyari">Answers are limited to the sources in the library and don't cover recent developments.</div>
@@ -528,7 +594,8 @@ function pencereKapat() {
   // önce en üstteki (okuyucu) kapansın; kitaplık açıksa açık kalsın
   const okuyucu = document.getElementById("okuyucu");
   if (okuyucu.classList.contains("acik")) {
-    okuyucu.classList.remove("acik");
+    okuyucu.classList.remove("acik", "yan");
+    document.body.classList.remove("panel-acik");
     document.getElementById("okuyucuCerceve").src = "about:blank";
     if (okuyucuOncekiOdak) okuyucuOncekiOdak.focus();
     return;
@@ -540,16 +607,23 @@ function pencereKapat() {
 // Site içi PDF okuyucu: kitaplıktaki kapaklar ve cevaptaki "Open PDF" bağlantıları burada açılır.
 // (#page=N tarayıcının PDF görüntüleyicisini o sayfaya götürür.) Cmd/Ctrl-tık yeni sekmede açar.
 let okuyucuOncekiOdak = null;
-function pdfOku(dosya, sayfa, ad, alt) {
+function pdfOku(dosya, sayfa, ad, alt, kaynakAdres, odaklanma = true) {
   okuyucuOncekiOdak = document.activeElement;
-  const adres = `/static/pdfs/${encodeURIComponent(dosya)}${sayfa ? `#page=${sayfa}` : ""}`;
+  const adres = `${kaynakAdres || `/static/pdfs/${encodeURIComponent(dosya)}`}${sayfa ? `#page=${sayfa}` : ""}`;
   document.getElementById("okuyucuBaslik").textContent = ad || dosya;
-  document.getElementById("okuyucuAlt").textContent = [alt, sayfa ? `opened at page ${sayfa}` : ""].filter(Boolean).join(", ");
+  document.getElementById("okuyucuAlt").textContent = [alt, sayfa ? `page ${sayfa}` : ""].filter(Boolean).join(" · ");
   document.getElementById("okuyucuYeniSekme").href = adres;
   document.getElementById("okuyucuCerceve").src = adres;
   const o = document.getElementById("okuyucu");
+  // Sohbet ekranında ve geniş ekranda: pencere yerine sağda yan panel (sohbet görünür kalır)
+  const yan = document.body.classList.contains("sohbet") && innerWidth >= 1100
+              && !document.querySelector("#pencere.acik, #nasil.acik");
+  o.classList.toggle("yan", yan);
+  o.setAttribute("aria-modal", yan ? "false" : "true");
+  o.style.top = yan ? `${Math.round(document.querySelector("header").getBoundingClientRect().bottom)}px` : "";
+  document.body.classList.toggle("panel-acik", yan);
   o.classList.add("acik");
-  o.querySelector("[data-kapat]").focus();
+  if (odaklanma || !yan) o.querySelector("[data-kapat]").focus();
 }
 document.addEventListener("click", e => {
   const a = e.target.closest("a[data-dosya]");
@@ -665,7 +739,7 @@ function atifSec(cevap, gruplar, grupNo) {
 function atiflariBagla(html, grupNo) {
   return html.replace(/\[(\d+)\]/g, (tam, n) => {
     const g = grupNo[Number(n) - 1];
-    return g === undefined ? tam : `<button type="button" class="ref" data-i="${g}" title="Show source">${n}</button>`;
+    return g === undefined ? tam : `<button type="button" class="ref" data-i="${g}" data-n="${n}" title="Show where this comes from in the PDF">${n}</button>`;
   });
 }
 // Reddedilen cevapta "Bakılan kaynaklar" etiketi: "BERT | 3 BERT > 3.1 ... | s. 4-5" -> "BERT, 3.1 ... (s. 4-5)"
@@ -695,6 +769,41 @@ function kaynakHTML(k, i) {
     ${k.section ? `<div class="baslik">${kacis(k.section)}</div>` : ""}
     <details><summary>Show passage</summary><div class="metin">${kacis(okunur(k.metinler.join("\n\n")))}</div></details>
   </div>`;
+}
+
+// Cevaptaki [n] numarasının ait olduğu cümle (numaradan önceki son cümle)
+function refCumlesi(b) {
+  const kap = b.closest("p, li") || b.parentElement;
+  const refler = [...kap.querySelectorAll("button.ref")];
+  const kopya = kap.cloneNode(true);
+  kopya.querySelectorAll("button.ref").forEach((r, i) => r.replaceWith(`⟦${i}⟧`));
+  const once = kopya.textContent.split(`⟦${refler.indexOf(b)}⟧`)[0]
+    .replace(/⟦\d+⟧/g, "").trim().replace(/[.!?;:]+$/, "");
+  const parcalar = once.split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean);
+  // numara bazen iki cümleyi birden kapsar: önceki cümleyi de gönder
+  return { cumle: parcalar[parcalar.length - 1] || "", onceki: parcalar.length > 1 ? parcalar[parcalar.length - 2] : "" };
+}
+// [n]'ye tıklayınca: kaynak PDF'i, cümlenin geldiği yer fosforlu olarak açılır
+async function pdfteGoster(b, kaynaklar, odaklanma = true) {
+  const k = kaynaklar[Number(b.dataset.n) - 1];
+  if (!k) return;
+  const dosya = k.file || (KAYNAK_LISTESI.find(x => x.doc_id === k.doc_id) || {}).dosya;
+  if (!dosya) return;
+  b.classList.add("bekliyor");
+  try {
+    const y = await fetch("/api/vurgu", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...refCumlesi(b), dosya, metin: k.text, sayfa_bas: k.page_start, sayfa_son: k.page_end })
+    });
+    const v = await y.json();
+    if (v.vurgu) pdfOku(dosya, v.sayfa, belgeAdi(k), sonBaslik(k), `/vurgulu/${v.vurgu}.pdf`, odaklanma);
+    else pdfOku(dosya, k.page_start, belgeAdi(k), sonBaslik(k), "", odaklanma);
+  } catch {
+    pdfOku(dosya, k.page_start, belgeAdi(k), sonBaslik(k), "", odaklanma);
+  } finally {
+    b.classList.remove("bekliyor");
+  }
 }
 
 function kaydir() { akis.scrollTop = akis.scrollHeight; }
@@ -751,7 +860,13 @@ async function sor(soru) {
     html += `<div class="sure">${sure} s</div>`;
     blok.innerHTML = html;
     // atfa ya da cevaptaki [n] numarasına tıklayınca ilgili kaynak açılsın
-    blok.querySelectorAll(".atiflar button, .cevap button.ref").forEach(b => b.addEventListener("click", () => {
+    // cevaptaki [n] numarası: PDF'te cümlenin geldiği yer fosforlu açılır
+    blok.querySelectorAll(".cevap button.ref").forEach(b => b.addEventListener("click", () => pdfteGoster(b, v.sources || [])));
+    // Cevap gelince geniş ekranda ilk kaynak, sağdaki bölünmüş ekranda fosforlu açılsın
+    const ilkRef = blok.querySelector(".cevap button.ref");
+    if (ilkRef && innerWidth >= 1100) pdfteGoster(ilkRef, v.sources || [], false);
+    // alttaki kaynak etiketleri: ilgili kaynak parçası açılır
+    blok.querySelectorAll(".atiflar button").forEach(b => b.addEventListener("click", () => {
       const kutu = blok.querySelector("details.kaynaklar"); kutu.open = true;
       const hedef = blok.querySelector(`.kaynak[data-i="${b.dataset.i}"]`);
       blok.querySelectorAll(".kaynak.vurgu").forEach(x => x.classList.remove("vurgu"));

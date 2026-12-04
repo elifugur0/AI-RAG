@@ -137,6 +137,77 @@ def soruyu_tamamla(soru, gecmis):
         return None
 
 
+
+# ---- Çok parçalı soruyu alt sorulara bölme ----
+# "Overfitting nedir, nasıl anlaşılır ve nasıl önlenir?" tek parça aranınca GPT'ye giden
+# parçaların hepsi bir tarafa ("anlama") gidiyor, diğer taraf ("önleme") cevapsız kalıyordu
+# (docs/sunum_materyali/28_soru_bolme_ayri_vs_birlikte.md). Böyle bir soru önce alt sorulara
+# bölünür, her alt soru ayrı aranır. GPT sadece soru gerçekten çok parçalı görünüyorsa çağrılır.
+import re as _re
+
+BOLME_MODELI = "gpt-5.6-luna"   # basit bir iş, ucuz model yeterli
+
+_SORU_KELIMELERI = (r"\b(nedir|ne demek|ne işe|nasıl|neden|niçin|niye|hangi|hangisi|ne zaman|"
+                    r"ne kadar|kaç|what|how|why|which|when|where)\b")
+
+
+def cok_parcali_mi(soru):
+    """GPT'siz ön kontrol: soruda en az iki soru kalıbı varsa (ör. 'nedir ... nasıl ...') True."""
+    s = str(soru).lower()
+    return len(_re.findall(_SORU_KELIMELERI, s)) >= 2 or s.count("?") >= 2
+
+
+BOL_PROMPT = """A user asked a question to an assistant about machine learning, deep learning
+and large language models. The sources are English textbooks and papers (Dive into Deep
+Learning, Jurafsky & Martin, Stanford CS229, Transformer, BERT, GPT, LoRA, RLHF ...).
+
+If the question asks SEVERAL different things, split it into separate, self-contained
+sub-questions. Each sub-question must name its subject explicitly
+(e.g. "how can we prevent it?" -> "How can overfitting be prevented?").
+For each sub-question also write an ENGLISH search text: the sub-question in English plus
+4-8 technical terms these sources would use for it (method names, concepts), comma separated.
+Example: "How can overfitting be prevented? regularization, weight decay, dropout, early
+stopping, cross-validation, more training data"
+
+Rules:
+- "soru" is in the same language as the user's question; "arama" is always English.
+- At most 3 sub-questions. Do not add anything the user did not ask. Do not answer.
+- If the question really asks only one thing, return a single item.
+- Output ONLY JSON: [{{"soru": "...", "arama": "..."}}, ...]
+
+Question: {soru}
+JSON:"""
+
+
+def soruyu_bol(soru):
+    """
+    Çok parçalı soruyu alt sorulara böler: [{"soru": ..., "arama": ...}, ...] (en az 2) ya da None.
+    "arama", alt sorunun İngilizce teknik terimlerle zenginleştirilmiş arama metnidir: "Overfitting
+    nasıl önlenebilir?" aramasında weight decay / dropout bölümleri ilk 30'a giremiyordu (33. ve 92.),
+    terimler eklenince 4. ve 6. sıraya çıktılar. Bölme ve terim ekleme TEK GPT çağrısında yapılır.
+    Sonuç diskte saklanır; aynı soru ikinci kez ücretsiz.
+    """
+    if not cok_parcali_mi(soru):
+        return None
+    anahtar = f"bol2|{BOLME_MODELI}|{soru}"
+    kayitli = _onbellek_oku().get(anahtar)
+    if kayitli is None and not _api_kapali():
+        try:
+            cevap = client.responses.create(model=BOLME_MODELI, input=BOL_PROMPT.format(soru=soru))
+            metin = (cevap.output_text or "").strip()
+            metin = metin[metin.find("["): metin.rfind("]") + 1]
+            liste = []
+            for x in _json.loads(metin)[:3]:
+                if isinstance(x, dict) and str(x.get("soru", "")).strip():
+                    liste.append({"soru": str(x["soru"]).strip(),
+                                  "arama": str(x.get("arama") or x["soru"]).strip()})
+            kayitli = liste or [{"soru": soru, "arama": soru}]
+            _onbellek_yaz(anahtar, kayitli)
+        except Exception as hata:
+            print(f"[sorgu_donustur] soru bölünemedi, tek parça aranacak: {type(hata).__name__}")
+            return None
+    return kayitli if isinstance(kayitli, list) and len(kayitli) >= 2 else None
+
 if __name__ == "__main__":
     for s in ["Model eğitim verisini ezberlerse ne olur?",
               "LoRA ile ince ayar neden daha ucuz?",

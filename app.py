@@ -11,13 +11,15 @@ Tarayıcıda:  http://127.0.0.1:5001
 - "/api/kaynaklar"      -> sistemdeki kaynak PDF'lerin listesi (kitaplık bölümü)
 - "/pdf/<dosya>"        -> kaynak PDF'in kendisi (sunumda açıp birlikte bakmak için)
 - "/kapak/<doc_id>.png" -> PDF'in ilk sayfasından küçük kapak görseli
+- "/api/vurgu"          -> cevaptaki cümlenin kaynak PDF'te geldiği cümleyi bulup fosforla işaretler
+- "/vurgulu/<id>.pdf"   -> işaretlenmiş PDF
 """
 import json
 import sys
 from collections import Counter
 from pathlib import Path
 
-from flask import Flask, jsonify, redirect, render_template, request, send_from_directory
+from flask import Flask, Response, jsonify, redirect, render_template, request, send_from_directory
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 for alt in ("src/retrieval", "src/generation"):
@@ -25,8 +27,9 @@ for alt in ("src/retrieval", "src/generation"):
     if yol not in sys.path:
         sys.path.append(yol)
 
-from retrieval_pipeline import DEFAULT_METHOD, ask_question, on_yukle  # noqa: E402
+from retrieval_pipeline import DATASETS, DEFAULT_METHOD, MODEL_NAME, arama_teshis, ask_question, get_model, on_yukle  # noqa: E402
 import soru_onbellek  # noqa: E402
+import vurgu  # noqa: E402
 
 app = Flask(__name__)
 
@@ -126,6 +129,60 @@ def kapak(doc_id):
         with fitz.open(PDF_KLASORU / belge["dosya"]) as d:
             d[0].get_pixmap(matrix=fitz.Matrix(0.6, 0.6)).save(hedef)
     return send_from_directory(KAPAK_KLASORU, hedef.name, max_age=86400)
+
+
+@app.post("/api/vurgu")
+def vurgu_api():
+    """Cevaptaki bir cümlenin kaynaktaki karşılığını bulup PDF'te işaretle."""
+    v = request.get_json(silent=True) or {}
+    cumle = str(v.get("cumle") or "").strip()[:800]
+    dosya = Path(str(v.get("dosya") or "")).name   # sadece dosya adı (klasör dışına çıkılmasın)
+    yol = PDF_KLASORU / dosya
+    try:
+        sayfa_bas = int(v.get("sayfa_bas") or 1)
+        sayfa_son = int(v.get("sayfa_son") or sayfa_bas)
+    except (TypeError, ValueError):
+        sayfa_bas = sayfa_son = 1
+    if not cumle or not dosya or not yol.is_file():
+        return jsonify({"vurgu": None, "sayfa": sayfa_bas})
+    try:
+        model = get_model(DATASETS[DEFAULT_METHOD].get("model", MODEL_NAME))
+        kaynak_cumleleri = vurgu.cumlelere_bol(v.get("metin"))
+        onceki = str(v.get("onceki") or "").strip()[:800]
+        cevap_cumleleri = [cumle] + ([onceki] if onceki else [])
+        esik = v.get("esik")   # deneme için: istekte eşik verilirse onu kullan
+        esik = float(esik) if isinstance(esik, (int, float)) else None
+        secilen, sirali, yontem = vurgu.sec(cevap_cumleleri, kaynak_cumleleri, model, esik)
+        adaylar = sirali[:3]   # eşiği ayarlamak için terminalde ve yanıtta görünsün
+        print(f"[vurgu] ({yontem}) cevap: {cumle[:70]}")
+        for c, skor in adaylar:
+            print(f"[vurgu]   {skor:.2f}  {c[:80]}")
+        if not secilen:
+            print("[vurgu]   -> eşiğin altında, sadece sayfa açılıyor")
+            return jsonify({"vurgu": None, "sayfa": sayfa_bas, "adaylar": adaylar, "yontem": yontem})
+        vurgu_id, sayfa = vurgu.vurgula(yol, [c for c, _ in secilen], sayfa_bas, sayfa_son)
+    except Exception:
+        app.logger.exception("Vurgulama hatası")
+        return jsonify({"vurgu": None, "sayfa": sayfa_bas})
+    return jsonify({"vurgu": vurgu_id, "sayfa": sayfa or sayfa_bas,
+                    "cumleler": [c for c, _ in secilen], "adaylar": adaylar, "yontem": yontem})
+
+
+@app.get("/vurgulu/<vurgu_id>.pdf")
+def vurgulu(vurgu_id):
+    veri = vurgu.vurgulu_pdf(vurgu_id)
+    if veri is None:
+        return "", 404
+    return Response(veri, mimetype="application/pdf")
+
+
+@app.get("/api/arama")
+def arama_api():
+    """Geliştirme için GPT'siz arama teşhisi: /api/arama?soru=...&hedef=Weight Decay&hedef=Dropout"""
+    soru = (request.args.get("soru") or "").strip()[:500]
+    if not soru:
+        return jsonify({"hata": "soru parametresi gerekli"}), 400
+    return jsonify(arama_teshis(soru, hedefler=request.args.getlist("hedef")))
 
 
 @app.get("/db")

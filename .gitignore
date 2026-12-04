@@ -42,3 +42,7 @@ data/kapaklar/
 # Kapaklar statik klasörde üretiliyor; PDF klasörü data/pdfs için bağlantı
 static/kapaklar/
 static/pdfs
+
+# denenip seçilmeyen açık-yeşil tasarım (yerelde duruyor, repoya girmesin)
+templates/index_v2.html
+templates/_v2/

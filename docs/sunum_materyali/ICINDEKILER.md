@@ -113,3 +113,9 @@ genel sıralamayı (MRR) iyileştirmedi. Tam eğitimde iyileşen: 1 (17->8), 3 (
 | `16_sorun_kaggle_gpu_sirasi_queued.png` | Kaggle'da GPU sırası uzun sürdü (Queued) | Aynı anda Colab tekrar denendi, T4 bulundu |
 | `21_sorun_colab_t4_bellek_yetmedi.png` | Colab T4'te (15 GB) modelin tamamını eğitmek belleğe sığmadı (CUDA out of memory). ÖNCE ölçümü tamamlandı: Hit@8 %90, MRR 0.627 | Kelime-gömme tablosu (256M parametre) donduruldu, 24 katmanın hepsi eğitildi; metin uzunluğu 384, mini-batch 8 |
 | (ekran görüntüsü yok) | Lightning AI yeni kayıt almıyordu | Kullanılmadı |
+
+## 6. Cevap kalitesi deneyleri
+
+| Dosya | İçerik |
+|---|---|
+| `28_soru_bolme_ayri_vs_birlikte.md` | İki parçalı soru (overfitting nasıl anlaşılır + nasıl önlenir): ayrı sorunca 5 önleme yöntemi, birlikte sorunca 2. Soru bölme özelliğinin gerekçesi |

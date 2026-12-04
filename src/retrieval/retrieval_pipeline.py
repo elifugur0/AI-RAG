@@ -1,6 +1,8 @@
 import json
 import re
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from rank_bm25 import BM25Okapi
@@ -9,8 +11,8 @@ from qdrant_client import QdrantClient
 
 from answerability import check_answerability
 from turkce import tokenize  # Türkçe + İngilizce kelime ayırma
-from sorgu_donustur import arama_sorgusu_yaz, soruyu_tamamla  # arama için İngilizce teknik sorgu + sohbet bağlamı
-from reranker import yeniden_sirala  # cross-encoder ile adayları yeniden sırala
+from sorgu_donustur import arama_sorgusu_yaz, soruyu_bol, soruyu_tamamla  # arama için İngilizce teknik sorgu + sohbet bağlamı
+from reranker import yeniden_sirala, yeniden_sirala_coklu  # cross-encoder ile adayları yeniden sırala
 import soru_onbellek  # anlamca aynı eski soruya kayıtlı cevabı döndür
 
 
@@ -447,8 +449,13 @@ def rrf_coklu(listeler, rrf_k=RRF_K):
 def hybrid_retrieve(
     question,
     chunking_method=DEFAULT_METHOD,
-    cevir=None   # None: veri setinin ayarı; True: çeviriyi bu arama için aç (yedek deneme)
+    cevir=None,  # None: veri setinin ayarı; True: çeviriyi bu arama için aç (yedek deneme)
+    top_k=None,  # reranker sonrası kaç parça (varsayılan FINAL_TOP_K)
+    komsu=True,  # False: komşu parçalar eklenmesin (alt soruların sonuçları birleştirilirken)
+    sirala=True  # False: reranker çalışmasın, RRF'nin ilk ADAY_SAYISI adayı dönsün (toplu puanlama için)
 ):
+    top_k = top_k or FINAL_TOP_K
+    bitir = (lambda secilen: komsu_parcalari_ekle(secilen, chunks)) if komsu else (lambda secilen: secilen)
 
     if chunking_method not in DATASETS:
 
@@ -489,10 +496,10 @@ def hybrid_retrieve(
             dense2, bm25_2 = ara(cevrilmis)
             hybrid_results = rrf_coklu([dense_results, bm25_results, dense2, bm25_2])
             if dataset.get("rerank"):
-                secilenler = yeniden_sirala(question, hybrid_results[:ADAY_SAYISI], FINAL_TOP_K)
+                secilenler = yeniden_sirala(question, hybrid_results[:ADAY_SAYISI], top_k)
             else:
-                secilenler = hybrid_results[:FINAL_TOP_K]
-            return komsu_parcalari_ekle(secilenler, chunks)
+                secilenler = hybrid_results[:top_k]
+            return bitir(secilenler)
 
     hybrid_results = (
         reciprocal_rank_fusion(
@@ -506,11 +513,104 @@ def hybrid_retrieve(
     )
 
 
+    if not sirala:
+        return hybrid_results[:ADAY_SAYISI]
     if dataset.get("rerank"):
-        secilenler = yeniden_sirala(question, hybrid_results[:ADAY_SAYISI], FINAL_TOP_K)
+        secilenler = yeniden_sirala(question, hybrid_results[:ADAY_SAYISI], top_k)
     else:
-        secilenler = hybrid_results[:FINAL_TOP_K]
-    return komsu_parcalari_ekle(secilenler, chunks)
+        secilenler = hybrid_results[:top_k]
+    return bitir(secilenler)
+
+
+def arama_teshis(soru, chunking_method=DEFAULT_METHOD, hedefler=(), derinlik=300):
+    """
+    GPT'siz arama teşhisi (ücretsiz): bir sorgu için dense, BM25, RRF ve reranker sıralamalarını
+    ve verilen bölüm adlarının (ör. "Weight Decay", "Dropout") her listede kaçıncı sırada
+    çıktığını döndürür. Sadece geliştirme/rapor için; siteyi etkilemez.
+    """
+    dataset = DATASETS[chunking_method]
+    if chunking_method not in _BM25_CACHE:
+        _chunks = load_chunks(dataset["file"])
+        _BM25_CACHE[chunking_method] = (_chunks, create_bm25_index(_chunks))
+    chunks, bm25 = _BM25_CACHE[chunking_method]
+    dense = dense_search(question=soru, collection_name=dataset["collection"], top_k=derinlik,
+                         model_name=dataset.get("model", MODEL_NAME))
+    bm = bm25_search(question=soru, chunks=chunks, bm25=bm25, top_k=derinlik)
+    rrf = reciprocal_rank_fusion(dense_results=dense[:DENSE_TOP_K], bm25_results=bm[:BM25_TOP_K])
+    rr = yeniden_sirala(soru, [dict(a) for a in rrf[:ADAY_SAYISI]], ADAY_SAYISI)
+
+    def etiket(r):
+        p = r.get("payload", {})
+        return f"{p.get('doc_id')} s.{p.get('page_start')} | {str(p.get('section', '')).split(' > ')[-1][:60]}"
+
+    def ilk_sira(liste, hedef):
+        for i, r in enumerate(liste, start=1):
+            if hedef.lower() in str(r.get("payload", {}).get("section", "")).lower():
+                return i
+        return None
+
+    return {
+        "soru": soru,
+        "hedef_siralari": {h: {"dense": ilk_sira(dense, h), "bm25": ilk_sira(bm, h),
+                               "rrf_ilk30": ilk_sira(rrf[:ADAY_SAYISI], h), "rerank": ilk_sira(rr, h)}
+                           for h in hedefler},
+        "rerank_ilk10": [f"{r.get('rerank_score', 0):.3f} {etiket(r)}" for r in rr[:10]],
+        "dense_ilk10": [etiket(r) for r in dense[:10]],
+        "bm25_ilk10": [etiket(r) for r in bm[:10]],
+    }
+
+
+def hybrid_retrieve_bolerek(question, chunking_method=DEFAULT_METHOD):
+    """
+    Soru birden fazla şey soruyorsa ("nedir, nasıl anlaşılır ve nasıl önlenir?") alt sorulara
+    böl, her birini ayrı ara (reranker her parçayı KENDİ alt sorusuna göre puanlar) ve her alt
+    soruya eşit kontenjan vererek birleştir. Tek parçalı sorularda normal aramayla aynıdır.
+    """
+    t0 = time.perf_counter()
+    alt_sorular = soruyu_bol(question)
+    t_bol = time.perf_counter() - t0
+    if not alt_sorular:
+        return hybrid_retrieve(question=question, chunking_method=chunking_method)
+    kota = -(-FINAL_TOP_K // len(alt_sorular)) + 1          # 2 alt soru: 5'er, 3 alt soru: 4'er
+    # 1) Alt soruların aramaları AYNI ANDA (dense + BM25 + RRF, reranker'sız)
+    t1 = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=len(alt_sorular)) as havuz:
+        adaylar = list(havuz.map(
+            lambda alt: hybrid_retrieve(question=alt["arama"], chunking_method=chunking_method,
+                                        komsu=False, sirala=False), alt_sorular))
+    t_ara = time.perf_counter() - t1
+    # 2) Reranker: her aday KENDİ alt sorusuna göre, ama hepsi tek pakette
+    t2 = time.perf_counter()
+    if DATASETS[chunking_method].get("rerank"):
+        sirali = yeniden_sirala_coklu([(alt["arama"], a) for alt, a in zip(alt_sorular, adaylar)], kota * 3)
+    else:
+        sirali = [a[:kota * 3] for a in adaylar]
+    t_rr = time.perf_counter() - t2
+    print(f"[süre] bölme {t_bol:.1f} sn | arama {t_ara:.1f} sn | reranker {t_rr:.1f} sn "
+          f"({sum(len(a) for a in adaylar)} aday)")
+    listeler = []
+    for aday in sirali:
+        # aynı bölümden ikinci parça kontenjanı doldurmasın (çeşitlilik; komşu parça zaten sonra eklenir)
+        secilen, bolumler = [], set()
+        for r in aday:
+            bolum = r.get("payload", {}).get("section_id") or r["id"]
+            if bolum not in bolumler:
+                bolumler.add(bolum)
+                secilen.append(r)
+            if len(secilen) == kota:
+                break
+        listeler.append(secilen)
+    birlesik, gorulen = [], set()
+    for sira in range(kota):                                # sırayla birer birer al (dengeli)
+        for liste in listeler:
+            if sira < len(liste) and liste[sira]["id"] not in gorulen:
+                gorulen.add(liste[sira]["id"])
+                birlesik.append(liste[sira])
+    print(f"[bölme] {len(alt_sorular)} alt soru, {len(birlesik)} parça: "
+          + " | ".join(a["arama"] for a in alt_sorular))
+    SON_ARAMA_SORGUSU["metin"] = "Split into: " + " | ".join(a["soru"] for a in alt_sorular)
+    chunks = _BM25_CACHE[chunking_method][0]
+    return komsu_parcalari_ekle(birlesik, chunks)
 
 
 # Bir bölüm birden fazla parçaya bölündüyse, bulunan parçanın hemen önceki ve
@@ -632,8 +732,9 @@ def on_yukle(chunking_method=DEFAULT_METHOD):
 
 def _cevapla(question, chunking_method, tam_soru):
 
+    _t = time.perf_counter()
     retrieval_results = (
-        hybrid_retrieve(
+        hybrid_retrieve_bolerek(
             question=question,
             chunking_method=(
                 chunking_method
@@ -642,6 +743,8 @@ def _cevapla(question, chunking_method, tam_soru):
     )
 
 
+    print(f"[süre] arama toplam {time.perf_counter() - _t:.1f} sn")
+    _t = time.perf_counter()
     answerability_result = (
         check_answerability(
             question=question,
@@ -707,12 +810,15 @@ def _cevapla(question, chunking_method, tam_soru):
 
 
 
+    print(f"[süre] cevaplanabilirlik kontrolü {time.perf_counter() - _t:.1f} sn")
+    _t = time.perf_counter()
     answer = generate_answer(
         question=question,
         retrieval_results=(
             retrieval_results
         )
     )
+    print(f"[süre] GPT cevap yazımı {time.perf_counter() - _t:.1f} sn")
 
 
     sources = []

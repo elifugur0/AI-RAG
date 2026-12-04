@@ -17,7 +17,7 @@ def _model():
         try:
             print(f"{RERANKER_MODEL} yükleniyor...")
             _MODEL["m"] = CrossEncoder(RERANKER_MODEL, max_length=512)
-            print("Reranker hazır.")
+            print(f"Reranker hazır (cihaz: {_MODEL['m'].model.device}).")
         except Exception as hata:
             print(f"[reranker] yüklenemedi, sıralama RRF ile kalacak: {type(hata).__name__}: {hata}")
             _MODEL["hata"] = True
@@ -34,3 +34,25 @@ def yeniden_sirala(soru, adaylar, top_k):
     for a, p in zip(adaylar, puanlar):
         a["rerank_score"] = float(p)
     return sorted(adaylar, key=lambda a: a["rerank_score"], reverse=True)[:top_k]
+
+
+def yeniden_sirala_coklu(gruplar, top_k):
+    """
+    gruplar: [(soru, adaylar), ...]. Her grubun adaylarını KENDİ sorusuna göre puanlar ama
+    hepsini reranker'a TEK pakette verir (alt sorular için: üç ayrı çağrı yerine bir çağrı).
+    Dönen: her grup için en iyi top_k aday listesi.
+    """
+    model = _model()
+    if model is None:
+        return [a[:top_k] for _, a in gruplar]
+    ciftler, sahip = [], []
+    for g, (soru, adaylar) in enumerate(gruplar):
+        for a in adaylar:
+            ciftler.append((soru, a.get("payload", {}).get("text", "")))
+            sahip.append((g, a))
+    if not ciftler:
+        return [[] for _ in gruplar]
+    puanlar = model.predict(ciftler, batch_size=16)
+    for (g, a), p in zip(sahip, puanlar):
+        a["rerank_score"] = float(p)
+    return [sorted(a, key=lambda x: x["rerank_score"], reverse=True)[:top_k] for _, a in gruplar]
