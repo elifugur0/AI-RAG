@@ -4,8 +4,6 @@ Makine öğrenmesi, derin öğrenme ve büyük dil modelleri (LLM) hakkında **T
 
 Hedef kitle mühendislik öğrencileri ve öğretmenler. Arama modeli (bge-m3), kendi kaynaklarımızdan üretilen ~6400 soruyla **fine-tune** edildi.
 
-Bitirme projesi — Ankara Bilim Üniversitesi.
-
 ## Kapsam
 
 Sistem şu konulardaki sorulara cevap verir:
