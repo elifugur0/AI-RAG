@@ -6,12 +6,12 @@
 Sonra terminalde:
 
     cd ~/Desktop/AI-RAG
-    bash kur.sh
+    cp .env.example .env      # .env içine OPENAI_API_KEY yaz
+    bash setup.sh
 
 Sonra siteyi aç:
 
-    source venv_mac/bin/activate
-    python app.py
+    bash start.sh
 
 Tarayıcıda: http://127.0.0.1:5001
 
@@ -21,7 +21,8 @@ Notlar
   Bilgisayar yeniden açılınca Docker Desktop açıksa Qdrant kendiliğinden başlar.
   Elle: `docker compose up -d` (başlat), `docker compose down` (durdur).
 - Qdrant paneli: http://localhost:6333/dashboard (koleksiyonları ve parçaları buradan görebilirsin)
-- Docker'sız çalıştırmak istersen: `export QDRANT_MODE=yerel` (veriler `qdrant_data/` klasörüne yazılır)
+- Bağlantıyı kontrol etmek için: `venv_mac/bin/python backend/embedding/qdrant.py`
+- Docker'sız çalıştırmak istersen: `export QDRANT_MODE=local` (veriler `qdrant_data/` klasörüne yazılır)
 - `.env` içinde geçerli bir OPENAI_API_KEY olmalı.
 - İlk soruda reranker modeli (bge-reranker-v2-m3, ~2.3 GB) bir kez iner; ilk cevap birkaç dakika sürebilir.
 
@@ -29,19 +30,19 @@ Notlar
 
 Modeller ~1.1 GB olduğu için repoda değil, GitHub Release'te duruyor
 (https://github.com/elifugur0/AI-RAG/releases/tag/models-v1).
-`bash kur.sh` bunları kendiliğinden indirip `models/` klasörüne açar.
-Sadece modelleri indirmek için: `bash modelleri_indir.sh`
+`bash setup.sh` sitenin kullandığı modeli kendiliğinden indirip `models/` klasörüne açar.
+Hepsini indirmek için: `bash models.sh`
 
-| Model | Açıklama | Arama seçeneği |
+| Model | Açıklama | Arama seçeneği (`backend/config.py`) |
 |---|---|---|
-| `bge-m3-ai` | Kısmi fine-tuning (Mac, son 4 katman) | `ai_kaynaklar_ft` |
-| `bge-m3-ai-tam` | Tam fine-tuning (Colab T4, 24 katman) | `ai_kaynaklar_ft_tam` |
-| `bge-m3-ai-v2` | Zor negatiflerle, 2 tur (Colab T4) | `ai_kaynaklar_ft_v2` |
+| `bge-m3-ai` | Kısmi fine-tuning (Mac, son 4 katman) | `bge_ft` |
+| `bge-m3-ai-tam` | Tam fine-tuning (Colab T4, 24 katman) | `bge_ft_full` |
+| `bge-m3-ai-v2` | Zor negatiflerle, 2 tur (Colab T4) — sitenin kullandığı | `bge_ft_v2` |
 
-Bir modeli kullanmak için önce onun Qdrant koleksiyonunu oluştur (~12 dk), örneğin:
-`python src/vector_db/qdrant_uploader.py kaynak_bge_ft_tam`
+Bir modeli kullanmak için önce onun Qdrant koleksiyonunu oluştur (30-60 dk), örneğin:
+`venv_mac/bin/python backend/ingest/indexer.py bge_ft_full`
 
 ## Kaynak PDF'ler
 
-30 kaynak PDF de aynı Release'te `kaynak_pdfler.zip` olarak duruyor.
-`data/pdfs/` boşsa `bash kur.sh` onları kendiliğinden indirip açar.
+Kaynak PDF'ler aynı Release'te `kaynak_pdfler.zip` olarak duruyor.
+`data/pdfs/` boşsa `bash setup.sh` onları kendiliğinden indirip açar; zip'te olmayan makaleler arXiv'den iner.

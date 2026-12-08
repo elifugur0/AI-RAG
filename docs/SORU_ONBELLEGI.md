@@ -8,9 +8,9 @@ Böylece tekrar eden sorular anında cevaplanır ve API maliyeti düşer.
 
 | Ne | Nerede |
 | --- | --- |
-| Önbellek modülü | `src/retrieval/soru_onbellek.py` |
-| Akışa bağlandığı yer | `src/retrieval/retrieval_pipeline.py` → `ask_question()` |
-| Veritabanı dosyası | `data/soru_onbellek.sqlite3` (ilk soruda kendiliğinden oluşur, git'e eklenmez) |
+| Önbellek modülü | `backend/retrieval/cache.py` |
+| Akışa bağlandığı yer | `backend/retrieval/pipeline.py` → `ask_question()` |
+| Veritabanı dosyası | `data/cache.sqlite3` (ilk soruda kendiliğinden oluşur, git'e eklenmez) |
 | API alanı | `/api/sor` cevabındaki `onbellek` alanı |
 | Arayüz notu | `templates/index.html`: "Bu cevap daha önce sorulan benzer bir sorudan geldi" |
 | Veritabanı görüntüleme | `http://127.0.0.1:5001/db` (`templates/db.html`) |
@@ -25,18 +25,18 @@ Böylece tekrar eden sorular anında cevaplanır ve API maliyeti düşer.
 
 ## Tablo
 
-`sorular` tablosu:
+`questions` tablosu:
 
 | Alan | Açıklama |
 | --- | --- |
 | `id` | Otomatik numara |
-| `soru` | Arama için kullanılan tam soru (takip sorusuysa sohbet bağlamıyla tamamlanmış hâli) |
+| `question` | Arama için kullanılan tam soru (takip sorusuysa sohbet bağlamıyla tamamlanmış hâli) |
 | `embedding` | bge-m3 vektörü (float32, BLOB) |
-| `cevap` | Üretilen cevap metni |
-| `sonuc_json` | Kaynaklar dahil tüm sonuç (arayüze olduğu gibi döner) |
-| `surum` | Veri seti etiketi: `yöntem:chunk dosyasının değişme zamanı` |
-| `tarih` | Kayıt zamanı |
-| `kullanim` | Bu kaydın önbellekten kaç kez döndürüldüğü |
+| `answer` | Üretilen cevap metni |
+| `result_json` | Kaynaklar dahil tüm sonuç (arayüze olduğu gibi döner) |
+| `version` | Etiket: `arama modeli:chunks.json değişme zamanı:cevap üslubu` |
+| `created` | Kayıt zamanı |
+| `uses` | Bu kaydın önbellekten kaç kez döndürüldüğü |
 
 ## Nasıl çalışıyor?
 
@@ -76,11 +76,11 @@ Hepsi konudan bağımsızdır; belirli bir konuya ya da kelimeye göre elle ekle
 
 | Ayar | Nasıl |
 | --- | --- |
-| Aday eşiği | `soru_onbellek.py` içinde `ADAY_ESIGI` (varsayılan 0.88) |
+| Aday eşiği | `cache.py` içinde `CANDIDATE_THRESHOLD` (varsayılan 0.88) |
 | Aday sayısı | `AZAMI_ADAY` (varsayılan 3; her aday bir GPT kontrolü demek) |
-| Eşik testi | `python tests/onbellek_esik_testi.py` |
-| Kapatma | Terminalde `export SORU_ONBELLEK=0`, sonra `python app.py` |
-| Sıfırlama | `data/soru_onbellek.sqlite3` dosyasını silmek yeterli |
+| Eşik testi | `python tests/cache.py` |
+| Kapatma | Terminalde `export RAG_CACHE=0`, sonra `bash start.sh` |
+| Sıfırlama | `data/cache.sqlite3` dosyasını silmek yeterli |
 
 ## Veritabanını görüntüleme
 
@@ -91,12 +91,12 @@ tarihi ve sürümü görünür. Yanlış bir kayıt **Sil** ile, hepsi **Tümün
 Terminalden bakmak için:
 
 ```bash
-sqlite3 data/soru_onbellek.sqlite3 "SELECT id, soru, kullanim, tarih FROM sorular;"
+sqlite3 data/cache.sqlite3 "SELECT id, question, uses, created FROM questions;"
 ```
 
 ## Neden sadece eşik yetmiyor?
 
-`tests/onbellek_esik_testi.py` aynı anlamdaki soru çiftlerini (ör. "Overfitting nedir ve nasıl
+`tests/cache.py` aynı anlamdaki soru çiftlerini (ör. "Overfitting nedir ve nasıl
 anlaşılır?" / "Aşırı öğrenme nedir, nasıl fark edilir?") ve yakın ama farklı soruları
 (ör. "öğrenme oranı küçük mü seçilmeli?" / "büyük mü seçilmeli?", "ödül modeli" / "politika modeli")
 bge-m3 ile karşılaştırır ve her eşikte kaç doğru karar verildiğini yazdırır.

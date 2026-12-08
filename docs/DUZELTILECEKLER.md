@@ -1,7 +1,7 @@
 # Düzeltilecekler listesi (193 kaynakla ilk deneme, 8 Aralık 2026)
 
 **Durum (8 Aralık öğleden sonra):** 1-9 arası maddeler kodda düzeltildi; parçalama değiştiği için
-`bash kaynaklari_guncelle.sh` ile bir kez yeniden parçalama + Qdrant yüklemesi gerekiyor, sonra tekrar test.
+`bash update.sh` ile bir kez yeniden parçalama + Qdrant yüklemesi gerekiyor, sonra tekrar test.
 Eski hâller: `_yedek/8aralik_oncesi/`.
 
 Elif kontrol ederken bulunanlar. Hepsi toplanınca birlikte düzeltilecek.
@@ -25,17 +25,17 @@ Elif kontrol ederken bulunanlar. Hepsi toplanınca birlikte düzeltilecek.
 ## Kitaplık (Library)
 7. Yeni kaynakların çoğunun kapak resmi yok, kırık resim (?) görünüyor.
 
-## Parçalama (kaynak_hazirla.py)
+## Parçalama (backend/ingest/chunker.py)
 8. Tree of Thoughts makalesi düzgün okunmadı (ortalama parça 349 karakter, gövde yazı 5.2 pt algılandı).
 9. 7-8 belgede bölüm başlıkları bulunamadı (Foundation Models raporu, BLOOM, RAG derlemesi, vLLM,
    halüsinasyon/NLG derlemesi, eğitimde LLM derlemesi, LLM'leri pratikte kullanma, verimli fine-tuning rehberi);
    atıflarda bölüm adı genel kalıyor.
 
 ## Not
-- Arayüz dosyaları (index.html, vurgu.py, app.py) en son 4 Aralık'ta değişti; test edilmemiş 4 Aralık değişiklikleri
+- Arayüz dosyaları (index.html, highlight.py, app.py) en son 4 Aralık'ta değişti; test edilmemiş 4 Aralık değişiklikleri
   (3 sayfalık PDF paneli, cümle vurgusu, ana sayfa çakışma düzeltmesi) şu an ilk kez deneniyor.
 
 ## Sonra
 - Cevap üslubu: Claude'a yakın, öğrenci ve öğretmenlere anlatır gibi.
-- API'siz test (ai_test.py) ile eski skorla karşılaştırma.
+- API'siz test (tests/eval.py --no-api) ile eski skorla karşılaştırma.
 - GitHub Release'teki kaynak_pdfler.zip'i 193 PDF ile yenilemek.

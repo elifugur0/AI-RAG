@@ -1,52 +1,50 @@
-# Sanal ortamlar
+# Virtual environments
 venv/
 venv_mac/
 .venv/
 
-# Gizli anahtarlar
+# Secret keys
 .env
 
-# Python önbellek
+# Python cache
 __pycache__/
 *.pyc
 
-# Yerel Qdrant veritabanı (kur.sh / app.py ile yeniden oluşur)
+# Local Qdrant data (recreated by setup.sh / indexer.py)
 qdrant_data/
 qdrant_storage/
 
-# Parçalayıcının belge başına ara kayıtları
-data/chunks/belgeler/
+# Chunker's per-document records
+data/chunks/parsed/
 
-# Eski dosya yedekleri
+# Old file backups
 _yedek/
 
 # macOS
 .DS_Store
+
+# Answer cache and saved GPT query rewrites (local)
+data/cache.sqlite3*
 data/soru_onbellek.sqlite3*
 
-# Fine-tuning: üretilen eğitim verisi ve eğitilmiş modeller (büyük dosyalar)
+# Fine-tuning: generated training data and trained models (large files)
 data/finetune/
 models/
 
-# Kaynak kitap/makale PDF'leri ve onlardan çıkarılan tam metin.
-# Telifli içerik + repo herkese açık -> GitHub'a konmuyor (ekip arasında ayrıca paylaşılır).
+# Source PDFs and the full text extracted from them.
+# Copyrighted content + public repo -> not on GitHub (shared through the Release).
 data/pdfs/*.pdf
-data/chunks/kaynak_chunks.json
+data/pdfs/*.part
+data/chunks/chunks.json
 
-# GitHub Release'e yüklenecek zip'ler (repoya girmez)
+# Zips to upload to the GitHub Release
 release/
 
-# PDF kapak görselleri (app.py ilk açılışta üretir)
-data/kapaklar/
+# PDF cover thumbnails (made by app.py on first view)
+data/covers/
 
-# Kapaklar statik klasörde üretiliyor; PDF klasörü data/pdfs için bağlantı
-static/kapaklar/
-static/pdfs
+# Link to data/pdfs
+frontend/static/pdfs
 
-# denenip seçilmeyen açık-yeşil tasarım (yerelde duruyor, repoya girmesin)
-templates/index_v2.html
-templates/_v2/
-
-# kaynak_indir.py çıktıları
-data/indirme_raporu.txt
-data/pdfs/*.indiriliyor
+# download.py report
+data/download_report.txt

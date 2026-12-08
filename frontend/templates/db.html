@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Answer cache</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; background: #f7f7f5; color: #1d2a26; }
+  header { background: #22332d; color: #fff; padding: 14px 24px; display: flex; gap: 16px; align-items: baseline; }
+  header a { color: #cfe3da; font-size: 14px; }
+  main { padding: 20px 24px; }
+  .info { font-size: 14px; margin-bottom: 14px; color: #44524d; }
+  .info code { background: #e9ece9; padding: 1px 5px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; }
+  th, td { border: 1px solid #dde2df; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef1ef; position: sticky; top: 0; }
+  tr:nth-child(even) td { background: #fafbfa; }
+  td.question { font-weight: 600; max-width: 320px; }
+  td.answer { max-width: 480px; }
+  details summary { cursor: pointer; color: #2d5c4c; }
+  .answer-text { white-space: pre-wrap; margin-top: 6px; }
+  .small { font-size: 12px; color: #5b6863; }
+  .num { text-align: center; }
+  button { border: 1px solid #b33; background: #fff; color: #b33; border-radius: 4px; padding: 3px 8px; cursor: pointer; }
+  button:hover { background: #b33; color: #fff; }
+  .empty { padding: 30px; text-align: center; color: #6b7873; background: #fff; border: 1px solid #dde2df; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Answer cache</strong>
+  <span style="font-size:14px">SQLite table: <code>questions</code></span>
+  <a href="/">← Back to chat</a>
+</header>
+<main>
+  <div class="info">
+    File: <code>{{ db_path }}</code> ·
+    Entries: <b>{{ entries|length }}</b> ·
+    Candidate threshold: <b>{{ threshold }}</b> (GPT makes the final call) ·
+    Cache: <b>{{ "on" if enabled else "off" }}</b>
+    {% if entries %}
+    <form method="post" action="/db/clear" style="display:inline; margin-left:12px"
+          onsubmit="return confirm('Delete all entries?')">
+      <button>Delete all</button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% if entries %}
+  <table>
+    <tr>
+      <th>id</th><th>question</th><th>answer</th><th>sources</th>
+      <th>uses</th><th>date</th><th>version</th><th></th>
+    </tr>
+    {% for e in entries %}
+    <tr>
+      <td class="num">{{ e.id }}</td>
+      <td class="question">{{ e.question }}</td>
+      <td class="answer">
+        <details><summary>{{ e.answer[:90] }}{% if e.answer|length > 90 %}…{% endif %}</summary>
+          <div class="answer-text">{{ e.answer }}</div>
+        </details>
+      </td>
+      <td class="small">{{ e.sources|join(", ") }}</td>
+      <td class="num">{{ e.uses }}</td>
+      <td>{{ e.created.replace("T", " ") }}</td>
+      <td class="small">{{ e.version }}</td>
+      <td>
+        <form method="post" action="/db/delete/{{ e.id }}" onsubmit="return confirm('Delete entry {{ e.id }}?')">
+          <button>Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div class="empty">No entries yet. Answered questions from the chat page appear here.</div>
+  {% endif %}
+</main>
+</body>
+</html>

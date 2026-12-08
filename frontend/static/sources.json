@@ -1,0 +1,1932 @@
+[
+ {
+  "doc_id": "d2l_1_giris",
+  "title": "Dive into Deep Learning",
+  "type": "kitap",
+  "author": "Zhang, Lipton, Li, Smola",
+  "year": null,
+  "file": "d2l_1_giris.pdf",
+  "pages": 15,
+  "chapter": "Introduction"
+ },
+ {
+  "doc_id": "d2l_2_dogrusal_modeller_ve_mlp",
+  "title": "Dive into Deep Learning",
+  "type": "kitap",
+  "author": "Zhang, Lipton, Li, Smola",
+  "year": null,
+  "file": "d2l_2_dogrusal_modeller_ve_mlp.pdf",
+  "pages": 178,
+  "chapter": "Linear Regression"
+ },
+ {
+  "doc_id": "d2l_3_dizi_modelleri_ve_tokenlar",
+  "title": "Dive into Deep Learning",
+  "type": "kitap",
+  "author": "Zhang, Lipton, Li, Smola",
+  "year": null,
+  "file": "d2l_3_dizi_modelleri_ve_tokenlar.pdf",
+  "pages": 88,
+  "chapter": "Sequence Models"
+ },
+ {
+  "doc_id": "d2l_4_optimizasyon",
+  "title": "Dive into Deep Learning",
+  "type": "kitap",
+  "author": "Zhang, Lipton, Li, Smola",
+  "year": null,
+  "file": "d2l_4_optimizasyon.pdf",
+  "pages": 109,
+  "chapter": "Optimization Algorithms"
+ },
+ {
+  "doc_id": "d2l_5_attention_ve_transformer",
+  "title": "Dive into Deep Learning",
+  "type": "kitap",
+  "author": "Zhang, Lipton, Li, Smola",
+  "year": null,
+  "file": "d2l_5_attention_ve_transformer.pdf",
+  "pages": 177,
+  "chapter": "Attention"
+ },
+ {
+  "doc_id": "d2l_6_dil_modelleri_ve_prompting",
+  "title": "Dive into Deep Learning",
+  "type": "kitap",
+  "author": "Zhang, Lipton, Li, Smola",
+  "year": null,
+  "file": "d2l_6_dil_modelleri_ve_prompting.pdf",
+  "pages": 133,
+  "chapter": "Language Models"
+ },
+ {
+  "doc_id": "d2l_7_embedding_arama_ve_rag",
+  "title": "Dive into Deep Learning",
+  "type": "kitap",
+  "author": "Zhang, Lipton, Li, Smola",
+  "year": null,
+  "file": "d2l_7_embedding_arama_ve_rag.pdf",
+  "pages": 223,
+  "chapter": "Encoders, Embeddings and Retrieval"
+ },
+ {
+  "doc_id": "jurafsky_02_kelimeler_ve_tokenlar",
+  "title": "Speech and Language Processing (Jurafsky & Martin)",
+  "type": "kitap",
+  "author": "Jurafsky, Martin",
+  "year": null,
+  "file": "jurafsky_02_kelimeler_ve_tokenlar.pdf",
+  "pages": 36,
+  "chapter": "2 Words and Tokens"
+ },
+ {
+  "doc_id": "jurafsky_05_embeddingler",
+  "title": "Speech and Language Processing (Jurafsky & Martin)",
+  "type": "kitap",
+  "author": "Jurafsky, Martin",
+  "year": null,
+  "file": "jurafsky_05_embeddingler.pdf",
+  "pages": 24,
+  "chapter": "5 Embeddings"
+ },
+ {
+  "doc_id": "jurafsky_06_sinir_aglari",
+  "title": "Speech and Language Processing (Jurafsky & Martin)",
+  "type": "kitap",
+  "author": "Jurafsky, Martin",
+  "year": null,
+  "file": "jurafsky_06_sinir_aglari.pdf",
+  "pages": 27,
+  "chapter": "6 Neural Networks"
+ },
+ {
+  "doc_id": "jurafsky_07_transformer_ve_on_egitim",
+  "title": "Speech and Language Processing (Jurafsky & Martin)",
+  "type": "kitap",
+  "author": "Jurafsky, Martin",
+  "year": null,
+  "file": "jurafsky_07_transformer_ve_on_egitim.pdf",
+  "pages": 31,
+  "chapter": "7 Transformers and Pretraining"
+ },
+ {
+  "doc_id": "jurafsky_08_post_training_fine_tuning",
+  "title": "Speech and Language Processing (Jurafsky & Martin)",
+  "type": "kitap",
+  "author": "Jurafsky, Martin",
+  "year": null,
+  "file": "jurafsky_08_post_training_fine_tuning.pdf",
+  "pages": 17,
+  "chapter": "8 Post-training"
+ },
+ {
+  "doc_id": "jurafsky_09_maskeli_dil_modelleri_bert",
+  "title": "Speech and Language Processing (Jurafsky & Martin)",
+  "type": "kitap",
+  "author": "Jurafsky, Martin",
+  "year": null,
+  "file": "jurafsky_09_maskeli_dil_modelleri_bert.pdf",
+  "pages": 17,
+  "chapter": "9 Masked Language Models"
+ },
+ {
+  "doc_id": "jurafsky_11_bilgi_erisimi_ve_rag",
+  "title": "Speech and Language Processing (Jurafsky & Martin)",
+  "type": "kitap",
+  "author": "Jurafsky, Martin",
+  "year": null,
+  "file": "jurafsky_11_bilgi_erisimi_ve_rag.pdf",
+  "pages": 23,
+  "chapter": "11 Information Retrieval and Retrieval-Augmented Generation"
+ },
+ {
+  "doc_id": "stanford_cs229_ders_notlari",
+  "title": "Stanford CS229 Ders Notları",
+  "type": "ders notu",
+  "author": "Ma, Ng",
+  "year": null,
+  "file": "stanford_cs229_ders_notlari.pdf",
+  "pages": 269,
+  "chapter": "CS229 Lecture Notes"
+ },
+ {
+  "doc_id": "makale_2012_dropout",
+  "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+  "type": "makale",
+  "author": "Toronto (Hinton vd.)",
+  "year": 2012,
+  "file": "makale_2012_dropout.pdf",
+  "pages": 18,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2013_dqn_atari",
+  "title": "Playing Atari with Deep Reinforcement Learning",
+  "type": "makale",
+  "author": "DeepMind",
+  "year": 2013,
+  "file": "makale_2013_dqn_atari.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2013_vae",
+  "title": "Auto-Encoding Variational Bayes",
+  "type": "makale",
+  "author": "Amsterdam (Kingma, Welling)",
+  "year": 2013,
+  "file": "makale_2013_vae.pdf",
+  "pages": 14,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2013_word2vec",
+  "title": "Efficient Estimation of Word Representations in Vector Space",
+  "type": "makale",
+  "author": "Google",
+  "year": 2013,
+  "file": "makale_2013_word2vec.pdf",
+  "pages": 11,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2013_word2vec_negatif_ornekleme",
+  "title": "Distributed Representations of Words and Phrases and their Compositionality",
+  "type": "makale",
+  "author": "Google",
+  "year": 2013,
+  "file": "makale_2013_word2vec_negatif_ornekleme.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2014_adam",
+  "title": "Adam: A Method for Stochastic Optimization",
+  "type": "makale",
+  "author": "Kingma, Ba",
+  "year": 2014,
+  "file": "makale_2014_adam.pdf",
+  "pages": 15,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2014_bahdanau_attention",
+  "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+  "type": "makale",
+  "author": "Montreal",
+  "year": 2014,
+  "file": "makale_2014_bahdanau_attention.pdf",
+  "pages": 15,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2014_gan",
+  "title": "Generative Adversarial Networks",
+  "type": "makale",
+  "author": "Montreal (Goodfellow vd.)",
+  "year": 2014,
+  "file": "makale_2014_gan.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2014_seq2seq_google",
+  "title": "Sequence to Sequence Learning with Neural Networks",
+  "type": "makale",
+  "author": "Google",
+  "year": 2014,
+  "file": "makale_2014_seq2seq_google.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2015_batch_normalization_google",
+  "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+  "type": "makale",
+  "author": "Google",
+  "year": 2015,
+  "file": "makale_2015_batch_normalization_google.pdf",
+  "pages": 11,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2015_bilgi_damitma_google",
+  "title": "Distilling the Knowledge in a Neural Network",
+  "type": "makale",
+  "author": "Google (Hinton vd.)",
+  "year": 2015,
+  "file": "makale_2015_bilgi_damitma_google.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2015_bpe_alt_kelime",
+  "title": "Neural Machine Translation of Rare Words with Subword Units",
+  "type": "makale",
+  "author": "Edinburgh",
+  "year": 2015,
+  "file": "makale_2015_bpe_alt_kelime.pdf",
+  "pages": 9,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2015_resnet_microsoft",
+  "title": "Deep Residual Learning for Image Recognition",
+  "type": "makale",
+  "author": "Microsoft",
+  "year": 2015,
+  "file": "makale_2015_resnet_microsoft.pdf",
+  "pages": 12,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2016_gelu",
+  "title": "Gaussian Error Linear Units (GELUs)",
+  "type": "makale",
+  "author": "Hendrycks, Gimpel",
+  "year": 2016,
+  "file": "makale_2016_gelu.pdf",
+  "pages": 10,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2016_gradient_checkpointing",
+  "title": "Training Deep Nets with Sublinear Memory Cost",
+  "type": "makale",
+  "author": "Washington, MIT",
+  "year": 2016,
+  "file": "makale_2016_gradient_checkpointing.pdf",
+  "pages": 12,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2016_layer_normalization",
+  "title": "Layer Normalization",
+  "type": "makale",
+  "author": "Toronto",
+  "year": 2016,
+  "file": "makale_2016_layer_normalization.pdf",
+  "pages": 10,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2017_adamw",
+  "title": "Decoupled Weight Decay Regularization",
+  "type": "makale",
+  "author": "Loshchilov, Hutter",
+  "year": 2017,
+  "file": "makale_2017_adamw.pdf",
+  "pages": 19,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2017_buyuk_batch_sgd_facebook",
+  "title": "Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour",
+  "type": "makale",
+  "author": "Meta (Facebook AI)",
+  "year": 2017,
+  "file": "makale_2017_buyuk_batch_sgd_facebook.pdf",
+  "pages": 11,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2017_insan_tercihinden_rl_openai",
+  "title": "Deep reinforcement learning from human preferences",
+  "type": "makale",
+  "author": "OpenAI, DeepMind",
+  "year": 2017,
+  "file": "makale_2017_insan_tercihinden_rl_openai.pdf",
+  "pages": 17,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2017_karma_hassasiyet_nvidia",
+  "title": "Mixed Precision Training",
+  "type": "makale",
+  "author": "NVIDIA, Baidu",
+  "year": 2017,
+  "file": "makale_2017_karma_hassasiyet_nvidia.pdf",
+  "pages": 9,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2017_mixture_of_experts_google",
+  "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+  "type": "makale",
+  "author": "Google",
+  "year": 2017,
+  "file": "makale_2017_mixture_of_experts_google.pdf",
+  "pages": 19,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2017_ppo_openai",
+  "title": "Proximal Policy Optimization Algorithms",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2017,
+  "file": "makale_2017_ppo_openai.pdf",
+  "pages": 12,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2017_transformer_google",
+  "title": "Attention Is All You Need",
+  "type": "makale",
+  "author": "Google",
+  "year": 2017,
+  "file": "makale_2017_transformer_google.pdf",
+  "pages": 15,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2018_bert_google",
+  "title": "BERT",
+  "type": "makale",
+  "author": "Google",
+  "year": 2018,
+  "file": "makale_2018_bert_google.pdf",
+  "pages": 16,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2018_elmo_allenai",
+  "title": "Deep contextualized word representations",
+  "type": "makale",
+  "author": "Allen AI",
+  "year": 2018,
+  "file": "makale_2018_elmo_allenai.pdf",
+  "pages": 15,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2018_gpipe_google",
+  "title": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism",
+  "type": "makale",
+  "author": "Google",
+  "year": 2018,
+  "file": "makale_2018_gpipe_google.pdf",
+  "pages": 9,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2018_gpt1_openai",
+  "title": "Improving Language Understanding by Generative Pre-Training (GPT-1)",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2018,
+  "file": "makale_2018_gpt1_openai.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2018_sentencepiece_google",
+  "title": "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing",
+  "type": "makale",
+  "author": "Google",
+  "year": 2018,
+  "file": "makale_2018_sentencepiece_google.pdf",
+  "pages": 6,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2018_stylegan_nvidia",
+  "title": "A Style-Based Generator Architecture for Generative Adversarial Networks",
+  "type": "makale",
+  "author": "NVIDIA",
+  "year": 2018,
+  "file": "makale_2018_stylegan_nvidia.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_adapter_google",
+  "title": "Parameter-Efficient Transfer Learning for NLP",
+  "type": "makale",
+  "author": "Google",
+  "year": 2019,
+  "file": "makale_2019_adapter_google.pdf",
+  "pages": 13,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_bart_facebook",
+  "title": "BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",
+  "type": "makale",
+  "author": "Meta (Facebook AI)",
+  "year": 2019,
+  "file": "makale_2019_bart_facebook.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_distilbert",
+  "title": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+  "type": "makale",
+  "author": "Hugging Face",
+  "year": 2019,
+  "file": "makale_2019_distilbert.pdf",
+  "pages": 5,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_enerji_ve_maliyet",
+  "title": "Energy and Policy Considerations for Deep Learning in NLP",
+  "type": "makale",
+  "author": "UMass Amherst",
+  "year": 2019,
+  "file": "makale_2019_enerji_ve_maliyet.pdf",
+  "pages": 5,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_gpt2_openai",
+  "title": "Language Models are Unsupervised Multitask Learners (GPT-2)",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2019,
+  "file": "makale_2019_gpt2_openai.pdf",
+  "pages": 24,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_megatron_lm_nvidia",
+  "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+  "type": "makale",
+  "author": "NVIDIA",
+  "year": 2019,
+  "file": "makale_2019_megatron_lm_nvidia.pdf",
+  "pages": 15,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_multi_query_attention_google",
+  "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+  "type": "makale",
+  "author": "Google (Shazeer)",
+  "year": 2019,
+  "file": "makale_2019_multi_query_attention_google.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_nucleus_sampling",
+  "title": "The Curious Case of Neural Text Degeneration",
+  "type": "makale",
+  "author": "Washington, Allen AI",
+  "year": 2019,
+  "file": "makale_2019_nucleus_sampling.pdf",
+  "pages": 16,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_rmsnorm",
+  "title": "Root Mean Square Layer Normalization",
+  "type": "makale",
+  "author": "Zhang, Sennrich",
+  "year": 2019,
+  "file": "makale_2019_rmsnorm.pdf",
+  "pages": 14,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_roberta_facebook",
+  "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+  "type": "makale",
+  "author": "Meta (Facebook AI)",
+  "year": 2019,
+  "file": "makale_2019_roberta_facebook.pdf",
+  "pages": 13,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_sentence_bert",
+  "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+  "type": "makale",
+  "author": "UKP Darmstadt",
+  "year": 2019,
+  "file": "makale_2019_sentence_bert.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_sparse_transformer_openai",
+  "title": "Generating Long Sequences with Sparse Transformers",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2019,
+  "file": "makale_2019_sparse_transformer_openai.pdf",
+  "pages": 9,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_t5_google",
+  "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+  "type": "makale",
+  "author": "Google",
+  "year": 2019,
+  "file": "makale_2019_t5_google.pdf",
+  "pages": 57,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2019_zero_microsoft",
+  "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+  "type": "makale",
+  "author": "Microsoft",
+  "year": 2019,
+  "file": "makale_2019_zero_microsoft.pdf",
+  "pages": 19,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_colbert",
+  "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+  "type": "makale",
+  "author": "Stanford",
+  "year": 2020,
+  "file": "makale_2020_colbert.pdf",
+  "pages": 9,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_ddpm_difuzyon",
+  "title": "Denoising Diffusion Probabilistic Models",
+  "type": "makale",
+  "author": "UC Berkeley",
+  "year": 2020,
+  "file": "makale_2020_ddpm_difuzyon.pdf",
+  "pages": 25,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_dpr_facebook",
+  "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+  "type": "makale",
+  "author": "Meta (Facebook AI)",
+  "year": 2020,
+  "file": "makale_2020_dpr_facebook.pdf",
+  "pages": 13,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_egitim_verisi_cikarma",
+  "title": "Extracting Training Data from Large Language Models",
+  "type": "makale",
+  "author": "Google, OpenAI vd.",
+  "year": 2020,
+  "file": "makale_2020_egitim_verisi_cikarma.pdf",
+  "pages": 19,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_electra_google",
+  "title": "ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators",
+  "type": "makale",
+  "author": "Stanford, Google",
+  "year": 2020,
+  "file": "makale_2020_electra_google.pdf",
+  "pages": 18,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_fusion_in_decoder_facebook",
+  "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+  "type": "makale",
+  "author": "Meta (Facebook AI)",
+  "year": 2020,
+  "file": "makale_2020_fusion_in_decoder_facebook.pdf",
+  "pages": 5,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_gpt3_openai",
+  "title": "Language Models are Few-Shot Learners (GPT-3)",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2020,
+  "file": "makale_2020_gpt3_openai.pdf",
+  "pages": 41,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_gshard_google",
+  "title": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding",
+  "type": "makale",
+  "author": "Google",
+  "year": 2020,
+  "file": "makale_2020_gshard_google.pdf",
+  "pages": 35,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_longformer_allenai",
+  "title": "Longformer: The Long-Document Transformer",
+  "type": "makale",
+  "author": "Allen AI",
+  "year": 2020,
+  "file": "makale_2020_longformer_allenai.pdf",
+  "pages": 17,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_mmlu",
+  "title": "Measuring Massive Multitask Language Understanding",
+  "type": "makale",
+  "author": "UC Berkeley",
+  "year": 2020,
+  "file": "makale_2020_mmlu.pdf",
+  "pages": 27,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_olcekleme_yasalari_openai",
+  "title": "Scaling Laws for Neural Language Models",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2020,
+  "file": "makale_2020_olcekleme_yasalari_openai.pdf",
+  "pages": 28,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_ozetleme_insan_geri_bildirimi_openai",
+  "title": "Learning to summarize from human feedback",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2020,
+  "file": "makale_2020_ozetleme_insan_geri_bildirimi_openai.pdf",
+  "pages": 45,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_pytorch_distributed_facebook",
+  "title": "PyTorch Distributed: Experiences on Accelerating Data Parallel Training",
+  "type": "makale",
+  "author": "Meta (Facebook AI)",
+  "year": 2020,
+  "file": "makale_2020_pytorch_distributed_facebook.pdf",
+  "pages": 12,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_rag_meta",
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "type": "makale",
+  "author": "Meta (Facebook AI)",
+  "year": 2020,
+  "file": "makale_2020_rag_meta.pdf",
+  "pages": 19,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_realm_google",
+  "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+  "type": "makale",
+  "author": "Google",
+  "year": 2020,
+  "file": "makale_2020_realm_google.pdf",
+  "pages": 12,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_the_pile_eleutherai",
+  "title": "The Pile: An 800GB Dataset of Diverse Text for Language Modeling",
+  "type": "makale",
+  "author": "EleutherAI",
+  "year": 2020,
+  "file": "makale_2020_the_pile_eleutherai.pdf",
+  "pages": 39,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_vit_google",
+  "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+  "type": "makale",
+  "author": "Google",
+  "year": 2020,
+  "file": "makale_2020_vit_google.pdf",
+  "pages": 22,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2020_wav2vec2_facebook",
+  "title": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations",
+  "type": "makale",
+  "author": "Meta (Facebook AI)",
+  "year": 2020,
+  "file": "makale_2020_wav2vec2_facebook.pdf",
+  "pages": 19,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_alibi",
+  "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+  "type": "makale",
+  "author": "Washington, Meta",
+  "year": 2021,
+  "file": "makale_2021_alibi.pdf",
+  "pages": 25,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_clip_openai",
+  "title": "Learning Transferable Visual Models From Natural Language Supervision",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2021,
+  "file": "makale_2021_clip_openai.pdf",
+  "pages": 48,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_codex_openai",
+  "title": "Evaluating Large Language Models Trained on Code",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2021,
+  "file": "makale_2021_codex_openai.pdf",
+  "pages": 35,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_dalle_openai",
+  "title": "Zero-Shot Text-to-Image Generation",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2021,
+  "file": "makale_2021_dalle_openai.pdf",
+  "pages": 20,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_etik_ve_sosyal_riskler_deepmind",
+  "title": "Ethical and social risks of harm from Language Models",
+  "type": "makale",
+  "author": "DeepMind",
+  "year": 2021,
+  "file": "makale_2021_etik_ve_sosyal_riskler_deepmind.pdf",
+  "pages": 64,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_flan_google",
+  "title": "Finetuned Language Models Are Zero-Shot Learners",
+  "type": "makale",
+  "author": "Google",
+  "year": 2021,
+  "file": "makale_2021_flan_google.pdf",
+  "pages": 46,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_gopher_deepmind",
+  "title": "Scaling Language Models: Methods, Analysis & Insights from Training Gopher",
+  "type": "makale",
+  "author": "DeepMind",
+  "year": 2021,
+  "file": "makale_2021_gopher_deepmind.pdf",
+  "pages": 120,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_gsm8k_openai",
+  "title": "Training Verifiers to Solve Math Word Problems",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2021,
+  "file": "makale_2021_gsm8k_openai.pdf",
+  "pages": 22,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_hizalama_asistan_anthropic",
+  "title": "A General Language Assistant as a Laboratory for Alignment",
+  "type": "makale",
+  "author": "Anthropic",
+  "year": 2021,
+  "file": "makale_2021_hizalama_asistan_anthropic.pdf",
+  "pages": 45,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_latent_diffusion",
+  "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+  "type": "makale",
+  "author": "LMU Munich, Runway",
+  "year": 2021,
+  "file": "makale_2021_latent_diffusion.pdf",
+  "pages": 45,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_lora_microsoft",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "type": "makale",
+  "author": "Microsoft",
+  "year": 2021,
+  "file": "makale_2021_lora_microsoft.pdf",
+  "pages": 26,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_megatron_gpu_kumeleri_nvidia",
+  "title": "Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM",
+  "type": "makale",
+  "author": "NVIDIA",
+  "year": 2021,
+  "file": "makale_2021_megatron_gpu_kumeleri_nvidia.pdf",
+  "pages": 12,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_prefix_tuning",
+  "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+  "type": "makale",
+  "author": "Stanford",
+  "year": 2021,
+  "file": "makale_2021_prefix_tuning.pdf",
+  "pages": 15,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_pretrain_prompt_predict_derlemesi",
+  "title": "Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing",
+  "type": "makale",
+  "author": "CMU",
+  "year": 2021,
+  "file": "makale_2021_pretrain_prompt_predict_derlemesi.pdf",
+  "pages": 46,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_prompt_tuning_google",
+  "title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+  "type": "makale",
+  "author": "Google",
+  "year": 2021,
+  "file": "makale_2021_prompt_tuning_google.pdf",
+  "pages": 15,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_retro_deepmind",
+  "title": "Improving language models by retrieving from trillions of tokens",
+  "type": "makale",
+  "author": "DeepMind",
+  "year": 2021,
+  "file": "makale_2021_retro_deepmind.pdf",
+  "pages": 43,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_rope_roformer",
+  "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+  "type": "makale",
+  "author": "Zhuiyi",
+  "year": 2021,
+  "file": "makale_2021_rope_roformer.pdf",
+  "pages": 12,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_simcse",
+  "title": "SimCSE: Simple Contrastive Learning of Sentence Embeddings",
+  "type": "makale",
+  "author": "Princeton",
+  "year": 2021,
+  "file": "makale_2021_simcse.pdf",
+  "pages": 17,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_switch_transformer_google",
+  "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+  "type": "makale",
+  "author": "Google",
+  "year": 2021,
+  "file": "makale_2021_switch_transformer_google.pdf",
+  "pages": 27,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_temel_modeller_stanford",
+  "title": "On the Opportunities and Risks of Foundation Models",
+  "type": "makale",
+  "author": "Stanford",
+  "year": 2021,
+  "file": "makale_2021_temel_modeller_stanford.pdf",
+  "pages": 161,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_truthfulqa",
+  "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+  "type": "makale",
+  "author": "Oxford, OpenAI",
+  "year": 2021,
+  "file": "makale_2021_truthfulqa.pdf",
+  "pages": 39,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_veri_tekilestirme_google",
+  "title": "Deduplicating Training Data Makes Language Models Better",
+  "type": "makale",
+  "author": "Google",
+  "year": 2021,
+  "file": "makale_2021_veri_tekilestirme_google.pdf",
+  "pages": 22,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_webgpt_openai",
+  "title": "WebGPT: Browser-assisted question-answering with human feedback",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2021,
+  "file": "makale_2021_webgpt_openai.pdf",
+  "pages": 32,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_aktivasyon_yeniden_hesaplama_nvidia",
+  "title": "Reducing Activation Recomputation in Large Transformer Models",
+  "type": "makale",
+  "author": "NVIDIA",
+  "year": 2022,
+  "file": "makale_2022_aktivasyon_yeniden_hesaplama_nvidia.pdf",
+  "pages": 17,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_alphacode_deepmind",
+  "title": "Competition-Level Code Generation with AlphaCode",
+  "type": "makale",
+  "author": "DeepMind",
+  "year": 2022,
+  "file": "makale_2022_alphacode_deepmind.pdf",
+  "pages": 74,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_atlas_meta",
+  "title": "Atlas: Few-shot Learning with Retrieval Augmented Language Models",
+  "type": "makale",
+  "author": "Meta",
+  "year": 2022,
+  "file": "makale_2022_atlas_meta.pdf",
+  "pages": 33,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_big_bench",
+  "title": "Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models",
+  "type": "makale",
+  "author": "Google vd.",
+  "year": 2022,
+  "file": "makale_2022_big_bench.pdf",
+  "pages": 53,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_bloom_bigscience",
+  "title": "BLOOM: A 176B-Parameter Open-Access Multilingual Language Model",
+  "type": "makale",
+  "author": "BigScience",
+  "year": 2022,
+  "file": "makale_2022_bloom_bigscience.pdf",
+  "pages": 43,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_chain_of_thought_google",
+  "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+  "type": "makale",
+  "author": "Google",
+  "year": 2022,
+  "file": "makale_2022_chain_of_thought_google.pdf",
+  "pages": 43,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_chinchilla_deepmind",
+  "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+  "type": "makale",
+  "author": "DeepMind",
+  "year": 2022,
+  "file": "makale_2022_chinchilla_deepmind.pdf",
+  "pages": 36,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_constitutional_ai_anthropic",
+  "title": "Constitutional AI: Harmlessness from AI Feedback",
+  "type": "makale",
+  "author": "Anthropic",
+  "year": 2022,
+  "file": "makale_2022_constitutional_ai_anthropic.pdf",
+  "pages": 34,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_dalle2_openai",
+  "title": "Hierarchical Text-Conditional Image Generation with CLIP Latents",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2022,
+  "file": "makale_2022_dalle2_openai.pdf",
+  "pages": 27,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_e5_microsoft",
+  "title": "Text Embeddings by Weakly-Supervised Contrastive Pre-training",
+  "type": "makale",
+  "author": "Microsoft",
+  "year": 2022,
+  "file": "makale_2022_e5_microsoft.pdf",
+  "pages": 17,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_ezberleme_olcumu",
+  "title": "Quantifying Memorization Across Neural Language Models",
+  "type": "makale",
+  "author": "Google vd.",
+  "year": 2022,
+  "file": "makale_2022_ezberleme_olcumu.pdf",
+  "pages": 19,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_flamingo_deepmind",
+  "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
+  "type": "makale",
+  "author": "DeepMind",
+  "year": 2022,
+  "file": "makale_2022_flamingo_deepmind.pdf",
+  "pages": 54,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_flan_olcekleme_google",
+  "title": "Scaling Instruction-Finetuned Language Models",
+  "type": "makale",
+  "author": "Google",
+  "year": 2022,
+  "file": "makale_2022_flan_olcekleme_google.pdf",
+  "pages": 54,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_flashattention",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "type": "makale",
+  "author": "Stanford",
+  "year": 2022,
+  "file": "makale_2022_flashattention.pdf",
+  "pages": 34,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_fp8_nvidia",
+  "title": "FP8 Formats for Deep Learning",
+  "type": "makale",
+  "author": "NVIDIA, Arm, Intel",
+  "year": 2022,
+  "file": "makale_2022_fp8_nvidia.pdf",
+  "pages": 7,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_galactica_meta",
+  "title": "Galactica: A Large Language Model for Science",
+  "type": "makale",
+  "author": "Meta",
+  "year": 2022,
+  "file": "makale_2022_galactica_meta.pdf",
+  "pages": 58,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_gptq",
+  "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+  "type": "makale",
+  "author": "IST Austria",
+  "year": 2022,
+  "file": "makale_2022_gptq.pdf",
+  "pages": 16,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_helm_stanford",
+  "title": "Holistic Evaluation of Language Models",
+  "type": "makale",
+  "author": "Stanford",
+  "year": 2022,
+  "file": "makale_2022_helm_stanford.pdf",
+  "pages": 162,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_hyde",
+  "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+  "type": "makale",
+  "author": "CMU, Waterloo",
+  "year": 2022,
+  "file": "makale_2022_hyde.pdf",
+  "pages": 11,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_imagen_google",
+  "title": "Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding",
+  "type": "makale",
+  "author": "Google",
+  "year": 2022,
+  "file": "makale_2022_imagen_google.pdf",
+  "pages": 46,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_instructgpt_openai",
+  "title": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2022,
+  "file": "makale_2022_instructgpt_openai.pdf",
+  "pages": 68,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_lamda_google",
+  "title": "LaMDA: Language Models for Dialog Applications",
+  "type": "makale",
+  "author": "Google",
+  "year": 2022,
+  "file": "makale_2022_lamda_google.pdf",
+  "pages": 47,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_llm_int8",
+  "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+  "type": "makale",
+  "author": "Washington, Meta",
+  "year": 2022,
+  "file": "makale_2022_llm_int8.pdf",
+  "pages": 20,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_med_palm_google",
+  "title": "Large Language Models Encode Clinical Knowledge",
+  "type": "makale",
+  "author": "Google",
+  "year": 2022,
+  "file": "makale_2022_med_palm_google.pdf",
+  "pages": 44,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_metin_uretiminde_halusinasyon",
+  "title": "Survey of Hallucination in Natural Language Generation",
+  "type": "makale",
+  "author": "HKUST",
+  "year": 2022,
+  "file": "makale_2022_metin_uretiminde_halusinasyon.pdf",
+  "pages": 42,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_model_yazimi_degerlendirme_anthropic",
+  "title": "Discovering Language Model Behaviors with Model-Written Evaluations",
+  "type": "makale",
+  "author": "Anthropic",
+  "year": 2022,
+  "file": "makale_2022_model_yazimi_degerlendirme_anthropic.pdf",
+  "pages": 47,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_modeller_ne_bildigini_bilir_anthropic",
+  "title": "Language Models (Mostly) Know What They Know",
+  "type": "makale",
+  "author": "Anthropic",
+  "year": 2022,
+  "file": "makale_2022_modeller_ne_bildigini_bilir_anthropic.pdf",
+  "pages": 41,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_ortaya_cikan_yetenekler_google",
+  "title": "Emergent Abilities of Large Language Models",
+  "type": "makale",
+  "author": "Google",
+  "year": 2022,
+  "file": "makale_2022_ortaya_cikan_yetenekler_google.pdf",
+  "pages": 30,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_otomatik_prompt_muhendisi",
+  "title": "Large Language Models Are Human-Level Prompt Engineers",
+  "type": "makale",
+  "author": "Toronto",
+  "year": 2022,
+  "file": "makale_2022_otomatik_prompt_muhendisi.pdf",
+  "pages": 43,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_palm_google",
+  "title": "PaLM: Scaling Language Modeling with Pathways",
+  "type": "makale",
+  "author": "Google",
+  "year": 2022,
+  "file": "makale_2022_palm_google.pdf",
+  "pages": 87,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_react_google",
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "type": "makale",
+  "author": "Princeton, Google",
+  "year": 2022,
+  "file": "makale_2022_react_google.pdf",
+  "pages": 32,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_red_teaming_anthropic",
+  "title": "Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned",
+  "type": "makale",
+  "author": "Anthropic",
+  "year": 2022,
+  "file": "makale_2022_red_teaming_anthropic.pdf",
+  "pages": 26,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_rlhf_yardimci_zararsiz_anthropic",
+  "title": "Training a Helpful and Harmless Assistant with RLHF",
+  "type": "makale",
+  "author": "Anthropic",
+  "year": 2022,
+  "file": "makale_2022_rlhf_yardimci_zararsiz_anthropic.pdf",
+  "pages": 70,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_self_consistency_google",
+  "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+  "type": "makale",
+  "author": "Google",
+  "year": 2022,
+  "file": "makale_2022_self_consistency_google.pdf",
+  "pages": 24,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_self_instruct",
+  "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+  "type": "makale",
+  "author": "Washington",
+  "year": 2022,
+  "file": "makale_2022_self_instruct.pdf",
+  "pages": 23,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_sifir_atis_akil_yurutme",
+  "title": "Large Language Models are Zero-Shot Reasoners",
+  "type": "makale",
+  "author": "Tokyo, Google",
+  "year": 2022,
+  "file": "makale_2022_sifir_atis_akil_yurutme.pdf",
+  "pages": 42,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_spekulatif_kod_cozme_google",
+  "title": "Fast Inference from Transformers via Speculative Decoding",
+  "type": "makale",
+  "author": "Google",
+  "year": 2022,
+  "file": "makale_2022_spekulatif_kod_cozme_google.pdf",
+  "pages": 13,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_whisper_openai",
+  "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2022,
+  "file": "makale_2022_whisper_openai.pdf",
+  "pages": 28,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_adim_adim_dogrulama_openai",
+  "title": "Let's Verify Step by Step",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2023,
+  "file": "makale_2023_adim_adim_dogrulama_openai.pdf",
+  "pages": 29,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_agi_kivilcimlari_microsoft",
+  "title": "Sparks of Artificial General Intelligence: Early experiments with GPT-4",
+  "type": "makale",
+  "author": "Microsoft",
+  "year": 2023,
+  "file": "makale_2023_agi_kivilcimlari_microsoft.pdf",
+  "pages": 155,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_ahlaki_oz_duzeltme_anthropic",
+  "title": "The Capacity for Moral Self-Correction in Large Language Models",
+  "type": "makale",
+  "author": "Anthropic",
+  "year": 2023,
+  "file": "makale_2023_ahlaki_oz_duzeltme_anthropic.pdf",
+  "pages": 20,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_awq_mit",
+  "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+  "type": "makale",
+  "author": "MIT",
+  "year": 2023,
+  "file": "makale_2023_awq_mit.pdf",
+  "pages": 11,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_code_llama_meta",
+  "title": "Code Llama: Open Foundation Models for Code",
+  "type": "makale",
+  "author": "Meta",
+  "year": 2023,
+  "file": "makale_2023_code_llama_meta.pdf",
+  "pages": 48,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_dalkavukluk_anthropic",
+  "title": "Towards Understanding Sycophancy in Language Models",
+  "type": "makale",
+  "author": "Anthropic",
+  "year": 2023,
+  "file": "makale_2023_dalkavukluk_anthropic.pdf",
+  "pages": 35,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_dpo_stanford",
+  "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+  "type": "makale",
+  "author": "Stanford",
+  "year": 2023,
+  "file": "makale_2023_dpo_stanford.pdf",
+  "pages": 27,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_egitimde_llm_derlemesi",
+  "title": "Practical and Ethical Challenges of Large Language Models in Education: A Systematic Scoping Review",
+  "type": "makale",
+  "author": "Monash",
+  "year": 2023,
+  "file": "makale_2023_egitimde_llm_derlemesi.pdf",
+  "pages": 18,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_flashattention2",
+  "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+  "type": "makale",
+  "author": "Stanford",
+  "year": 2023,
+  "file": "makale_2023_flashattention2.pdf",
+  "pages": 13,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_gemini_google",
+  "title": "Gemini: A Family of Highly Capable Multimodal Models",
+  "type": "makale",
+  "author": "Google",
+  "year": 2023,
+  "file": "makale_2023_gemini_google.pdf",
+  "pages": 90,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_gpt4_openai",
+  "title": "GPT-4 Technical Report",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2023,
+  "file": "makale_2023_gpt4_openai.pdf",
+  "pages": 100,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_gpt4v_goruntu_anlama_microsoft",
+  "title": "The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)",
+  "type": "makale",
+  "author": "Microsoft",
+  "year": 2023,
+  "file": "makale_2023_gpt4v_goruntu_anlama_microsoft.pdf",
+  "pages": 156,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_gqa_google",
+  "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+  "type": "makale",
+  "author": "Google",
+  "year": 2023,
+  "file": "makale_2023_gqa_google.pdf",
+  "pages": 7,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_halusinasyon_derlemesi",
+  "title": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+  "type": "makale",
+  "author": "Harbin vd.",
+  "year": 2023,
+  "file": "makale_2023_halusinasyon_derlemesi.pdf",
+  "pages": 34,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_is_gucu_etkisi_openai",
+  "title": "GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models",
+  "type": "makale",
+  "author": "OpenAI",
+  "year": 2023,
+  "file": "makale_2023_is_gucu_etkisi_openai.pdf",
+  "pages": 31,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_llama2_meta",
+  "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+  "type": "makale",
+  "author": "Meta",
+  "year": 2023,
+  "file": "makale_2023_llama2_meta.pdf",
+  "pages": 77,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_llama_meta",
+  "title": "LLaMA: Open and Efficient Foundation Language Models",
+  "type": "makale",
+  "author": "Meta",
+  "year": 2023,
+  "file": "makale_2023_llama_meta.pdf",
+  "pages": 27,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_llava",
+  "title": "Visual Instruction Tuning",
+  "type": "makale",
+  "author": "Wisconsin, Microsoft",
+  "year": 2023,
+  "file": "makale_2023_llava.pdf",
+  "pages": 25,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_llm_ajan_derlemesi",
+  "title": "A Survey on Large Language Model based Autonomous Agents",
+  "type": "makale",
+  "author": "Renmin",
+  "year": 2023,
+  "file": "makale_2023_llm_ajan_derlemesi.pdf",
+  "pages": 33,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_llm_ajanlari_yukselisi",
+  "title": "The Rise and Potential of Large Language Model Based Agents: A Survey",
+  "type": "makale",
+  "author": "Fudan",
+  "year": 2023,
+  "file": "makale_2023_llm_ajanlari_yukselisi.pdf",
+  "pages": 48,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_llm_derlemesi",
+  "title": "A Survey of Large Language Models",
+  "type": "makale",
+  "author": "Renmin",
+  "year": 2023,
+  "file": "makale_2023_llm_derlemesi.pdf",
+  "pages": 99,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_llm_filigran",
+  "title": "A Watermark for Large Language Models",
+  "type": "makale",
+  "author": "Maryland",
+  "year": 2023,
+  "file": "makale_2023_llm_filigran.pdf",
+  "pages": 26,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_llm_hakem_mt_bench",
+  "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+  "type": "makale",
+  "author": "UC Berkeley vd.",
+  "year": 2023,
+  "file": "makale_2023_llm_hakem_mt_bench.pdf",
+  "pages": 29,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_llm_pratikte_kullanim",
+  "title": "Harnessing the Power of LLMs in Practice: A Survey on ChatGPT and Beyond",
+  "type": "makale",
+  "author": "Amazon vd.",
+  "year": 2023,
+  "file": "makale_2023_llm_pratikte_kullanim.pdf",
+  "pages": 19,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_lost_in_the_middle",
+  "title": "Lost in the Middle: How Language Models Use Long Contexts",
+  "type": "makale",
+  "author": "Stanford",
+  "year": 2023,
+  "file": "makale_2023_lost_in_the_middle.pdf",
+  "pages": 18,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_mamba",
+  "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+  "type": "makale",
+  "author": "CMU, Princeton",
+  "year": 2023,
+  "file": "makale_2023_mamba.pdf",
+  "pages": 36,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_med_palm2_google",
+  "title": "Towards Expert-Level Medical Question Answering with Large Language Models",
+  "type": "makale",
+  "author": "Google",
+  "year": 2023,
+  "file": "makale_2023_med_palm2_google.pdf",
+  "pages": 22,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_mistral_7b",
+  "title": "Mistral 7B",
+  "type": "makale",
+  "author": "Mistral AI",
+  "year": 2023,
+  "file": "makale_2023_mistral_7b.pdf",
+  "pages": 6,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_onyargi_ve_adalet_derlemesi",
+  "title": "Bias and Fairness in Large Language Models: A Survey",
+  "type": "makale",
+  "author": "Adobe vd.",
+  "year": 2023,
+  "file": "makale_2023_onyargi_ve_adalet_derlemesi.pdf",
+  "pages": 79,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_pozisyon_interpolasyonu_meta",
+  "title": "Extending Context Window of Large Language Models via Positional Interpolation",
+  "type": "makale",
+  "author": "Meta",
+  "year": 2023,
+  "file": "makale_2023_pozisyon_interpolasyonu_meta.pdf",
+  "pages": 18,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_pytorch_fsdp_meta",
+  "title": "PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel",
+  "type": "makale",
+  "author": "Meta",
+  "year": 2023,
+  "file": "makale_2023_pytorch_fsdp_meta.pdf",
+  "pages": 12,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_qlora",
+  "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+  "type": "makale",
+  "author": "Washington",
+  "year": 2023,
+  "file": "makale_2023_qlora.pdf",
+  "pages": 26,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_rag_derleme",
+  "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+  "type": "makale",
+  "author": "Tongji, Fudan",
+  "year": 2023,
+  "file": "makale_2023_rag_derleme.pdf",
+  "pages": 17,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_refinedweb_falcon",
+  "title": "The RefinedWeb Dataset for Falcon LLM: Outperforming Curated Corpora with Web Data, and Web Data Only",
+  "type": "makale",
+  "author": "TII",
+  "year": 2023,
+  "file": "makale_2023_refinedweb_falcon.pdf",
+  "pages": 32,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_reflexion",
+  "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+  "type": "makale",
+  "author": "Northeastern, MIT",
+  "year": 2023,
+  "file": "makale_2023_reflexion.pdf",
+  "pages": 19,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_self_rag",
+  "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+  "type": "makale",
+  "author": "Washington, Allen AI",
+  "year": 2023,
+  "file": "makale_2023_self_rag.pdf",
+  "pages": 30,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_selfcheckgpt",
+  "title": "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models",
+  "type": "makale",
+  "author": "Cambridge",
+  "year": 2023,
+  "file": "makale_2023_selfcheckgpt.pdf",
+  "pages": 13,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_starcoder",
+  "title": "StarCoder: may the source be with you!",
+  "type": "makale",
+  "author": "BigCode",
+  "year": 2023,
+  "file": "makale_2023_starcoder.pdf",
+  "pages": 50,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_swe_bench",
+  "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+  "type": "makale",
+  "author": "Princeton",
+  "year": 2023,
+  "file": "makale_2023_swe_bench.pdf",
+  "pages": 52,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_textbooks_phi1_microsoft",
+  "title": "Textbooks Are All You Need",
+  "type": "makale",
+  "author": "Microsoft",
+  "year": 2023,
+  "file": "makale_2023_textbooks_phi1_microsoft.pdf",
+  "pages": 26,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_toolformer_meta",
+  "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+  "type": "makale",
+  "author": "Meta",
+  "year": 2023,
+  "file": "makale_2023_toolformer_meta.pdf",
+  "pages": 17,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_tree_of_thoughts",
+  "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+  "type": "makale",
+  "author": "Princeton, DeepMind",
+  "year": 2023,
+  "file": "makale_2023_tree_of_thoughts.pdf",
+  "pages": 14,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_uretken_ajanlar_stanford",
+  "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+  "type": "makale",
+  "author": "Stanford, Google",
+  "year": 2023,
+  "file": "makale_2023_uretken_ajanlar_stanford.pdf",
+  "pages": 22,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_verimli_fine_tuning_rehberi",
+  "title": "Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning",
+  "type": "makale",
+  "author": "UMass Lowell",
+  "year": 2023,
+  "file": "makale_2023_verimli_fine_tuning_rehberi.pdf",
+  "pages": 36,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_vllm_pagedattention",
+  "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+  "type": "makale",
+  "author": "UC Berkeley",
+  "year": 2023,
+  "file": "makale_2023_vllm_pagedattention.pdf",
+  "pages": 14,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_yapay_zeka_metni_tespiti",
+  "title": "Can AI-Generated Text be Reliably Detected?",
+  "type": "makale",
+  "author": "Maryland",
+  "year": 2023,
+  "file": "makale_2023_yapay_zeka_metni_tespiti.pdf",
+  "pages": 37,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2024_bge_m3_baai",
+  "title": "BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+  "type": "makale",
+  "author": "BAAI",
+  "year": 2024,
+  "file": "makale_2024_bge_m3_baai.pdf",
+  "pages": 18,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2024_deepseek_v3",
+  "title": "DeepSeek-V3 Technical Report",
+  "type": "makale",
+  "author": "DeepSeek",
+  "year": 2024,
+  "file": "makale_2024_deepseek_v3.pdf",
+  "pages": 53,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2024_deepseekmath_grpo",
+  "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+  "type": "makale",
+  "author": "DeepSeek",
+  "year": 2024,
+  "file": "makale_2024_deepseekmath_grpo.pdf",
+  "pages": 30,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2024_gemini_15_google",
+  "title": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+  "type": "makale",
+  "author": "Google",
+  "year": 2024,
+  "file": "makale_2024_gemini_15_google.pdf",
+  "pages": 154,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2024_llama3_meta",
+  "title": "The Llama 3 Herd of Models",
+  "type": "makale",
+  "author": "Meta",
+  "year": 2024,
+  "file": "makale_2024_llama3_meta.pdf",
+  "pages": 73,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2024_mixtral",
+  "title": "Mixtral of Experts",
+  "type": "makale",
+  "author": "Mistral AI",
+  "year": 2024,
+  "file": "makale_2024_mixtral.pdf",
+  "pages": 8,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2024_prompt_muhendisligi_derlemesi",
+  "title": "A Systematic Survey of Prompt Engineering in Large Language Models: Techniques and Applications",
+  "type": "makale",
+  "author": "IIT Patna vd.",
+  "year": 2024,
+  "file": "makale_2024_prompt_muhendisligi_derlemesi.pdf",
+  "pages": 10,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2024_prompt_raporu",
+  "title": "The Prompt Report: A Systematic Survey of Prompting Techniques",
+  "type": "makale",
+  "author": "Maryland, OpenAI vd.",
+  "year": 2024,
+  "file": "makale_2024_prompt_raporu.pdf",
+  "pages": 78,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2024_sleeper_agents_anthropic",
+  "title": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+  "type": "makale",
+  "author": "Anthropic",
+  "year": 2024,
+  "file": "makale_2024_sleeper_agents_anthropic.pdf",
+  "pages": 71,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2025_deepseek_r1",
+  "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+  "type": "makale",
+  "author": "DeepSeek",
+  "year": 2025,
+  "file": "makale_2025_deepseek_r1.pdf",
+  "pages": 78,
+  "chapter": null
+ }
+]
