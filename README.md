@@ -4,8 +4,6 @@ Makine öğrenmesi, derin öğrenme ve büyük dil modelleri (LLM) hakkında **T
 
 Arama modeli (bge-m3), kendi kaynaklarımızdan üretilen ~6400 soruyla **fine-tune** edildi.
 
-Bitirme projesi — Ankara Bilim Üniversitesi.
-
 ## Ne yapıyor?
 
 - **~180 kaynak:** Dive into Deep Learning (7 bölüm), Jurafsky & Martin – *Speech and Language Processing* (7 bölüm), Stanford CS229 ders notları, 17 temel makale ve 2012–2025 arası ~150 arXiv makalesi (eğitim, optimizasyon, Transformer mimarisi, ön eğitim, fine-tuning/LoRA, RLHF/DPO, embedding ve RAG, değerlendirme, verimli çıkarım, çok kipli modeller, açık modeller; liste `data/makale_listesi.json`). Temel makaleler: Attention Is All You Need, BERT, GPT-1/2/3/4, Scaling Laws, Chinchilla, RAG, LoRA, InstructGPT, Let's Verify Step by Step, RLHF, Constitutional AI …)
