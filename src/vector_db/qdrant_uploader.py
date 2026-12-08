@@ -226,13 +226,33 @@ if __name__ == "__main__":
             )
             print(f"'{dataset['collection']}' oluşturuldu.")
 
-        if client.get_collection(dataset["collection"]).points_count:
-            print(f"\n'{dataset['collection']}' zaten dolu, atlanıyor.")
-            continue
-
         chunks = load_chunks(
             dataset["file"]
         )
+
+        # Koleksiyon bu parça dosyasıyla zaten dolduysa atla. Parça sayısı
+        # değiştiyse (yeni PDF eklendi) numaralar kaydığı için koleksiyon
+        # silinip baştan doldurulur; BM25 tarafı da aynı numaraları kullanıyor.
+        dolu = client.get_collection(dataset["collection"]).points_count
+        beklenen = sum(1 for c in chunks if c.get("text", "").strip())
+        def _ayni_metin():
+            # Sayı aynı olsa da parçalar değişmiş olabilir: ilk, orta ve son parçanın metnini karşılaştır
+            dolu_parcalar = [(i, c) for i, c in enumerate(chunks, start=1) if c.get("text", "").strip()]
+            ornek = [dolu_parcalar[0], dolu_parcalar[len(dolu_parcalar) // 2], dolu_parcalar[-1]]
+            noktalar = {p.id: p.payload for p in client.retrieve(dataset["collection"], ids=[i for i, _ in ornek])}
+            return all(noktalar.get(i, {}).get("text") == c.get("text") for i, c in ornek)
+        if dolu == beklenen and _ayni_metin():
+            print(f"\n'{dataset['collection']}' zaten güncel ({dolu} parça), atlanıyor.")
+            continue
+        if dolu:
+            print(f"\n'{dataset['collection']}' eski ({dolu} parça, şimdi {beklenen}, ya da parçalar değişmiş); baştan yükleniyor.")
+            boyut = client.get_collection(dataset["collection"]).config.params.vectors.size
+            from qdrant_client.models import Distance, VectorParams
+            client.delete_collection(dataset["collection"])
+            client.create_collection(
+                collection_name=dataset["collection"],
+                vectors_config=VectorParams(size=boyut, distance=Distance.COSINE),
+            )
 
         upload_chunks(
             chunks=chunks,

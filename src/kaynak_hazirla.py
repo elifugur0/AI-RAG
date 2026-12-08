@@ -7,8 +7,7 @@ data/pdfs içindeki PDF'leri okur, başlıklara göre bölümlere ayırır, böl
 
     [Dive into Deep Learning | 10.2 Attention Scoring and Masking > 10.2.1 Dot-Product Attention | s. 9]
 
-Mevzuat parçalayıcısındaki (mevzuat_hazirla.py) "madde" yerine burada doğal
-birim "başlık". Hazır parçalayıcılar (LangChain, Chonkie) başlıkları bilmediği
+Doğal birim "başlık" (bölüm/alt bölüm). Hazır parçalayıcılar (LangChain, Chonkie) başlıkları bilmediği
 için başlık yapısını kendimiz çıkarıyoruz.
 
 PDF okurken çözülen sorunlar:
@@ -84,6 +83,14 @@ KAYNAKLAR = {
 }
 
 
+# Sonradan eklenen arXiv makaleleri (src/kaynak_indir.py ile indirilir).
+# Yeni makale eklemek için bu listeye bir satır eklemek yeterli, kod değişmez.
+MAKALE_LISTESI = PROJECT_ROOT / "data" / "makale_listesi.json"
+if MAKALE_LISTESI.exists():
+    for _m in json.loads(MAKALE_LISTESI.read_text(encoding="utf-8")):
+        KAYNAKLAR.setdefault(_m["dosya"], (_m["ad"], "makale", _m.get("yazar"), _m.get("yil")))
+
+
 def kaynak_bilgisi(stem):
     if stem in KAYNAKLAR:
         ad, tur, yazar, yil = KAYNAKLAR[stem]
@@ -104,6 +111,7 @@ def kaynak_bilgisi(stem):
 # ---------------------------------------------------------------------------
 # 1) PDF'i satırlara çevir
 # ---------------------------------------------------------------------------
+CID_RE = re.compile(r"\(cid:\d+\)")
 MONO_RE = re.compile(r"Mono|Inconsolata|Courier|Consol|Code|txtt|cmtt", re.I)
 KALIN_RE = re.compile(r"Bold|Medi|Semibold|Black|Heavy|CMBX|\bBd\b|-Bd", re.I)
 
@@ -194,7 +202,13 @@ def pdf_oku(yol):
                         if sag:
                             blok_sag.append(sag)
                 sirali += blok_sol + blok_sag
-            tum += [satir_bilgisi(s, no, sayfa.height) for s in sirali]
+            for s in sirali:
+                b = satir_bilgisi(s, no, sayfa.height)
+                # Gömülü şekil fontlarından gelen okunamayan harfler: "(cid:181)(cid:343)..."
+                # Bunlar hem çöp metin üretir hem de gövde yazı boyutunu yanıltır.
+                if len("".join(CID_RE.findall(b["text"]))) > 0.3 * max(len(b["text"]), 1):
+                    continue
+                tum.append(b)
     return tum
 
 
@@ -250,10 +264,58 @@ def kucuk_buyuk_harf_duzelt(t):
     return re.sub(r"\b([A-Z]) (?=[A-Z]{2,})", r"\1", t).replace(" ’ ", "’")
 
 
-def baslik_mi(s, govde, ek_izin=True):
+# Gevşek mod (yalnızca normal yolla neredeyse hiç başlık bulunamayan belgelerde):
+# kalın ya da büyük yazılmamış ama numaralı başlıklar. "I. INTRODUCTION", "A. Naive RAG", "3.1 Pretraining data"
+ROMEN_RE = re.compile(r"^([IVX]{1,4})\.\s+([A-Z][\w‑\-–'’:,()/&+ ]+\S)$")
+HARF_RE = re.compile(r"^([A-H])\.\s+([A-Z][\w‑\-–'’:,()/&+ ]+\S)$")
+SAYI_RE = re.compile(r"^(\d{1,2}(?:\.\d{1,2}){0,3})\s+([A-Z][\w‑\-–'’:,()/&+ ]+\S)$")
+# Satır içi başlık: "2.2.1 Pre-training. Pre-training is widely ..." / "Abstract —Large language models ..."
+SATIR_ICI_RE = re.compile(r"^(.{3,70}?[A-Za-z)])(?:\.\s+|\s*[—–:]\s*)(?=[A-Z(])(.{15,})$")
+
+
+def satir_ici_ayir(t, numarali):
+    """Başlık + aynı satırda devam eden gövde metni -> (başlık, kalan). Değilse (t, "")."""
+    m = SATIR_ICI_RE.match(t)
+    if not m:
+        return t, ""
+    bas = m.group(1)
+    if numarali and not NUMARALI_RE.match(bas):
+        return t, ""
+    if not numarali and not ADLI_BASLIKLAR.fullmatch(bas.strip()):
+        return t, ""
+    return bas.strip(), m.group(2).strip()
+
+
+def baslik_mi(s, govde, ek_izin=True, gevsek=False):
     t = kucuk_buyuk_harf_duzelt(s["text"])
-    if len(t) > 110 or len(t) < 3 or re.search(r"\(\d+(\.\d+)?\)$", t):
+    t = re.sub(r"^(\d+(?:\.\d+)*)\s*\|\s*", r"\1 ", t)   # "2.1 | Practicality" -> "2.1 Practicality"
+    if len(t) < 3 or re.search(r"\(\d+(\.\d+)?\)$", t):
         return None
+    # "Abstract —Large ..." / "2.2.1 Pre-training. Pre-training is ..." : başlık ile metni ayır
+    kalan = ""
+    if ADLI_BASLIKLAR.match(t) or re.match(r"^(?:\d+|[A-Z])(?:\.\d+)*\.?\s+[A-Z]", t):
+        bas, kalan = satir_ici_ayir(t, not ADLI_BASLIKLAR.match(t))
+        if kalan and (s["bold"] or s["size"] >= govde * 1.12 or ADLI_BASLIKLAR.fullmatch(bas)
+                      or re.match(r"^\d+(\.\d+)+\s", bas)):
+            sonuc = baslik_mi({**s, "text": bas, "bold": True}, govde, ek_izin, gevsek)
+            if sonuc:
+                sonuc["kalan"] = kalan
+                return sonuc
+        kalan = ""
+    if len(t) > 110:
+        return None
+    if gevsek and re.match(r"^\d+\.\d+(\.\d+)*\s+[A-Z][^.]{2,70}\.$", t):
+        t = t[:-1]    # "2.1.3 Language variation and multilinguality." (nokta ile biten satır başlığı)
+    if gevsek and len(t) <= 80 and not t.endswith((".", ",", ";")) and s["med_size"] >= govde * 0.95:
+        ad = re.sub(r"^(?:\d+|[IVX]+)\.?\s+", "", t)
+        if len(ad) < 40 and ADLI_BASLIKLAR.fullmatch(ad.title() if ad.isupper() else ad):
+            return {"level": 1, "number": "", "title": ad.title() if ad.isupper() else ad}
+        for desen, seviye in ((ROMEN_RE, 1), (HARF_RE, 2), (SAYI_RE, None)):
+            m = desen.match(t)
+            if m and re.search(r"[A-Za-z]{3}", m.group(2)):
+                no = m.group(1)
+                return {"level": seviye or no.count(".") + 1, "number": no if seviye is None else "",
+                        "title": m.group(2) if seviye is None else f"{no}. {m.group(2)}"}
     # max boyut: small caps başlıklarda harflerin çoğu küçük yazılıyor
     vurgulu = s["bold"] or s["size"] >= govde * 1.12
     if not vurgulu:
@@ -276,7 +338,7 @@ def baslik_mi(s, govde, ek_izin=True):
     return None
 
 
-def bolumlere_ayir(satirlar, govde, tur):
+def bolumlere_ayir(satirlar, govde, tur, gevsek=False):
     # İçindekiler sayfaları: sonu sayfa numarasıyla biten çok sayıda başlık
     sayfa_baslik = collections.Counter(s["page"] for s in satirlar
                                        if baslik_mi(s, govde) and re.search(r"\s\d+$", s["text"]))
@@ -289,7 +351,7 @@ def bolumlere_ayir(satirlar, govde, tur):
         if s["page"] in icindekiler:
             atlanan["içindekiler"] += 1
             continue
-        b = baslik_mi(s, govde, ek_izin)
+        b = baslik_mi(s, govde, ek_izin, gevsek)
         if b and re.match(r"(References|Bibliography|Appendix|Appendices)", b["title"], re.I):
             ek_izin = True
         # iki satıra taşan başlık: bir önceki başlığın devamıysa ona ekle
@@ -297,6 +359,7 @@ def bolumlere_ayir(satirlar, govde, tur):
                 and s["page"] == mevcut["satir"]["page"] and s["bold"] == mevcut["satir"]["bold"]
                 and abs(s["med_size"] - mevcut["satir"]["med_size"]) < 0.3
                 and 0 < s["top"] - mevcut["satir"]["bottom"] < s["size"] and len(s["text"]) < 80
+                and not mevcut.get("kalanli") and len(mevcut["title"]) < 90
                 and (s["bold"] or s["med_size"] >= govde * 1.12)):
             mevcut["title"] += " " + s["text"]
             yol[-1] = (yol[-1][0], yol[-1][1] + " " + s["text"], yol[-1][2])
@@ -304,7 +367,8 @@ def bolumlere_ayir(satirlar, govde, tur):
             mevcut["satir"] = s
             continue
         if not abstract_goruldu:
-            if b and b["title"].lower().startswith("abstract") or s["page"] > 1:
+            if b and (b["title"].lower().startswith(("abstract", "introduction")) or b.get("number") == "1") \
+                    or s["page"] > 1:
                 abstract_goruldu = True
             else:
                 continue                    # makalenin ilk sayfasında yazar/kurum satırları
@@ -327,7 +391,9 @@ def bolumlere_ayir(satirlar, govde, tur):
             if atla:
                 atlanan[b["title"].split()[0].lower()] += 1
             mevcut = {"level": b["level"], "title": b["title"], "path": yol_metni(yol),
-                      "satirlar": [], "atla": atla, "satir": s}
+                      "satirlar": [], "atla": atla, "satir": s, "kalanli": bool(b.get("kalan"))}
+            if b.get("kalan") and not atla:
+                mevcut["satirlar"].append({**s, "text": b["kalan"]})   # başlıkla aynı satırdaki metin
             bolumler.append(mevcut)
             continue
         if atla:
@@ -436,6 +502,13 @@ def belge_isle(dosya):
     satirlar = pdf_oku(dosya)
     temiz, govde = gurultu_temizle(satirlar)
     bolumler, atlanan, toc = bolumlere_ayir(temiz, govde, belge["source_type"])
+    # Başlıkları kalın/büyük yazılmamış belgeler (IEEE, ACM bazı şablonlar) tek bölüm çıkıyor:
+    # numaralı başlıkları yazı stiline bakmadan da tanıyarak bir kez daha dene.
+    sayfa_sayisi = len({s["page"] for s in temiz})
+    if sayfa_sayisi >= 5 and len(bolumler) <= max(3, sayfa_sayisi // 8):
+        yeni = bolumlere_ayir(temiz, govde, belge["source_type"], gevsek=True)
+        if len(yeni[0]) > len(bolumler):
+            bolumler, atlanan, toc = yeni
     parcalar = parcala(belge, bolumler)
     uz = [len(p["raw_text"]) for p in parcalar] or [0]
     ozet = (f"{dosya.name}: {len(parcalar)} parça, {len(bolumler)} bölüm, "
@@ -472,6 +545,28 @@ def main(secili=None):
     (OUT_DIR / ad).write_text(json.dumps(tum, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT_DIR / ad.replace("chunks", "rapor").replace(".json", ".txt")).write_text("\n".join(rapor), encoding="utf-8")
     print(f"\nToplam {len(dosyalar)} belge, {len(tum)} parça yazıldı: {OUT_DIR / ad}")
+    if not secili:
+        kitaplik_yaz(tum)
+
+
+def kitaplik_yaz(parcalar):
+    """Sitedeki kaynak kitaplığının okuduğu static/kaynaklar.json'u parçalardan üretir
+    (app.py'deki kaynak_listesi() ile aynı biçim). Yeni PDF eklenince kitaplık da güncellenir."""
+    belgeler = {}
+    for c in parcalar:
+        b = belgeler.setdefault(c["doc_id"], {
+            "doc_id": c["doc_id"], "ad": c.get("source_name"), "tur": c.get("source_type"),
+            "yazar": c.get("author"), "yil": c.get("year"), "dosya": c.get("file"),
+            "sayfa": 0, "bolum": None})
+        b["sayfa"] = max(b["sayfa"], c.get("page_end") or c.get("page_start") or 0)
+        ust = str(c.get("section") or "").split(" > ")[0].strip()
+        if ust and b["bolum"] is None and b["tur"] != "makale":
+            b["bolum"] = ust   # kitap bölümlerinde belgenin ilk başlığı = bölüm adı
+    sira = {"kitap": 0, "ders notu": 1, "makale": 2}
+    liste = sorted(belgeler.values(), key=lambda b: (sira.get(b["tur"], 3), b["yil"] or 0, b["doc_id"]))
+    hedef = PROJECT_ROOT / "static" / "kaynaklar.json"
+    hedef.write_text(json.dumps(liste, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Site kitaplığı güncellendi: {hedef} ({len(liste)} kaynak)")
 
 
 if __name__ == "__main__":

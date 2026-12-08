@@ -8,7 +8,7 @@ Bitirme projesi — Ankara Bilim Üniversitesi.
 
 ## Ne yapıyor?
 
-- **30 kaynak, 3242 parça:** Dive into Deep Learning (7 bölüm), Jurafsky & Martin – *Speech and Language Processing* (7 bölüm), Stanford CS229 ders notları ve 17 temel makale (Attention Is All You Need, BERT, GPT-1/2/3/4, Scaling Laws, Chinchilla, RAG, LoRA, InstructGPT, Let's Verify Step by Step, RLHF, Constitutional AI …)
+- **~180 kaynak:** Dive into Deep Learning (7 bölüm), Jurafsky & Martin – *Speech and Language Processing* (7 bölüm), Stanford CS229 ders notları, 17 temel makale ve 2012–2025 arası ~150 arXiv makalesi (eğitim, optimizasyon, Transformer mimarisi, ön eğitim, fine-tuning/LoRA, RLHF/DPO, embedding ve RAG, değerlendirme, verimli çıkarım, çok kipli modeller, açık modeller; liste `data/makale_listesi.json`). Temel makaleler: Attention Is All You Need, BERT, GPT-1/2/3/4, Scaling Laws, Chinchilla, RAG, LoRA, InstructGPT, Let's Verify Step by Step, RLHF, Constitutional AI …)
 - **İki dilli:** Kaynaklar İngilizce; soru Türkçe gelirse aramadan önce İngilizce teknik terimlere çevrilir, cevap sorunun dilinde yazılır. Türkçe cevapta teknik terimin İngilizcesi parantez içinde verilir.
 - **Kaynak gösterme:** Cevaptaki her bilgi `[1]`, `[3]` gibi numaralarla kaynağa bağlanır; numaraya tıklayınca kaynak, bölüm ve sayfa açılır.
 - **Takip soruları:** "Peki BERT'te nasıl?" gibi sorular önceki soruya bakılarak anlaşılır.
@@ -22,7 +22,7 @@ Hazırlık (bir kez)                           Her soruda
 ──────────────────                           ──────────
 Kitap bölümleri + makaleler (PDF)            Soru (TR / EN)
    ↓  başlık/bölüm bazlı parçalayıcı            ↓  soruyu tamamla (son 2 soru-cevap, GPT)
-   ↓  3242 parça (kaynak + bölüm + sayfa)       ↓  İngilizce teknik arama metni yaz (GPT)
+   ↓  parçalar (kaynak + bölüm + sayfa)         ↓  İngilizce teknik arama metni yaz (GPT)
 bge-m3 vektörleri (Qdrant) + BM25  ─────────►   ↓  hibrit arama: bge-m3 + BM25 → RRF → 30 aday
                                                 ↓  reranker (bge-reranker-v2-m3) → en iyi 8 parça
                                                 ↓  cevaplanabilir mi? (GPT)
@@ -108,6 +108,8 @@ kur.sh                          Tek seferlik kurulum
 templates/index.html            Sohbet arayüzü
 templates/db.html               Soru önbelleği tablo görünümü (/db)
 src/kaynak_hazirla.py           PDF → başlık/bölüm bazlı parçalar
+src/kaynak_indir.py             data/makale_listesi.json'daki arXiv makalelerini indirir (başlık kontrollü)
+kaynaklari_guncelle.sh          İndir → parçala → Qdrant'a yükle (tek komut)
 src/retrieval/
   retrieval_pipeline.py         Arama + cevap akışının tamamı (ask_question)
   turkce.py                     Türkçe + İngilizce kelime ayırma ve kök bulma (BM25)
@@ -132,3 +134,11 @@ models/                         Fine-tune edilmiş modeller (repoda yok, ~1.1 GB
 - PDF'ten çıkarılan formüller bozuk olabilir; sistem formülleri kaynaktaki açıklamaya dayanarak sözle anlatır.
 - Test seti küçük (29 ölçülen soru); 0.01'den küçük MRR farkları anlamlı sayılmamalı.
 - Bir soru yaklaşık 5-25 saniye sürer (önbellekten gelen cevaplar 1-2 saniye).
+
+## Yeni kaynak eklemek
+
+1. `data/makale_listesi.json`'a bir satır ekle (arXiv numarası, dosya adı `makale_YIL_kisa_ad`, başlık, kurum, yıl).
+   arXiv dışı bir PDF ise doğrudan `data/pdfs/` içine koy.
+2. `bash kaynaklari_guncelle.sh` — eksikleri indirir, yeni PDF'leri parçalar, Qdrant'ı yeniler,
+   sitedeki kitaplığı (`static/kaynaklar.json`) günceller. Kodda başka bir değişiklik gerekmez.
+

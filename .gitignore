@@ -46,3 +46,7 @@ static/pdfs
 # denenip seçilmeyen açık-yeşil tasarım (yerelde duruyor, repoya girmesin)
 templates/index_v2.html
 templates/_v2/
+
+# kaynak_indir.py çıktıları
+data/indirme_raporu.txt
+data/pdfs/*.indiriliyor

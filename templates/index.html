@@ -134,10 +134,20 @@
   .adimlar li::before { content: counter(adim); display: block; font: 600 22px var(--sans); color: var(--vurgu); margin-bottom: 8px; }
   .adimlar b { display: block; color: var(--murekkep); font-weight: 600; margin-bottom: 4px; }
   .okuyucu-arka { z-index: 12; padding: 24px 20px; }
+  /* Library / How it works açılınca sağdaki PDF paneli geçici olarak gizlenir, kapanınca geri gelir */
+  .okuyucu-arka.arka-gizli { display: none !important; }
   .okuyucu { max-width: 1160px; height: calc(100vh - 48px); margin: 0 auto; display: flex; flex-direction: column; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 18px; overflow: hidden; }
   .okuyucu-bas { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--cizgi); flex-wrap: wrap; }
   .okuyucu-bas h2 { margin: 0; font: 600 16px/1.3 var(--sans); }
   .okuyucu-bas p { margin: 2px 0 0; font-size: 13px; color: var(--soluk); }
+  /* uzun başlık/bölüm adı paneli kaplamasın: en çok 2 satır */
+  .okuyucu-bas h2, .okuyucu-bas p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .okuyucu-bas .metinler { min-width: 0; flex: 1 1 260px; }
+  .okuyucu-bas p .not { color: #F5C68F; }
+  /* başlık alanı gizlenince ince bir çubuk kalır, PDF yukarı genişler */
+  .okuyucu.ince .okuyucu-bas { padding: 6px 12px; }
+  .okuyucu.ince .okuyucu-bas .metinler { display: none; }
+  .okuyucu.ince .okuyucu-bas a, .okuyucu.ince .okuyucu-bas button { padding: 4px 11px; font-size: 13px; }
   .okuyucu-bas .sag { margin-left: auto; display: flex; gap: 8px; align-items: center; }
   .okuyucu-bas a, .okuyucu-bas button { font: 500 14px var(--sans); color: var(--murekkep); background: none; border: 1px solid var(--cizgi); border-radius: 999px; padding: 7px 14px; cursor: pointer; text-decoration: none; }
   .okuyucu-bas a:hover, .okuyucu-bas button:hover { border-color: var(--vurgu); }
@@ -165,6 +175,7 @@
   .atiflar { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
   .atiflar button { font: 13px/1.3 var(--sans); color: var(--soluk2); background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 999px; padding: 6px 12px; text-align: left; cursor: pointer; }
   .atiflar button:hover { color: var(--murekkep); border-color: var(--soluk); }
+  .atiflar button b, .kaynak .no { font: 600 11px/1 var(--sans); color: var(--vurgu-yumusak); background: var(--vurgu-acik); border-radius: 4px; padding: 2px 5px; margin-right: 6px; }
   .onbellek-not, .bakilan { font-size: 13px; color: var(--soluk); margin-top: 8px; }
   .ret { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 16px; padding: 16px 20px; font-size: 15.5px; }
   .ret b { display: block; margin-bottom: 4px; font-weight: 600; }
@@ -327,7 +338,8 @@
   @media (max-width: 700px) { .hero { height: 220px; } .kure { width: 120px; height: 120px; font-size: 34px; } .kure-halka { width: 190px; height: 190px; } .kure-isik { width: 240px; height: 240px; } .bant { font-size: 18px; } }
 
   /* G son hali (tuvaldeki "G · Işık ve hareket"): RAG küresi, renkli başlık, R·A·G akışı, tek satır soru kutusu */
-  .hero { height: 300px; }
+  .hero { height: 330px; margin-bottom: 22px; }
+  @media (max-height: 820px) { .hero { height: 300px; margin-bottom: 18px; } .kure { width: 170px; height: 170px; font-size: 48px; } .kure-halka { width: 250px; height: 250px; } .kure-isik { width: 320px; height: 320px; } }
   .kure { width: 200px; height: 200px; font-size: 56px; letter-spacing: -0.02em; }
   .kure-halka { width: 290px; height: 290px; } .kure-isik { width: 370px; height: 370px; }
   .karsilama h1 { font-size: clamp(36px, 4.4vw, 60px); margin-bottom: 18px; white-space: normal; }
@@ -354,7 +366,7 @@
     <button type="button" id="kitaplikAc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/></svg>Library</button>
     <button type="button" id="nasilAc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>How it works</button>
   </nav>
-  <span class="sag-baglar"><a class="sag-bag" href="/db" title="Saved questions (answer cache)">DB</a><a class="sag-bag" href="https://github.com/elifugur0/AI-RAG" target="_blank" rel="noopener">GitHub</a></span>
+  <span class="sag-baglar"><a class="sag-bag" href="/db" target="_blank" rel="noopener" title="Saved questions (answer cache), opens in a new tab">DB</a><a class="sag-bag" href="https://github.com/elifugur0/AI-RAG" target="_blank" rel="noopener">GitHub</a></span>
 </header>
 
 <main id="akis" aria-live="polite">
@@ -375,7 +387,7 @@
       </div>
       <div class="soru-yuvasi" id="soruYuvasi"></div>
       <div class="ornekler" id="ornekler"></div>
-      <p class="dipnot"><button type="button" id="hepsiniGor">Browse all 30 sources →</button></p>
+      <p class="dipnot"><button type="button" id="hepsiniGor">Browse all <span class="kaynak-sayisi">193</span> sources →</button></p>
 
 
     </section>
@@ -387,7 +399,7 @@
     <div class="bas">
       <div>
         <h2 id="pencereBaslik">Source library</h2>
-        <p class="alt">All 30 documents the assistant can answer from: two textbooks, Stanford CS229 notes and 17 papers. Click one to open the PDF.</p>
+        <p class="alt">All 193 documents the assistant can answer from: two textbooks, Stanford CS229 notes and 178 papers on machine learning, LLMs, prompting, training and responsible use. Click one to open the PDF.</p>
       </div>
       <button class="kapat" type="button" data-kapat>Close</button>
     </div>
@@ -423,7 +435,7 @@
 
     <div class="hiw-sahne" id="hiw-2" role="tabpanel" hidden>
       <div><span class="etiket">Step 2 of 5</span><h3>Retrieve: two searches, one list</h3>
-        <p>All 30 PDFs were split into 3,242 passages along their own headings, so a passage never mixes two sections.</p>
+        <p>All 193 PDFs were split into about 15,000 passages along their own headings, so a passage never mixes two sections.</p>
         <p>Two searches run at once: our fine-tuned <code>bge-m3</code> finds passages that mean the same thing, and BM25 finds exact terms like “softmax” or “LoRA”. Their rankings are merged and the top 30 move on.</p></div>
       <div class="hiw-ekran"><span class="etiket">Top candidates out of 3,242 passages</span><ol>
         <li><span class="s">1</span>Stanford CS229, 17.3 Transformer architecture<span class="k">lecture notes</span></li>
@@ -476,11 +488,12 @@
 <div class="pencere-arka okuyucu-arka" id="okuyucu" role="dialog" aria-modal="true" aria-labelledby="okuyucuBaslik">
   <div class="okuyucu">
     <div class="okuyucu-bas">
-      <div>
+      <div class="metinler">
         <h2 id="okuyucuBaslik">Source</h2>
         <p id="okuyucuAlt"></p>
       </div>
       <div class="sag">
+        <button type="button" id="okuyucuInce" aria-pressed="false" title="Hide or show the source title so the PDF gets more room">Hide title</button>
         <a id="okuyucuYeniSekme" href="#" target="_blank" rel="noopener">Open in new tab</a>
         <button type="button" data-kapat>Close</button>
       </div>
@@ -494,7 +507,7 @@
     <label for="soru" style="position:absolute;left:-9999px">Your question</label>
     <textarea id="soru" rows="1" placeholder="Ask anything about deep learning, Transformers or LLMs"></textarea>
     <div class="kutu-alt">
-      <button type="button" class="bilgi" id="kaynakRozet"><i aria-hidden="true"></i>30 sources ready</button>
+      <button type="button" class="bilgi" id="kaynakRozet"><i aria-hidden="true"></i><span class="kaynak-sayisi">193</span> sources ready</button>
       <span class="bosluk"></span>
       <button class="gonder" id="gonder" type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -572,20 +585,37 @@ const RAF_SECIMI = ["makale_2017_transformer_google", "makale_2018_bert_google",
 function kitapKarti(b) {
   const alt = [b.tur === "makale" ? b.yil : b.bolum, TUR_ADI[b.tur] || b.tur].filter(Boolean).join(", ");
   return `<a class="kitap" href="/static/pdfs/${encodeURIComponent(b.dosya)}" target="_blank" rel="noopener" data-dosya="${kacis(b.dosya)}" data-ad="${kacis(b.ad)}" data-alt="${kacis(alt)}">
-    <span class="kapak"><img src="/static/kapaklar/${encodeURIComponent(b.doc_id)}.png" alt="" loading="lazy"></span>
+    <span class="kapak"><img src="/kapak/${encodeURIComponent(b.doc_id)}.png" alt="" loading="lazy"></span>
     <b>${kacis(b.ad)}</b><small>${kacis(alt)}</small></a>`;
 }
 let KAYNAK_LISTESI = [];
 fetch("/static/kaynaklar.json").then(r => r.ok ? r.json() : fetch("/api/kaynaklar").then(x => x.json())).then(liste => {
   KAYNAK_LISTESI = liste;
+  document.querySelectorAll(".kaynak-sayisi").forEach(s => s.textContent = liste.length);
   const raf = document.getElementById("raf");
   if (raf) raf.innerHTML = RAF_SECIMI.map(id => liste.find(b => b.doc_id === id)).filter(Boolean).map(kitapKarti).join("");
   document.getElementById("raf2").innerHTML = liste.map(kitapKarti).join("");
 }).catch(() => {});
 
 let sonOdak = null;
+// Sağdaki PDF paneli açıkken Library / How it works açılırsa paneli gizle (üst üste binmesin)
+function yanPaneliSakla() {
+  const o = document.getElementById("okuyucu");
+  if (o.classList.contains("acik") && o.classList.contains("yan")) {
+    o.classList.add("arka-gizli");
+    document.body.classList.remove("panel-acik");
+  }
+}
+function yanPaneliGeriGetir() {
+  const o = document.getElementById("okuyucu");
+  if (o.classList.contains("arka-gizli")) {
+    o.classList.remove("arka-gizli");
+    if (o.classList.contains("acik") && o.classList.contains("yan")) document.body.classList.add("panel-acik");
+  }
+}
 function pencereAc(id) {
   sonOdak = document.activeElement;
+  yanPaneliSakla();
   const p = document.getElementById(id);
   p.classList.add("acik");
   p.querySelector("[data-kapat]").focus();
@@ -593,28 +623,42 @@ function pencereAc(id) {
 function pencereKapat() {
   // önce en üstteki (okuyucu) kapansın; kitaplık açıksa açık kalsın
   const okuyucu = document.getElementById("okuyucu");
-  if (okuyucu.classList.contains("acik")) {
+  if (okuyucu.classList.contains("acik") && !okuyucu.classList.contains("arka-gizli")) {
     okuyucu.classList.remove("acik", "yan");
     document.body.classList.remove("panel-acik");
     document.getElementById("okuyucuCerceve").src = "about:blank";
     if (okuyucuOncekiOdak) okuyucuOncekiOdak.focus();
     return;
   }
-  document.querySelectorAll(".pencere-arka.acik").forEach(p => p.classList.remove("acik"));
+  document.querySelectorAll(".pencere-arka.acik:not(#okuyucu)").forEach(p => p.classList.remove("acik"));
+  yanPaneliGeriGetir();
   if (sonOdak) sonOdak.focus();
 }
 
 // Site içi PDF okuyucu: kitaplıktaki kapaklar ve cevaptaki "Open PDF" bağlantıları burada açılır.
 // (#page=N tarayıcının PDF görüntüleyicisini o sayfaya götürür.) Cmd/Ctrl-tık yeni sekmede açar.
 let okuyucuOncekiOdak = null;
-function pdfOku(dosya, sayfa, ad, alt, kaynakAdres, odaklanma = true) {
+// Uzun bölüm adını kelime sınırında kısalt (parçalayıcı bazen paragrafı başlık sanıyor)
+function kisalt(s, n = 90) {
+  s = String(s || "").replace(/\s+/g, " ").trim();
+  if (s.length <= n) return s;
+  const kes = s.slice(0, n);
+  return kes.slice(0, Math.max(kes.lastIndexOf(" "), n - 20)).replace(/[\s.,;:—-]+$/, "") + "…";
+}
+function pdfOku(dosya, sayfa, ad, alt, kaynakAdres, odaklanma = true, asilSayfa = null, not = "") {
   okuyucuOncekiOdak = document.activeElement;
   const adres = `${kaynakAdres || `/static/pdfs/${encodeURIComponent(dosya)}`}${sayfa ? `#page=${sayfa}` : ""}`;
+  // Fosforlu kesit (3 sayfa) panelde; "Open in new tab" tam PDF'i asıl sayfada açar
+  const asil = asilSayfa || sayfa;
+  const tamAdres = `/static/pdfs/${encodeURIComponent(dosya)}${asil ? `#page=${asil}` : ""}`;
   document.getElementById("okuyucuBaslik").textContent = ad || dosya;
-  document.getElementById("okuyucuAlt").textContent = [alt, sayfa ? `page ${sayfa}` : ""].filter(Boolean).join(" · ");
-  document.getElementById("okuyucuYeniSekme").href = adres;
+  const altEl = document.getElementById("okuyucuAlt");
+  altEl.textContent = [kisalt(alt), asil ? `page ${asil}` : ""].filter(Boolean).join(" · ");
+  if (not) { const s = document.createElement("span"); s.className = "not"; s.textContent = ` · ${not}`; altEl.appendChild(s); }
+  document.getElementById("okuyucuYeniSekme").href = tamAdres;
   document.getElementById("okuyucuCerceve").src = adres;
   const o = document.getElementById("okuyucu");
+  o.classList.remove("arka-gizli");
   // Sohbet ekranında ve geniş ekranda: pencere yerine sağda yan panel (sohbet görünür kalır)
   const yan = document.body.classList.contains("sohbet") && innerWidth >= 1100
               && !document.querySelector("#pencere.acik, #nasil.acik");
@@ -631,6 +675,16 @@ document.addEventListener("click", e => {
   e.preventDefault();
   pdfOku(a.dataset.dosya, a.dataset.sayfa, a.dataset.ad, a.dataset.alt);
 });
+// Başlık alanını gizle/göster (seçim tarayıcıda hatırlanır)
+const okuyucuKutu = document.querySelector("#okuyucu .okuyucu"), inceDugme = document.getElementById("okuyucuInce");
+function inceAyarla(ince) {
+  okuyucuKutu.classList.toggle("ince", ince);
+  inceDugme.textContent = ince ? "Show title" : "Hide title";
+  inceDugme.setAttribute("aria-pressed", String(ince));
+  try { localStorage.setItem("okuyucuInce", ince ? "1" : "0"); } catch {}
+}
+try { inceAyarla(localStorage.getItem("okuyucuInce") === "1"); } catch {}
+inceDugme.addEventListener("click", () => inceAyarla(!okuyucuKutu.classList.contains("ince")));
 document.getElementById("kitaplikAc").addEventListener("click", () => pencereAc("pencere"));
 document.getElementById("hepsiniGor").addEventListener("click", () => pencereAc("pencere"));
 document.getElementById("kaynakRozet").addEventListener("click", () => pencereAc("pencere"));
@@ -651,7 +705,7 @@ hiwSekmeler.forEach((b, i) => {
 });
 document.querySelectorAll("[data-kapat]").forEach(b => b.addEventListener("click", pencereKapat));
 document.querySelectorAll(".pencere-arka").forEach(p => p.addEventListener("click", e => { if (e.target === p) pencereKapat(); }));
-addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(".pencere-arka.acik")) pencereKapat(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(".pencere-arka.acik:not(.arka-gizli)")) pencereKapat(); });
 
 const sayfa = document.getElementById("sayfa");
 const akis = document.getElementById("akis");
@@ -665,6 +719,8 @@ function kacis(s) {
 
 // GPT cevabındaki basit markdown: **kalın**, - madde, 1. madde, paragraflar
 function markdown(metin) {
+  // GPT bazen LaTeX ayraçları kullanıyor: \(O(n^2)\) -> O(n^2)
+  metin = String(metin || "").replace(/\\\(|\\\)|\\\[|\\\]/g, "");
   const satirlar = kacis(metin).split(/\n/);
   let html = "", liste = null;
   const kapat = () => { if (liste) { html += `</${liste}>`; liste = null; } };
@@ -764,9 +820,10 @@ function pdfBaglanti(k) {
 
 function kaynakHTML(k, i) {
   const tur = k.source_type ? `<span class="rg">${kacis(k.source_type)}</span>` : "";
+  if (!k.metinler) k.metinler = [String(k.text || "")];
   return `<div class="kaynak" data-i="${i}">
-    <div class="ust"><span class="madde">${kacis(sayfaEtiketi(k) || "source")}</span><span class="belge">${kacis(belgeAdi(k))}</span>${tur}${pdfBaglanti(k)}</div>
-    ${k.section ? `<div class="baslik">${kacis(k.section)}</div>` : ""}
+    <div class="ust">${k.atif ? `<span class="no">${i + 1}</span>` : ""}<span class="madde">${kacis(sayfaEtiketi(k) || "source")}</span><span class="belge">${kacis(belgeAdi(k))}</span>${tur}${pdfBaglanti(k)}</div>
+    ${k.section ? `<div class="baslik">${kacis(kisalt(k.section, 160))}</div>` : ""}
     <details><summary>Show passage</summary><div class="metin">${kacis(okunur(k.metinler.join("\n\n")))}</div></details>
   </div>`;
 }
@@ -797,8 +854,8 @@ async function pdfteGoster(b, kaynaklar, odaklanma = true) {
       body: JSON.stringify({ ...refCumlesi(b), dosya, metin: k.text, sayfa_bas: k.page_start, sayfa_son: k.page_end })
     });
     const v = await y.json();
-    if (v.vurgu) pdfOku(dosya, v.sayfa, belgeAdi(k), sonBaslik(k), `/vurgulu/${v.vurgu}.pdf`, odaklanma);
-    else pdfOku(dosya, k.page_start, belgeAdi(k), sonBaslik(k), "", odaklanma);
+    if (v.vurgu) pdfOku(dosya, v.sayfa, belgeAdi(k), sonBaslik(k), `/vurgulu/${v.vurgu}.pdf`, odaklanma, v.asil_sayfa);
+    else pdfOku(dosya, k.page_start, belgeAdi(k), sonBaslik(k), "", odaklanma, null, "exact sentence not marked, showing the cited page");
   } catch {
     pdfOku(dosya, k.page_start, belgeAdi(k), sonBaslik(k), "", odaklanma);
   } finally {
@@ -819,8 +876,90 @@ function karsilamayiKaldir() {
   document.body.classList.add("sohbet");
 }
 
+// Sohbet sekme açık kaldıkça saklanır: sayfa yenilense ya da Chat'e tıklansa da kaybolmaz
+// (sessionStorage: sadece bu sekme, tarayıcı kapanınca silinir)
+const SOHBET_ANAHTARI = "ragSohbet";
+function sohbetKaydet(soru, v, sure) {
+  try {
+    const liste = JSON.parse(sessionStorage.getItem(SOHBET_ANAHTARI) || "[]");
+    liste.push({ soru, v, sure });
+    sessionStorage.setItem(SOHBET_ANAHTARI, JSON.stringify(liste.slice(-20)));
+  } catch {}
+}
+function sohbetiGeriYukle() {
+  let liste = [];
+  try { liste = JSON.parse(sessionStorage.getItem(SOHBET_ANAHTARI) || "[]"); } catch {}
+  if (!liste.length) return;
+  karsilamayiKaldir();
+  for (const { soru, v, sure } of liste) {
+    const blok = document.createElement("article");
+    sayfa.appendChild(blok);
+    cevapCiz(blok, soru, v, sure, false);
+    gecmis.push({ soru: v.tam_soru || soru, cevap: v.answerable ? (v.answer || "") : "" });
+  }
+  kaydir();
+}
+// Cevap beklenirken sayfadan çıkılmak istenirse uyar (soru yarıda kalmasın)
+let bekleyenSoru = false;
+addEventListener("beforeunload", e => { if (bekleyenSoru) { e.preventDefault(); e.returnValue = ""; } });
+// "Chat" ve logo: sayfayı yeniden yüklemeden pencereleri kapatıp sohbete dön
+document.querySelectorAll('header a[href="/"]').forEach(a => a.addEventListener("click", e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  document.querySelectorAll(".pencere-arka.acik:not(#okuyucu)").forEach(p => p.classList.remove("acik"));
+  yanPaneliGeriGetir();
+  alan.focus();
+}));
+
 // Sohbet bağlamı: son 2 soru-cevap sunucuya gider ("peki mazeret varsa?" anlaşılsın)
 const gecmis = [];
+
+// Bir cevabı ekrana çizer (yeni cevapta ve sayfa yenilenince kayıttan geri yüklerken)
+function cevapCiz(blok, soru, v, sure, pdfAc = true) {
+  let html = `<div class="soru">${kacis(soru)}</div>`;
+  if (v.answerable) {
+    // Sunucu kaynakları birleştirip numaraları okuma sırasına koydu: [n] = kaynaklar[n-1]
+    const kaynaklar = v.sources || [];
+    const atifSayisi = v.atif_sayisi ?? kaynaklar.length;
+    const sirali = kaynaklar.map(k => ({ ...k }));
+    html += `<div class="cevap">${markdown(v.answer).replace(/\[(\d+)\]/g, (tam, n) =>
+      Number(n) >= 1 && Number(n) <= sirali.length
+        ? `<button type="button" class="ref" data-n="${n}" title="Show where this comes from in the PDF">${n}</button>` : tam)}</div>`;
+    if (v.onbellek) html += `<div class="onbellek-not">Reused the answer to a similar earlier question: “${kacis(v.onbellek.eski_soru || "")}”</div>`;
+    html += `<div class="atiflar">${sirali.slice(0, atifSayisi).map((k, i) => `<button type="button" data-n="${i + 1}" title="Open this source in the PDF"><b>${i + 1}</b>${kacis(atifEtiketi(k))}</button>`).join("")}</div>`;
+    html += `<details class="kaynaklar"><summary>${sirali.length} source sections consulted${atifSayisi < sirali.length ? `, ${atifSayisi} cited` : ""}</summary>${sirali.map(kaynakHTML).join("")}</details>`;
+  } else {
+    const bakilan = [...new Set(v.retrieved_labels || [])].slice(0, 5);
+    html += `<div class="ret"><b>The sources don't give a clear answer to this.</b>${kacis(v.reason || "")}<small>Try asking more specifically, or name the model or method you mean.</small>${bakilan.length ? `<div class="bakilan">Searched: ${kacis(bakilan.map(etiketGuzel).join(", "))}</div>` : ""}</div>`;
+  }
+  {
+    // Arama adımları her cevapta görünür
+    const adimlar = [`<p><b>Understood as:</b> ${kacis(v.tam_soru || soru)}</p>`];
+    if (v.arama_sorgusu) adimlar.push(`<p>${kacis(v.arama_sorgusu)}</p>`);
+    adimlar.push(`<p><b>Search:</b> fine-tuned bge-m3 (meaning) + BM25 (keywords), merged and re-ranked</p>`);
+    if (v.answerable) adimlar.push(`<p><b>Result:</b> ${v.bakilan_parca ?? (v.sources || []).length} passages read, ${v.atif_sayisi ?? "?"} sources cited</p>`);
+    else adimlar.push(`<p><b>Result:</b> the passages found did not answer the question</p>`);
+    if (v.onbellek) adimlar.push(`<p><b>Cache:</b> answered from a saved earlier answer</p>`);
+    html += `<details class="arama"><summary>Search steps</summary><div>${adimlar.join("")}</div></details>`;
+  }
+  html += `<div class="sure">${sure} s</div>`;
+  blok.innerHTML = html;
+  // atfa ya da cevaptaki [n] numarasına tıklayınca ilgili kaynak açılsın
+  // cevaptaki [n] numarası: PDF'te cümlenin geldiği yer fosforlu açılır
+  blok.querySelectorAll(".cevap button.ref").forEach(b => b.addEventListener("click", () => pdfteGoster(b, v.sources || [])));
+  // Cevap gelince geniş ekranda ilk kaynak, sağdaki bölünmüş ekranda fosforlu açılsın
+  const ilkRef = blok.querySelector(".cevap button.ref");
+  // Library / How it works açıkken cevap gelirse PDF onların üstüne açılmasın; sohbete dönünce numaraya tıklanır
+  if (pdfAc && ilkRef && innerWidth >= 1100 && !document.querySelector(".pencere-arka.acik:not(#okuyucu)"))
+    pdfteGoster(ilkRef, v.sources || [], false);
+  // alttaki kaynak etiketleri: o numaranın cevaptaki ilk geçtiği cümle PDF'te fosforlu açılır
+  blok.querySelectorAll(".atiflar button").forEach(b => b.addEventListener("click", () => {
+    const ref = blok.querySelector(`.cevap button.ref[data-n="${b.dataset.n}"]`);
+    const k = (v.sources || [])[Number(b.dataset.n) - 1];
+    if (ref) pdfteGoster(ref, v.sources || []);
+    else if (k) pdfOku(k.file, k.page_start, belgeAdi(k), sonBaslik(k));
+  }));
+}
 
 async function sor(soru) {
   soru = soru.trim();
@@ -831,6 +970,7 @@ async function sor(soru) {
   sayfa.appendChild(blok);
   kaydir();
   gonder.disabled = true; alan.value = ""; boyutla();
+  bekleyenSoru = true;
   const t0 = performance.now();
   try {
     const yanit = await fetch("/api/sor", {
@@ -841,43 +981,16 @@ async function sor(soru) {
     const v = await yanit.json();
     if (!yanit.ok) throw new Error(v.hata || "Server error");
     const sure = ((performance.now() - t0) / 1000).toFixed(1);
-    let html = `<div class="soru">${kacis(soru)}</div>`;
-    if (v.answerable) {
-      const { gruplar, grupNo } = grupla(v.sources || []);
-      const atiflar = atifSec(v.answer || "", gruplar, grupNo).map(g => gruplar[g]);
-      html += `<div class="cevap">${atiflariBagla(markdown(v.answer), grupNo)}</div>`;
-      if (v.onbellek) html += `<div class="onbellek-not">Reused the answer to a similar earlier question: “${kacis(v.onbellek.eski_soru || "")}”</div>`;
-      html += `<div class="atiflar">${atiflar.map(k => `<button type="button" data-i="${gruplar.indexOf(k)}">${kacis(atifEtiketi(k))}</button>`).join("")}</div>`;
-      html += `<details class="kaynaklar"><summary>${gruplar.length} source sections consulted</summary>${gruplar.map(kaynakHTML).join("")}</details>`;
-    } else {
-      const bakilan = [...new Set(v.retrieved_labels || [])].slice(0, 5);
-      html += `<div class="ret"><b>The sources don't give a clear answer to this.</b>${kacis(v.reason || "")}<small>Try asking more specifically, or name the model or method you mean.</small>${bakilan.length ? `<div class="bakilan">Searched: ${kacis(bakilan.map(etiketGuzel).join(", "))}</div>` : ""}</div>`;
-    }
-    if (v.arama_sorgusu || v.tam_soru) {
-      html += `<details class="arama"><summary>Search steps</summary><div>${v.tam_soru ? `<p><b>Understood as:</b> ${kacis(v.tam_soru)}</p>` : ""}${v.arama_sorgusu ? kacis(v.arama_sorgusu) : ""}</div></details>`;
-    }
+    cevapCiz(blok, soru, v, sure);
     gecmis.push({ soru: v.tam_soru || soru, cevap: v.answerable ? (v.answer || "") : "" });
-    html += `<div class="sure">${sure} s</div>`;
-    blok.innerHTML = html;
-    // atfa ya da cevaptaki [n] numarasına tıklayınca ilgili kaynak açılsın
-    // cevaptaki [n] numarası: PDF'te cümlenin geldiği yer fosforlu açılır
-    blok.querySelectorAll(".cevap button.ref").forEach(b => b.addEventListener("click", () => pdfteGoster(b, v.sources || [])));
-    // Cevap gelince geniş ekranda ilk kaynak, sağdaki bölünmüş ekranda fosforlu açılsın
-    const ilkRef = blok.querySelector(".cevap button.ref");
-    if (ilkRef && innerWidth >= 1100) pdfteGoster(ilkRef, v.sources || [], false);
-    // alttaki kaynak etiketleri: ilgili kaynak parçası açılır
-    blok.querySelectorAll(".atiflar button").forEach(b => b.addEventListener("click", () => {
-      const kutu = blok.querySelector("details.kaynaklar"); kutu.open = true;
-      const hedef = blok.querySelector(`.kaynak[data-i="${b.dataset.i}"]`);
-      blok.querySelectorAll(".kaynak.vurgu").forEach(x => x.classList.remove("vurgu"));
-      if (hedef) { hedef.classList.add("vurgu"); hedef.querySelector("details").open = true; hedef.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-    }));
+    sohbetKaydet(soru, v, sure);
   } catch (e) {
     const mesaj = e instanceof TypeError
       ? "Can't reach the server. Check that app.py is running in the terminal, then try again."
       : `${e.message}. Try again.`;
     blok.innerHTML = `<div class="soru">${kacis(soru)}</div><div class="hata">${kacis(mesaj)}</div>`;
   } finally {
+    bekleyenSoru = false;
     gonder.disabled = false;
     alan.focus();
     kaydir();
@@ -891,6 +1004,7 @@ alan.addEventListener("keydown", e => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
 });
 alan.addEventListener("input", boyutla);
+sohbetiGeriYukle();
 
 const ornekKutu = document.getElementById("ornekler");
 for (const o of ORNEKLER) {

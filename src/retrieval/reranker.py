@@ -3,8 +3,8 @@
 Hibrit arama (BGE-M3 + BM25) geniş bir aday listesi getirir. Cross-encoder
 modeli soruyu ve her adayı BİRLİKTE okuyup "bu metin bu soruyu cevaplıyor mu"
 diye puanlar. Kelime eşleşmesine bakmadığı için eş anlamlı / farklı ifade
-edilmiş maddeleri de (ör. "kadrolu öğretmenliğe atanan" ~ "öğretmen kadrolarına
-atananlar") öne çıkarabilir. Elle eş anlamlı listesi tutmaya gerek kalmaz.
+edilmiş parçaları da (ör. "modelin eğitim verisini ezberlemesi" ~ "overfitting")
+öne çıkarabilir. Elle eş anlamlı listesi tutmaya gerek kalmaz.
 """
 from sentence_transformers import CrossEncoder
 

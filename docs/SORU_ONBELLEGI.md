@@ -57,19 +57,19 @@ Cevaplanabildiyse önbelleğe kaydet
 
 ## Güvenlik kuralları
 
-Hepsi konudan bağımsızdır; belirli bir kanuna ya da kelimeye göre elle eklenmiş kural yoktur.
+Hepsi konudan bağımsızdır; belirli bir konuya ya da kelimeye göre elle eklenmiş kural yoktur.
 
 1. **İki aşamalı karar.** Embedding benzerliği (≥ 0.88) sadece aday bulur. Adayın gerçekten
    aynı soru olup olmadığına kısa bir GPT kontrolü karar verir (olumlu/olumsuz, özne/nesne,
    kişi, süre farkları "farklı soru" sayılır). Hata olursa önbellek atlanır, normal akış çalışır.
-2. **Sayı kontrolü.** İki soruda geçen sayılar farklıysa ("4 gün" / "6 gün", "657" / "7528")
+2. **Sayı kontrolü.** İki soruda geçen sayılar farklıysa ("GPT-2" / "GPT-3", "%15" / "%20")
    eşleşme sayılmaz.
-3. **Anahtar tam sorudur.** "Peki mazeret varsa?" gibi takip soruları önce sohbet bağlamıyla
+3. **Anahtar tam sorudur.** "Peki BERT'te nasıl?" gibi takip soruları önce sohbet bağlamıyla
    tamamlanır, önbellek bu tamamlanmış soruyla çalışır. Arama, kontrol ve cevap adımları da
    yalnızca bu tam soruyu kullandığı için aynı tam soru her zaman aynı cevaba gider.
 4. **Sadece cevaplanmış sorular.** "Cevap veremiyorum" sonuçları kaydedilmez; veri eklenince
    aynı soru yeniden denenebilsin.
-5. **Sürüm kontrolü.** Chunk dosyası yeniden üretilirse (mevzuat güncellemesi) eski kayıtlar
+5. **Sürüm kontrolü.** Chunk dosyası yeniden üretilirse (yeni PDF eklendiğinde) eski kayıtlar
    otomatik olarak kullanılmaz.
 
 ## Ayarlar
@@ -85,7 +85,7 @@ Hepsi konudan bağımsızdır; belirli bir kanuna ya da kelimeye göre elle ekle
 ## Veritabanını görüntüleme
 
 Uygulama açıkken tarayıcıda **http://127.0.0.1:5001/db** adresine git. Tablo görünümünde
-her kaydın sorusu, cevabı (tıklayınca tamamı açılır), kaynak maddeleri, kaç kez kullanıldığı,
+her kaydın sorusu, cevabı (tıklayınca tamamı açılır), kaynakları, kaç kez kullanıldığı,
 tarihi ve sürümü görünür. Yanlış bir kayıt **Sil** ile, hepsi **Tümünü sil** ile silinebilir.
 
 Terminalden bakmak için:
@@ -96,16 +96,11 @@ sqlite3 data/soru_onbellek.sqlite3 "SELECT id, soru, kullanim, tarih FROM sorula
 
 ## Neden sadece eşik yetmiyor?
 
-`tests/onbellek_esik_testi.py` ile ölçülen bge-m3 benzerlikleri:
-
-| Soru çifti | Benzerlik | Olması gereken |
-| --- | --- | --- |
-| yer değiştirebilir mi / yer değiştirmesi hangi durumlarda olur | 0.964 | eşleşmeli |
-| hazırlık eğitiminde başarısız aday (iki yazım) | 0.921 | eşleşmeli |
-| sözleşmeli kadroya nasıl geçer / kadrolu öğretmenliğe nasıl atanır | 0.938 | eşleşmeli |
-| öğretmene şiddet / öğretmenin öğrenciye şiddeti | 0.958 | eşleşmemeli |
-| yer değiştirebilir mi / yer değiştiremez mi | 0.992 | eşleşmemeli |
+`tests/onbellek_esik_testi.py` aynı anlamdaki soru çiftlerini (ör. "Overfitting nedir ve nasıl
+anlaşılır?" / "Aşırı öğrenme nedir, nasıl fark edilir?") ve yakın ama farklı soruları
+(ör. "öğrenme oranı küçük mü seçilmeli?" / "büyük mü seçilmeli?", "ödül modeli" / "politika modeli")
+bge-m3 ile karşılaştırır ve her eşikte kaç doğru karar verildiğini yazdırır.
 
 Zıt anlamlı sorular gerçek eş anlamlı sorulardan daha benzer çıkabildiği için hiçbir eşik
-tek başına doğru ayrım yapamıyor (en iyi eşik 9 çiftte 7 doğru). Bu yüzden embedding sadece
+tek başına doğru ayrım yapamıyor. Bu yüzden embedding sadece
 aday bulmak için kullanılıyor, son kararı GPT kontrolü veriyor.

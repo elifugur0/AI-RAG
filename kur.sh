@@ -27,13 +27,15 @@ if ! ls data/pdfs/*.pdf > /dev/null 2>&1; then
         "https://github.com/elifugur0/AI-RAG/releases/download/models-v1/kaynak_pdfler.zip"
     unzip -q -o data/kaynak_pdfler.zip -d data && rm data/kaynak_pdfler.zip
 fi
+echo "    Listede olup Release zip'inde olmayan makaleler arXiv'den indiriliyor..."
+python src/kaynak_indir.py || echo "    UYARI: bazı makaleler indirilemedi; sonra bash kaynaklari_guncelle.sh ile tamamlanabilir."
 echo "4/6 PDF'ler parçalanıyor (data/pdfs -> data/chunks/kaynak_chunks.json)..."
 python src/kaynak_hazirla.py
 
 echo "5/6 Sitenin kullandığı fine-tune model (bge-m3-ai-v2) GitHub Release'ten indiriliyor (~1.1 GB)..."
 bash modelleri_indir.sh bge-m3-ai-v2
 
-echo "6/6 Parçalar v2 modeliyle vektöre çevrilip Qdrant'a yükleniyor (~12 dk)..."
+echo "6/6 Parçalar v2 modeliyle vektöre çevrilip Qdrant'a yükleniyor (kaynak sayısına göre 30-60 dk)..."
 python src/vector_db/qdrant_uploader.py kaynak_bge_ft_v2
 
 

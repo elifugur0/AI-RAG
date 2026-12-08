@@ -14,6 +14,7 @@ from turkce import tokenize  # Türkçe + İngilizce kelime ayırma
 from sorgu_donustur import arama_sorgusu_yaz, soruyu_bol, soruyu_tamamla  # arama için İngilizce teknik sorgu + sohbet bağlamı
 from reranker import yeniden_sirala, yeniden_sirala_coklu  # cross-encoder ile adayları yeniden sırala
 import soru_onbellek  # anlamca aynı eski soruya kayıtlı cevabı döndür
+from atif import atiflari_duzenle  # atıf numaralarını okuma sırasına göre düzenle
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -693,7 +694,7 @@ def ask_question(
     if onbellek_kullan:
         _ds = DATASETS[chunking_method]
         _surum = soru_onbellek.surum_etiketi(
-            chunking_method, PROJECT_ROOT / "data" / "chunks" / _ds["file"]) + ":uslup2"
+            chunking_method, PROJECT_ROOT / "data" / "chunks" / _ds["file"]) + ":uslup6"
         # ":uslupN": cevap üslubu (prompt) değişince numarayı artır; eski cevaplar kullanılmaz
         _model = get_model(_ds.get("model", MODEL_NAME))
         _vektor = _model.encode(question, normalize_embeddings=True)
@@ -860,10 +861,15 @@ def _cevapla(question, chunking_method, tam_soru):
 
 
 
+    # [n] numaraları okuma sırasına göre 1, 2, 3...; aynı bölümün parçaları tek kaynak
+    answer, sources, atif_sayisi = atiflari_duzenle(answer, sources)
+
     return {
         "success": True,
         "arama_sorgusu": SON_ARAMA_SORGUSU["metin"],
-            "tam_soru": tam_soru,
+        "tam_soru": tam_soru,
+        "atif_sayisi": atif_sayisi,
+        "bakilan_parca": len(retrieval_results),
         "answerable": True,
         "question": question,
         "answer": answer,

@@ -10,10 +10,10 @@ Güvenlik kuralları (konudan bağımsız):
 - Anahtar, sohbet bağlamıyla tamamlanmış (tek başına anlaşılır) sorudur.
 - İki aşamalı karar: embedding benzerliği (ADAY_ESIGI) sadece aday bulur; adayın
   gerçekten aynı soru olup olmadığına kısa bir GPT kontrolü karar verir. Çünkü
-  embedding "yer değiştirebilir mi" / "yer değiştiremez mi" gibi zıt soruları
+  embedding "fine-tuning gerekir mi" / "fine-tuning gerekmez mi" gibi zıt soruları
   0.99 benzer bulur (bkz. tests/onbellek_esik_testi.py).
 - Soru metni birebir aynıysa GPT kontrolü yapılmaz.
-- İki sorudaki sayılar farklıysa ("4 gün" / "6 gün", "657" / "7528") eşleşme sayılmaz.
+- İki sorudaki sayılar farklıysa ("GPT-2" / "GPT-3", "%15" / "%20") eşleşme sayılmaz.
 - Veri seti (chunk dosyası) değişirse eski kayıtlar kullanılmaz (surum alanı).
 
 Kapatmak için:  export SORU_ONBELLEK=0

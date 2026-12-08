@@ -124,7 +124,14 @@ def sec(cevap_cumleleri, kaynak_cumleleri, embed_model=None, esik=None):
         ciftler = [(c, k) for c in cevap_cumleleri for k in temiz]
         ham = model.predict(ciftler, batch_size=16)
         n = len(temiz)
-        skorlar = [max(float(ham[j * n + i]) * agirliklar[j] for j in range(len(cevap_cumleleri))) for i in range(n)]
+        kendi = [float(ham[i]) for i in range(n)]          # numaranın ait olduğu cümleyle skorlar
+        esik_ = RERANK_ESIGI if esik is None else esik
+        if max(kendi) >= esik_:
+            # Cümle kendisi yeterince eşleşiyorsa önceki cümleye bakma
+            # (yoksa önceki cümlenin kaynağı da fazladan boyanıyordu).
+            skorlar = kendi
+        else:
+            skorlar = [max(float(ham[j * n + i]) * agirliklar[j] for j in range(len(cevap_cumleleri))) for i in range(n)]
         ikinci_ok = lambda s2, s1: s2 >= s1 * RERANK_IKINCI_ORAN
     elif embed_model is not None:
         yontem, esik = "embedding", (BENZERLIK_ESIGI if esik is None else esik)
@@ -176,20 +183,45 @@ def kelimelerde_bul(kelimeler, cumle):
         return None
 
     PARCA = 14
-    araliklar, i, konum, ilk = [], 0, 0, None
-    while i < len(hedef):
-        parca = hedef[i:i + PARCA]
-        if len(parca) < 8:
-            break
-        j = akis.find(parca, konum)
-        # ilk parça bulunduktan sonra çok uzağa atlama (başka bir yerdeki benzer cümleye kayma)
-        if j < 0 or (ilk is not None and j - konum > max(400, len(hedef))):
-            i += 6
-            continue
-        uzunluk = _ortak_onek(akis, j, hedef, i)
-        araliklar.append((j, j + uzunluk))
-        ilk = j if ilk is None else ilk
-        konum, i = j + uzunluk, i + uzunluk
+
+    def acgozlu(baslangic):
+        """baslangic: akistaki ilk parçanın yeri. Cümleyi oradan ileri doğru parça parça örter."""
+        araliklar, i, konum, ilk = [], 0, baslangic, None
+        while i < len(hedef):
+            parca = hedef[i:i + PARCA]
+            if len(parca) < 8:
+                break
+            j = akis.find(parca, konum)
+            # ilk parçadan sonra çok uzağa atlama (başka bir yerdeki benzer cümleye kayma)
+            if j < 0 or (ilk is not None and j - konum > max(400, len(hedef))):
+                i += 6
+                continue
+            uzunluk = _ortak_onek(akis, j, hedef, i)
+            araliklar.append((j, j + uzunluk))
+            ilk = j if ilk is None else ilk
+            konum, i = j + uzunluk, i + uzunluk
+        return araliklar
+
+    # 1) Birebir eşleşme varsa doğrudan onu al
+    tam = akis.find(hedef)
+    if tam >= 0:
+        araliklar = [(tam, tam + len(hedef))]
+    else:
+        # 2) Parça parça: cümlenin başındaki ifade sayfada birkaç yerde geçebilir
+        #    ("a language model" gibi); her olası başlangıçtan dene, en çok örteni seç.
+        araliklar = []
+        for k in range(0, max(1, len(hedef) - PARCA), 6):
+            bas_parca = hedef[k:k + PARCA]
+            adaylar, j = [], akis.find(bas_parca)
+            while j >= 0 and len(adaylar) < 12:
+                adaylar.append(j)
+                j = akis.find(bas_parca, j + 1)
+            if adaylar:
+                for aday in adaylar:
+                    a2 = acgozlu(aday)
+                    if sum(y - x for x, y in a2) > sum(y - x for x, y in araliklar):
+                        araliklar = a2
+                break
     kapsanan = sum(b - a for a, b in araliklar)
     if not araliklar or kapsanan < 0.6 * len(hedef):
         return None
@@ -218,7 +250,7 @@ def vurgula(pdf_yolu, cumleler, sayfa_bas, sayfa_son):
     """
     Cümleleri PDF'te (parçanın sayfa aralığında, ±1 sayfa payla) bulup işaretler.
     Sayfa sonunda bölünen cümleler için iki sayfa birlikte de denenir.
-    Dönen: (vurgu_id ya da None, ilk bulunan sayfa ya da None)
+    Dönen: (vurgu_id, kesitteki sayfa, asıl sayfa) ya da (None, None, None)
     """
     import fitz  # pymupdf
 
@@ -235,6 +267,7 @@ def vurgula(pdf_yolu, cumleler, sayfa_bas, sayfa_son):
             return kelime[p]
 
         ilk_sayfa = None
+        isaretli = set()
         for cumle in cumleler:
             bulunan = None
             for p in adaylar:                       # önce tek sayfa
@@ -250,16 +283,22 @@ def vurgula(pdf_yolu, cumleler, sayfa_bas, sayfa_son):
                 continue
             for p, kutular in bulunan.items():
                 belge[p - 1].add_highlight_annot([fitz.Rect(k) for k in kutular])
+                isaretli.add(p)
             ilk_sayfa = ilk_sayfa or min(bulunan)
         if ilk_sayfa is None:
-            return None, None
-        veri = belge.tobytes()
+            return None, None, None
+        # Panele bütün kitap değil, sadece işaretli sayfalar ve birer komşu sayfa gider:
+        # 278 sayfalık CS229'u tarayıcı her seferinde baştan yüklüyordu (yavaş açılma).
+        bas, son = max(1, min(isaretli) - 1), min(n, max(isaretli) + 1)
+        belge.select(list(range(bas - 1, son)))
+        veri = belge.tobytes(garbage=3, deflate=True)
 
     vurgu_id = uuid.uuid4().hex[:12]
     _ONBELLEK[vurgu_id] = veri
     while len(_ONBELLEK) > _ONBELLEK_BOYUT:
         _ONBELLEK.popitem(last=False)
-    return vurgu_id, ilk_sayfa
+    # (id, kesitteki sayfa no, asıl PDF'teki sayfa no)
+    return vurgu_id, ilk_sayfa - bas + 1, ilk_sayfa
 
 
 def vurgulu_pdf(vurgu_id):

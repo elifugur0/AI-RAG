@@ -35,7 +35,7 @@ app = Flask(__name__)
 
 # Arayüze gönderilecek kaynak alanları (skorlar vb. gerekmez)
 KAYNAK_ALANLARI = ("doc_id", "source_name", "source_type", "file", "section", "section_id",
-                   "page_start", "page_end", "part", "part_count", "text")
+                   "page_start", "page_end", "part", "part_count", "text", "atif")
 
 
 @app.get("/")
@@ -70,6 +70,8 @@ def sor():
         "answer": sonuc.get("answer", ""),
         "reason": sonuc.get("reason", ""),
         "sources": kaynaklar,
+        "atif_sayisi": sonuc.get("atif_sayisi", 0),
+        "bakilan_parca": sonuc.get("bakilan_parca", len(kaynaklar)),
         "retrieved_labels": sonuc.get("retrieved_labels", []),
         "arama_sorgusu": sonuc.get("arama_sorgusu"),
         "tam_soru": sonuc.get("tam_soru"),
@@ -157,15 +159,22 @@ def vurgu_api():
         print(f"[vurgu] ({yontem}) cevap: {cumle[:70]}")
         for c, skor in adaylar:
             print(f"[vurgu]   {skor:.2f}  {c[:80]}")
+        # Ölçüm modu (sadece test betiği için, arayüz kullanmaz): en iyi adayın embedding benzerliği de dönsün
+        olcum = None
+        if v.get("olcum") and sirali:
+            olcum = {c: s for c, s in vurgu.cumle_skorlari(cumle, [c for c, _ in sirali[:3]], model)}
         if not secilen:
             print("[vurgu]   -> eşiğin altında, sadece sayfa açılıyor")
+            if olcum is not None:
+                return jsonify({"vurgu": None, "sayfa": sayfa_bas, "adaylar": adaylar, "yontem": yontem, "embedding": olcum})
             return jsonify({"vurgu": None, "sayfa": sayfa_bas, "adaylar": adaylar, "yontem": yontem})
-        vurgu_id, sayfa = vurgu.vurgula(yol, [c for c, _ in secilen], sayfa_bas, sayfa_son)
+        vurgu_id, sayfa, asil_sayfa = vurgu.vurgula(yol, [c for c, _ in secilen], sayfa_bas, sayfa_son)
     except Exception:
         app.logger.exception("Vurgulama hatası")
         return jsonify({"vurgu": None, "sayfa": sayfa_bas})
-    return jsonify({"vurgu": vurgu_id, "sayfa": sayfa or sayfa_bas,
-                    "cumleler": [c for c, _ in secilen], "adaylar": adaylar, "yontem": yontem})
+    return jsonify({"vurgu": vurgu_id, "sayfa": sayfa or sayfa_bas, "asil_sayfa": asil_sayfa or sayfa_bas,
+                    "cumleler": [c for c, _ in secilen], "adaylar": adaylar, "yontem": yontem,
+                    **({"embedding": olcum} if olcum is not None else {})})
 
 
 @app.get("/vurgulu/<vurgu_id>.pdf")
