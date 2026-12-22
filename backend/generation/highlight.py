@@ -1,278 +1,745 @@
-"""
-Cevaptaki bir cümlenin kaynak PDF'te tam olarak hangi cümleden geldiğini bulup
-o cümleyi sarı fosforla işaretler.
-
-Akış:
-  1. Kaynak parçanın (chunk) metni cümlelere bölünür.
-  2. Cevaptaki (Türkçe) cümleye anlamca en yakın 1-2 kaynak cümlesi bulunur: önce reranker
-     (çok dilli cross-encoder), yüklenemezse embedding modeli. GPT kullanılmaz, ek maliyet yok.
-  3. Bu cümle PDF sayfasında aranır (harf dizisi eşleştirme: satır sonu
-     tirelemeleri, boşluk ve noktalama farkları sorun olmaz) ve üstüne
-     highlight eklenir.
-  4. İşaretli PDF bellekte tutulur, arayüzdeki okuyucu onu açar.
-"""
 import re
 import unicodedata
 import uuid
 from collections import OrderedDict
 
-# Cevap cümlesi ile kaynak cümlesi arasındaki en düşük benzerlik.
-# Bunun altında "emin değilim" deyip boyamıyoruz, sadece sayfayı açıyoruz.
-SIMILARITY_THRESHOLD = 0.32   # 4 Ara 2026 ölçümü: doğru eşleşmeler 0.43-0.65, alakasızlar en çok 0.22
-# En iyi cümleye bu kadar yakın skorlu ikinci cümle de boyanır
-# (cevap iki kaynak cümlesini birleştirmişse).
-SECOND_SENTENCE_MARGIN = 0.10
+similarityThreshold = 0.32
+secondSentenceMargin = 0.10
 
-_CACHE = OrderedDict()   # highlight id -> pdf bytes
-_CACHE_SIZE = 12
+rerankThreshold = 0.30
+rerankSecondRatio = 0.90
+previousSentenceWeight = 0.90
+
+cache = OrderedDict()
+cacheSize = 12
+
+equationNumber = r"\(\d{1,2}(?:\.\d{1,2})?[a-z]?\)"
+formulaWords = {"softmax", "score", "head", "relu", "sigmoid", "tanh", "exp", "log", "max",
+                "min", "sum", "concat", "attention", "argmax", "loss", "norm", "mean", "var",
+                "layernorm", "rmsnorm", "swish", "swiglu", "gelu", "ffn", "dropout", "logits",
+                "multiheadattention", "sqrt"}
+stopWords = {"ve", "ile", "bir", "bu", "da", "de", "ya", "ise", "her", "the", "and", "of", "is",
+             "by", "to", "in", "for", "a", "an", "we", "as", "on", "or", "it"}
 
 
-# ---------------------------------------------------------------- metin işleri
-def _norm(content):
-    """Sadece harf ve rakamlar, küçük harf: 'Fig‐ ure 1,' -> 'figure1'."""
-    content = unicodedata.normalize("NFKC", str(content)).lower()
-    return "".join(ch for ch in content if ch.isalnum())
+# sadece harf ve rakamlar kalsın
+def norm(content):
+    content = unicodedata.normalize("NFKC", str(content))
+    content = content.lower()
+
+    result = ""
+    for ch in content:
+        if ch.isalnum():
+            result = result + ch
+    return result
 
 
-def split_sentences(content):
-    """Parça metnini cümlelere böl (baştaki '[Kaynak | Bölüm | s. x]' başlığı atılır)."""
-    lines = str(content or "").split("\n")
-    if lines and lines[0].startswith("[") and lines[0].rstrip().endswith("]"):
-        lines = lines[1:]
-    content = re.sub(r"\s+", " ", " ".join(lines)).strip()
-    # Sayfa sonundaki dipnotlar cümlenin ortasına karışmış olabilir:
-    # "Critically, this 2 They represent ... weights. 3 An inevitability ... tasks. guarantees that ..."
-    # -> rakamla başlayan kısa cümle + ardından küçük harfle devam eden metin = araya girmiş dipnot
+# denklem numarasıyla biten ve içinde = olan parça
+def isEquation(sentence):
+    text = str(sentence).strip()
+    if not re.search(equationNumber + r"$", text):
+        return False
+    if "=" not in text:
+        return False
+    return True
+
+
+def equationLabel(sentence):
+    match = re.search(equationNumber + r"\s*$", str(sentence).strip())
+    if match:
+        return match.group(0).strip()
+    return None
+
+
+# "We illustrate this in Fig. 7.5 ..." gibi sadece şekli gösteren cümle
+def isFigureReference(sentence):
+    text = str(sentence).lower()
+    if len(text.split()) > 25:
+        return False
+    if not re.search(r"\b(fig|figs|figure|table)\.?\s*\d", text):
+        return False
+    if re.search(r"\b(illustrate|illustrates|shown|shows|show|see|depicted|plotted|summarized)\b", text):
+        return True
+    return False
+
+
+def hasFormula(sentence):
+    if re.search(r"=|√|∑|softmax\s*\(", str(sentence)):
+        return True
+    return False
+
+
+# formüldeki sembol ve kısa değişken adları
+def formulaTokens(text):
+    text = unicodedata.normalize("NFKC", str(text))
+    # büyük sigma toplam işaretidir, küçük σ (standart sapma) ile karışmasın
+    text = text.replace("Σ", " ∑ ").replace("∑", " ∑ ")
+    text = text.lower()
+    text = text.replace("_", " ")
+    text = removeHats(text)
+
+    tokens = set()
+    for token in re.findall(r"[^\W\d_]+|√|·|∑", text):
+        if token in stopWords:
+            continue
+        if len(token) <= 3 or token in formulaWords:
+            tokens.add(token)
+    return tokens
+
+
+# cevap cümlesinde sadece formülün geçtiği kısımlar
+def formulaPart(sentence):
+    text = str(sentence)
+    pieces = []
+    for match in re.finditer(r"=|√|∑", text):
+        start = max(0, match.start() - 30)
+        end = match.end() + 40
+        pieces.append(text[start:end])
+    return " ".join(pieces)
+
+
+# x̂ ile ˆx aynı sayılsın
+def removeHats(text):
+    for hat in ("ˆ", "^", "\u0302"):
+        text = text.replace(hat, "")
+    return text
+
+
+# "=" işaretinin solundaki ad: "μ = ..." için μ, "LayerNorm(x) = ..." için layernorm
+def leftSide(text):
+    text = str(text).strip()
+    if text.endswith(")"):
+        depth = 0
+        for i in range(len(text) - 1, -1, -1):
+            if text[i] == ")":
+                depth = depth + 1
+            elif text[i] == "(":
+                depth = depth - 1
+                if depth == 0:
+                    text = text[:i]
+                    break
+    text = removeHats(unicodedata.normalize("NFKC", text).lower())
+    tokens = re.findall(r"[^\W\d_]+", text)
+    if len(tokens) == 0:
+        return None
+    return tokens[-1]
+
+
+# cevaptaki her formülün sol tarafı
+def answerLeftSides(sentence):
+    names = set()
+    text = str(sentence)
+    for match in re.finditer(r"=", text):
+        before = re.split(r"[,:;]", text[:match.start()])[-1]
+        name = leftSide(before)
+        if name:
+            names.add(name)
+    return names
+
+
+# cevaptaki formüle en çok benzeyen denklemler (en fazla 2)
+def pickEquations(answerSentence, sourceSentences):
+    if not hasFormula(answerSentence):
+        return []
+
+    wanted = formulaTokens(formulaPart(answerSentence))
+    if len(wanted) < 2:
+        return []
+    leftNames = answerLeftSides(answerSentence)
+
+    found = []
+    sameLeftFound = set()
+    for sentence in sourceSentences:
+        if not isEquation(sentence):
+            continue
+        shared = wanted & formulaTokens(sentence)
+        ratio = len(shared) / len(wanted)
+
+        # sol tarafı aynı olan denklem öne geçsin
+        sameLeft = leftSide(sentence[:sentence.find("=")]) in leftNames
+        if sameLeft and len(shared) >= 2:
+            found.append((sentence, ratio + 0.5))
+            sameLeftFound.add(sentence)
+        elif len(shared) >= 3 and ratio >= 0.5:
+            found.append((sentence, ratio))
+
+    found = sorted(found, key=getScore, reverse=True)
+    if len(found) == 0:
+        return []
+
+    # ikinci denklem ilkine yakın eşleşmeli
+    # (ilkinin sol tarafı tutuyorsa ikincinin de tutması gerekir)
+    result = [found[0]]
+    if len(found) > 1:
+        second = found[1]
+        closeEnough = second[1] >= found[0][1] - 0.2 - 0.001
+        if found[0][0] in sameLeftFound and second[0] not in sameLeftFound:
+            closeEnough = False
+        if closeEnough:
+            result.append(second)
+    return result
+
+
+# denklemi önündeki açıklama cümlesinden ayır
+def splitEquation(block):
+    # denklemin "=" işareti sondaki 150 karakterde aranır, yoksa önceki cümleler de denklem sanılıyordu
+    firstEqual = block.find("=", max(0, len(block) - 150))
+    if firstEqual < 0:
+        firstEqual = block.find("=")
+    boundary = max(block.rfind(": ", 0, firstEqual), block.rfind(". ", 0, firstEqual))
+    if boundary < 0:
+        return "", block
+    return block[:boundary + 1].strip(), block[boundary + 2:].strip()
+
+
+# denklem numaralarından sonra metni böl
+def markEquations(content):
+    result = ""
+    last = 0
+    for match in re.finditer(equationNumber, content):
+        before = content[max(last, match.start() - 120):match.start()]
+        if "=" in before:
+            result = result + content[last:match.end()] + "¶"
+            last = match.end()
+    result = result + content[last:]
+    return result
+
+
+def protectDot(match):
+    text = match.group(0)
+    return text[:-1] + "§"
+
+
+def splitSentences(content):
+    if not content:
+        content = ""
+    lines = str(content).split("\n")
+
+    # baştaki [kaynak | bölüm | sayfa] satırını at
+    if len(lines) > 0:
+        firstLine = lines[0]
+        if firstLine.startswith("[") and firstLine.rstrip().endswith("]"):
+            lines = lines[1:]
+
+    content = " ".join(lines)
+    content = re.sub(r"\s+", " ", content)
+    content = content.strip()
+
+    # araya girmiş dipnotları sil
     while True:
-        new_text = re.sub(r"\s\d{1,2}\s+[A-Z][^.!?]{2,160}[.!?](?=\s+[a-z])", "", content)
-        if new_text == content:
+        newText = re.sub(r"\s\d{1,2}\s+[A-Z][^.!?]{2,160}[.!?](?=\s+[a-z])", "", content)
+        if newText == content:
             break
-        content = new_text
-    # "et al.", "e.g.", "Fig." gibi kısaltmalardan sonra cümle bölünmesin
-    protected = re.sub(r"\b(et al|e\.g|i\.e|Fig|Figs|Eq|Eqs|Sec|vs|cf|resp|approx|No)\.", lambda m: m.group(0)[:-1] + "§", content)
-    # Büyük harfle başlayan yeni cümleden ya da (sayfa/şekil geçişinde kopup gelen) küçük harfli
-    # parçadan önce böl: "...rather than overfitting. although models did ..." iki ayrı cümledir.
-    pieces = [p.replace("§", ".") for p in
-                re.split(r"(?<=[.!?])\s+(?=[A-Z0-9(\[\"“‘])|(?<=[a-z]{4}[.!?])\s+(?=[a-z])", protected)]
+        content = newText
+
     sentences = []
-    for p in pieces:
-        p = p.strip()
-        if len(p.split()) >= 5:
-            sentences.append(p)
-        elif sentences and p:            # çok kısa parçayı öncekine ekle ("e.g." gibi)
-            sentences[-1] += " " + p
+    for block in markEquations(content).split("¶"):
+        block = block.strip()
+        if block == "":
+            continue
+        if isEquation(block):
+            prose, equation = splitEquation(block)
+            sentences = sentences + splitPlain(prose, sentences)
+            sentences.append(equation)
+        else:
+            sentences = sentences + splitPlain(block, sentences)
     return sentences
 
 
-def _clean(sentence):
-    """Puanlamadan önce kaynak cümlesindeki atıf parantezlerini ve dipnot numaralarını at."""
-    c = re.sub(r"\([^()]*\b(?:19|20)\d\d[a-z]?\)", "", sentence)      # (Peters et al., 2018a; ...)
-    c = re.sub(r"^\d+\s+", "", c)                                 # baştaki dipnot numarası
-    return re.sub(r"\s+", " ", c).strip()
+# denklem olmayan metni cümlelere böl
+def splitPlain(content, earlier):
+    if content == "":
+        return []
+
+    # et al. , e.g. gibi kısaltmalarda cümle bölünmesin
+    protected = re.sub(r"\b(et al|e\.g|i\.e|Fig|Figs|Eq|Eqs|Sec|vs|cf|resp|approx|No)\.", protectDot, content)
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9(\[\"“‘])|(?<=[a-z]{4}[.!?])\s+(?=[a-z])", protected)
+
+    sentences = []
+    for part in parts:
+        part = part.replace("§", ".")
+        part = part.strip()
+
+        # 5 kelimeden kısa parçayı önceki cümleye ekle (önceki denklemse ekleme)
+        if len(part.split()) >= 5:
+            sentences.append(part)
+        elif len(sentences) > 0 and part != "":
+            sentences[-1] = sentences[-1] + " " + part
+        elif len(earlier) > 0 and part != "" and not isEquation(earlier[-1]):
+            earlier[-1] = earlier[-1] + " " + part
+
+    return sentences
 
 
-# Reranker (cross-encoder) skorları 0-1 arası. Ölçümle ayarlanacak.
-RERANK_THRESHOLD = 0.30
-RERANK_SECOND_RATIO = 0.90   # ikinci cümle: en iyinin hemen yanındaki cümle olmalı ve en az %90'ı kadar puan almalı
-PREVIOUS_SENTENCE_WEIGHT = 0.90  # numara bazen önceki cümleyi de kapsar; ona biraz daha az güven
+def clean(sentence):
+    text = re.sub(r"\([^()]*\b(?:19|20)\d\d[a-z]?\)", "", sentence)
+    text = re.sub(r"^\d+\s+", "", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
 
 
-def select_sentences(answer_sentences, source_sentences, embed_model=None, threshold=None):
-    """
-    answer_sentences: [numaranın hemen önündeki cümle, (varsa) ondan önceki cümle]
-    Önce reranker (çok dilli cross-encoder) ile puanlar; yüklenemezse embedding'e düşer.
-    Dönen: (seçilen [(cümle, skor)], tüm adaylar sıralı [(cümle, skor)], yöntem)
-    """
-    if not source_sentences or not answer_sentences:
+# cevap cümlesini virgül ve bağlaçlardan parçalara böl
+def splitClauses(sentence):
+    pieces = re.split(r"\s*[,;:]\s*|\s+(?:ve|ama|ancak|and|but|while|whereas)\s+", sentence)
+
+    clauses = []
+    buffer = ""
+    for piece in pieces:
+        buffer = buffer + " " + piece
+        buffer = buffer.strip()
+        if len(buffer.split()) >= 5:
+            clauses.append(buffer)
+            buffer = ""
+
+    if buffer != "" and len(clauses) > 0:
+        clauses[-1] = clauses[-1] + " " + buffer
+
+    if len(clauses) > 1:
+        return clauses
+    return []
+
+
+def getScore(pair):
+    return pair[1]
+
+
+def selectSentences(answerSentences, sourceSentences, embedModel=None, threshold=None):
+    if not sourceSentences or not answerSentences:
         return [], [], None
-    clean_lines = [_clean(c) for c in source_sentences]
-    weights = [1.0] + [PREVIOUS_SENTENCE_WEIGHT] * (len(answer_sentences) - 1)
+
+    cleanLines = []
+    for sentence in sourceSentences:
+        cleanLines.append(clean(sentence))
+    n = len(cleanLines)
+
+    clauses = splitClauses(answerSentences[0])
+    queries = list(answerSentences) + clauses
+
+    # önceki cümleye biraz daha az güveniyoruz
+    weights = [1.0]
+    for i in range(len(answerSentences) - 1):
+        weights.append(previousSentenceWeight)
+
     try:
-        from retrieval.reranker import get_reranker
-        model = get_reranker()
+        from retrieval.reranker import getReranker
+        model = getReranker()
     except Exception:
         model = None
+
     if model is not None:
-        method, threshold = "rerank", (RERANK_THRESHOLD if threshold is None else threshold)
-        pairs = [(c, k) for c in answer_sentences for k in clean_lines]
-        raw_scores = model.predict(pairs, batch_size=16)
-        n = len(clean_lines)
-        own = [float(raw_scores[i]) for i in range(n)]          # numaranın ait olduğu cümleyle skorlar
-        limit = RERANK_THRESHOLD if threshold is None else threshold
-        if max(own) >= limit:
-            # Cümle kendisi yeterince eşleşiyorsa önceki cümleye bakma
-            # (yoksa önceki cümlenin kaynağı da fazladan boyanıyordu).
+        method = "rerank"
+        if threshold is None:
+            threshold = rerankThreshold
+
+        pairs = []
+        for query in queries:
+            for line in cleanLines:
+                pairs.append((query, line))
+        rawScores = model.predict(pairs, batch_size=16)
+
+        matrix = []
+        for j in range(len(queries)):
+            row = []
+            for i in range(n):
+                row.append(float(rawScores[j * n + i]))
+            matrix.append(row)
+
+        own = matrix[0]
+        if max(own) >= threshold:
             scored = own
         else:
-            scored = [max(float(raw_scores[j * n + i]) * weights[j] for j in range(len(answer_sentences))) for i in range(n)]
-        second_ok = lambda s2, s1: s2 >= s1 * RERANK_SECOND_RATIO
-    elif embed_model is not None:
-        method, threshold = "embedding", (SIMILARITY_THRESHOLD if threshold is None else threshold)
-        v = embed_model.encode(list(answer_sentences) + clean_lines, normalize_embeddings=True)
-        cv, kv = v[:len(answer_sentences)], v[len(answer_sentences):]
-        scored = [max(float(kv[i] @ cv[j]) * weights[j] for j in range(len(answer_sentences))) for i in range(len(clean_lines))]
-        second_ok = lambda s2, s1: s2 >= s1 - SECOND_SENTENCE_MARGIN
+            scored = []
+            for i in range(n):
+                best = None
+                for j in range(len(answerSentences)):
+                    value = matrix[j][i] * weights[j]
+                    if best is None or value > best:
+                        best = value
+                scored.append(best)
+
+    elif embedModel is not None:
+        method = "embedding"
+        if threshold is None:
+            threshold = similarityThreshold
+
+        vectors = embedModel.encode(queries + cleanLines, normalize_embeddings=True)
+        queryVectors = vectors[:len(queries)]
+        lineVectors = vectors[len(queries):]
+
+        matrix = []
+        for j in range(len(queries)):
+            row = []
+            for i in range(n):
+                row.append(float(lineVectors[i] @ queryVectors[j]))
+            matrix.append(row)
+
+        scored = []
+        for i in range(n):
+            best = None
+            for j in range(len(answerSentences)):
+                value = matrix[j][i] * weights[j]
+                if best is None or value > best:
+                    best = value
+            scored.append(best)
+
     else:
         return [], [], None
-    ordered = sorted(zip(source_sentences, scored), key=lambda x: -x[1])
+
+    # şekle atıf cümleleri ve (cevapta formül yoksa) denklemler boyanmasın
+    formula = hasFormula(answerSentences[0])
+    blocked = set()
+    for i in range(n):
+        if isFigureReference(sourceSentences[i]):
+            blocked.add(i)
+        elif isEquation(sourceSentences[i]) and not formula:
+            blocked.add(i)
+    for i in blocked:
+        scored[i] = -100.0
+        for row in matrix:
+            row[i] = -100.0
+
+    equations = pickEquations(answerSentences[0], sourceSentences)
+
+    ordered = sorted(zip(sourceSentences, scored), key=getScore, reverse=True)
+
+    order = {}
+    for i in range(len(sourceSentences)):
+        order[sourceSentences[i]] = i
+
+    def textOrder(pair):
+        return order[pair[0]]
+
+    # en iyisi bile eşiğin altındaysa sadece bulunan denklemleri boya
     if ordered[0][1] < threshold:
-        return [], ordered, method
-    order = {c: i for i, c in enumerate(source_sentences)}
+        return sorted(equations, key=textOrder), ordered, method
+
     chosen = [ordered[0]]
-    # İkinci cümle sadece en iyinin hemen öncesi/sonrasıysa (GPT genelde art arda cümleleri birleştirir);
-    # aksi halde "LoRA has a number of advantages." gibi genel cümleler de boyanıyordu.
+    bestSentence = ordered[0][0]
+    bestScore = ordered[0][1]
+
+    # ikinci cümle: en iyinin hemen yanında olmalı ve puanı ona yakın olmalı
     for candidate in ordered[1:3]:
-        if (candidate[1] >= threshold and second_ok(candidate[1], ordered[0][1])
-                and abs(order[candidate[0]] - order[ordered[0][0]]) == 1):
+        candidateScore = candidate[1]
+        if method == "rerank":
+            closeEnough = candidateScore >= bestScore * rerankSecondRatio
+        else:
+            closeEnough = candidateScore >= bestScore - secondSentenceMargin
+
+        isNeighbor = abs(order[candidate[0]] - order[bestSentence]) == 1
+        if candidateScore >= threshold and closeEnough and isNeighbor:
             chosen.append(candidate)
             break
-    return sorted(chosen, key=lambda x: order[x[0]]), ordered, method
+
+    # her parça kendi en iyi cümlesini ekler (en fazla 3 cümle)
+    for row in matrix[len(answerSentences):]:
+        best = 0
+        for i in range(1, n):
+            if row[i] > row[best]:
+                best = i
+        sentence = sourceSentences[best]
+
+        alreadyChosen = False
+        for c in chosen:
+            if c[0] == sentence:
+                alreadyChosen = True
+
+        if row[best] >= threshold and not alreadyChosen and len(chosen) < 3:
+            chosen.append((sentence, row[best]))
+
+    # cevaptaki formülün denklemi de boyansın
+    for equation in equations:
+        alreadyChosen = False
+        for c in chosen:
+            if c[0] == equation[0]:
+                alreadyChosen = True
+        if not alreadyChosen:
+            chosen.append(equation)
+
+    return sorted(chosen, key=textOrder), ordered, method
 
 
-# ---------------------------------------------------------------- PDF'te bulma
-def _common_prefix(a, i, b, j):
+def commonPrefix(a, i, b, j):
     n = 0
     while i + n < len(a) and j + n < len(b) and a[i + n] == b[j + n]:
         n += 1
     return n
 
 
-def find_in_words(words, sentence):
-    """
-    words: [(x0, y0, x1, y1, text, line_key), ...] okuma sırasıyla
-               (line_key'in ilk elemanı sayfa numarasıdır; iki sayfa birlikte verilebilir).
-    Cümleyi harf dizisi olarak parça parça arar: araya dipnot, şekil yazısı ya da sayfa
-    numarası girse bile cümlenin kendi parçalarını bulur, aradakileri boyamaz.
-    Dönen: {sayfa: [dikdörtgen, ...]} (bulunamazsa None)
-    """
-    stream, owner = [], []
-    for i, k in enumerate(words):
-        n = _norm(k[4])
-        stream.append(n)
-        owner.extend([i] * len(n))
-    stream = "".join(stream)
-    target = _norm(sentence)
+def totalLength(ranges):
+    total = 0
+    for start, end in ranges:
+        total = total + (end - start)
+    return total
+
+
+# cümleyi pdf'teki kelimelerin içinde bul
+def findInWords(words, sentence):
+    stream = ""
+    owner = []
+    for i in range(len(words)):
+        piece = norm(words[i][4])
+        stream = stream + piece
+        for k in range(len(piece)):
+            owner.append(i)
+
+    target = norm(sentence)
     if len(target) < 15:
         return None
 
-    PASSAGE = 14
+    passage = 14
 
     def greedy(begin):
-        """begin: akıştaki ilk parçanın yeri. Cümleyi oradan ileri doğru parça parça örter."""
-        ranges, i, position, first = [], 0, begin, None
+        ranges = []
+        i = 0
+        position = begin
+        first = None
         while i < len(target):
-            piece = target[i:i + PASSAGE]
+            piece = target[i:i + passage]
             if len(piece) < 8:
                 break
+
             j = stream.find(piece, position)
-            # ilk parçadan sonra çok uzağa atlama (başka bir yerdeki benzer cümleye kayma)
-            if j < 0 or (first is not None and j - position > max(400, len(target))):
+            if j < 0:
                 i += 6
                 continue
-            length = _common_prefix(stream, j, target, i)
+            if first is not None and j - position > max(400, len(target)):
+                i += 6
+                continue
+
+            length = commonPrefix(stream, j, target, i)
             ranges.append((j, j + length))
-            first = j if first is None else first
-            position, i = j + length, i + length
+            if first is None:
+                first = j
+            position = j + length
+            i = i + length
         return ranges
 
-    # 1) Birebir eşleşme varsa doğrudan onu al
     full = stream.find(target)
     if full >= 0:
         ranges = [(full, full + len(target))]
     else:
-        # 2) Parça parça: cümlenin başındaki ifade sayfada birkaç yerde geçebilir
-        #    ("a language model" gibi); her olası başlangıçtan dene, en çok örteni seç.
+        # birebir yoksa parça parça ara (dipnot, sayfa sonu araya girmiş olabilir)
         ranges = []
-        for k in range(0, max(1, len(target) - PASSAGE), 6):
-            first_part = target[k:k + PASSAGE]
-            candidates, j = [], stream.find(first_part)
+        for k in range(0, max(1, len(target) - passage), 6):
+            firstPart = target[k:k + passage]
+
+            candidates = []
+            j = stream.find(firstPart)
             while j >= 0 and len(candidates) < 12:
                 candidates.append(j)
-                j = stream.find(first_part, j + 1)
-            if candidates:
+                j = stream.find(firstPart, j + 1)
+
+            if len(candidates) > 0:
                 for candidate in candidates:
-                    a2 = greedy(candidate)
-                    if sum(y - x for x, y in a2) > sum(y - x for x, y in ranges):
-                        ranges = a2
+                    newRanges = greedy(candidate)
+                    if totalLength(newRanges) > totalLength(ranges):
+                        ranges = newRanges
                 break
-    covered = sum(b - a for a, b in ranges)
-    if not ranges or covered < 0.6 * len(target):
+
+    covered = totalLength(ranges)
+    if len(ranges) == 0 or covered < 0.6 * len(target):
         return None
 
-    selected = sorted({owner[x] for a, b in ranges for x in range(a, b)})
+    selectedSet = set()
+    for start, end in ranges:
+        for x in range(start, end):
+            selectedSet.add(owner[x])
+    selected = sorted(selectedSet)
+
+    # aynı satırdaki kelimeleri tek kutuda birleştir
     lines = OrderedDict()
     for i in selected:
-        x0, y0, x1, y1, _, cache_key = words[i]
-        if cache_key in lines:
-            r = lines[cache_key]
-            lines[cache_key] = (min(r[0], x0), min(r[1], y0), max(r[2], x1), max(r[3], y1))
+        x0, y0, x1, y1, text, cacheKey = words[i]
+        if cacheKey in lines:
+            r = lines[cacheKey]
+            lines[cacheKey] = (min(r[0], x0), min(r[1], y0), max(r[2], x1), max(r[3], y1))
         else:
-            lines[cache_key] = (x0, y0, x1, y1)
+            lines[cacheKey] = (x0, y0, x1, y1)
+
     outcome = OrderedDict()
-    for cache_key, r in lines.items():
-        outcome.setdefault(cache_key[0], []).append(r)
+    for cacheKey, box in lines.items():
+        page = cacheKey[0]
+        if page not in outcome:
+            outcome[page] = []
+        outcome[page].append(box)
     return outcome
 
 
-def _page_words(page, num):
-    # (x0, y0, x1, y1, kelime, blok_no, satır_no, kelime_no) -> satır anahtarı (sayfa, blok, satır)
-    return [(w[0], w[1], w[2], w[3], w[4], (num, w[5], w[6])) for w in page.get_text("words")]
+# denklem numarasını bulup o denklemin satırlarını tek kutuda döndür
+def findEquation(page, label):
+    words = page.get_text("words")
+
+    numbers = []
+    for w in words:
+        if w[4] == label or re.fullmatch(equationNumber, w[4]):
+            numbers.append(w)
+
+    target = None
+    for w in numbers:
+        if w[4] != label:
+            continue
+        # numaranın sağında aynı satırda kelime olmamalı
+        alone = True
+        for other in words:
+            if other[0] > w[2] and other[1] < w[3] and other[3] > w[1]:
+                alone = False
+        if alone:
+            target = w
+            break
+    if target is None:
+        return None
+
+    height = target[3] - target[1]
+    center = (target[1] + target[3]) / 2
+    top = center - 2.2 * height
+    bottom = center + 2.2 * height
+
+    # üstteki ve alttaki denklemle arayı yarıdan böl
+    for w in numbers:
+        if w is target or abs(w[2] - target[2]) > 30:
+            continue
+        otherCenter = (w[1] + w[3]) / 2
+        if otherCenter < center:
+            top = max(top, (otherCenter + center) / 2)
+        elif otherCenter > center:
+            bottom = min(bottom, (otherCenter + center) / 2)
+
+    band = []
+    for w in words:
+        middle = (w[1] + w[3]) / 2
+        if top <= middle <= bottom and w[2] <= target[0] + 1:
+            band.append(w)
+
+    # numaradan sola doğru git, büyük bir boşlukta dur (sütun ya da kenar notu)
+    def rightEdge(w):
+        return w[2]
+
+    band = sorted(band, key=rightEdge, reverse=True)
+    gap = page.rect.width * 0.08
+    chosen = [target]
+    left = None
+    for w in band:
+        if left is None:
+            chosen.append(w)
+            left = w[0]
+            continue
+        if left - w[2] > gap:
+            break
+        chosen.append(w)
+        left = min(left, w[0])
+
+    if len(chosen) < 3:
+        return None
+
+    x0 = chosen[0][0]
+    y0 = chosen[0][1]
+    x1 = chosen[0][2]
+    y1 = chosen[0][3]
+    for w in chosen:
+        x0 = min(x0, w[0])
+        y0 = min(y0, w[1])
+        x1 = max(x1, w[2])
+        y1 = max(y1, w[3])
+    return (x0, y0, x1, y1)
 
 
-def highlight_pdf(pdf_path, sentences, page_from, page_to):
-    """
-    Cümleleri PDF'te (parçanın sayfa aralığında, ±1 sayfa payla) bulup işaretler.
-    Sayfa sonunda bölünen cümleler için iki sayfa birlikte de denenir.
-    Dönen: (highlight_id, kesitteki sayfa, asıl sayfa) ya da (None, None, None)
-    """
-    import fitz  # pymupdf
+def pageWords(page, num):
+    result = []
+    for w in page.get_text("words"):
+        result.append((w[0], w[1], w[2], w[3], w[4], (num, w[5], w[6])))
+    return result
 
-    with fitz.open(pdf_path) as doc:
+
+def highlightPdf(pdfPath, sentences, pageFrom, pageTo):
+    import fitz
+
+    with fitz.open(pdfPath) as doc:
         n = len(doc)
-        s1 = max(1, int(page_from or 1))
-        s2 = min(n, int(page_to or s1))
-        candidates = list(range(s1, s2 + 1)) + [p for p in (s1 - 1, s2 + 1) if 1 <= p <= n]
+
+        if not pageFrom:
+            pageFrom = 1
+        s1 = max(1, int(pageFrom))
+        if not pageTo:
+            pageTo = s1
+        s2 = min(n, int(pageTo))
+
+        # önce parçanın sayfaları, sonra bir önceki ve bir sonraki sayfa
+        candidates = list(range(s1, s2 + 1))
+        for p in (s1 - 1, s2 + 1):
+            if 1 <= p <= n:
+                candidates.append(p)
+
         word = {}
 
-        def words_of(p):
+        def wordsOf(p):
             if p not in word:
-                word[p] = _page_words(doc[p - 1], p)
+                word[p] = pageWords(doc[p - 1], p)
             return word[p]
 
-        first_page = None
+        firstPage = None
         marked = set()
+        focus = None
         for sentence in sentences:
             found = None
-            for p in candidates:                       # önce tek sayfa
-                found = find_in_words(words_of(p), sentence)
-                if found:
-                    break
-            if not found:                         # sonra sayfa sonunda bölünmüş hali
-                for p in range(max(1, s1 - 1), min(n, s2 + 1)):
-                    found = find_in_words(words_of(p) + words_of(p + 1), sentence)
+            equationFound = False
+
+            # denklemse numarasından bul
+            if isEquation(sentence):
+                label = equationLabel(sentence)
+                for p in candidates:
+                    box = findEquation(doc[p - 1], label)
+                    if box:
+                        found = {p: [box]}
+                        equationFound = True
+                        break
+
+            if not found:
+                for p in candidates:
+                    found = findInWords(wordsOf(p), sentence)
                     if found:
                         break
+
+            # cümle iki sayfaya bölünmüş olabilir
+            if not found:
+                for p in range(max(1, s1 - 1), min(n, s2 + 1)):
+                    found = findInWords(wordsOf(p) + wordsOf(p + 1), sentence)
+                    if found:
+                        break
+
             if not found:
                 continue
+
             for p, boxes in found.items():
-                doc[p - 1].add_highlight_annot([fitz.Rect(k) for k in boxes])
+                rects = []
+                for box in boxes:
+                    rects.append(fitz.Rect(box))
+                doc[p - 1].add_highlight_annot(rects)
                 marked.add(p)
-            first_page = first_page or min(found)
-        if first_page is None:
-            return None, None, None
-        # Panele bütün kitap değil, sadece işaretli sayfalar ve birer komşu sayfa gider:
-        # 278 sayfalık CS229'u tarayıcı her seferinde baştan yüklüyordu (yavaş açılma).
-        first, last = max(1, min(marked) - 1), min(n, max(marked) + 1)
+
+            if firstPage is None:
+                firstPage = min(found)
+
+            # panel ilk boyanan yere gitsin, formül varsa formüle
+            page = min(found)
+            top = found[page][0][1] / doc[page - 1].rect.height
+            if focus is None or (equationFound and not focus[2]):
+                focus = (page, top, equationFound)
+
+        if firstPage is None:
+            return None, None, None, None
+
+        # boyanan sayfaların bir öncesi ve bir sonrası kalsın
+        first = max(1, min(marked) - 1)
+        last = min(n, max(marked) + 1)
         doc.select(list(range(first - 1, last)))
         data = doc.tobytes(garbage=3, deflate=True)
 
-    highlight_id = uuid.uuid4().hex[:12]
-    _CACHE[highlight_id] = data
-    while len(_CACHE) > _CACHE_SIZE:
-        _CACHE.popitem(last=False)
-    # (id, kesitteki sayfa no, asıl PDF'teki sayfa no)
-    return highlight_id, first_page - first + 1, first_page
+    highlightId = uuid.uuid4().hex[:12]
+    cache[highlightId] = data
+    while len(cache) > cacheSize:
+        cache.popitem(last=False)
+    return highlightId, focus[0] - first + 1, focus[0], focus[1]
 
 
-def highlighted_pdf(highlight_id):
-    return _CACHE.get(highlight_id)
+def highlightedPdf(highlightId):
+    return cache.get(highlightId)

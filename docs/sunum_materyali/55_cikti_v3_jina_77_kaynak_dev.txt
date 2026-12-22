@@ -1,0 +1,72 @@
+Last login: Mon Dec 14 14:09:17 on ttys003
+elif@db01 AI-RAG % venv_mac/bin/python tests/eval.py yeni77_dev --no-api --dataset bge_ft_v3 --file tests/questions_77.json --split dev
+W1214 14:09:25.565000 15045 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Test: yeni77_dev | file: questions_77.json | split: dev | model: bge_ft_v3 | reranker: rerank default (jina v3.5)  candidates=30 | search only | 52 questions
+
+Loading embedding model: /Users/elif/Desktop/AI-RAG/models/bge-m3-ai-v3
+Loading weights: 100%|█████████████████████| 391/391 [00:00<00:00, 6329.82it/s]
+Embedding model ready.
+Loading jinaai/jina-reranker-v3.5 ...
+Loading weights: 100%|██████████████████████| 312/312 [00:02<00:00, 127.79it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Reranker ready (listwise, device: mps:0, dtype: torch.float16).
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+101 [normal   tr] rank 1 ✓                   Denetimli öğrenme ile denetimsiz öğrenme arasındaki fark nedir, bir ma
+102 [normal   tr] rank 1 ✓                   Softmax regresyonunda cross-entropy kaybı nasıl tanımlanır ve neden ku
+104 [normal   en] rank 1 ✓                   What are the CBOW and Skip-gram architectures and how do they differ?
+105 [normal   tr] rank 2 ✓                   Adam optimizasyonunda yanlılık düzeltmesi (bias correction) neden gere
+107 [normal   tr] rank 1 ✓                   Transformer'da scaled dot-product attention'da skorlar neden boyutun k
+108 [normal   tr] rank 2 ✓                   BERT ön eğitiminde seçilen token'ların hepsi neden [MASK] ile değiştir
+110 [normal   tr] rank 1 ✓                   GPT-1'de üretken ön eğitimden sonra farklı görevler için girdiler nası
+111 [normal   tr] rank 1 ✓                   SentencePiece metni önceden kelimelere bölmeden nasıl tokenize eder ve
+113 [normal   en] NOT FOUND ✗                What dataset was GPT-2 trained on and how was it collected?
+114 [normal   tr] rank 4 ✓                   RoBERTa, BERT'in eğitiminde neleri değiştirdi; next sentence predictio
+116 [normal   tr] rank 6 ✓                   ELECTRA'daki replaced token detection görevi masked language modeling'
+117 [normal   tr] rank 1 ✓                   GPT-3 makalesinde zero-shot, one-shot ve few-shot ayarları nasıl tanım
+119 [normal   tr] rank 2 ✓                   RoPE (rotary position embedding) göreli konum bilgisini attention'a na
+120 [normal   tr] rank 2 ✓                   BLOOM hangi veri kümesiyle ve kaç dilde eğitildi?
+122 [normal   en] rank 1 ✓                   What is the Pathways system used for in training PaLM, and how many TP
+123 [normal   tr] rank 3 ✓                   Self-Instruct yöntemi talimat verisini insan yazmadan nasıl üretir?
+125 [normal   tr] rank 2 ✓                   Gemini modelleri hangi boyutlarda geliyor ve her boyut hangi kullanım 
+126 [normal   en] rank 1 ✓                   How did OpenAI predict GPT-4's final loss before training it?
+128 [normal   tr] rank 1 ✓                   LLaMA neden daha küçük modelleri çok daha fazla token ile eğitmeyi ter
+129 [normal   tr] rank 2 ✓                   LLM derlemesine göre büyük dil modellerinin ortaya çıkan (emergent) ti
+131 [normal   tr] rank 1 ✓                   Mistral 7B, sliding window attention ve rolling buffer cache'i ne amaç
+132 [normal   en] rank 1 ✓                   How large is the biggest Llama 3 model and on how many tokens was it p
+134 [normal   tr] rank 1 ✓                   ColBERT'teki late interaction mekanizması nasıl çalışır?
+135 [normal   tr] rank 1 ✓                   Fusion-in-Decoder modelinde getirilen pasajlar encoder ve decoder'da n
+137 [normal   en] NOT FOUND ✗                How do verifiers improve performance on GSM8K math word problems?
+138 [normal   tr] rank 1 ✓                   Denetimsiz SimCSE'de pozitif çift olarak ne kullanılır, dropout burada
+140 [normal   tr] rank 5 ✓                   Automatic Prompt Engineer (APE) en iyi talimatı nasıl bulur?
+141 [normal   tr] rank 1 ✓                   Self-consistency yönteminde birden çok akıl yürütme yolu örneklendikte
+143 [normal   tr] rank 8 ✓                   Pratikte hangi durumlarda fine-tune edilmiş küçük bir model yerine büy
+144 [normal   tr] rank 4 ✓                   Reflexion ajanları hatalarından ağırlık güncellemeden nasıl öğrenir?
+146 [normal   tr] rank 1 ✓                   Generative Agents'ta ajanın hafıza akışından (memory stream) hangi anı
+147 [normal   tr] rank 1 ✓                   Mixed precision eğitimde loss scaling neden gereklidir ve FP32 ana ağı
+149 [normal   tr] rank 3 ✓                   Ölçekleme yasalarına göre kayıp; model boyutu, veri miktarı ve hesap g
+150 [normal   en] rank 2 ✓                   How does PyTorch DistributedDataParallel overlap gradient communicatio
+152 [normal   tr] rank 5 ✓                   LoRA ağırlık güncellemesini neden düşük ranklı iki matrisle temsil ede
+153 [normal   tr] rank 2 ✓                   Eğitim verisindeki tekrarlar (duplicate) dil modellerinde hangi sorunl
+155 [normal   tr] rank 1 ✓                   FP8 eğitiminde E4M3 ve E5M2 formatları arasındaki fark nedir, hangisi 
+156 [normal   tr] rank 4 ✓                   RefinedWeb sadece web verisiyle iyi model eğitilebileceğini nasıl göst
+158 [normal   tr] rank 2 ✓                   İnsan tercihlerinden pekiştirmeli öğrenme yönteminde ödül fonksiyonu i
+159 [normal   tr] rank 2 ✓                   Büyük NLP modellerini eğitmenin enerji maliyeti ve karbon ayak izi ned
+161 [normal   tr] rank 1 ✓                   İnsan geri bildirimiyle özetleme çalışmasında ödül modeline aşırı opti
+162 [normal   tr] rank 1 ✓                   Foundation model kavramı ne anlama gelir, homojenleşme (homogenization
+164 [normal   en] rank 1 ✓                   What does HELM mean by holistic evaluation, and which metrics beyond a
+165 [normal   tr] rank 2 ✓                   InstructGPT'nin eğitim süreci hangi üç adımdan oluşur?
+167 [normal   tr] rank 1 ✓                   Bir LLM'i hakem olarak kullanırken hangi önyargılar ortaya çıkar?
+168 [normal   tr] rank 1 ✓                   DQN'de experience replay ne işe yarar?
+170 [normal   en] rank 1 ✓                   How are the generator and the discriminator trained against each other
+171 [normal   tr] rank 2 ✓                   StyleGAN'deki mapping network ve AdaIN stil kontrolünü nasıl sağlar?
+173 [normal   tr] rank 1 ✓                   AlphaCode ürettiği çok sayıda çözüm arasından gönderilecekleri nasıl s
+174 [normal   tr] rank 3 ✓                   Galactica'da adım adım akıl yürütme için kullanılan <work> token'ı ne 
+176 [normal   tr] rank 1 ✓                   GPT-4V hangi görsel girdi türlerini ve prompt yöntemlerini destekliyor
+177 [normal   tr] rank 2 ✓                   phi-1 makalesine göre 'ders kitabı kalitesinde' veri küçük bir kod mod
+
+============================================================
+Hit@8: 50/52 (96%)   Hit@3: 43/52 (83%)   MRR: 0.691
+Right source not found for: [113, 137]
+Results: tests/results/eval_yeni77_dev_20261214_1423.json
+elif@db01 AI-RAG % 

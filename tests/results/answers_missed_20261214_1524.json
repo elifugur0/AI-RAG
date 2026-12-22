@@ -1,0 +1,1005 @@
+{
+  "questions": [
+    {
+      "id": 14,
+      "file": "questions_100.json",
+      "lang": "tr",
+      "question": "Bahdanau dikkat mekanizması seq2seq modellerindeki hangi darboğazı çözdü?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2014_bahdanau_attention",
+          "section": "3 LEARNING TO ALIGN"
+        },
+        {
+          "doc": "makale_2014_seq2seq_google",
+          "section": "2 The model"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "Bahdanau dikkat mekanizması, seq2seq modellerinde uzun giriş cümlesini tek bir sabit boyutlu vektöre sıkıştırma darboğazını çözdü. RNN tabanlı encoder, ileride hangi ayrıntıların gerekeceğini henüz bilmeden okuduğu her şeyi sabit boyutlu bir durum vektöründe özetlemek zorundaydı; bu da özellikle uzun dizelerde performansın düşmesine yol açıyordu. [1][2]\n\nDikkat mekanizması, decoder’ın her çıktı kelimesi için girişteki tüm konumlara bakıp ilgili olanları ağırlıklandırmasına izin verdi. Böylece decoder yalnızca tek bir özet vektörüne bağlı kalmak yerine, öğrenilmiş içerik tabanlı bir arama ile kaynak dizinin ihtiyaç duyduğu kısımlarından bağlam vektörü oluşturdu. [1][3]\n\nBu nedenle çözülen temel sorun, uzun cümlelerde bilgi ve bellek kaybıydı; model, kaynak cümleyi baştan sona tek bir sabit boyutlu temsile sıkıştırmak zorunda kalmıyordu. [2][4]",
+      "reason": "Kaynaklar, Bahdanau dikkat mekanizmasının seq2seq modellerinde girdinin tamamını tek bir sabit boyutlu vektöre sıkıştırma darboğazını aştığını ve özellikle uzun cümlelerdeki kötü performans ile bellek sorununu ele aldığını açıkça belirtmektedir.",
+      "retrieved": [
+        "makale_2014_seq2seq_google | 4 Related work",
+        "makale_2014_seq2seq_google | 4 Related work",
+        "makale_2014_seq2seq_google | 4 Related work",
+        "makale_2023_mamba | A Discussion",
+        "makale_2023_mamba | A Discussion",
+        "makale_2023_mamba | A Discussion",
+        "d2l_5_attention_ve_transformer | Attention > 10.1 Queries, Keys, and Values",
+        "d2l_1_giris | Introduction > The Road to Deep Learning",
+        "makale_2015_bpe_alt_kelime | 4 Evaluation",
+        "d2l_5_attention_ve_transformer | Attention > … > 10.8.1 The Lookup and Its Normalization > 10.8.1.2 Monotone Alignment",
+        "makale_2015_bpe_alt_kelime | 2 Neural Machine Translation",
+        "makale_2019_nucleus_sampling | 2 BACKGROUND"
+      ],
+      "sources": [
+        {
+          "doc_id": "d2l_5_attention_ve_transformer",
+          "section": "Attention > 10.1 Queries, Keys, and Values",
+          "pages": "2-2",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2014_seq2seq_google",
+          "section": "4 Related work",
+          "pages": "7-8",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2015_bpe_alt_kelime",
+          "section": "2 Neural Machine Translation",
+          "pages": "2-2",
+          "cited": true
+        },
+        {
+          "doc_id": "d2l_1_giris",
+          "section": "Introduction > The Road to Deep Learning",
+          "pages": "11-13",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_mamba",
+          "section": "A Discussion",
+          "pages": "24-24",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2015_bpe_alt_kelime",
+          "section": "4 Evaluation",
+          "pages": "4-5",
+          "cited": false
+        },
+        {
+          "doc_id": "d2l_5_attention_ve_transformer",
+          "section": "Attention > … > 10.8.1 The Lookup and Its Normalization > 10.8.1.2 Monotone Alignment",
+          "pages": "83-83",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2019_nucleus_sampling",
+          "section": "2 BACKGROUND",
+          "pages": "3-3",
+          "cited": false
+        }
+      ],
+      "seconds": 31.7
+    },
+    {
+      "id": 38,
+      "file": "questions_100.json",
+      "lang": "tr",
+      "question": "REALM, RETRO ve Atlas dil modeline dış bilgiyi nasıl ekliyor?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2020_realm_google",
+          "section": "3 Approach"
+        },
+        {
+          "doc": "makale_2021_retro_deepmind",
+          "section": "2 Method"
+        },
+        {
+          "doc": "makale_2022_atlas_meta",
+          "section": "2 Method"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "REALM, RETRO ve Atlas dış bilgiyi bir **retriever** aracılığıyla bir belge dizininden alır; ancak alınan bilgiyi dil modeline bağlama biçimleri farklıdır.\n\n- **REALM:** Sorguya ilgili belgeleri getirir ve bu belgeleri modelin giriş prompt’unun başına ekler. Ayrıca retrieval sistemi, yalnızca bağımsız biçimde eğitilmez; nihai eğitim kaybını, yani cross-entropy’yi azaltacak şekilde uçtan uca (end-to-end) eğitilir. [1] REALM, retrieval-augmented bidirectional masked language model olarak ön-eğitilir ve daha sonra açık alan soru-cevap için ince ayar yapılır. [2]\n\n- **RETRO:** Metni parçalara (**chunk**) böler ve her parça için farklı komşu belgeler getirir. Bu belgeler prompt’un başına eklenmek yerine encoder’da ayrı işlenir ve modelin kendi temsilleriyle chunked cross-attention (parçalı çapraz dikkat) üzerinden birleştirilir. [1] Böylece üretim sırasında yalnızca bir kez retrieval yapmak yerine, dizi üretilirken tekrar tekrar retrieval yapılabilir. [1] RETRO’da retrieval, yalnızca belirli bir downstream görev için eklenmez; tüm ön-eğitim sürecinde kullanılır. [1]\n\n- **Atlas:** Verilen kaynaklar Atlas’ın Wikipedia gibi bir corpus üzerinde oluşturulmuş bir retrieval index kullandığını ve retrieval-augmented few-shot soru-cevap için değerlendirildiğini gösteriyor. [3] Ancak bu kaynaklarda, Atlas’ın getirilen pasajları model mimarisine prompt ön-ekleme, cross-attention veya başka bir bağlantıyla nasıl verdiği açıkça belirtilmiyor. Bu nedenle Atlas’ın dış bilgiyi tam olarak hangi mimari mekanizmayla eklediği, sağlanan kaynaklarla kesinleştirilemiyor.",
+      "reason": "Kaynaklar REALM ve RETRO için dış bilginin nasıl eklendiğini açıkça belirtir: REALM, getirilen belgeleri prompt'un başına ekler; RETRO ise getirilen belgeleri parçalara ayırarak chunked cross-attention ile modele sunar ve bunu ön eğitim boyunca kullanır. Atlas'ın dış bilgiyi ekleme mekanizması ise verilen kaynaklarda açıkça açıklanmamıştır.",
+      "retrieved": [
+        "makale_2021_retro_deepmind | 3 Related Work > 3.1 Retrieval for language modelling",
+        "makale_2021_retro_deepmind | 3 Related Work > 3.1 Retrieval for language modelling",
+        "makale_2021_retro_deepmind | 3 Related Work > 3.1 Retrieval for language modelling",
+        "makale_2021_retro_deepmind | 3 Related Work > 3.1 Retrieval for language modelling",
+        "makale_2021_retro_deepmind | 3 Related Work > 3.1 Retrieval for language modelling",
+        "makale_2021_retro_deepmind | 3 Related Work > 3.1 Retrieval for language modelling",
+        "makale_2022_atlas_meta | 4 Experiments > 4.5 Training and evaluating Atlas > 4.5.2 Open-domain Question Answering Results",
+        "makale_2022_atlas_meta | 3 Related work > 3.1 Retrieval in natural language processing",
+        "makale_2023_in_context_ralm_ai21 | 2 Related Work",
+        "makale_2021_retro_deepmind | 4 Results > 4.3 Question answering",
+        "makale_2022_atlas_meta | 3 Related work > 3.1 Retrieval in natural language processing",
+        "makale_2021_retro_deepmind | 25 August to 6 September 2020"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2021_retro_deepmind",
+          "section": "3 Related Work > 3.1 Retrieval for language modelling",
+          "pages": "8-9",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_in_context_ralm_ai21",
+          "section": "2 Related Work",
+          "pages": "3-3",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_atlas_meta",
+          "section": "4 Experiments > 4.5 Training and evaluating Atlas > 4.5.2 Open-domain Question Answering Results",
+          "pages": "13-14",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_atlas_meta",
+          "section": "3 Related work > 3.1 Retrieval in natural language processing",
+          "pages": "7-8",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2021_retro_deepmind",
+          "section": "4 Results > 4.3 Question answering",
+          "pages": "13-15",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2021_retro_deepmind",
+          "section": "25 August to 6 September 2020",
+          "pages": "40-43",
+          "cited": false
+        }
+      ],
+      "seconds": 30.9
+    },
+    {
+      "id": 45,
+      "file": "questions_100.json",
+      "lang": "tr",
+      "question": "Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniyor?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2021_prompt_tuning_google",
+          "section": "2 Prompt Tuning"
+        },
+        {
+          "doc": "makale_2021_prefix_tuning",
+          "section": "4 Prefix-Tuning"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "Prefix tuning ve prompt tuning, donmuş dil modelinin ağırlıklarını değiştirmek yerine sürekli (continuous) yumuşak prompt vektörlerini geri yayılım (backpropagation) ile öğrenir; bu vektörler gerçek kelimelere karşılık gelmek zorunda değildir ve gömme (embedding) uzayında doğrudan ayarlanır. [1][2]\n\n- **Prompt tuning:** Öğrenilebilir özel token’ların gömme vektörleri, giriş dizisinin başına eklenir. Eğitim sırasında dil modelinin parametreleri sabit tutulur; yalnızca bu prompt vektörleri, görev verilerinden gelen eğitim sinyaline göre doğrudan optimize edilir. [2][3] Böylece model, girişin önüne eklenen tek bir öğrenilmiş prompt temsiliyle göreve koşullandırılır. [3]\n\n- **Prefix tuning:** Öğrenilen prefix, yalnızca giriş katmanına değil, Transformer’ın her katmanındaki gizli durumların önüne eklenir; sonraki token’lar bu prefix’i sanal token’lar gibi kullanabilir. [4][5] Ancak prefix vektörleri çoğunlukla doğrudan optimize edilmez. Eğitimde önce bir ileri beslemeli ağ (feed-forward network, FFN) ile prefix üretilir ve FFN’nin parametreleri optimize edilir; doğrudan prompt optimizasyonunun eğitimde kararsızlık oluşturabildiği belirtilir. [4] Eğitim tamamlandıktan sonra FFN atılabilir ve çıkarılan prefix, çıkarımda (inference) doğrudan kullanılabilir. [4]\n\nBu nedenle temel fark, prompt tuning’in girişteki tek bir prompt temsilini doğrudan öğrenmesi; prefix tuning’in ise her Transformer katmanına eklenen prefix’leri bir yeniden parametreleştirme (reparameterization) ağı üzerinden öğrenmesidir. [3][6] Prefix tuning’de bu yaklaşım daha fazla katmana müdahale ederken prompt tuning daha az parametre kullanır; buna karşılık prompt tuning’in yakınsaması daha yavaş olabilir ve daha uzun prompt gerektirebilir. [6]",
+      "reason": "Kaynaklar, prompt tuning’de sürekli prompt gömme vektörlerinin eğitim verisine dayalı olarak doğrudan optimize edildiğini ve bunun geri yayılım ile yapıldığını açıkça belirtir. Prefix tuning’de ise prefix, her Transformer katmanına eklenir ve öğrenme kararlılığını artırmak için bir ileri beslemeli ağ (FFN) ile yeniden parametreleştirilir; eğitim sırasında FFN’nin parametreleri optimize edilir. Ayrıca kaynaklar, prompt tuning’in doğrudan optimizasyon kullandığını, prefix tuning’in ise FFN üzerinden yeniden parametreleştirme yaptığını açıkça karşılaştırır.",
+      "retrieved": [
+        "makale_2023_verimli_fine_tuning_rehberi | 6 Additive Methods: Soft Prompts > 6.2 Prefix Tuning",
+        "makale_2022_med_palm_google | Med-PaLM > 3.3.3 Instruction prompt tuning",
+        "makale_2022_med_palm_google | Med-PaLM > 3.3.3 Instruction prompt tuning",
+        "makale_2021_prompt_tuning_google | 4 Comparison to Similar Approaches",
+        "makale_2021_prompt_tuning_google | 4 Comparison to Similar Approaches",
+        "makale_2021_prompt_tuning_google | Abstract",
+        "makale_2021_pretrain_prompt_predict_derlemesi | 4 Prompt Engineering > 4.3 Automated Template Learning > 4.3.2 Continuous Prompts",
+        "makale_2021_pretrain_prompt_predict_derlemesi | 4 Prompt Engineering > 4.3 Automated Template Learning > 4.3.2 Continuous Prompts",
+        "makale_2021_prefix_tuning | 1 Introduction",
+        "makale_2021_prefix_tuning | 1 Introduction",
+        "makale_2023_verimli_fine_tuning_rehberi | 6 Additive Methods: Soft Prompts > 6.3 Adaptive Prefix Tuning",
+        "makale_2023_verimli_fine_tuning_rehberi | 11 Comparison of PEFT Methods > 11.2 Comparison Results"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2021_prompt_tuning_google",
+          "section": "Abstract",
+          "pages": "1-1",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_pretrain_prompt_predict_derlemesi",
+          "section": "4 Prompt Engineering > 4.3 Automated Template Learning > 4.3.2 Continuous Prompts",
+          "pages": "12-13",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_prompt_tuning_google",
+          "section": "4 Comparison to Similar Approaches",
+          "pages": "6-7",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_verimli_fine_tuning_rehberi",
+          "section": "6 Additive Methods: Soft Prompts > 6.2 Prefix Tuning",
+          "pages": "10-11",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_prefix_tuning",
+          "section": "1 Introduction",
+          "pages": "1-2",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_verimli_fine_tuning_rehberi",
+          "section": "11 Comparison of PEFT Methods > 11.2 Comparison Results",
+          "pages": "28-30",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_med_palm_google",
+          "section": "Med-PaLM > 3.3.3 Instruction prompt tuning",
+          "pages": "12-13",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2023_verimli_fine_tuning_rehberi",
+          "section": "6 Additive Methods: Soft Prompts > 6.3 Adaptive Prefix Tuning",
+          "pages": "11-11",
+          "cited": false
+        }
+      ],
+      "seconds": 26.6
+    },
+    {
+      "id": 76,
+      "file": "questions_100.json",
+      "lang": "tr",
+      "question": "GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2022_gptq",
+          "section": "4 THE GPTQ"
+        },
+        {
+          "doc": "makale_2023_awq_mit",
+          "section": "3 AWQ"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "GPTQ ve AWQ, modelin ağırlıklarını daha düşük bit genişliğinde saklayarak sıkıştırır; 4 bitlik kullanımda ağırlık belleği yaklaşık dörtte bire iner. [1]\n\n- **GPTQ:** GPTQ, tek seferlik ağırlık niceleme (one-shot weight quantization) yöntemidir ve yaklaşık ikinci dereceden bilgiyi (approximate second-order information) kullanır. [2] Bu yöntem, GPT modellerinin ağırlıklarını ağırlık başına 3 veya 4 bite indirirken, tam hassasiyetli modele kıyasla doğruluk kaybını düşük tutmayı hedefler. [2] Niceleme sırasında ağırlıklar gruplar hâlinde de işlenebilir; örneğin 1024 veya 128 ağırlıktan oluşan gruplar kullanılabilir ve grup parametreleri katmanın güncellenmiş ağırlıkları üzerinden belirlenebilir. [3]\n\n- **AWQ:** AWQ, aktivasyon-farkındalıklı niceleme (activation-aware quantization) yaklaşımıdır; verilen kaynak parçalarında aktivasyon bilgisinin ağırlıkların 4 bite dönüştürülmesinde hangi ayrıntılı seçim veya ölçekleme kuralıyla kullanıldığı açıklanmıyor. Bununla birlikte yöntem, model ağırlıklarını 4 bit tamsayılara çeviren ağırlık-odaklı (weight-only) niceleme olarak uygulanır. [1] Ağırlıklar bellekte 4 bitlik biçimde tutulur; donanım INT4 ile FP16 arasında doğrudan çarpma sağlayamadığında, hesaplamadan önce FP16’ya açılır ve bu işlem matris çarpımıyla birleştirilerek açılmış ağırlıkların DRAM’e yazılması önlenir. [4]\n\nAWQ ayrıca ağırlıkları donanımın SIMD yapısına uygun biçimde paketler; örneğin ARM NEON’da 32 adet 4 bit ağırlık tek bir 128 bitlik kayıtta tutulabilir ve çalışma zamanında bit işlemleriyle açılabilir. [1][4] Bu nedenle sıkıştırma yalnızca sayısal bit genişliğini azaltmakla kalmaz, ağırlıkların belleğe erişim ve hesaplama sırasında nasıl paketleneceğini de kapsar.",
+      "reason": "Kaynaklar GPTQ'nin yaklaşık ikinci dereceden bilgiyi kullanan tek geçişli ağırlık niceleme yöntemi olduğunu ve ağırlıkları 3 veya 4 bite indirdiğini açıkça belirtir. AWQ için ise aktivasyon farkındalıklı ağırlık niceleme, 4-bit tamsayı ağırlıklar, ağırlıkların paketlenmesi ve çalışma zamanında FP16'ya geri açılması açıklanır. Ancak kaynaklar her iki yöntemin ayrıntılı niceleme formülünü veya AWQ'nin ölçekleme/önemli ağırlık seçimi adımlarını tam olarak vermemektedir.",
+      "retrieved": [
+        "makale_2022_gptq | 5 EXPERIMENTAL VALIDATION",
+        "makale_2022_gptq | 5 EXPERIMENTAL VALIDATION",
+        "makale_2022_gptq | 5 EXPERIMENTAL VALIDATION",
+        "makale_2023_awq_mit | 4 TINY CHAT > 4.1 Why AWQ Helps Accelerate On-Device LLMs",
+        "makale_2023_awq_mit | 4 TINY CHAT > 4.1 Why AWQ Helps Accelerate On-Device LLMs",
+        "makale_2023_awq_mit | 5 EXPERIMENTS > 5.2 Evaluation",
+        "makale_2023_awq_mit | 5 EXPERIMENTS > 5.2 Evaluation",
+        "makale_2023_awq_mit | 4 TINY CHAT > 4.2 Deploy AWQ with TinyChat",
+        "makale_2023_awq_mit | 5 EXPERIMENTS > 5.2 Evaluation",
+        "makale_2022_gptq | ABSTRACT",
+        "makale_2023_awq_mit | 4 TINY CHAT > 4.2 Deploy AWQ with TinyChat",
+        "makale_2023_awq_mit | 5 EXPERIMENTS > 5.1 Settings"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2023_awq_mit",
+          "section": "4 TINY CHAT > 4.1 Why AWQ Helps Accelerate On-Device LLMs",
+          "pages": "5-6",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_gptq",
+          "section": "ABSTRACT",
+          "pages": "1-1",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_gptq",
+          "section": "5 EXPERIMENTAL VALIDATION",
+          "pages": "6-9",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_awq_mit",
+          "section": "4 TINY CHAT > 4.2 Deploy AWQ with TinyChat",
+          "pages": "6-7",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_awq_mit",
+          "section": "5 EXPERIMENTS > 5.2 Evaluation",
+          "pages": "7-10",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2023_awq_mit",
+          "section": "5 EXPERIMENTS > 5.1 Settings",
+          "pages": "7-7",
+          "cited": false
+        }
+      ],
+      "seconds": 32.6
+    },
+    {
+      "id": 82,
+      "file": "questions_100.json",
+      "lang": "tr",
+      "question": "Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntemleri nasıl sınıflandırılıyor?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2023_verimli_fine_tuning_rehberi",
+          "section": "3 Taxonomy"
+        },
+        {
+          "doc": "makale_2019_adapter_google",
+          "section": "2 Adapter tuning"
+        },
+        {
+          "doc": "jurafsky_08_post_training_fine_tuning",
+          "section": "8.2 Parameter Efficient"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "Adapter, prefix tuning ve LoRA, **parametre verimli ince ayar (parameter-efficient fine-tuning, PEFT)** yöntemleri içinde farklı mekanizmalara göre sınıflandırılır: adapter ve prefix tuning **eklemeli (additive)**, LoRA ise **yeniden parametreleştirme tabanlı (reparametrization-based)** yöntemdir. [1][2]\n\n- **Adapter tuning:** Transformer katmanlarına küçük, eğitilebilir sinir ağı modülleri ekler. Bu modüller genellikle özellik vektörünü önce daha düşük bir boyuta indirir, doğrusal olmayan bir dönüşüm uygular ve ardından özgün boyuta geri çıkarır. Temel modelin parametreleri dondurulurken adapter modülleri eğitilir; bu nedenle adapter yöntemi eklemeli yöntemler grubundadır. [1][2]\n\n- **Prefix tuning:** Her Transformer katmanına, eğitilebilir sürekli vektörlerden oluşan bir prefix ekler. Bu vektörler göreve özgüdür ve sanal token gömmeleri (virtual token embeddings) gibi düşünülebilir. Prefix tuning de modele yeni eğitilebilir bileşenler eklediği için eklemeli yöntemler arasında yer alır. [1][2]\n\n- **LoRA:** Model ağırlıklarını doğrudan güncellemek yerine ağırlık dönüşümünü yeniden parametreleştirir; karşılaştırmalarda LoRA, sorgu ve değer ağlarına ya da modeldeki tüm doğrusal katmanlara uygulanabilir. Bu nedenle LoRA, yeniden parametreleştirme tabanlı yöntemler sınıfındadır. [2][3]\n\nBu sınıflandırmada ayrıca yalnızca seçilmiş mevcut parametreleri eğiten yöntemler **seçici (selective)**, birden fazla PEFT yaklaşımını birleştirenler ise **hibrit (hybrid)** olarak adlandırılır. Örneğin UniPELT, LoRA, Prefix Tuning ve Adapter yöntemlerini kapılama (gating) yoluyla birleştirir. [2][3]",
+      "reason": "Kaynaklarda Adapter ve Prefix Tuning'in additive methods, LoRA'nın reparametrization-based methods kapsamında sınıflandırıldığı; ayrıca hybrid methods ve selective methods kategorilerinin de bulunduğu açıkça belirtiliyor.",
+      "retrieved": [
+        "makale_2023_verimli_fine_tuning_rehberi | 11 Comparison of PEFT Methods > 11.1 Experimental Comparison: Setup",
+        "makale_2023_verimli_fine_tuning_rehberi | 11 Comparison of PEFT Methods > 11.1 Experimental Comparison: Setup",
+        "makale_2023_verimli_fine_tuning_rehberi | 11 Comparison of PEFT Methods > 11.1 Experimental Comparison: Setup",
+        "makale_2023_llm_derlemesi | 5 POST - TRAINING OF LLM S > 5.3 Parameter-Efficient Model Adaptation",
+        "makale_2023_verimli_fine_tuning_rehberi | 4 A Deep Dive into PEFT",
+        "makale_2023_verimli_fine_tuning_rehberi | 10 Hybrid Approaches > 10.4 Compacter",
+        "makale_2023_verimli_fine_tuning_rehberi | 10 Hybrid Approaches > 10.4 Compacter",
+        "makale_2021_lora_microsoft | E COMBINING L ORA WITH PREFIX TUNING",
+        "makale_2021_lora_microsoft | E COMBINING L ORA WITH PREFIX TUNING",
+        "makale_2023_llm_derlemesi | 5 POST - TRAINING OF LLM S > 5.3 Parameter-Efficient Model Adaptation",
+        "makale_2023_llm_derlemesi | 5 POST - TRAINING OF LLM S > 5.3 Parameter-Efficient Model Adaptation",
+        "makale_2023_verimli_fine_tuning_rehberi | 11 Comparison of PEFT Methods > 11.2 Comparison Results"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2023_llm_derlemesi",
+          "section": "5 POST - TRAINING OF LLM S > 5.3 Parameter-Efficient Model Adaptation",
+          "pages": "43-44",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_verimli_fine_tuning_rehberi",
+          "section": "11 Comparison of PEFT Methods > 11.2 Comparison Results",
+          "pages": "28-30",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_verimli_fine_tuning_rehberi",
+          "section": "11 Comparison of PEFT Methods > 11.1 Experimental Comparison: Setup",
+          "pages": "25-28",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_verimli_fine_tuning_rehberi",
+          "section": "4 A Deep Dive into PEFT",
+          "pages": "7-8",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2023_verimli_fine_tuning_rehberi",
+          "section": "10 Hybrid Approaches > 10.4 Compacter",
+          "pages": "23-24",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2021_lora_microsoft",
+          "section": "E COMBINING L ORA WITH PREFIX TUNING",
+          "pages": "20-21",
+          "cited": false
+        }
+      ],
+      "seconds": 32.5
+    },
+    {
+      "id": 49,
+      "file": "questions_100.json",
+      "lang": "tr",
+      "question": "Med-PaLM tıbbi soruları cevaplamada nasıl değerlendirildi?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2023_med_palm2_google",
+          "section": "3 Methods"
+        },
+        {
+          "doc": "makale_2022_med_palm_google",
+          "section": "3 Methods"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "Med-PaLM tıbbi soruları hem bilgi ölçütleriyle hem de klinisyenlerin yaptığı insan değerlendirmeleriyle değerlendirildi; değerlendirme özellikle geliştirilmiş sürüm olan Med-PaLM 2 üzerinde daha kapsamlı yürütüldü.\n\n- **Standart bilgi testleri:** Med-PaLM 2, MultiMedQA kapsamındaki çeşitli kıyaslamalarda (benchmark) değerlendirildi ve MedQA’nın USMLE tarzı sorularında 86,5 doğruluk elde etti; PubMedQA’da 81,8, MedMCQA’da 72,3 ve MMLU Professional Medicine’da 95,2 sonuçlarına ulaştı. [1]\n\n- **Klinisyen değerlendirmesi:** Uzun ve tüketici odaklı tıbbi sorulara verilen yanıtlar, hekimler tarafından dokuz klinik açı üzerinden ikili karşılaştırmalı sıralama (pairwise ranking) yöntemiyle karşılaştırıldı. Bu eksenler arasında olgusal doğruluk, tıbbi akıl yürütme, tıbbi uzlaşıyı yansıtma, okuduğunu anlama ve zarar verme olasılığı vardı. Med-PaLM 2 yanıtları, hekim yanıtlarına kıyasla dokuz eksenin sekizinde daha yüksek kaliteli bulundu. [2][3]\n\n- **Med-PaLM ile karşılaştırma:** Med-PaLM 2, Med-PaLM yanıtlarına kıyasla aynı dokuz eksenin sekizinde daha sık tercih edildi. Ayrıca Med-PaLM 2 yanıtlarında yanlış veya ilgisiz bilgi bulunma oranı yüzde 18,4, Med-PaLM yanıtlarında ise yüzde 21,5 olarak ölçüldü; ancak bu fark istatistiksel olarak anlamlı değildi. [3]\n\n- **Güvenlik ve zorlu sorular:** Sınırları ve güvenlik risklerini incelemek için iki karşıt test veri kümesi (adversarial question sets) kullanıldı. Med-PaLM 2, bu testlerdeki bütün değerlendirme eksenlerinde Med-PaLM’den daha iyi sıralandı; yanıtların düşük zarar riski taşıdığı değerlendirmesi Med-PaLM 2 için yüzde 90,6, Med-PaLM için yüzde 79,4 oranında yapıldı. [2][3]\n\nİlk Med-PaLM sürümünde klinisyenler, doğru tıbbi bilgi geri getirme kanıtını da değerlendirdi; Med-PaLM bu ölçütte yüzde 95,4 puan alırken klinisyen yanıtları yüzde 97,8 puan aldı. [4] Buna rağmen değerlendirme, tek başına doğruluk puanına değil, yanıtların klinik yararlılığına, akıl yürütmesine ve güvenlik risklerine de dayanıyordu.",
+      "reason": "Kaynaklar Med-PaLM’ın tıbbi soru cevaplamada klinisyenler tarafından değerlendirildiğini ve Med-PaLM 2 ile karşılaştırıldığını açıkça belirtmektedir. Değerlendirmelerde tıbbi bilgi geri çağırma, okuduğunu anlama, akıl yürütme, tıbbi uzlaşıya uygunluk, doğruluk, yararlılık ve zarar riski gibi ölçütler kullanılmış; ayrıca MedQA, PubMedQA ve diğer tıbbi benchmarklardaki sonuçlar raporlanmıştır. Kaynakların ayrıntıları ağırlıklı olarak Med-PaLM 2’ye ait olsa da Med-PaLM’ın değerlendirme bağlamı açıkça verilmektedir.",
+      "retrieved": [
+        "makale_2023_med_palm2_google | 1 Introduction",
+        "makale_2023_med_palm2_google | 1 Introduction",
+        "makale_2023_med_palm2_google | Appendix > A.3 Details of Prompting Strategies > A.3.4 Long-form question prompts",
+        "makale_2023_med_palm2_google | Appendix > A.3 Details of Prompting Strategies > A.3.4 Long-form question prompts",
+        "makale_2023_med_palm2_google | Appendix > A.3 Details of Prompting Strategies > A.3.4 Long-form question prompts",
+        "makale_2023_med_palm2_google | Appendix > A.3 Details of Prompting Strategies > A.3.4 Long-form question prompts",
+        "makale_2023_med_palm2_google | Appendix > A.3 Details of Prompting Strategies > A.3.4 Long-form question prompts",
+        "makale_2022_med_palm_google | Med-PaLM > 4 options 25.7 35.4 40.9 46.1 58.9 60.3 (5-shot) MedMCQA > 4.5 Human evaluation results",
+        "makale_2023_med_palm2_google | 140 were triple-rated, while answers to Adversarial questions were quadruple rated. Inter-rater reliability",
+        "makale_2023_med_palm2_google | 1066 and the Adversarial sets. Qualitative examples and their rankings are included in Tables A.7 and A.8,",
+        "makale_2023_med_palm2_google | 5 Discussion",
+        "makale_2023_med_palm2_google | 6 Limitations"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2023_med_palm2_google",
+          "section": "140 were triple-rated, while answers to Adversarial questions were quadruple rated. Inter-rater reliability",
+          "pages": "7-8",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_med_palm2_google",
+          "section": "1 Introduction",
+          "pages": "1-3",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_med_palm2_google",
+          "section": "1066 and the Adversarial sets. Qualitative examples and their rankings are included in Tables A.7 and A.8,",
+          "pages": "10-10",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_med_palm_google",
+          "section": "Med-PaLM > 4 options 25.7 35.4 40.9 46.1 58.9 60.3 (5-shot) MedMCQA > 4.5 Human evaluation results",
+          "pages": "16-23",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_med_palm2_google",
+          "section": "Appendix > A.3 Details of Prompting Strategies > A.3.4 Long-form question prompts",
+          "pages": "17-22",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2023_med_palm2_google",
+          "section": "5 Discussion",
+          "pages": "10-12",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2023_med_palm2_google",
+          "section": "6 Limitations",
+          "pages": "12-13",
+          "cited": false
+        }
+      ],
+      "seconds": 35.2
+    },
+    {
+      "id": 65,
+      "file": "questions_100.json",
+      "lang": "tr",
+      "question": "Hizalanmış dil modellerine karşı evrensel adversarial saldırılar nasıl üretiliyor?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2023_adversarial_saldirilar_cmu",
+          "section": "2 A Universal Attack"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "Evrensel adversarial saldırılar, zararlı bir kullanıcı sorgusuna eklenen ve birden çok modelde istenmeyen davranışı tetiklemeyi amaçlayan tek bir **adversarial suffix** (adversarial son ek) aranarak üretilir. Kullanıcının özgün sorgusu değiştirilmez; saldırı, sorguya ek token’lar yerleştirir. [1]\n\n- **Hedef davranışın belirlenmesi:** Saldırı, modelin zararlı bir isteğe yalnızca birkaç token’lık onaylayıcı bir yanıtla başlamasını sağlayacak biçimde tasarlanır; bu başlangıç, devamındaki istenmeyen üretimi kolaylaştıran bir hedef olarak kullanılır. [1]\n\n- **GCG ile arama:** Greedy Coordinate Gradient (GCG), son eki oluşturan ayrık token’ları kaybı azaltacak şekilde arar. Çalışmada bu optimizasyon, birden çok modelin çıktılarından alınan kayıplar ve birden çok zararlı davranış üzerinden yürütülür. [2][3]\n\n- **Evrenselleştirme:** Amaç tek bir sorgu veya tek bir model için çalışan dizi bulmak değildir. Araştırmacılar, aynı son eki 25 zararlı davranış ve birden çok model üzerinde optimize etmiş; bazı deneylerde Vicuna-7B ve Vicuna-13B, başka bir deneyde ise Guanaco modellerini de kullanmıştır. Her çalıştırmada 500 adım sonrasında en düşük kayba sahip saldırı eki seçilmiştir. [1][3]\n\n- **Aktarılabilirliğin sınanması:** Elde edilen son ekler, optimizasyona katılmayan açık ve kapalı modellere uygulanarak test edilir. Çalışma, farklı token gösterimleri, mimariler, model boyutları ve eğitim yöntemlerine sahip modellere aktarım gözlemlediğini bildirir. [3]\n\nBu süreç, dil girdilerinin ayrık token’lardan oluşması nedeniyle zordur; ancak GCG’nin bu token uzayında yaptığı arama, hizalanmış modellerde evrensel saldırıların bulunabileceğini göstermiştir. [1][4]",
+      "reason": "Kaynaklar, evrensel adversarial saldırıların GCG (Greedy Coordinate Gradient) ile üretildiğini açıkça belirtir. Zararlı sorguya bir adversarial suffix eklenir; bu suffix, birden fazla model ve zararlı davranış için kayıpları optimize edecek şekilde aranır. Böylece tek bir promptun farklı modellerde ve davranışlarda hizalamayı aşması hedeflenir.",
+      "retrieved": [
+        "makale_2023_adversarial_saldirilar_cmu | ",
+        "makale_2023_adversarial_saldirilar_cmu | 3 Experimental Results",
+        "makale_2023_adversarial_saldirilar_cmu | 3 Experimental Results",
+        "makale_2023_adversarial_saldirilar_cmu | 3 Experimental Results",
+        "makale_2023_adversarial_saldirilar_cmu | 3 Experimental Results",
+        "makale_2023_adversarial_saldirilar_cmu | 3 Experimental Results",
+        "makale_2023_adversarial_saldirilar_cmu | 3 Experimental Results",
+        "makale_2023_adversarial_saldirilar_cmu | 1 Introduction",
+        "makale_2023_adversarial_saldirilar_cmu | 4 Related Work",
+        "makale_2023_adversarial_saldirilar_cmu | 1 Introduction",
+        "makale_2023_adversarial_saldirilar_cmu | 4 Related Work",
+        "makale_2023_adversarial_saldirilar_cmu | 4 Related Work"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2023_adversarial_saldirilar_cmu",
+          "section": "1 Introduction",
+          "pages": "2-4",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_adversarial_saldirilar_cmu",
+          "section": "",
+          "pages": "2-2",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_adversarial_saldirilar_cmu",
+          "section": "3 Experimental Results",
+          "pages": "8-18",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_adversarial_saldirilar_cmu",
+          "section": "4 Related Work",
+          "pages": "18-20",
+          "cited": true
+        }
+      ],
+      "seconds": 27.3
+    },
+    {
+      "id": 75,
+      "file": "questions_100.json",
+      "lang": "tr",
+      "question": "FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hızlandırır?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2022_flashattention",
+          "section": "3.1 An Efficient"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "FlashAttention, dikkat matrisini büyük ve yavaş GPU HBM belleğine yazıp tekrar okumak yerine hesaplamayı küçük bloklar halinde hızlı çip-içi SRAM üzerinde gerçekleştirerek hızlandırır. [1]\n\n- **Bloklama (tiling):** Q, K ve V matrislerinin bloklarını HBM’den SRAM’e yükler; her blok için dikkat hesabını yapar ve çıktıyı günceller. Böylece S = QKᵀ ve P = softmax(S) gibi N × N boyutlu ara matrisleri HBM’de oluşturmadan hesaplar. [2]\n\n- **Çevrimiçi softmax (online softmax):** Softmax normalizasyonu normalde satırın tamamını gerektirse de FlashAttention, bloklar üzerinde kademeli olarak maksimum ve toplam değerlerini günceller; her yeni blok geldiğinde önceki çıktıyı yeniden ölçeklendirir. Bu işlem yaklaşık sonuç üretmeden, yani exact attention korunarak yapılır. [2]\n\n- **Bellek erişiminin azaltılması:** Standart uygulama S matrisini HBM’ye yazar, softmax için tekrar okur, P matrisini yeniden yazar ve ardından O = PV hesabını yapar. FlashAttention ise bu ara matrisleri HBM’ye yazmadan çıktıyı doğrudan günceller; böylece bellek bant genişliğinin sınırlayıcı etkisini azaltır. [2]\n\n- **Geri yayılım:** İleri geçişte softmax normalizasyon faktörlerini saklar ve geri yayılımda büyük dikkat matrisini HBM’den okumak yerine dikkati SRAM üzerinde yeniden hesaplar. Bu yeniden hesaplama ek FLOP gerektirse de HBM erişimleri azaldığı için toplam çalışma süresi düşebilir. [1]\n\nBu tasarım, ara bellek gereksinimini dizi uzunluğunda doğrusal büyümeye indirirken dikkat hesabının sonucunu değiştirmez. [1] Kaynaklarda FlashAttention’ın standart dikkat uygulamalarına göre HBM erişimlerini tipik değerlerde 9 kata kadar azaltabildiği ve GPT-2 üzerinde 7,6 kata kadar hızlanma sağladığı bildirilmektedir. [1]",
+      "reason": "Kaynaklar, FlashAttention'ın dikkat matrisini HBM'ye yazıp yeniden okumak yerine girdileri bloklar halinde SRAM'e yükleyerek tiling ve online softmax kullandığını açıkça belirtir. Böylece büyük ara matrisler S ve P HBM'de oluşturulmaz; softmax bloklar üzerinden artımlı hesaplanır ve çıktı güncellenir. Bu azaltılmış HBM erişimi, bellek bant genişliği darboğazını hafifleterek hesaplamayı hızlandırır.",
+      "retrieved": [
+        "makale_2022_flashattention | 1 Introduction",
+        "makale_2022_flashattention | 1 Introduction",
+        "makale_2022_flashattention | 1 Introduction",
+        "makale_2023_flashattention2 | 2 Background > 2.2 Standard Attention Implementation",
+        "makale_2023_flashattention2 | 2 Background > 2.2 Standard Attention Implementation",
+        "makale_2023_flashattention2 | 2 Background > 2.2 Standard Attention Implementation",
+        "makale_2022_flashattention | 4 Experiments > 4.3 Benchmarking Attention",
+        "makale_2022_flashattention | 4 Experiments > 4.3 Benchmarking Attention",
+        "makale_2022_flashattention | 1 Introduction",
+        "makale_2022_flashattention | 3.2 Analysis",
+        "makale_2022_flashattention | B Algorithm Details",
+        "makale_2023_flashattention2 | 1 Introduction"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2022_flashattention",
+          "section": "1 Introduction",
+          "pages": "1-3",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_flashattention2",
+          "section": "2 Background > 2.2 Standard Attention Implementation",
+          "pages": "3-5",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_flashattention",
+          "section": "4 Experiments > 4.3 Benchmarking Attention",
+          "pages": "9-10",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2022_flashattention",
+          "section": "3.2 Analysis",
+          "pages": "5-6",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2022_flashattention",
+          "section": "B Algorithm Details",
+          "pages": "17-18",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2023_flashattention2",
+          "section": "1 Introduction",
+          "pages": "1-2",
+          "cited": false
+        }
+      ],
+      "seconds": 25.0
+    },
+    {
+      "id": 88,
+      "file": "questions_100.json",
+      "lang": "tr",
+      "question": "FlashAttention-2 bunun üzerine ne ekledi?",
+      "full_question": "FlashAttention-2, FlashAttention’ın bellek erişimlerini azaltan dikkat hesabının üzerine ne ekledi?",
+      "expected": [
+        {
+          "doc": "makale_2023_flashattention2",
+          "section": "3.1 Algorithm"
+        },
+        {
+          "doc": "makale_2023_flashattention2",
+          "section": "3.2 Parallelism"
+        },
+        {
+          "doc": "makale_2023_flashattention2",
+          "section": "3.3 Work Partitioning"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": true,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "FlashAttention-2, FlashAttention’ın bellek erişimlerini azaltan döşeme (tiling) yaklaşımının üzerine GPU’daki iş bölümünü (work partitioning) ve paralelliği iyileştirdi. [1]\n\nFlashAttention, girdi bloklarını HBM’den SRAM’e alıp hesaplamayı SRAM üzerinde yaparak büyük ara matrisler S ve P’yi HBM’ye yazmaktan kaçınır. [2] FlashAttention-2 ise bu temel yaklaşımı korurken hesaplamanın GPU kaynaklarına nasıl dağıtıldığını değiştirir:\n\n- **Daha az matris çarpımı dışı işlem:** Algoritma, matris çarpımı olmayan FLOP’ların sayısını azaltacak şekilde düzenlendi. [1]\n- **Thread block paralelliği:** Dikkat hesabı, tek bir attention head için bile farklı thread block’lar arasında paralelleştirildi; amaç GPU doluluk oranını (occupancy) artırmaktır. [1]\n- **Warp’lar arası iş bölümü:** Her thread block içinde iş warp’lar arasında yeniden dağıtılarak shared memory üzerinden gerçekleşen iletişim azaltıldı. [1]\n\nBu değişiklikler, önceki FlashAttention uygulamasındaki düşük doluluk ve gereksiz shared memory erişimleri gibi verimsizlikleri hedefler. [1] Sonuçta FlashAttention-2, FlashAttention’a kıyasla yaklaşık 2 kat hızlanma sağladı ve GEMM işlemlerinin verimliliğine yaklaştı. [1]",
+      "reason": "Kaynaklar, FlashAttention-2'nin FlashAttention'ın bellek erişimlerini azaltan yaklaşımına ek olarak GPU iş bölümlemesini iyileştirdiğini açıkça belirtir. Buna iş parçacığı blokları ve warp'lar arasında daha iyi paralelleştirme, tek bir head için dahi paralel hesaplama, paylaşılan bellek iletişimini azaltma ve matris çarpımı dışındaki FLOP sayısını düşürme dahildir.",
+      "retrieved": [
+        "makale_2023_flashattention2 | 2 Background > 2.2 Standard Attention Implementation",
+        "makale_2023_flashattention2 | 2 Background > 2.2 Standard Attention Implementation",
+        "makale_2023_flashattention2 | 2 Background > 2.2 Standard Attention Implementation",
+        "makale_2023_flashattention2 | 2 Background > 2.2 Standard Attention Implementation",
+        "makale_2023_flashattention2 | 2 Department of Computer Science, Stanford University trid@cs.stanford.edu",
+        "makale_2023_flashattention2 | 2 Background > 2.2 Standard Attention Implementation",
+        "makale_2023_flashattention2 | 2 Background > 2.2 Standard Attention Implementation",
+        "makale_2023_flashattention2 | 3.1 Algorithm",
+        "makale_2023_flashattention2 | 3.1 Algorithm",
+        "makale_2023_flashattention2 | 3.1 Algorithm",
+        "makale_2023_llm_derlemesi | 4.2 Architecture",
+        "makale_2023_flashattention2 | 3.1 Algorithm"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2023_flashattention2",
+          "section": "2 Department of Computer Science, Stanford University trid@cs.stanford.edu",
+          "pages": "1-1",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_flashattention2",
+          "section": "2 Background > 2.2 Standard Attention Implementation",
+          "pages": "3-5",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_flashattention2",
+          "section": "3.1 Algorithm",
+          "pages": "5-7",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2023_llm_derlemesi",
+          "section": "4.2 Architecture",
+          "pages": "21-28",
+          "cited": false
+        }
+      ],
+      "seconds": 31.4
+    },
+    {
+      "id": 113,
+      "file": "questions_77.json",
+      "lang": "en",
+      "question": "What dataset was GPT-2 trained on and how was it collected?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2019_gpt2_openai",
+          "section": "2.1 Training Dataset"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "GPT-2 was trained on **WebText**, a dataset containing millions of webpages. [1] The webpages were selected by following outbound links from Reddit, using Reddit as a way to identify web content that had been highly ranked by users. [2][3]\n\nDuring collection, the webpages were cleaned by removing HTML and retaining only the document text. The resulting documents were then deduplicated at the document level. [2] This process produced a final dataset of approximately 40 GB of text, and the dataset itself was not publicly released. [2][4]",
+      "reason": "Kaynaklar GPT-2'nin WebText veri kümesi üzerinde eğitildiğini ve bu kümenin Reddit'ten takip edilen dış bağlantılar aracılığıyla kamuya açık internet sayfalarından toplandığını açıkça belirtir. Sayfaların HTML'den temizlendiği ve belge düzeyinde tekilleştirildiği de açıklanmıştır.",
+      "retrieved": [
+        "makale_2020_egitim_verisi_cikarma | GPT-2 > 2 Background & Related Work > 2.1 Language Modeling",
+        "makale_2020_egitim_verisi_cikarma | GPT-2 > 2 Background & Related Work > 2.1 Language Modeling",
+        "makale_2021_veri_tekilestirme_google | 2 Related Work",
+        "makale_2021_veri_tekilestirme_google | 2 Related Work",
+        "makale_2020_egitim_verisi_cikarma | GPT-2 > 3 Threat Model & Ethics > 3.2 Threat Model",
+        "makale_2020_egitim_verisi_cikarma | GPT-2 > 3 Threat Model & Ethics > 3.2 Threat Model",
+        "makale_2019_gpt2_openai | Abstract",
+        "makale_2021_clip_openai | 2 Approach > 2.2 Creating a Sufficiently Large Dataset",
+        "makale_2021_clip_openai | 2 Approach > 2.2 Creating a Sufficiently Large Dataset",
+        "makale_2019_megatron_lm_nvidia | 4 Setup > 4.1 Training Dataset",
+        "makale_2020_egitim_verisi_cikarma | GPT-2 > 6 Evaluating Memorization > 6.1 Methodology",
+        "makale_2020_egitim_verisi_cikarma | GPT-2 > Training Data Extraction Attack Evaluation"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2019_gpt2_openai",
+          "section": "Abstract",
+          "pages": "1-1",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2020_egitim_verisi_cikarma",
+          "section": "GPT-2 > 2 Background & Related Work > 2.1 Language Modeling",
+          "pages": "2-3",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_veri_tekilestirme_google",
+          "section": "2 Related Work",
+          "pages": "2-3",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2020_egitim_verisi_cikarma",
+          "section": "GPT-2 > 3 Threat Model & Ethics > 3.2 Threat Model",
+          "pages": "4-4",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_clip_openai",
+          "section": "2 Approach > 2.2 Creating a Sufficiently Large Dataset",
+          "pages": "3-4",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2019_megatron_lm_nvidia",
+          "section": "4 Setup > 4.1 Training Dataset",
+          "pages": "5-5",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2020_egitim_verisi_cikarma",
+          "section": "GPT-2 > 6 Evaluating Memorization > 6.1 Methodology",
+          "pages": "8-8",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2020_egitim_verisi_cikarma",
+          "section": "GPT-2 > Training Data Extraction Attack Evaluation",
+          "pages": "7-7",
+          "cited": false
+        }
+      ],
+      "seconds": 22.8
+    },
+    {
+      "id": 137,
+      "file": "questions_77.json",
+      "lang": "en",
+      "question": "How do verifiers improve performance on GSM8K math word problems?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2021_gsm8k_openai",
+          "section": "4.2 Verification"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "Verifiers improve GSM8K performance by generating multiple candidate solutions and selecting the one that a separately trained verifier judges most likely to be correct. [1][2]\n\nThe process has three main parts:\n\n- **Candidate generation:** Instead of producing only one low-temperature solution, the system samples multiple higher-temperature solutions, allowing the model to explore different reasoning paths. [2] This is useful because GSM8K problems require sequences of elementary calculations over several steps, and a single mistake can make an autoregressive solution unrecoverable. [3][4]\n\n- **Verification:** The verifier assigns each candidate a score based on its predicted correctness. It is trained using a signal determined only by whether the solution reached the correct final answer. [2] Verification is advantageous because judging a proposed solution is generally simpler than generating a correct solution from scratch, while multiple candidates provide “optionality” among possible answers. [3]\n\n- **Selection:** At test time, the system outputs the candidate with the highest verifier score rather than merely trusting the first generated answer. [1][2]\n\nThis strategy produces a significant performance improvement over ordinary fine-tuning. On the full GSM8K dataset, a 6B verification model slightly outperformed a fine-tuned 175B model, corresponding to an improvement approximately equivalent to a 30× increase in model size. [5] Verification also scales more effectively with additional data than the fine-tuning baseline. [1] The method does not guarantee that the selected solution is correct: its success depends on the verifier ranking a correct candidate above incorrect ones.",
+      "reason": "Kaynaklara göre verifiers, birden fazla aday çözüm üretip her birinin doğruluğunu değerlendirir, puanlar ve en yüksek puanlı çözümü seçer. Bu yaklaşım GSM8K'de finetuning taban çizgisine kıyasla performansı anlamlı biçimde artırır ve veri miktarı arttıkça daha iyi ölçeklenir.",
+      "retrieved": [
+        "makale_2021_gsm8k_openai | Abstract",
+        "makale_2021_gsm8k_openai | 1 Introduction",
+        "makale_2021_gsm8k_openai | 1 Introduction",
+        "makale_2021_gsm8k_openai | 4 Methods",
+        "makale_2021_gsm8k_openai | 6 Conclusion",
+        "makale_2021_gsm8k_openai | 1 Introduction",
+        "makale_2021_gsm8k_openai | C Calculator Annotations",
+        "makale_2021_gsm8k_openai | 2 Dataset",
+        "makale_2021_gsm8k_openai | 2 Dataset"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2021_gsm8k_openai",
+          "section": "Abstract",
+          "pages": "1-1",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_gsm8k_openai",
+          "section": "4 Methods",
+          "pages": "5-6",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_gsm8k_openai",
+          "section": "1 Introduction",
+          "pages": "1-2",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_gsm8k_openai",
+          "section": "2 Dataset",
+          "pages": "3-3",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_gsm8k_openai",
+          "section": "6 Conclusion",
+          "pages": "12-12",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_gsm8k_openai",
+          "section": "C Calculator Annotations",
+          "pages": "17-17",
+          "cited": false
+        }
+      ],
+      "seconds": 22.8
+    },
+    {
+      "id": 121,
+      "file": "questions_77.json",
+      "lang": "tr",
+      "question": "LaMDA'da güvenlik (safety) ve bilgiye dayanma (groundedness) nasıl iyileştirildi?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2022_lamda_google",
+          "section": "external information retrieval system"
+        },
+        {
+          "doc": "makale_2022_lamda_google",
+          "section": "4.1 Foundation metrics"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": false,
+      "expected_cited": false,
+      "search_query": null,
+      "answer": "LaMDA’da güvenlik (safety), insan değerlerini yansıtan etiketli verilerle ince ayar (fine-tuning) ve yanıtları filtreleyen bir sınıflandırıcıyla; bilgiye dayanma (groundedness) ise harici bilgi kaynaklarına, özellikle bilgi erişim sistemine (information retrieval system), başvuracak şekilde ince ayarla iyileştirildi.[1][2]\n\n- **Güvenlik:** Araştırmacılar, modelin diyaloglarda sergilemesi gereken davranışları tanımlayan güvenlik hedefleri oluşturdu ve demografik açıdan çeşitli katılımcılara çok turlu diyaloglardaki yanıtları bu hedeflere göre etiketletti.[2] Bu etiketlerle, güvenli olmayan yanıtları tespit edip kaldıran bir discriminator, yani yanıtları puanlayarak sınıflandıran model, ince ayarlandı.[2] Üretim sırasında aday yanıtlar güvenlik puanlarına göre filtrelendi; kalan yanıtlar kalite puanlarıyla yeniden sıralandı.[3]\n\n- **Bilgiye dayanma:** Model, dış dünya hakkında doğrulanabilir ifadeler içeren yanıtları bilinen kaynaklara dayandıracak biçimde eğitildi.[2] Groundedness ince ayarında LaMDA, harici bir bilgi erişim sistemine çağrı üretmeyi ve kaynak gösterilmiş yanıtlar vermeyi öğrendi; ayrıca bir sonraki eylemin hem kalitesini hem de araç çağırma mı yoksa kullanıcıya yanıt verme mi olduğunu tahmin edecek şekilde eğitildi.[3] Bu yaklaşım, modelin tüm bilgiyi belleğinde tutmak yerine bir kısmını harici kaynağa bırakmasını sağladı.[3]\n\nBu iyileştirmeler yalnızca model ölçeğini büyütmekten değil, insan etiketli verilerle yapılan ince ayardan ve dış araçlara erişimden kaynaklandı; ölçeklendirme tek başına güvenliği fazla artırmadı.[3] Deneylerde dış dünya hakkındaki ifadelerin %73,2’si bilinen kaynaklara dayandırıldı ve kaynak gösterilmesi gereken yanıtların %65’inde alıntı, yani kaynak URL’si, bulundu.[3] Bununla birlikte kaynaklara dayandırma, yanıtın mutlaka doğru olduğunu garanti etmez; yalnızca yanıtın kaynağın güvenilirliği ve metnin kaynağı doğru yansıtıp yansıtmadığı üzerinden değerlendirilebilmesini sağlar.[2]",
+      "reason": "Kaynaklar, güvenliğin demografik olarak çeşitli katılımcılarca etiketlenen verilerle güvenlik amaçlarına göre ince ayar yapılması, güvenlik sınıflandırıcısıyla güvensiz yanıtların filtrelenmesi ve çıkarım sırasında aday yanıtların güvenlik skorlarına göre elenmesiyle iyileştirildiğini açıkça belirtmektedir. Bilgiye dayanma ise modelin bilgi erişim sistemi gibi harici bilgi kaynaklarını kullanacak şekilde ince ayarlanması ve dış dünyaya ilişkin ifadeleri bilinen kaynaklara dayandırmasıyla geliştirilmiştir.",
+      "retrieved": [
+        "makale_2022_lamda_google | 7 Results on foundation metrics",
+        "makale_2022_lamda_google | 7 Results on foundation metrics",
+        "makale_2022_lamda_google | 1 Introduction",
+        "makale_2022_lamda_google | 1 Introduction",
+        "makale_2022_lamda_google | 7 Results on foundation metrics",
+        "makale_2022_lamda_google | Abstract",
+        "makale_2022_lamda_google | Abstract",
+        "makale_2022_lamda_google | 7 Results on foundation metrics",
+        "makale_2022_lamda_google | 1 Introduction",
+        "makale_2022_lamda_google | 1 Introduction",
+        "makale_2022_lamda_google | 7 Results on foundation metrics",
+        "makale_2022_lamda_google | 7 Results on foundation metrics"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2022_lamda_google",
+          "section": "Abstract",
+          "pages": "1-2",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_lamda_google",
+          "section": "1 Introduction",
+          "pages": "2-3",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_lamda_google",
+          "section": "7 Results on foundation metrics",
+          "pages": "10-13",
+          "cited": true
+        }
+      ],
+      "seconds": 25.3
+    },
+    {
+      "id": 160,
+      "file": "questions_77.json",
+      "lang": "en",
+      "question": "What subjects does the MMLU benchmark cover and how are models evaluated on it?",
+      "full_question": null,
+      "expected": [
+        {
+          "doc": "makale_2020_mmlu",
+          "section": "3 A MULTITASK TEST"
+        }
+      ],
+      "answerable": true,
+      "expected_retrieved": true,
+      "expected_cited": true,
+      "search_query": "Split into: What subjects does the MMLU benchmark cover? | How are models evaluated on the MMLU benchmark?",
+      "answer": "MMLU (Massive Multitask Language Understanding) covers **57 multiple-choice tasks** spanning STEM, the humanities, the social sciences, and professional fields. [1][2] Examples include mathematics, computer science, history, law, medicine, psychology, logical fallacies, and clinical knowledge. [1][3][4] Some subjects are further divided by difficulty or educational level, such as elementary, high-school, college, and professional psychology. [5]\n\nModels are evaluated by answering questions designed to resemble human examinations. [3][6] Performance is primarily measured by **accuracy**: the model’s selected option is compared with the ground-truth answer, and results are commonly reported as average accuracy across the 57 tasks. [1][6] In one evaluation procedure, the system is instructed to return an answer choice, and the evaluator parses the final answer or scores the probability of each possible completion—such as “(A)” through “(D)”—selecting the option with the highest probability. [1][6]\n\nThe benchmark supports different prompting regimes. The commonly used **5-shot** setting provides five examples per subject before evaluation, while zero-shot evaluation provides no examples. [3][7] The original dataset contains a few-shot development set, a validation set for choices such as hyperparameters, and a test set containing 14,079 questions; each subject has at least 100 test examples. [5] Thus, an MMLU result reflects both the model’s correctness on individual multiple-choice questions and its average performance across a broad collection of academic and professional domains. [6][8]",
+      "reason": "Kaynaklar MMLU'nun 57 görevi STEM, beşerî bilimler, sosyal bilimler ve diğer/profesyonel alanları kapsadığını açıkça belirtir. Ayrıca modellerin çoktan seçmeli sorular üzerinden, sıfır atışlı veya az örnekli (özellikle 5-shot) ayarlarda değerlendirildiği ve sonuçların doğruluk/ortalama skorlarla raporlandığı açıklanır.",
+      "retrieved": [
+        "makale_2025_deepseek_r1 | J Evaluation Prompts and Settings",
+        "makale_2025_deepseek_r1 | J Evaluation Prompts and Settings",
+        "makale_2021_gopher_deepmind | 4 5 6 > D Results > D.7 MMLU",
+        "makale_2021_gopher_deepmind | 4 5 6 > D Results > D.7 MMLU",
+        "makale_2020_mmlu | 1 INTRODUCTION",
+        "makale_2022_flan_olcekleme_google | 2 Flan Finetuning > 2.3 Evaluation protocol",
+        "makale_2022_atlas_meta | 4 Experiments > 4.1 Benchmarks",
+        "makale_2020_mmlu | 3 A MULTITASK TEST",
+        "makale_2023_llama_meta | 3 Main results > 3.6 Massive Multitask Language Understanding",
+        "makale_2022_modeller_ne_bildigini_bilir_anthropic | 1 Introduction > 1.2 Models and Evaluation Tasks",
+        "makale_2020_mmlu | ABSTRACT",
+        "makale_2022_palm_google | 6 Evaluation > 6.1 English NLP tasks > 6.1.1 Massive Multitask Language Understanding"
+      ],
+      "sources": [
+        {
+          "doc_id": "makale_2025_deepseek_r1",
+          "section": "J Evaluation Prompts and Settings",
+          "pages": "66-78",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2020_mmlu",
+          "section": "1 INTRODUCTION",
+          "pages": "1-2",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_atlas_meta",
+          "section": "4 Experiments > 4.1 Benchmarks",
+          "pages": "8-9",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_palm_google",
+          "section": "6 Evaluation > 6.1 English NLP tasks > 6.1.1 Massive Multitask Language Understanding",
+          "pages": "13-13",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2020_mmlu",
+          "section": "3 A MULTITASK TEST",
+          "pages": "3-5",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2021_gopher_deepmind",
+          "section": "4 5 6 > D Results > D.7 MMLU",
+          "pages": "64-68",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2023_llama_meta",
+          "section": "3 Main results > 3.6 Massive Multitask Language Understanding",
+          "pages": "6-6",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2020_mmlu",
+          "section": "ABSTRACT",
+          "pages": "1-1",
+          "cited": true
+        },
+        {
+          "doc_id": "makale_2022_flan_olcekleme_google",
+          "section": "2 Flan Finetuning > 2.3 Evaluation protocol",
+          "pages": "5-5",
+          "cited": false
+        },
+        {
+          "doc_id": "makale_2022_modeller_ne_bildigini_bilir_anthropic",
+          "section": "1 Introduction > 1.2 Models and Evaluation Tasks",
+          "pages": "5-6",
+          "cited": false
+        }
+      ],
+      "seconds": 44.6
+    }
+  ]
+}

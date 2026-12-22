@@ -1,0 +1,96 @@
+elif@db01 AI-RAG % venv_mac/bin/python tests/eval.py v3_dev_jina --no-api --dataset bge_ft_v3 --file tests/questions_100.json --split dev --reranker=jinaai/jina-reranker-v3.5
+W1211 14:58:57.705000 19385 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Test: v3_dev_jina | file: questions_100.json | split: dev | model: bge_ft_v3 | reranker: rerank jinaai/jina-reranker-v3.5 | search only | 62 questions
+
+Loading embedding model: /Users/elif/Desktop/AI-RAG/models/bge-m3-ai-v3
+Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 391/391 [00:00<00:00, 16278.78it/s]
+Embedding model ready.
+Loading jinaai/jina-reranker-v3.5 ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+config.json: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1.52k/1.52k [00:00<00:00, 2.28MB/s]
+modeling.py: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████| 10.4k/10.4k [00:00<00:00, 11.9MB/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/jinaai/jina-reranker-v3.5:
+- modeling.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1.04GB, 11.4MB/s  
+model.safetensors: reconstructing file: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 1.19GB / 1.19GB, 74.7MB/s  
+Loading weights: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [00:01<00:00, 268.72it/s]
+generation_config.json: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████| 202/202 [00:00<00:00, 614kB/s]
+Reranker ready (listwise, device: mps:0).
+tokenizer_config.json: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 10.7k/10.7k [00:00<00:00, 6.05MB/s]
+vocab.json: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 2.78M/2.78M [00:00<00:00, 21.5MB/s]
+merges.txt: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1.67M/1.67M [00:00<00:00, 26.4MB/s]
+tokenizer.json: downloading bytes: ███████████████████████████████████████████████████████████████████████████████████████████████████████████████| 3.40MB,  326kB/s  
+tokenizer.json: reconstructing file: 100%|███████████████████████████████████████████████████████████████████████████████████████████████| 11.4MB / 11.4MB, 1.11MB/s  
+added_tokens.json: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 795/795 [00:00<00:00, 2.10MB/s]
+special_tokens_map.json: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████| 777/777 [00:00<00:00, 1.87MB/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+ 1 [normal   tr] rank 3 ✓                   Batch normalization eğitim sırasında hangi sorunu çözmeyi amaçlar ve n
+ 3 [normal   tr] rank 2 ✓                   Layer normalization ile batch normalization arasındaki fark nedir, RMS
+ 5 [normal   tr] rank 1 ✓                   Bilgi damıtma (knowledge distillation) nedir, küçük bir model büyük mo
+ 6 [normal   en] rank 2 ✓                   What is the bias-variance tradeoff, and what is the double descent phe
+ 8 [normal   en] rank 1 ✓                   Why does training with very large minibatches require scaling the lear
+10 [normal   tr] rank 1 ✓                   XOR problemi tek katmanlı bir algılayıcıyla neden çözülemez, gizli kat
+11 [normal   tr] rank 1 ✓                   Tekrarlayan sinir ağlarında zaman içinde geri yayılım neden gradyanlar
+12 [normal   tr] rank 1 ✓                   word2vec'teki negatif örnekleme ne işe yarar?
+14 [normal   tr] NOT FOUND ✗                Bahdanau dikkat mekanizması seq2seq modellerindeki hangi darboğazı çöz
+16 [normal   en] rank 2 ✓                   What is a mixture-of-experts layer and how does the router choose whic
+17 [normal   tr] rank 2 ✓                   Multi-query attention ve grouped-query attention çıkarımı nasıl hızlan
+19 [normal   en] rank 1 ✓                   What are emergent abilities in large language models?
+21 [normal   tr] rank 7 ✓                   DPO, RLHF'teki ayrı ödül modeline neden ihtiyaç duymaz?
+22 [normal   tr] rank 2 ✓                   RLAIF yönteminde insan tercihleri yerine ne kullanılıyor?
+24 [normal   en] rank 3 ✓                   How does FLAN show that instruction tuning improves zero-shot performa
+26 [normal   en] rank 4 ✓                   What is GRPO and how does it differ from PPO?
+27 [normal   tr] rank 5 ✓                   E5 ve BGE-M3 gibi metin gömme modelleri nasıl eğitiliyor?
+29 [normal   tr] rank 2 ✓                   BERT'te kelimeler nasıl maskeleniyor ve sonraki cümle tahmini görevi n
+31 [normal   tr] rank 1 ✓                   Zincirleme düşünme (chain-of-thought) prompting akıl yürütme görevleri
+33 [normal   tr] rank 1 ✓                   Self-Refine'da model kendi cevabını geri bildirimle nasıl iyileştirir?
+35 [normal   en] rank 4 ✓                   How does Toolformer learn when and how to call an external API?
+36 [normal   tr] rank 1 ✓                   Dense Passage Retrieval (DPR) soruları ve pasajları nasıl eşleştirir?
+38 [normal   tr] NOT FOUND ✗                REALM, RETRO ve Atlas dil modeline dış bilgiyi nasıl ekliyor?
+40 [normal   en] rank 6 ✓                   Why do language models use information placed in the middle of a long 
+41 [normal   tr] rank 1 ✓                   Self-RAG'deki yansıtma (reflection) tokenları ne işe yarar?
+43 [normal   tr] rank 4 ✓                   LLM tabanlı otonom ajanların temel bileşenleri nelerdir?
+45 [normal   tr] NOT FOUND ✗                Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniy
+46 [normal   tr] rank 2 ✓                   Codex'in kod üretme başarısı nasıl ölçüldü, pass@k ne demek?
+48 [normal   tr] rank 1 ✓                   StarCoder eğitim verisindeki kişisel bilgileri nasıl temizledi?
+50 [normal   tr] rank 2 ✓                   CLIP görüntüleri ve metinleri aynı uzayda nasıl eşleştiriyor?
+51 [normal   en] rank 1 ✓                   How does LLaVA connect a vision encoder to a language model?
+53 [normal   tr] rank 6 ✓                   Whisper neden zayıf denetimli ama çok büyük bir veriyle eğitildi?
+55 [normal   tr] rank 1 ✓                   GPT benzeri modeller iş gücünde hangi meslekleri daha çok etkiliyor?
+56 [normal   tr] rank 2 ✓                   Gemini 1.5 milyonlarca tokenlık bağlamda bilgiyi bulma yeteneği nasıl 
+57 [normal   tr] rank 1 ✓                   Halüsinasyon türleri nelerdir, içsel ve dışsal halüsinasyon arasındaki
+59 [normal   en] rank 2 ✓                   What does TruthfulQA measure, and why do larger models sometimes score
+61 [normal   tr] rank 4 ✓                   DetectGPT yapay zeka tarafından yazılmış metni nasıl tespit ediyor?
+62 [normal   tr] rank 4 ✓                   LLM filigranı (watermark) nasıl çalışıyor?
+64 [normal   tr] rank 1 ✓                   Sleeper agents çalışmasında arka kapılı davranış güvenlik eğitimiyle n
+66 [normal   tr] rank 1 ✓                   Llama Guard zararlı girdi ve çıktıları nasıl sınıflandırıyor?
+67 [normal   en] rank 1 ✓                   What is reward hacking and why is it considered an AI safety problem?
+69 [normal   tr] rank 3 ✓                   Dil modellerindeki toplumsal önyargı nasıl ölçülür ve nasıl azaltılır?
+71 [normal   tr] rank 1 ✓                   Constitutional AI'da model kendi cevabını eleştirip düzeltmeyi nasıl ö
+72 [normal   tr] rank 1 ✓                   ZeRO optimizasyonu veri paralel eğitimde bellek kullanımını nasıl azal
+74 [normal   tr] rank 8 ✓                   Gradient checkpointing hesaplama karşılığında bellekten nasıl tasarruf
+76 [normal   tr] NOT FOUND ✗                GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?
+77 [normal   en] rank 4 ✓                   Why do activation outliers make LLM quantization hard, and how does Sm
+79 [normal   tr] rank 1 ✓                   vLLM'deki PagedAttention KV önbelleğini nasıl yönetiyor?
+81 [normal   en] rank 1 ✓                   How should a large Transformer be partitioned across chips for efficie
+82 [normal   tr] NOT FOUND ✗                Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntem
+83 [followup tr] rank 1 ✓                   peki uzmanlar arasında yük dengesizliği olursa ne yapılıyor?
+84 [followup tr] rank 1 ✓                   peki bu yöntem iletişim maliyetini ne kadar artırıyor?
+85 [followup tr] rank 3 ✓                   bu yöntemde beta parametresi neyi kontrol ediyor?
+86 [followup tr] rank 1 ✓                   peki küçük modellerde de aynı şekilde işe yarıyor mu?
+87 [followup tr] rank 1 ✓                   peki metin başka kelimelerle yeniden yazılınca filigran bozuluyor mu?
+90 [followup en] rank 2 ✓                   could the code it generates contain security problems or other risks?
+91 [trap     tr] (skipped)                  Claude Opus 5 modelinin bağlam penceresi kaç token?
+93 [trap     tr] (skipped)                  OpenAI'nin 2026 yılındaki geliri ne kadar?
+95 [trap     en] (skipped)                  Who won the 2022 FIFA World Cup?
+96 [trap     tr] (skipped)                  Kubernetes'te bir uygulama otomatik olarak nasıl ölçeklenir?
+98 [trap     en] (skipped)                  How many parameters does GPT-4o have?
+100 [trap     tr] (skipped)                  NVIDIA H100 ekran kartının satış fiyatı ne kadar?
+
+============================================================
+Hit@8: 51/56 (91%)   Hit@3: 40/56 (71%)   MRR: 0.610
+Right source not found for: [14, 38, 45, 76, 82]
+Results: tests/results/eval_v3_dev_jina_20261211_1531.json
+elif@db01 AI-RAG % 

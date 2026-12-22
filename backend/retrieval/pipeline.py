@@ -1,20 +1,6 @@
-"""
-The RAG pipeline: question -> search -> check -> answer.
-
-    ask_question()
-      1. cache: was the same question answered before?            (retrieval/cache.py)
-      2. follow-up: "peki neden?" -> stand-alone question           (retrieval/query.py)
-      3. search_split(): multi-part question -> sub-questions       (retrieval/query.py)
-           search(): dense (bge-m3, Qdrant) + BM25 -> RRF -> reranker -> neighbor chunks
-      4. answerability: can these chunks answer the question?       (generation/checker.py)
-         no -> one more search with an English rewrite, then give up politely
-      5. answer with [n] citations                                  (generation/generator.py)
-      6. citations renumbered in reading order                      (generation/citations.py)
-
-Run directly to ask one question in the terminal:
-    python backend/retrieval/pipeline.py
-"""
+import os
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -22,339 +8,560 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from config import CHUNKS_FILE, DATASETS, DEFAULT_DATASET, api_disabled
-from embedding.model import embed, get_model
-from embedding.qdrant import get_client
-from generation.checker import check_answerability
-from generation.citations import renumber_citations
-from generation.generator import generate_answer
+from config import chunksFile, datasets, defaultDataset, apiDisabled
+from embedding.model import embed, getModel
+from embedding.qdrant import chunkId, getClient
+from generation.checker import checkAnswerability
+from generation.citations import renumberCitations
+from generation.generator import generateAnswer
+from generation.phrases import addPhrases, isRetry
 from retrieval import cache
-from retrieval.bm25 import bm25_search, get_index
-from retrieval.query import complete_question, split_question, write_search_query
-from retrieval.reranker import rerank, rerank_multi
+from retrieval.bm25 import bm25Search, getIndex
+from retrieval.query import completeQuestion, splitQuestion, writeSearchQuery
+from retrieval.reranker import rerank, rerankMulti
 
-DENSE_TOP_K = 30       # candidates from vector search
-BM25_TOP_K = 30        # candidates from keyword search
-CANDIDATE_COUNT = 30   # RRF candidates sent to the reranker
-FINAL_TOP_K = 8        # chunks kept after reranking (sent to GPT)
-MAX_CHUNKS = 12        # with neighbor chunks added
-RRF_K = 60
+# arama ayarları
+denseTopK = 30
+bm25TopK = 30
+candidateCount = int(os.environ.get("RAG_CANDIDATES", 30))
+finalTopK = 8
+maxPerDoc = int(os.environ.get("RAG_MAX_PER_DOC", 3))
+maxChunks = 12
+rrfK = 60
+rerankMode = os.environ.get("RAG_RERANK", "rerank")
 
-ANSWER_STYLE = "style6"   # bump when the answer prompt changes, so old cached answers are not reused
+answerStyle = "style6"
 
-# English search text of the last search (shown in the UI and the tests)
-last_search = {"query": None}
+progress = threading.local()
+lastSearch = {"query": None}
 
 
-# ---- Search ----
-def dense_search(question, dataset, top_k=DENSE_TOP_K):
+class Stopped(Exception):
+    pass
+
+
+def setProgress(callback, stopEvent=None):
+    progress.callback = callback
+    progress.stopEvent = stopEvent
+
+
+# bekleme ekranına hangi adımda olduğumuzu gönder
+def report(step, **data):
+    stopEvent = getattr(progress, "stopEvent", None)
+    if stopEvent is not None and stopEvent.is_set():
+        raise Stopped()
+
+    callback = getattr(progress, "callback", None)
+    if callback:
+        event = {"step": step}
+        event.update(data)
+        try:
+            callback(event)
+        except Exception:
+            pass
+
+
+# soruyu vektöre çevirip qdrant'ta en yakın parçaları bul
+def denseSearch(question, dataset, topK=denseTopK):
     vector = embed(question, dataset["model"]).tolist()
-    response = get_client().query_points(collection_name=dataset["collection"], query=vector,
-                                         limit=top_k, with_payload=True)
-    return [{"id": p.id, "rank": rank, "score": p.score, "payload": p.payload}
-            for rank, p in enumerate(response.points, start=1)]
+    response = getClient().query_points(collection_name=dataset["collection"], query=vector,
+                                        limit=topK, with_payload=True)
+
+    results = []
+    rank = 0
+    for p in response.points:
+        rank = rank + 1
+        results.append({"id": p.id, "rank": rank, "score": p.score, "payload": p.payload})
+    return results
 
 
-def rrf(*result_lists, k=RRF_K):
-    """Reciprocal Rank Fusion: every list gives 1 / (k + rank) to each result it contains."""
+def rrfScore(item):
+    return item["rrf_score"]
+
+
+# iki aramanın sıralamasını tek listede birleştir: her parça 1 / (60 + sırası) puan alır
+def rrf(*resultLists, k=rrfK):
     fused = {}
-    for results, kind in result_lists:
+    for results, kind in resultLists:
         for r in results:
-            item = fused.setdefault(r["id"], {"id": r["id"], "payload": r["payload"], "rrf_score": 0.0,
-                                              "dense_rank": None, "dense_score": None,
-                                              "bm25_rank": None, "bm25_score": None})
+            if r["id"] not in fused:
+                fused[r["id"]] = {"id": r["id"], "payload": r["payload"], "rrf_score": 0.0,
+                                  "dense_rank": None, "dense_score": None,
+                                  "bm25_rank": None, "bm25_score": None}
+            item = fused[r["id"]]
             item["rrf_score"] += 1 / (k + r["rank"])
+
             if kind:
-                item[f"{kind}_rank"], item[f"{kind}_score"] = r["rank"], r["score"]
-    return sorted(fused.values(), key=lambda x: x["rrf_score"], reverse=True)
+                item[kind + "_rank"] = r["rank"]
+                item[kind + "_score"] = r["score"]
+
+    return sorted(fused.values(), key=rrfScore, reverse=True)
 
 
-def search(question, dataset_name=DEFAULT_DATASET, translate=None, top_k=FINAL_TOP_K,
-           neighbors=True, use_reranker=True):
-    """
-    Hybrid search for one question.
-    translate: None = dataset setting; True = also search with the English rewrite (fallback).
-    neighbors: False when sub-question results are merged later.
-    use_reranker: False returns the first CANDIDATE_COUNT RRF results (scored later in one batch).
-    """
-    if dataset_name not in DATASETS:
-        raise ValueError(f"Unknown dataset: {dataset_name}")
-    dataset = DATASETS[dataset_name]
-    finish = add_neighbors if neighbors else (lambda chosen: chosen)
+def search(question, datasetName=defaultDataset, translate=None, topK=finalTopK,
+           neighbors=True, useReranker=True, skipRerank=False):
+    if datasetName not in datasets:
+        raise ValueError(f"Unknown dataset: {datasetName}")
+    dataset = datasets[datasetName]
 
-    lists = [(dense_search(question, dataset), "dense"), (bm25_search(question, BM25_TOP_K), "bm25")]
+    def finish(chosen):
+        if neighbors:
+            return addNeighbors(chosen)
+        return chosen
 
-    # Query rewriting: Turkish / everyday wording -> English technical terms.
-    # The four result lists of the two queries are fused with RRF.
-    last_search["query"] = None
-    if dataset["translate"] if translate is None else translate:
-        english = write_search_query(question)
+    if rerankMode == "dense":
+        return finish(denseSearch(question, dataset, topK))
+
+    # hem anlam araması hem kelime araması
+    lists = []
+    lists.append((denseSearch(question, dataset), "dense"))
+    lists.append((bm25Search(question, bm25TopK), "bm25"))
+
+    if translate is None:
+        useTranslate = dataset["translate"]
+    else:
+        useTranslate = translate
+
+    lastSearch["query"] = None
+    if useTranslate:
+        english = writeSearchQuery(question)
         if english:
-            last_search["query"] = english
-            lists += [(dense_search(english, dataset), None), (bm25_search(english, BM25_TOP_K), None)]
+            lastSearch["query"] = english
+            lists.append((denseSearch(english, dataset), None))
+            lists.append((bm25Search(english, bm25TopK), None))
 
     fused = rrf(*lists)
-    if not use_reranker:
-        return fused[:CANDIDATE_COUNT]
-    if dataset["rerank"]:
-        return finish(rerank(question, fused[:CANDIDATE_COUNT], top_k))
-    return finish(fused[:top_k])
+
+    if not useReranker:
+        return fused[:candidateCount]
+    if skipRerank:
+        return finish(fused[:topK])
+
+    # 30 aday reranker'a gidiyor, en iyi 8 tanesi kalıyor
+    if dataset["rerank"] and rerankMode != "none":
+        report("rerank", candidates=min(len(fused), candidateCount))
+    if dataset["rerank"] and rerankMode == "fuse":
+        return finish(fuseWithReranker(question, fused[:candidateCount], topK))
+    if dataset["rerank"] and rerankMode != "none":
+        candidates = fused[:candidateCount]
+        ranked = rerank(question, candidates, len(candidates))
+        return finish(pickVaried(ranked, topK))
+    return finish(pickVaried(fused, topK))
 
 
-def search_split(question, dataset_name=DEFAULT_DATASET):
-    """
-    If the question asks several things ("nedir, nasıl anlaşılır ve nasıl önlenir?"), split it,
-    search every sub-question separately (the reranker scores each chunk against ITS OWN
-    sub-question) and merge with an equal share per sub-question. One-part questions go
-    through the normal search.
-    """
+# aynı bölümü iki kere alma, bir pdf'ten en fazla maxPerDoc parça al
+def pickVaried(results, count):
+    chosen = []
+    skipped = []
+    sections = set()
+    docCounts = {}
+
+    for r in results:
+        payload = r.get("payload", {})
+        section = payload.get("section_id") or r["id"]
+        doc = payload.get("doc_id")
+
+        if section in sections:
+            continue
+        if docCounts.get(doc, 0) >= maxPerDoc:
+            skipped.append(r)
+            continue
+
+        sections.add(section)
+        docCounts[doc] = docCounts.get(doc, 0) + 1
+        chosen.append(r)
+        if len(chosen) == count:
+            return chosen
+
+    # yeterince farklı kaynak yoksa kalan yerleri sıradakilerle doldur
+    for r in skipped:
+        if len(chosen) == count:
+            break
+        chosen.append(r)
+
+    return chosen
+
+
+def fusedScore(item):
+    return item["fused_score"]
+
+
+# denenip bırakılan yöntem: reranker sırasını da rrf'ye katmak
+def fuseWithReranker(question, candidates, topK):
+    ranked = rerank(question, candidates, len(candidates))
+
+    i = 0
+    for c in ranked:
+        i = i + 1
+        c["rerank_rank"] = i
+        scores = []
+        for r in (c.get("dense_rank"), c.get("bm25_rank"), i):
+            if r:
+                scores.append(1 / (rrfK + r))
+        c["fused_score"] = sum(scores)
+
+    ordered = sorted(ranked, key=fusedScore, reverse=True)
+    return ordered[:topK]
+
+
+# soru birden çok şey soruyorsa her alt soruyu ayrı ara, sonra sırayla birleştir
+def searchSplit(question, datasetName=defaultDataset):
     t0 = time.perf_counter()
-    parts = split_question(question)
-    t_split = time.perf_counter() - t0
-    if not parts:
-        return search(question, dataset_name)
-    share = -(-FINAL_TOP_K // len(parts)) + 1          # 2 sub-questions: 5 each, 3: 4 each
+    parts = splitQuestion(question)
+    tSplit = time.perf_counter() - t0
 
-    # 1) sub-question searches in parallel (dense + BM25 + RRF, no reranker yet)
+    if not parts:
+        return search(question, datasetName)
+
+    # her alt soruya düşen parça sayısı (yukarı yuvarla, +1)
+    share = finalTopK // len(parts)
+    if finalTopK % len(parts) != 0:
+        share = share + 1
+    share = share + 1
+
+    # reranker'a giden toplam aday sayısı tek soruluk aramayla aşağı yukarı aynı kalsın
+    perPart = candidateCount // len(parts)
+    if perPart < 10:
+        perPart = 10
+
+    def searchPart(part):
+        found = search(part["search"], datasetName, neighbors=False, useReranker=False)
+        return found[:perPart]
+
     t1 = time.perf_counter()
     with ThreadPoolExecutor(max_workers=len(parts)) as pool:
-        candidates = list(pool.map(
-            lambda p: search(p["search"], dataset_name, neighbors=False, use_reranker=False), parts))
-    t_search = time.perf_counter() - t1
+        candidates = list(pool.map(searchPart, parts))
+    tSearch = time.perf_counter() - t1
 
-    # 2) reranker: each candidate against its own sub-question, all in one batch
+    candidateTotal = 0
+    for c in candidates:
+        candidateTotal = candidateTotal + len(c)
+
     t2 = time.perf_counter()
-    if DATASETS[dataset_name]["rerank"]:
-        ranked = rerank_multi([(p["search"], c) for p, c in zip(parts, candidates)], share * 3)
+    if datasets[datasetName]["rerank"]:
+        report("rerank", candidates=candidateTotal, parts=len(parts))
+        groups = []
+        for p, c in zip(parts, candidates):
+            groups.append((p["search"], c))
+        ranked = rerankMulti(groups, share * 3)
     else:
-        ranked = [c[:share * 3] for c in candidates]
-    print(f"[time] split {t_split:.1f}s | search {t_search:.1f}s | reranker {time.perf_counter() - t2:.1f}s "
-          f"({sum(len(c) for c in candidates)} candidates)")
+        ranked = []
+        for c in candidates:
+            ranked.append(c[:share * 3])
+    tRerank = time.perf_counter() - t2
+    print(f"[time] split {tSplit:.1f}s | search {tSearch:.1f}s | reranker {tRerank:.1f}s ({candidateTotal} candidates)")
 
-    # 3) per sub-question: at most one chunk per section (variety; neighbors are added later)
+    # her alt sorudan çeşitli kaynaklardan 'share' kadar parça seç
     picks = []
     for results in ranked:
-        chosen, sections = [], set()
-        for r in results:
-            section = r.get("payload", {}).get("section_id") or r["id"]
-            if section not in sections:
-                sections.add(section)
-                chosen.append(r)
-            if len(chosen) == share:
-                break
-        picks.append(chosen)
+        picks.append(pickVaried(results, share))
 
-    # 4) round robin: first of each, then second of each ... (balanced)
-    merged, seen = [], set()
+    # sırayla birer tane alarak birleştir
+    merged = []
+    seen = set()
     for i in range(share):
         for chosen in picks:
             if i < len(chosen) and chosen[i]["id"] not in seen:
                 seen.add(chosen[i]["id"])
                 merged.append(chosen[i])
-    print(f"[split] {len(parts)} sub-questions, {len(merged)} chunks: " + " | ".join(p["search"] for p in parts))
-    last_search["query"] = "Split into: " + " | ".join(p["question"] for p in parts)
-    return add_neighbors(merged)
+
+    searchTexts = []
+    questionTexts = []
+    for p in parts:
+        searchTexts.append(p["search"])
+        questionTexts.append(p["question"])
+    print(f"[split] {len(parts)} sub-questions, {len(merged)} chunks: " + " | ".join(searchTexts))
+    lastSearch["query"] = "Split into: " + " | ".join(questionTexts)
+    return addNeighbors(merged)
 
 
-def add_neighbors(results):
-    """
-    A section can be split into several chunks. For every chunk found, the chunks right before
-    and after it are added too, so an explanation that continues in the next chunk is not cut
-    in half. Sections can be 30 chunks long, so only neighbors are added (not the whole section),
-    best-ranked chunks first, up to MAX_CHUNKS in total.
-    """
-    chunks, _ = get_index()
+# bulunan parçanın aynı bölümdeki önceki ve sonraki parçasını da ekle
+def addNeighbors(results):
+    chunks, _ = getIndex()
     if not chunks or "section_id" not in chunks[0]:
         return results
-    position = {(c.get("section_id"), c.get("part")): (i, c) for i, c in enumerate(chunks, start=1)}
-    taken = {r["id"] for r in results}
+
+    position = {}
+    for c in chunks:
+        position[(c.get("section_id"), c.get("part"))] = c
+
+    taken = set()
+    for r in results:
+        taken.add(r["id"])
+
     extra = []
     for r in results:
         p = r.get("payload", {})
-        section, part = p.get("section_id"), p.get("part")
+        section = p.get("section_id")
+        part = p.get("part")
         if not section or not part:
             continue
+
         for other in (part - 1, part + 1):
-            if len(results) + len(extra) >= MAX_CHUNKS:
+            if len(results) + len(extra) >= maxChunks:
                 break
             found = position.get((section, other))
-            if found and found[0] not in taken:
-                taken.add(found[0])
-                extra.append((r["id"], {"id": found[0], "payload": found[1], "rrf_score": 0.0,
-                                        "dense_rank": None, "dense_score": None, "bm25_rank": None,
-                                        "bm25_score": None, "neighbor": True}))
-    # each neighbor goes right next to the chunk it belongs to (reading order is kept)
+            if not found:
+                continue
+            foundId = chunkId(found)
+            if foundId not in taken:
+                taken.add(foundId)
+                neighbor = {"id": foundId, "payload": found, "rrf_score": 0.0,
+                            "dense_rank": None, "dense_score": None, "bm25_rank": None,
+                            "bm25_score": None, "neighbor": True}
+                extra.append((r["id"], neighbor))
+
+    # komşu parça, bulunduğu parçanın hemen arkasına gelsin
     output = []
     for r in results:
         output.append(r)
-        output.extend(n for owner, n in extra if owner == r["id"])
+        for owner, neighbor in extra:
+            if owner == r["id"]:
+                output.append(neighbor)
     return output
 
 
-def search_report(question, dataset_name=DEFAULT_DATASET, targets=(), depth=300):
-    """
-    Free search diagnostics (no GPT): dense, BM25, RRF and reranker rankings for one query, and
-    where the given section names ("Weight Decay", "Dropout") appear in each list.
-    Development and report use only; the site does not depend on it.
-    """
-    dataset = DATASETS[dataset_name]
-    dense = dense_search(question, dataset, top_k=depth)
-    bm = bm25_search(question, top_k=depth)
-    fused = rrf((dense[:DENSE_TOP_K], "dense"), (bm[:BM25_TOP_K], "bm25"))
-    reranked = rerank(question, [dict(r) for r in fused[:CANDIDATE_COUNT]], CANDIDATE_COUNT)
+# /api/search için: hedef bölüm hangi aramada kaçıncı sırada çıktı
+def searchReport(question, datasetName=defaultDataset, targets=(), depth=300):
+    dataset = datasets[datasetName]
+    dense = denseSearch(question, dataset, topK=depth)
+    bm = bm25Search(question, topK=depth)
+    fused = rrf((dense[:denseTopK], "dense"), (bm[:bm25TopK], "bm25"))
+
+    copies = []
+    for r in fused[:candidateCount]:
+        copies.append(dict(r))
+    reranked = rerank(question, copies, candidateCount)
 
     def label(r):
         p = r.get("payload", {})
-        return f"{p.get('doc_id')} p.{p.get('page_start')} | {str(p.get('section', '')).split(' > ')[-1][:60]}"
+        section = str(p.get("section", "")).split(" > ")[-1]
+        return f"{p.get('doc_id')} p.{p.get('page_start')} | {section[:60]}"
 
-    def first_rank(results, target):
-        for i, r in enumerate(results, start=1):
-            if target.lower() in str(r.get("payload", {}).get("section", "")).lower():
+    def firstRank(results, target):
+        i = 0
+        for r in results:
+            i = i + 1
+            section = str(r.get("payload", {}).get("section", ""))
+            if target.lower() in section.lower():
                 return i
         return None
 
+    targetRanks = {}
+    for t in targets:
+        targetRanks[t] = {
+            "dense": firstRank(dense, t),
+            "bm25": firstRank(bm, t),
+            "rrf_top30": firstRank(fused[:candidateCount], t),
+            "rerank": firstRank(reranked, t),
+        }
+
+    rerankTop = []
+    for r in reranked[:10]:
+        rerankTop.append(f"{r.get('rerank_score', 0):.3f} {label(r)}")
+    denseTop = []
+    for r in dense[:10]:
+        denseTop.append(label(r))
+    bm25Top = []
+    for r in bm[:10]:
+        bm25Top.append(label(r))
+
     return {
         "question": question,
-        "target_ranks": {t: {"dense": first_rank(dense, t), "bm25": first_rank(bm, t),
-                             "rrf_top30": first_rank(fused[:CANDIDATE_COUNT], t),
-                             "rerank": first_rank(reranked, t)} for t in targets},
-        "rerank_top10": [f"{r.get('rerank_score', 0):.3f} {label(r)}" for r in reranked[:10]],
-        "dense_top10": [label(r) for r in dense[:10]],
-        "bm25_top10": [label(r) for r in bm[:10]],
+        "target_ranks": targetRanks,
+        "rerank_top10": rerankTop,
+        "dense_top10": denseTop,
+        "bm25_top10": bm25Top,
     }
 
 
-# ---- Labels ----
-def page_label(p):
-    start, end = p.get("page_start"), p.get("page_end")
+def pageLabel(p):
+    start = p.get("page_start")
+    end = p.get("page_end")
     if not start:
         return ""
-    return f"p. {start}" if not end or end == start else f"p. {start}-{end}"
+    if not end or end == start:
+        return f"p. {start}"
+    return f"p. {start}-{end}"
 
 
-def source_label(p):
-    """e.g. "BERT | 3 BERT > 3.1 Pre-training BERT | p. 4-5" """
-    parts = [p.get("source_name") or p.get("doc_id") or "Source", p.get("section") or "", page_label(p)]
-    return " | ".join(x for x in parts if x)
+def sourceLabel(p):
+    parts = []
+    name = p.get("source_name") or p.get("doc_id") or "Source"
+    section = p.get("section") or ""
+    page = pageLabel(p)
+    for x in (name, section, page):
+        if x:
+            parts.append(x)
+    return " | ".join(parts)
 
 
-# ---- Question -> answer ----
-def preload(dataset_name=DEFAULT_DATASET):
-    """Load the embedding model when the server starts, so the first question does not wait."""
-    get_model(DATASETS[dataset_name]["model"])
+# site açılırken modelleri önceden yükle, ilk soru beklemesin
+def preload(datasetName=defaultDataset):
+    getModel(datasets[datasetName]["model"])
+    if datasets[datasetName]["rerank"] and rerankMode not in ("none", "dense"):
+        from retrieval.reranker import getReranker
+        getReranker()
 
 
-def ask_question(question, dataset_name=DEFAULT_DATASET, history=None):
+def askQuestion(question, datasetName=defaultDataset, history=None):
     question = question.strip()
     if not question:
         return {"success": False, "answerable": False, "question": question,
                 "answer": "Lütfen bir soru giriniz.", "sources": []}
 
-    # Answer cache. The key is the stand-alone question: search, check and answer only ever
-    # see that question, so the same full question always leads to the same answer. For speed
-    # the question is first looked up as typed (no GPT call); if it is not found, it is
-    # completed with the chat context and looked up once more.
-    use_cache = cache.is_enabled() and dataset_name in DATASETS
-    if use_cache:
-        version = f"{cache.version_tag(dataset_name, CHUNKS_FILE)}:{ANSWER_STYLE}"
-        vector = embed(question, DATASETS[dataset_name]["model"])
+    # "anlamadım" gibi bir tekrar anlatma isteği mi
+    retry = False
+    if history and isRetry(question):
+        retry = True
+
+    # önce önbelleğe bak (tekrar anlatmada bakma, aynı cevap gelmesin)
+    useCache = cache.isEnabled() and datasetName in datasets
+    if retry:
+        useCache = False
+    if useCache:
+        version = f"{cache.versionTag(datasetName, chunksFile)}:{answerStyle}"
+        vector = embed(question, datasets[datasetName]["model"])
         hit = cache.lookup(question, vector, version)
         if hit:
             hit["full_question"] = None
-            return hit
+            return addPhrases(hit)
 
-    # Chat context: a follow-up such as "peki neden?" becomes a stand-alone question using the
-    # previous turns. Every later step (search, check, answer) uses this full question.
-    full_question = None
+    # takip sorusuysa önceki konuşmaya bakarak tamamla
+    fullQuestion = None
     if history:
-        full_question = complete_question(question, history)
-        if full_question and full_question.strip() != question:
-            question = full_question.strip()
-            if use_cache:
-                vector = embed(question, DATASETS[dataset_name]["model"])
+        report("context")
+        fullQuestion = completeQuestion(question, history)
+        if fullQuestion and fullQuestion.strip() != question:
+            question = fullQuestion.strip()
+            if useCache:
+                vector = embed(question, datasets[datasetName]["model"])
                 hit = cache.lookup(question, vector, version)
                 if hit:
-                    hit["full_question"] = full_question   # the UI shows this request's full question
-                    return hit
+                    hit["full_question"] = fullQuestion
+                    return addPhrases(hit)
         else:
-            full_question = None
+            fullQuestion = None
 
-    result = answer_question(question, dataset_name, full_question)
-    if use_cache:
+    # tekrar anlatmada önceki cevabı da yazma adımına ver
+    previousAnswer = None
+    if retry:
+        previousAnswer = history[-1].get("answer") or None
+
+    result = answerQuestion(question, datasetName, fullQuestion, previousAnswer)
+    if useCache:
         cache.store(question, vector, result, version)
-    return result
+    return addPhrases(result, retry)
 
 
-def answer_question(question, dataset_name, full_question):
+def answerQuestion(question, datasetName, fullQuestion, previousAnswer=None):
     t = time.perf_counter()
-    results = search_split(question, dataset_name)
+    report("search")
+    results = searchSplit(question, datasetName)
     print(f"[time] search total {time.perf_counter() - t:.1f}s")
 
-    t = time.perf_counter()
-    check = check_answerability(question, results)
-    answerable, reason = check.get("answerable", False), check.get("reason", "")
+    foundSources = []
+    for r in results:
+        p = r.get("payload", {})
+        foundSources.append({
+            "doc": p.get("source_name") or p.get("doc_id") or "Source",
+            "doc_id": p.get("doc_id"),
+            "section": p.get("section") or "",
+            "page": pageLabel(p),
+        })
+    report("sources", sources=foundSources)
+    report("check")
 
-    # Fallback: if the search without translation did not find enough (wording differences like
-    # "anlatır mısın" found / "açıklar mısın" not found), rewrite the question into English
-    # search terms and search ONCE more. Normal questions never pay for the translation.
-    if not answerable and not DATASETS[dataset_name]["translate"] and not api_disabled():
-        retry = search(question, dataset_name, translate=True)
-        if last_search["query"]:
-            second = check_answerability(question, retry)
+    # kaynaklarda cevap var mı (tekrar anlatmada bakma, bu soru az önce cevaplandı)
+    t = time.perf_counter()
+    if previousAnswer:
+        check = {"answerable": True, "reason": "re-explaining the previous answer"}
+    else:
+        check = checkAnswerability(question, results)
+    answerable = check.get("answerable", False)
+    reason = check.get("reason", "")
+
+    outOfScope = bool(check.get("out_of_scope", False))
+    if outOfScope:
+        print("[check] out of scope, no second search")
+
+    # cevap yoksa bir kere de ingilizce çeviriyle ara (reranker'sız)
+    if not answerable and not outOfScope and not datasets[datasetName]["translate"] and not apiDisabled():
+        report("retry")
+        retry = search(question, datasetName, translate=True, skipRerank=True)
+        if lastSearch["query"]:
+            second = checkAnswerability(question, retry)
             if second.get("answerable", False):
-                results, answerable, reason = retry, True, second.get("reason", "")
+                results = retry
+                answerable = True
+                reason = second.get("reason", "")
     print(f"[time] answerability check {time.perf_counter() - t:.1f}s")
 
     if not answerable:
+        labels = []
+        for r in results:
+            labels.append(sourceLabel(r.get("payload", {})))
         return {
             "success": True,
             "answerable": False,
             "question": question,
-            "full_question": full_question,
-            "search_query": last_search["query"],
+            "full_question": fullQuestion,
+            "search_query": lastSearch["query"],
             "answer": "Üzgünüm, şu an buna cevap veremiyorum.",
             "reason": reason,
             "sources": [],
-            # for diagnosis: which chunks came back even though the answer was refused
-            "retrieved_labels": [source_label(r.get("payload", {})) for r in results],
+            "retrieved_labels": labels,
         }
 
     t = time.perf_counter()
-    answer = generate_answer(question, results)
+    report("write")
+    answer = generateAnswer(question, results, previousAnswer)
     print(f"[time] answer writing {time.perf_counter() - t:.1f}s")
 
-    payload_fields = ("doc_id", "source_name", "source_type", "file", "author", "year", "section",
-                      "section_id", "page_start", "page_end", "part", "part_count")
+    payloadFields = ("doc_id", "source_name", "source_type", "file", "author", "year", "section",
+                     "section_id", "page_start", "page_end", "part", "part_count")
+    scoreFields = ("rrf_score", "dense_score", "bm25_score", "rerank_score")
+
     sources = []
     for r in results:
         p = r.get("payload", {})
-        sources.append({**{f: p.get(f) for f in payload_fields},
-                        "text": p.get("raw_text") or p.get("text", ""),
-                        **{f: r.get(f) for f in ("rrf_score", "dense_score", "bm25_score", "rerank_score")}})
+        item = {}
+        for field in payloadFields:
+            item[field] = p.get(field)
+        item["text"] = p.get("raw_text") or p.get("text", "")
+        for field in scoreFields:
+            item[field] = r.get(field)
+        sources.append(item)
 
-    # [n] numbers become 1, 2, 3 in reading order; chunks of the same section become one source
-    answer, sources, citation_count = renumber_citations(answer, sources)
+    answer, sources, citationCount = renumberCitations(answer, sources)
     return {
         "success": True,
         "answerable": True,
         "question": question,
-        "full_question": full_question,
-        "search_query": last_search["query"],
+        "full_question": fullQuestion,
+        "search_query": lastSearch["query"],
         "answer": answer,
         "reason": reason,
-        "citation_count": citation_count,
+        "citation_count": citationCount,
         "chunks_checked": len(results),
-        "dataset": dataset_name,
+        "dataset": datasetName,
         "sources": sources,
     }
 
 
 if __name__ == "__main__":
-    result = ask_question(input("\nQuestion: "))
+    result = askQuestion(input("\nQuestion: "))
     print("\n" + "=" * 80)
     print("Answerable:", result.get("answerable"))
     print("\n" + result.get("answer", ""))
     if result.get("reason"):
         print("\nReason:", result["reason"])
-    for i, s in enumerate(result.get("sources", []), start=1):
-        print(f"[{i}] {'*' if s.get('cited') else ' '} {source_label(s)}")
+
+    i = 0
+    for s in result.get("sources", []):
+        i = i + 1
+        if s.get("cited"):
+            mark = "*"
+        else:
+            mark = " "
+        print(f"[{i}] {mark} {sourceLabel(s)}")

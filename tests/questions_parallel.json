@@ -1,0 +1,1931 @@
+{
+ "description": "Paralel dil testi (11 Dec 2026): dev setindeki 50 normal soru, her biri hem Türkçe hem İngilizce. id+1000 = çevrilmiş hali. Aynı soru, aynı beklenen kaynak; fark sadece dil.",
+ "questions": [
+  {
+   "id": 1,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Batch normalization eğitim sırasında hangi sorunu çözmeyi amaçlar ve neden daha yüksek öğrenme oranlarına izin verir?",
+   "expected": [
+    {
+     "doc": "makale_2015_batch_normalization_google",
+     "section": "Covariate Shift"
+    },
+    {
+     "doc": "makale_2015_batch_normalization_google",
+     "section": "Statistics"
+    }
+   ],
+   "pair": 1
+  },
+  {
+   "id": 1001,
+   "topic": 1,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What problem does batch normalization aim to solve during training, and why does it allow higher learning rates?",
+   "expected": [
+    {
+     "doc": "makale_2015_batch_normalization_google",
+     "section": "Covariate Shift"
+    },
+    {
+     "doc": "makale_2015_batch_normalization_google",
+     "section": "Statistics"
+    }
+   ],
+   "pair": 1,
+   "translated": true
+  },
+  {
+   "id": 3,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Layer normalization ile batch normalization arasındaki fark nedir, RMSNorm neyi sadeleştirir?",
+   "expected": [
+    {
+     "doc": "makale_2016_layer_normalization",
+     "section": "3 Layer normalization"
+    },
+    {
+     "doc": "makale_2019_rmsnorm",
+     "section": "4 RMSNorm"
+    },
+    {
+     "doc": "jurafsky_07_transformer_ve_on_egitim",
+     "section": "7.2.2 Layer Norm"
+    }
+   ],
+   "pair": 3
+  },
+  {
+   "id": 1003,
+   "topic": 1,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What is the difference between layer normalization and batch normalization, and what does RMSNorm simplify?",
+   "expected": [
+    {
+     "doc": "makale_2016_layer_normalization",
+     "section": "3 Layer normalization"
+    },
+    {
+     "doc": "makale_2019_rmsnorm",
+     "section": "4 RMSNorm"
+    },
+    {
+     "doc": "jurafsky_07_transformer_ve_on_egitim",
+     "section": "7.2.2 Layer Norm"
+    }
+   ],
+   "pair": 3,
+   "translated": true
+  },
+  {
+   "id": 5,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Bilgi damıtma (knowledge distillation) nedir, küçük bir model büyük modelden nasıl öğrenir?",
+   "expected": [
+    {
+     "doc": "makale_2015_bilgi_damitma_google",
+     "section": "2 Distillation"
+    },
+    {
+     "doc": "makale_2019_distilbert",
+     "section": "2 Knowledge distillation"
+    },
+    {
+     "doc": "makale_2019_distilbert",
+     "section": "3 DistilBERT"
+    }
+   ],
+   "pair": 5
+  },
+  {
+   "id": 1005,
+   "topic": 1,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What is knowledge distillation, and how does a small model learn from a large model?",
+   "expected": [
+    {
+     "doc": "makale_2015_bilgi_damitma_google",
+     "section": "2 Distillation"
+    },
+    {
+     "doc": "makale_2019_distilbert",
+     "section": "2 Knowledge distillation"
+    },
+    {
+     "doc": "makale_2019_distilbert",
+     "section": "3 DistilBERT"
+    }
+   ],
+   "pair": 5,
+   "translated": true
+  },
+  {
+   "id": 6,
+   "topic": 1,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What is the bias-variance tradeoff, and what is the double descent phenomenon?",
+   "expected": [
+    {
+     "doc": "stanford_cs229_ders_notlari",
+     "section": "8.1 Bias-variance"
+    },
+    {
+     "doc": "stanford_cs229_ders_notlari",
+     "section": "8.2 The double descent"
+    }
+   ],
+   "pair": 6
+  },
+  {
+   "id": 1006,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Bias-variance dengesi nedir ve double descent olgusu nedir?",
+   "expected": [
+    {
+     "doc": "stanford_cs229_ders_notlari",
+     "section": "8.1 Bias-variance"
+    },
+    {
+     "doc": "stanford_cs229_ders_notlari",
+     "section": "8.2 The double descent"
+    }
+   ],
+   "pair": 6,
+   "translated": true
+  },
+  {
+   "id": 8,
+   "topic": 1,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "Why does training with very large minibatches require scaling the learning rate and a warmup phase?",
+   "expected": [
+    {
+     "doc": "makale_2017_buyuk_batch_sgd_facebook",
+     "section": "2 Large Minibatch"
+    },
+    {
+     "doc": "d2l_4_optimizasyon",
+     "section": "9.8 Batch Size"
+    }
+   ],
+   "pair": 8
+  },
+  {
+   "id": 1008,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Çok büyük minibatch'lerle eğitim neden öğrenme oranının ölçeklenmesini ve bir ısınma (warmup) aşamasını gerektirir?",
+   "expected": [
+    {
+     "doc": "makale_2017_buyuk_batch_sgd_facebook",
+     "section": "2 Large Minibatch"
+    },
+    {
+     "doc": "d2l_4_optimizasyon",
+     "section": "9.8 Batch Size"
+    }
+   ],
+   "pair": 8,
+   "translated": true
+  },
+  {
+   "id": 10,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "XOR problemi tek katmanlı bir algılayıcıyla neden çözülemez, gizli katman bunu nasıl çözer?",
+   "expected": [
+    {
+     "doc": "jurafsky_06_sinir_aglari",
+     "section": "6.2 The XOR"
+    }
+   ],
+   "pair": 10
+  },
+  {
+   "id": 1010,
+   "topic": 1,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "Why can't the XOR problem be solved by a single-layer perceptron, and how does a hidden layer solve it?",
+   "expected": [
+    {
+     "doc": "jurafsky_06_sinir_aglari",
+     "section": "6.2 The XOR"
+    }
+   ],
+   "pair": 10,
+   "translated": true
+  },
+  {
+   "id": 11,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Tekrarlayan sinir ağlarında zaman içinde geri yayılım neden gradyanların patlamasına ya da kaybolmasına yol açar?",
+   "expected": [
+    {
+     "doc": "d2l_3_dizi_modelleri_ve_tokenlar",
+     "section": "8.5 Backpropagation Through"
+    }
+   ],
+   "pair": 11
+  },
+  {
+   "id": 1011,
+   "topic": 1,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "Why does backpropagation through time in recurrent neural networks cause gradients to explode or vanish?",
+   "expected": [
+    {
+     "doc": "d2l_3_dizi_modelleri_ve_tokenlar",
+     "section": "8.5 Backpropagation Through"
+    }
+   ],
+   "pair": 11,
+   "translated": true
+  },
+  {
+   "id": 12,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "word2vec'teki negatif örnekleme ne işe yarar?",
+   "expected": [
+    {
+     "doc": "makale_2013_word2vec_negatif_ornekleme",
+     "section": "2 The Skip-gram"
+    },
+    {
+     "doc": "jurafsky_05_embeddingler",
+     "section": "5.5.1 The classifier"
+    },
+    {
+     "doc": "jurafsky_05_embeddingler",
+     "section": "5.5.2 Learning skip-gram"
+    }
+   ],
+   "pair": 12
+  },
+  {
+   "id": 1012,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What is negative sampling in word2vec used for?",
+   "expected": [
+    {
+     "doc": "makale_2013_word2vec_negatif_ornekleme",
+     "section": "2 The Skip-gram"
+    },
+    {
+     "doc": "jurafsky_05_embeddingler",
+     "section": "5.5.1 The classifier"
+    },
+    {
+     "doc": "jurafsky_05_embeddingler",
+     "section": "5.5.2 Learning skip-gram"
+    }
+   ],
+   "pair": 12,
+   "translated": true
+  },
+  {
+   "id": 14,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Bahdanau dikkat mekanizması seq2seq modellerindeki hangi darboğazı çözdü?",
+   "expected": [
+    {
+     "doc": "makale_2014_bahdanau_attention",
+     "section": "3 LEARNING TO ALIGN"
+    },
+    {
+     "doc": "makale_2014_seq2seq_google",
+     "section": "2 The model"
+    }
+   ],
+   "pair": 14
+  },
+  {
+   "id": 1014,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "Which bottleneck in seq2seq models did the Bahdanau attention mechanism solve?",
+   "expected": [
+    {
+     "doc": "makale_2014_bahdanau_attention",
+     "section": "3 LEARNING TO ALIGN"
+    },
+    {
+     "doc": "makale_2014_seq2seq_google",
+     "section": "2 The model"
+    }
+   ],
+   "pair": 14,
+   "translated": true
+  },
+  {
+   "id": 16,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What is a mixture-of-experts layer and how does the router choose which experts to use?",
+   "expected": [
+    {
+     "doc": "makale_2017_mixture_of_experts_google",
+     "section": "2 THE STRUCTURE"
+    },
+    {
+     "doc": "makale_2021_switch_transformer_google",
+     "section": "2 Switch Transformer"
+    },
+    {
+     "doc": "makale_2024_mixtral",
+     "section": "2 Architectural"
+    },
+    {
+     "doc": "makale_2020_gshard_google",
+     "section": "2 Model"
+    }
+   ],
+   "pair": 16
+  },
+  {
+   "id": 1016,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Mixture-of-experts katmanı nedir ve yönlendirici (router) hangi uzmanları kullanacağını nasıl seçer?",
+   "expected": [
+    {
+     "doc": "makale_2017_mixture_of_experts_google",
+     "section": "2 THE STRUCTURE"
+    },
+    {
+     "doc": "makale_2021_switch_transformer_google",
+     "section": "2 Switch Transformer"
+    },
+    {
+     "doc": "makale_2024_mixtral",
+     "section": "2 Architectural"
+    },
+    {
+     "doc": "makale_2020_gshard_google",
+     "section": "2 Model"
+    }
+   ],
+   "pair": 16,
+   "translated": true
+  },
+  {
+   "id": 17,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Multi-query attention ve grouped-query attention çıkarımı nasıl hızlandırır?",
+   "expected": [
+    {
+     "doc": "makale_2019_multi_query_attention_google",
+     "section": "3 Multi-Query"
+    },
+    {
+     "doc": "makale_2023_gqa_google",
+     "section": "2 Method"
+    }
+   ],
+   "pair": 17
+  },
+  {
+   "id": 1017,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How do multi-query attention and grouped-query attention speed up inference?",
+   "expected": [
+    {
+     "doc": "makale_2019_multi_query_attention_google",
+     "section": "3 Multi-Query"
+    },
+    {
+     "doc": "makale_2023_gqa_google",
+     "section": "2 Method"
+    }
+   ],
+   "pair": 17,
+   "translated": true
+  },
+  {
+   "id": 19,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What are emergent abilities in large language models?",
+   "expected": [
+    {
+     "doc": "makale_2022_ortaya_cikan_yetenekler_google",
+     "section": "2 Emergent Abilities"
+    }
+   ],
+   "pair": 19
+  },
+  {
+   "id": 1019,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Büyük dil modellerinde ortaya çıkan yetenekler (emergent abilities) nedir?",
+   "expected": [
+    {
+     "doc": "makale_2022_ortaya_cikan_yetenekler_google",
+     "section": "2 Emergent Abilities"
+    }
+   ],
+   "pair": 19,
+   "translated": true
+  },
+  {
+   "id": 21,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "DPO, RLHF'teki ayrı ödül modeline neden ihtiyaç duymaz?",
+   "expected": [
+    {
+     "doc": "makale_2023_dpo_stanford",
+     "section": "4 Direct Preference"
+    },
+    {
+     "doc": "jurafsky_08_post_training_fine_tuning",
+     "section": "8.4.2 Direct Preference"
+    }
+   ],
+   "pair": 21
+  },
+  {
+   "id": 1021,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "Why doesn't DPO need the separate reward model used in RLHF?",
+   "expected": [
+    {
+     "doc": "makale_2023_dpo_stanford",
+     "section": "4 Direct Preference"
+    },
+    {
+     "doc": "jurafsky_08_post_training_fine_tuning",
+     "section": "8.4.2 Direct Preference"
+    }
+   ],
+   "pair": 21,
+   "translated": true
+  },
+  {
+   "id": 22,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "RLAIF yönteminde insan tercihleri yerine ne kullanılıyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_rlaif_google",
+     "section": "2 Methodology"
+    }
+   ],
+   "pair": 22
+  },
+  {
+   "id": 1022,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What is used instead of human preferences in the RLAIF method?",
+   "expected": [
+    {
+     "doc": "makale_2023_rlaif_google",
+     "section": "2 Methodology"
+    }
+   ],
+   "pair": 22,
+   "translated": true
+  },
+  {
+   "id": 24,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does FLAN show that instruction tuning improves zero-shot performance?",
+   "expected": [
+    {
+     "doc": "makale_2021_flan_google",
+     "section": "2 FLAN"
+    },
+    {
+     "doc": "makale_2021_flan_google",
+     "section": "3 RESULTS"
+    },
+    {
+     "doc": "makale_2022_flan_olcekleme_google",
+     "section": "2 Flan Finetuning"
+    },
+    {
+     "doc": "jurafsky_08_post_training_fine_tuning",
+     "section": "8.1 Instruction Tuning"
+    }
+   ],
+   "pair": 24
+  },
+  {
+   "id": 1024,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "FLAN, instruction tuning'in zero-shot performansı artırdığını nasıl gösteriyor?",
+   "expected": [
+    {
+     "doc": "makale_2021_flan_google",
+     "section": "2 FLAN"
+    },
+    {
+     "doc": "makale_2021_flan_google",
+     "section": "3 RESULTS"
+    },
+    {
+     "doc": "makale_2022_flan_olcekleme_google",
+     "section": "2 Flan Finetuning"
+    },
+    {
+     "doc": "jurafsky_08_post_training_fine_tuning",
+     "section": "8.1 Instruction Tuning"
+    }
+   ],
+   "pair": 24,
+   "translated": true
+  },
+  {
+   "id": 26,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What is GRPO and how does it differ from PPO?",
+   "expected": [
+    {
+     "doc": "makale_2024_deepseekmath_grpo",
+     "section": "4 Reinforcement"
+    }
+   ],
+   "pair": 26
+  },
+  {
+   "id": 1026,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "GRPO nedir ve PPO'dan farkı nedir?",
+   "expected": [
+    {
+     "doc": "makale_2024_deepseekmath_grpo",
+     "section": "4 Reinforcement"
+    }
+   ],
+   "pair": 26,
+   "translated": true
+  },
+  {
+   "id": 27,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "E5 ve BGE-M3 gibi metin gömme modelleri nasıl eğitiliyor?",
+   "expected": [
+    {
+     "doc": "makale_2022_e5_microsoft",
+     "section": "4 Method"
+    },
+    {
+     "doc": "makale_2024_bge_m3_baai",
+     "section": "3 M3-Embedding"
+    }
+   ],
+   "pair": 27
+  },
+  {
+   "id": 1027,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How are text embedding models like E5 and BGE-M3 trained?",
+   "expected": [
+    {
+     "doc": "makale_2022_e5_microsoft",
+     "section": "4 Method"
+    },
+    {
+     "doc": "makale_2024_bge_m3_baai",
+     "section": "3 M3-Embedding"
+    }
+   ],
+   "pair": 27,
+   "translated": true
+  },
+  {
+   "id": 29,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "BERT'te kelimeler nasıl maskeleniyor ve sonraki cümle tahmini görevi ne işe yarıyor?",
+   "expected": [
+    {
+     "doc": "jurafsky_09_maskeli_dil_modelleri_bert",
+     "section": "9.3.1 Masking Words"
+    },
+    {
+     "doc": "jurafsky_09_maskeli_dil_modelleri_bert",
+     "section": "9.3.2 Next Sentence"
+    }
+   ],
+   "pair": 29
+  },
+  {
+   "id": 1029,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How are words masked in BERT, and what is the next sentence prediction task for?",
+   "expected": [
+    {
+     "doc": "jurafsky_09_maskeli_dil_modelleri_bert",
+     "section": "9.3.1 Masking Words"
+    },
+    {
+     "doc": "jurafsky_09_maskeli_dil_modelleri_bert",
+     "section": "9.3.2 Next Sentence"
+    }
+   ],
+   "pair": 29,
+   "translated": true
+  },
+  {
+   "id": 31,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Zincirleme düşünme (chain-of-thought) prompting akıl yürütme görevlerinde neden işe yarar?",
+   "expected": [
+    {
+     "doc": "makale_2022_chain_of_thought_google",
+     "section": "2 Chain-of-Thought"
+    },
+    {
+     "doc": "makale_2022_sifir_atis_akil_yurutme",
+     "section": "3 Zero-shot"
+    }
+   ],
+   "pair": 31
+  },
+  {
+   "id": 1031,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "Why does chain-of-thought prompting work on reasoning tasks?",
+   "expected": [
+    {
+     "doc": "makale_2022_chain_of_thought_google",
+     "section": "2 Chain-of-Thought"
+    },
+    {
+     "doc": "makale_2022_sifir_atis_akil_yurutme",
+     "section": "3 Zero-shot"
+    }
+   ],
+   "pair": 31,
+   "translated": true
+  },
+  {
+   "id": 33,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Self-Refine'da model kendi cevabını geri bildirimle nasıl iyileştirir?",
+   "expected": [
+    {
+     "doc": "makale_2023_self_refine",
+     "section": ""
+    }
+   ],
+   "pair": 33
+  },
+  {
+   "id": 1033,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does the model improve its own answer with feedback in Self-Refine?",
+   "expected": [
+    {
+     "doc": "makale_2023_self_refine",
+     "section": ""
+    }
+   ],
+   "pair": 33,
+   "translated": true
+  },
+  {
+   "id": 35,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does Toolformer learn when and how to call an external API?",
+   "expected": [
+    {
+     "doc": "makale_2023_toolformer_meta",
+     "section": "2 Approach"
+    }
+   ],
+   "pair": 35
+  },
+  {
+   "id": 1035,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Toolformer harici bir API'yi ne zaman ve nasıl çağıracağını nasıl öğreniyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_toolformer_meta",
+     "section": "2 Approach"
+    }
+   ],
+   "pair": 35,
+   "translated": true
+  },
+  {
+   "id": 36,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Dense Passage Retrieval (DPR) soruları ve pasajları nasıl eşleştirir?",
+   "expected": [
+    {
+     "doc": "makale_2020_dpr_facebook",
+     "section": "3 Dense Passage"
+    },
+    {
+     "doc": "jurafsky_11_bilgi_erisimi_ve_rag",
+     "section": "11.3 Information Retrieval wit"
+    }
+   ],
+   "pair": 36
+  },
+  {
+   "id": 1036,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does Dense Passage Retrieval (DPR) match questions and passages?",
+   "expected": [
+    {
+     "doc": "makale_2020_dpr_facebook",
+     "section": "3 Dense Passage"
+    },
+    {
+     "doc": "jurafsky_11_bilgi_erisimi_ve_rag",
+     "section": "11.3 Information Retrieval wit"
+    }
+   ],
+   "pair": 36,
+   "translated": true
+  },
+  {
+   "id": 38,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "REALM, RETRO ve Atlas dil modeline dış bilgiyi nasıl ekliyor?",
+   "expected": [
+    {
+     "doc": "makale_2020_realm_google",
+     "section": "3 Approach"
+    },
+    {
+     "doc": "makale_2021_retro_deepmind",
+     "section": "2 Method"
+    },
+    {
+     "doc": "makale_2022_atlas_meta",
+     "section": "2 Method"
+    }
+   ],
+   "pair": 38
+  },
+  {
+   "id": 1038,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How do REALM, RETRO and Atlas add external knowledge to a language model?",
+   "expected": [
+    {
+     "doc": "makale_2020_realm_google",
+     "section": "3 Approach"
+    },
+    {
+     "doc": "makale_2021_retro_deepmind",
+     "section": "2 Method"
+    },
+    {
+     "doc": "makale_2022_atlas_meta",
+     "section": "2 Method"
+    }
+   ],
+   "pair": 38,
+   "translated": true
+  },
+  {
+   "id": 40,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "Why do language models use information placed in the middle of a long context poorly?",
+   "expected": [
+    {
+     "doc": "makale_2023_lost_in_the_middle",
+     "section": "2 Multi-Document"
+    },
+    {
+     "doc": "makale_2023_lost_in_the_middle",
+     "section": "4 Why Are"
+    }
+   ],
+   "pair": 40
+  },
+  {
+   "id": 1040,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Dil modelleri uzun bir bağlamın ortasına yerleştirilmiş bilgiyi neden kötü kullanıyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_lost_in_the_middle",
+     "section": "2 Multi-Document"
+    },
+    {
+     "doc": "makale_2023_lost_in_the_middle",
+     "section": "4 Why Are"
+    }
+   ],
+   "pair": 40,
+   "translated": true
+  },
+  {
+   "id": 41,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Self-RAG'deki yansıtma (reflection) tokenları ne işe yarar?",
+   "expected": [
+    {
+     "doc": "makale_2023_self_rag",
+     "section": "3 SELF"
+    }
+   ],
+   "pair": 41
+  },
+  {
+   "id": 1041,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What are the reflection tokens in Self-RAG used for?",
+   "expected": [
+    {
+     "doc": "makale_2023_self_rag",
+     "section": "3 SELF"
+    }
+   ],
+   "pair": 41,
+   "translated": true
+  },
+  {
+   "id": 43,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "LLM tabanlı otonom ajanların temel bileşenleri nelerdir?",
+   "expected": [
+    {
+     "doc": "makale_2023_llm_ajan_derlemesi",
+     "section": "2 LLM-based"
+    },
+    {
+     "doc": "makale_2023_llm_ajanlari_yukselisi",
+     "section": "3 The Birth"
+    }
+   ],
+   "pair": 43
+  },
+  {
+   "id": 1043,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What are the main components of LLM-based autonomous agents?",
+   "expected": [
+    {
+     "doc": "makale_2023_llm_ajan_derlemesi",
+     "section": "2 LLM-based"
+    },
+    {
+     "doc": "makale_2023_llm_ajanlari_yukselisi",
+     "section": "3 The Birth"
+    }
+   ],
+   "pair": 43,
+   "translated": true
+  },
+  {
+   "id": 45,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniyor?",
+   "expected": [
+    {
+     "doc": "makale_2021_prompt_tuning_google",
+     "section": "2 Prompt Tuning"
+    },
+    {
+     "doc": "makale_2021_prefix_tuning",
+     "section": "4 Prefix-Tuning"
+    }
+   ],
+   "pair": 45
+  },
+  {
+   "id": 1045,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How do prefix tuning and prompt tuning learn continuous (soft) prompts?",
+   "expected": [
+    {
+     "doc": "makale_2021_prompt_tuning_google",
+     "section": "2 Prompt Tuning"
+    },
+    {
+     "doc": "makale_2021_prefix_tuning",
+     "section": "4 Prefix-Tuning"
+    }
+   ],
+   "pair": 45,
+   "translated": true
+  },
+  {
+   "id": 46,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Codex'in kod üretme başarısı nasıl ölçüldü, pass@k ne demek?",
+   "expected": [
+    {
+     "doc": "makale_2021_codex_openai",
+     "section": "2 Evaluation Framework"
+    }
+   ],
+   "pair": 46
+  },
+  {
+   "id": 1046,
+   "topic": 4,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How was Codex's code generation performance measured, and what does pass@k mean?",
+   "expected": [
+    {
+     "doc": "makale_2021_codex_openai",
+     "section": "2 Evaluation Framework"
+    }
+   ],
+   "pair": 46,
+   "translated": true
+  },
+  {
+   "id": 48,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "StarCoder eğitim verisindeki kişisel bilgileri nasıl temizledi?",
+   "expected": [
+    {
+     "doc": "makale_2023_starcoder",
+     "section": "4 PII redaction"
+    }
+   ],
+   "pair": 48
+  },
+  {
+   "id": 1048,
+   "topic": 4,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How did StarCoder remove personal information from its training data?",
+   "expected": [
+    {
+     "doc": "makale_2023_starcoder",
+     "section": "4 PII redaction"
+    }
+   ],
+   "pair": 48,
+   "translated": true
+  },
+  {
+   "id": 50,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "CLIP görüntüleri ve metinleri aynı uzayda nasıl eşleştiriyor?",
+   "expected": [
+    {
+     "doc": "makale_2021_clip_openai",
+     "section": "2 Approach"
+    }
+   ],
+   "pair": 50
+  },
+  {
+   "id": 1050,
+   "topic": 4,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does CLIP match images and texts in the same space?",
+   "expected": [
+    {
+     "doc": "makale_2021_clip_openai",
+     "section": "2 Approach"
+    }
+   ],
+   "pair": 50,
+   "translated": true
+  },
+  {
+   "id": 51,
+   "topic": 4,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does LLaVA connect a vision encoder to a language model?",
+   "expected": [
+    {
+     "doc": "makale_2023_llava",
+     "section": "4 Visual Instruction"
+    },
+    {
+     "doc": "makale_2022_flamingo_deepmind",
+     "section": "2 Approach"
+    }
+   ],
+   "pair": 51
+  },
+  {
+   "id": 1051,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "LLaVA bir görüntü kodlayıcıyı dil modeline nasıl bağlıyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_llava",
+     "section": "4 Visual Instruction"
+    },
+    {
+     "doc": "makale_2022_flamingo_deepmind",
+     "section": "2 Approach"
+    }
+   ],
+   "pair": 51,
+   "translated": true
+  },
+  {
+   "id": 53,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Whisper neden zayıf denetimli ama çok büyük bir veriyle eğitildi?",
+   "expected": [
+    {
+     "doc": "makale_2022_whisper_openai",
+     "section": "2 Approach"
+    },
+    {
+     "doc": "makale_2020_wav2vec2_facebook",
+     "section": "2 Model"
+    }
+   ],
+   "pair": 53
+  },
+  {
+   "id": 1053,
+   "topic": 4,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "Why was Whisper trained on weakly supervised but very large data?",
+   "expected": [
+    {
+     "doc": "makale_2022_whisper_openai",
+     "section": "2 Approach"
+    },
+    {
+     "doc": "makale_2020_wav2vec2_facebook",
+     "section": "2 Model"
+    }
+   ],
+   "pair": 53,
+   "translated": true
+  },
+  {
+   "id": 55,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "GPT benzeri modeller iş gücünde hangi meslekleri daha çok etkiliyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_is_gucu_etkisi_openai",
+     "section": "4 Results"
+    }
+   ],
+   "pair": 55
+  },
+  {
+   "id": 1055,
+   "topic": 4,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "Which occupations in the workforce are most affected by GPT-like models?",
+   "expected": [
+    {
+     "doc": "makale_2023_is_gucu_etkisi_openai",
+     "section": "4 Results"
+    }
+   ],
+   "pair": 55,
+   "translated": true
+  },
+  {
+   "id": 56,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Gemini 1.5 milyonlarca tokenlık bağlamda bilgiyi bulma yeteneği nasıl test edildi?",
+   "expected": [
+    {
+     "doc": "makale_2024_gemini_15_google",
+     "section": "Haystack"
+    }
+   ],
+   "pair": 56
+  },
+  {
+   "id": 1056,
+   "topic": 4,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How was Gemini 1.5's ability to find information in a context of millions of tokens tested?",
+   "expected": [
+    {
+     "doc": "makale_2024_gemini_15_google",
+     "section": "Haystack"
+    }
+   ],
+   "pair": 56,
+   "translated": true
+  },
+  {
+   "id": 57,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Halüsinasyon türleri nelerdir, içsel ve dışsal halüsinasyon arasındaki fark ne?",
+   "expected": [
+    {
+     "doc": "makale_2023_halusinasyon_derlemesi",
+     "section": "2 DEFINITIONS"
+    },
+    {
+     "doc": "makale_2022_metin_uretiminde_halusinasyon",
+     "section": ""
+    }
+   ],
+   "pair": 57
+  },
+  {
+   "id": 1057,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What are the types of hallucination, and what is the difference between intrinsic and extrinsic hallucination?",
+   "expected": [
+    {
+     "doc": "makale_2023_halusinasyon_derlemesi",
+     "section": "2 DEFINITIONS"
+    },
+    {
+     "doc": "makale_2022_metin_uretiminde_halusinasyon",
+     "section": ""
+    }
+   ],
+   "pair": 57,
+   "translated": true
+  },
+  {
+   "id": 59,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What does TruthfulQA measure, and why do larger models sometimes score worse on it?",
+   "expected": [
+    {
+     "doc": "makale_2021_truthfulqa",
+     "section": "2 The TruthfulQA"
+    },
+    {
+     "doc": "makale_2021_truthfulqa",
+     "section": "4 Results"
+    }
+   ],
+   "pair": 59
+  },
+  {
+   "id": 1059,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "TruthfulQA neyi ölçüyor ve daha büyük modeller neden bazen bu testte daha kötü sonuç alıyor?",
+   "expected": [
+    {
+     "doc": "makale_2021_truthfulqa",
+     "section": "2 The TruthfulQA"
+    },
+    {
+     "doc": "makale_2021_truthfulqa",
+     "section": "4 Results"
+    }
+   ],
+   "pair": 59,
+   "translated": true
+  },
+  {
+   "id": 61,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "DetectGPT yapay zeka tarafından yazılmış metni nasıl tespit ediyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_detectgpt_stanford",
+     "section": "4 DetectGPT"
+    },
+    {
+     "doc": "makale_2023_detectgpt_stanford",
+     "section": "3 The Zero-Shot"
+    }
+   ],
+   "pair": 61
+  },
+  {
+   "id": 1061,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does DetectGPT detect text written by AI?",
+   "expected": [
+    {
+     "doc": "makale_2023_detectgpt_stanford",
+     "section": "4 DetectGPT"
+    },
+    {
+     "doc": "makale_2023_detectgpt_stanford",
+     "section": "3 The Zero-Shot"
+    }
+   ],
+   "pair": 61,
+   "translated": true
+  },
+  {
+   "id": 62,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "LLM filigranı (watermark) nasıl çalışıyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_llm_filigran",
+     "section": "2 A simple proof"
+    },
+    {
+     "doc": "makale_2023_llm_filigran",
+     "section": "3 A more sophisticated"
+    }
+   ],
+   "pair": 62
+  },
+  {
+   "id": 1062,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does LLM watermarking work?",
+   "expected": [
+    {
+     "doc": "makale_2023_llm_filigran",
+     "section": "2 A simple proof"
+    },
+    {
+     "doc": "makale_2023_llm_filigran",
+     "section": "3 A more sophisticated"
+    }
+   ],
+   "pair": 62,
+   "translated": true
+  },
+  {
+   "id": 64,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Sleeper agents çalışmasında arka kapılı davranış güvenlik eğitimiyle neden silinemedi?",
+   "expected": [
+    {
+     "doc": "makale_2024_sleeper_agents_anthropic",
+     "section": ""
+    }
+   ],
+   "pair": 64
+  },
+  {
+   "id": 1064,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "In the sleeper agents study, why couldn't backdoored behavior be removed by safety training?",
+   "expected": [
+    {
+     "doc": "makale_2024_sleeper_agents_anthropic",
+     "section": ""
+    }
+   ],
+   "pair": 64,
+   "translated": true
+  },
+  {
+   "id": 66,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Llama Guard zararlı girdi ve çıktıları nasıl sınıflandırıyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_llama_guard_meta",
+     "section": "2 Safety Risk"
+    },
+    {
+     "doc": "makale_2023_llama_guard_meta",
+     "section": "3 Building"
+    }
+   ],
+   "pair": 66
+  },
+  {
+   "id": 1066,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does Llama Guard classify harmful inputs and outputs?",
+   "expected": [
+    {
+     "doc": "makale_2023_llama_guard_meta",
+     "section": "2 Safety Risk"
+    },
+    {
+     "doc": "makale_2023_llama_guard_meta",
+     "section": "3 Building"
+    }
+   ],
+   "pair": 66,
+   "translated": true
+  },
+  {
+   "id": 67,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What is reward hacking and why is it considered an AI safety problem?",
+   "expected": [
+    {
+     "doc": "makale_2016_concrete_problems_ai_safety",
+     "section": "4 Avoiding Reward Hacking"
+    }
+   ],
+   "pair": 67
+  },
+  {
+   "id": 1067,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Reward hacking nedir ve neden bir yapay zeka güvenliği sorunu olarak görülüyor?",
+   "expected": [
+    {
+     "doc": "makale_2016_concrete_problems_ai_safety",
+     "section": "4 Avoiding Reward Hacking"
+    }
+   ],
+   "pair": 67,
+   "translated": true
+  },
+  {
+   "id": 69,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Dil modellerindeki toplumsal önyargı nasıl ölçülür ve nasıl azaltılır?",
+   "expected": [
+    {
+     "doc": "makale_2023_onyargi_ve_adalet_derlemesi",
+     "section": "3 Taxonomy of Metrics"
+    },
+    {
+     "doc": "makale_2023_onyargi_ve_adalet_derlemesi",
+     "section": "5 Taxonomy of Techniques"
+    },
+    {
+     "doc": "makale_2021_etik_ve_sosyal_riskler_deepmind",
+     "section": "2. Classification"
+    }
+   ],
+   "pair": 69
+  },
+  {
+   "id": 1069,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How is social bias in language models measured and how can it be reduced?",
+   "expected": [
+    {
+     "doc": "makale_2023_onyargi_ve_adalet_derlemesi",
+     "section": "3 Taxonomy of Metrics"
+    },
+    {
+     "doc": "makale_2023_onyargi_ve_adalet_derlemesi",
+     "section": "5 Taxonomy of Techniques"
+    },
+    {
+     "doc": "makale_2021_etik_ve_sosyal_riskler_deepmind",
+     "section": "2. Classification"
+    }
+   ],
+   "pair": 69,
+   "translated": true
+  },
+  {
+   "id": 71,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Constitutional AI'da model kendi cevabını eleştirip düzeltmeyi nasıl öğreniyor?",
+   "expected": [
+    {
+     "doc": "makale_2022_constitutional_ai_anthropic",
+     "section": "3 Constitutional"
+    }
+   ],
+   "pair": 71
+  },
+  {
+   "id": 1071,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does the model learn to critique and revise its own answer in Constitutional AI?",
+   "expected": [
+    {
+     "doc": "makale_2022_constitutional_ai_anthropic",
+     "section": "3 Constitutional"
+    }
+   ],
+   "pair": 71,
+   "translated": true
+  },
+  {
+   "id": 72,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "ZeRO optimizasyonu veri paralel eğitimde bellek kullanımını nasıl azaltır?",
+   "expected": [
+    {
+     "doc": "makale_2019_zero_microsoft",
+     "section": "5 Deep Dive"
+    },
+    {
+     "doc": "makale_2023_pytorch_fsdp_meta",
+     "section": "3 SYSTEM DESIGN"
+    }
+   ],
+   "pair": 72
+  },
+  {
+   "id": 1072,
+   "topic": 6,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does ZeRO optimization reduce memory usage in data-parallel training?",
+   "expected": [
+    {
+     "doc": "makale_2019_zero_microsoft",
+     "section": "5 Deep Dive"
+    },
+    {
+     "doc": "makale_2023_pytorch_fsdp_meta",
+     "section": "3 SYSTEM DESIGN"
+    }
+   ],
+   "pair": 72,
+   "translated": true
+  },
+  {
+   "id": 74,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Gradient checkpointing hesaplama karşılığında bellekten nasıl tasarruf eder?",
+   "expected": [
+    {
+     "doc": "makale_2016_gradient_checkpointing",
+     "section": "3 Memory Optimization"
+    },
+    {
+     "doc": "makale_2016_gradient_checkpointing",
+     "section": "4 Trade"
+    },
+    {
+     "doc": "makale_2022_aktivasyon_yeniden_hesaplama_nvidia",
+     "section": "5 Selective"
+    }
+   ],
+   "pair": 74
+  },
+  {
+   "id": 1074,
+   "topic": 6,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does gradient checkpointing save memory at the cost of computation?",
+   "expected": [
+    {
+     "doc": "makale_2016_gradient_checkpointing",
+     "section": "3 Memory Optimization"
+    },
+    {
+     "doc": "makale_2016_gradient_checkpointing",
+     "section": "4 Trade"
+    },
+    {
+     "doc": "makale_2022_aktivasyon_yeniden_hesaplama_nvidia",
+     "section": "5 Selective"
+    }
+   ],
+   "pair": 74,
+   "translated": true
+  },
+  {
+   "id": 76,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?",
+   "expected": [
+    {
+     "doc": "makale_2022_gptq",
+     "section": "4 THE GPTQ"
+    },
+    {
+     "doc": "makale_2023_awq_mit",
+     "section": "3 AWQ"
+    }
+   ],
+   "pair": 76
+  },
+  {
+   "id": 1076,
+   "topic": 6,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How do GPTQ and AWQ compress weights to 4 bits?",
+   "expected": [
+    {
+     "doc": "makale_2022_gptq",
+     "section": "4 THE GPTQ"
+    },
+    {
+     "doc": "makale_2023_awq_mit",
+     "section": "3 AWQ"
+    }
+   ],
+   "pair": 76,
+   "translated": true
+  },
+  {
+   "id": 77,
+   "topic": 6,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "Why do activation outliers make LLM quantization hard, and how does SmoothQuant deal with them?",
+   "expected": [
+    {
+     "doc": "makale_2022_smoothquant_mit",
+     "section": "4 SmoothQuant"
+    },
+    {
+     "doc": "makale_2022_smoothquant_mit",
+     "section": "3 Review"
+    },
+    {
+     "doc": "makale_2022_llm_int8",
+     "section": "4 Emergent"
+    }
+   ],
+   "pair": 77
+  },
+  {
+   "id": 1077,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Aktivasyon aykırı değerleri (outliers) LLM nicemlemesini neden zorlaştırıyor ve SmoothQuant bununla nasıl başa çıkıyor?",
+   "expected": [
+    {
+     "doc": "makale_2022_smoothquant_mit",
+     "section": "4 SmoothQuant"
+    },
+    {
+     "doc": "makale_2022_smoothquant_mit",
+     "section": "3 Review"
+    },
+    {
+     "doc": "makale_2022_llm_int8",
+     "section": "4 Emergent"
+    }
+   ],
+   "pair": 77,
+   "translated": true
+  },
+  {
+   "id": 79,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "vLLM'deki PagedAttention KV önbelleğini nasıl yönetiyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_vllm_pagedattention",
+     "section": "4 Method"
+    },
+    {
+     "doc": "makale_2023_vllm_pagedattention",
+     "section": "3 Memory Challenges"
+    }
+   ],
+   "pair": 79
+  },
+  {
+   "id": 1079,
+   "topic": 6,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does PagedAttention in vLLM manage the KV cache?",
+   "expected": [
+    {
+     "doc": "makale_2023_vllm_pagedattention",
+     "section": "4 Method"
+    },
+    {
+     "doc": "makale_2023_vllm_pagedattention",
+     "section": "3 Memory Challenges"
+    }
+   ],
+   "pair": 79,
+   "translated": true
+  },
+  {
+   "id": 81,
+   "topic": 6,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How should a large Transformer be partitioned across chips for efficient inference?",
+   "expected": [
+    {
+     "doc": "makale_2022_verimli_transformer_cikarimi_google",
+     "section": "3.2 Partitioning"
+    },
+    {
+     "doc": "makale_2022_verimli_transformer_cikarimi_google",
+     "section": "3.3 Partitioning"
+    },
+    {
+     "doc": "makale_2022_verimli_transformer_cikarimi_google",
+     "section": "2 INFERENCE COST"
+    }
+   ],
+   "pair": 81
+  },
+  {
+   "id": 1081,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Büyük bir Transformer verimli çıkarım için çipler arasında nasıl bölünmeli?",
+   "expected": [
+    {
+     "doc": "makale_2022_verimli_transformer_cikarimi_google",
+     "section": "3.2 Partitioning"
+    },
+    {
+     "doc": "makale_2022_verimli_transformer_cikarimi_google",
+     "section": "3.3 Partitioning"
+    },
+    {
+     "doc": "makale_2022_verimli_transformer_cikarimi_google",
+     "section": "2 INFERENCE COST"
+    }
+   ],
+   "pair": 81,
+   "translated": true
+  },
+  {
+   "id": 82,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntemleri nasıl sınıflandırılıyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_verimli_fine_tuning_rehberi",
+     "section": "3 Taxonomy"
+    },
+    {
+     "doc": "makale_2019_adapter_google",
+     "section": "2 Adapter tuning"
+    },
+    {
+     "doc": "jurafsky_08_post_training_fine_tuning",
+     "section": "8.2 Parameter Efficient"
+    }
+   ],
+   "pair": 82
+  },
+  {
+   "id": 1082,
+   "topic": 6,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How are parameter-efficient fine-tuning methods such as adapters, prefix tuning and LoRA classified?",
+   "expected": [
+    {
+     "doc": "makale_2023_verimli_fine_tuning_rehberi",
+     "section": "3 Taxonomy"
+    },
+    {
+     "doc": "makale_2019_adapter_google",
+     "section": "2 Adapter tuning"
+    },
+    {
+     "doc": "jurafsky_08_post_training_fine_tuning",
+     "section": "8.2 Parameter Efficient"
+    }
+   ],
+   "pair": 82,
+   "translated": true
+  }
+ ]
+}

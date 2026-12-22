@@ -1,0 +1,234 @@
+elif@db01 AI-RAG % venv_mac/bin/python tests/eval.py paralel_ft --no-api --dataset bge_ft_v3 --file tests/questions_parallel.json --split dev --reranker=bge-reranker-ai-v1
+
+W1211 14:43:48.819000 18839 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Test: paralel_ft | file: questions_parallel.json | split: dev | model: bge_ft_v3 | reranker: rerank bge-reranker-ai-v1 | search only | 100 questions
+
+Loading embedding model: /Users/elif/Desktop/AI-RAG/models/bge-m3-ai-v3
+Loading weights: 100%|█████████████████████████████████████████████████| 391/391 [00:00<00:00, 9713.58it/s]
+Embedding model ready.
+Loading /Users/elif/Desktop/AI-RAG/models/bge-reranker-ai-v1 ...
+Loading weights: 100%|█████████████████████████████████████████████████| 393/393 [00:00<00:00, 6319.02it/s]
+Reranker ready (device: mps:0).
+ 1 [normal   tr] rank 1 ✓                   Batch normalization eğitim sırasında hangi sorunu çözmeyi amaçlar ve n
+1001 [normal   en] rank 2 ✓                   What problem does batch normalization aim to solve during training, an
+ 3 [normal   tr] rank 4 ✓                   Layer normalization ile batch normalization arasındaki fark nedir, RMS
+1003 [normal   en] rank 4 ✓                   What is the difference between layer normalization and batch normaliza
+ 5 [normal   tr] rank 1 ✓                   Bilgi damıtma (knowledge distillation) nedir, küçük bir model büyük mo
+1005 [normal   en] rank 2 ✓                   What is knowledge distillation, and how does a small model learn from 
+ 6 [normal   en] rank 3 ✓                   What is the bias-variance tradeoff, and what is the double descent phe
+1006 [normal   tr] rank 3 ✓                   Bias-variance dengesi nedir ve double descent olgusu nedir?
+ 8 [normal   en] rank 2 ✓                   Why does training with very large minibatches require scaling the lear
+1008 [normal   tr] rank 3 ✓                   Çok büyük minibatch'lerle eğitim neden öğrenme oranının ölçeklenmesini
+10 [normal   tr] rank 1 ✓                   XOR problemi tek katmanlı bir algılayıcıyla neden çözülemez, gizli kat
+1010 [normal   en] rank 1 ✓                   Why can't the XOR problem be solved by a single-layer perceptron, and 
+11 [normal   tr] rank 1 ✓                   Tekrarlayan sinir ağlarında zaman içinde geri yayılım neden gradyanlar
+1011 [normal   en] rank 2 ✓                   Why does backpropagation through time in recurrent neural networks cau
+12 [normal   tr] rank 3 ✓                   word2vec'teki negatif örnekleme ne işe yarar?
+1012 [normal   en] rank 5 ✓                   What is negative sampling in word2vec used for?
+14 [normal   tr] NOT FOUND ✗                Bahdanau dikkat mekanizması seq2seq modellerindeki hangi darboğazı çöz
+1014 [normal   en] NOT FOUND ✗                Which bottleneck in seq2seq models did the Bahdanau attention mechanis
+16 [normal   en] rank 5 ✓                   What is a mixture-of-experts layer and how does the router choose whic
+1016 [normal   tr] rank 2 ✓                   Mixture-of-experts katmanı nedir ve yönlendirici (router) hangi uzmanl
+17 [normal   tr] NOT FOUND ✗                Multi-query attention ve grouped-query attention çıkarımı nasıl hızlan
+1017 [normal   en] NOT FOUND ✗                How do multi-query attention and grouped-query attention speed up infe
+19 [normal   en] rank 2 ✓                   What are emergent abilities in large language models?
+1019 [normal   tr] rank 4 ✓                   Büyük dil modellerinde ortaya çıkan yetenekler (emergent abilities) ne
+21 [normal   tr] rank 1 ✓                   DPO, RLHF'teki ayrı ödül modeline neden ihtiyaç duymaz?
+1021 [normal   en] rank 2 ✓                   Why doesn't DPO need the separate reward model used in RLHF?
+22 [normal   tr] NOT FOUND ✗                RLAIF yönteminde insan tercihleri yerine ne kullanılıyor?
+1022 [normal   en] NOT FOUND ✗                What is used instead of human preferences in the RLAIF method?
+24 [normal   en] rank 8 ✓                   How does FLAN show that instruction tuning improves zero-shot performa
+1024 [normal   tr] rank 5 ✓                   FLAN, instruction tuning'in zero-shot performansı artırdığını nasıl gö
+26 [normal   en] rank 8 ✓                   What is GRPO and how does it differ from PPO?
+1026 [normal   tr] NOT FOUND ✗                GRPO nedir ve PPO'dan farkı nedir?
+27 [normal   tr] NOT FOUND ✗                E5 ve BGE-M3 gibi metin gömme modelleri nasıl eğitiliyor?
+1027 [normal   en] NOT FOUND ✗                How are text embedding models like E5 and BGE-M3 trained?
+29 [normal   tr] rank 3 ✓                   BERT'te kelimeler nasıl maskeleniyor ve sonraki cümle tahmini görevi n
+1029 [normal   en] rank 3 ✓                   How are words masked in BERT, and what is the next sentence prediction
+31 [normal   tr] rank 2 ✓                   Zincirleme düşünme (chain-of-thought) prompting akıl yürütme görevleri
+1031 [normal   en] NOT FOUND ✗                Why does chain-of-thought prompting work on reasoning tasks?
+33 [normal   tr] rank 1 ✓                   Self-Refine'da model kendi cevabını geri bildirimle nasıl iyileştirir?
+1033 [normal   en] rank 1 ✓                   How does the model improve its own answer with feedback in Self-Refine
+35 [normal   en] rank 5 ✓                   How does Toolformer learn when and how to call an external API?
+1035 [normal   tr] rank 3 ✓                   Toolformer harici bir API'yi ne zaman ve nasıl çağıracağını nasıl öğre
+36 [normal   tr] rank 1 ✓                   Dense Passage Retrieval (DPR) soruları ve pasajları nasıl eşleştirir?
+1036 [normal   en] rank 1 ✓                   How does Dense Passage Retrieval (DPR) match questions and passages?
+38 [normal   tr] rank 5 ✓                   REALM, RETRO ve Atlas dil modeline dış bilgiyi nasıl ekliyor?
+1038 [normal   en] rank 4 ✓                   How do REALM, RETRO and Atlas add external knowledge to a language mod
+40 [normal   en] rank 6 ✓                   Why do language models use information placed in the middle of a long 
+1040 [normal   tr] rank 6 ✓                   Dil modelleri uzun bir bağlamın ortasına yerleştirilmiş bilgiyi neden 
+41 [normal   tr] rank 4 ✓                   Self-RAG'deki yansıtma (reflection) tokenları ne işe yarar?
+1041 [normal   en] rank 3 ✓                   What are the reflection tokens in Self-RAG used for?
+43 [normal   tr] rank 5 ✓                   LLM tabanlı otonom ajanların temel bileşenleri nelerdir?
+1043 [normal   en] rank 3 ✓                   What are the main components of LLM-based autonomous agents?
+45 [normal   tr] NOT FOUND ✗                Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniy
+1045 [normal   en] NOT FOUND ✗                How do prefix tuning and prompt tuning learn continuous (soft) prompts
+46 [normal   tr] rank 6 ✓                   Codex'in kod üretme başarısı nasıl ölçüldü, pass@k ne demek?
+1046 [normal   en] NOT FOUND ✗                How was Codex's code generation performance measured, and what does pa
+48 [normal   tr] rank 1 ✓                   StarCoder eğitim verisindeki kişisel bilgileri nasıl temizledi?
+1048 [normal   en] rank 1 ✓                   How did StarCoder remove personal information from its training data?
+50 [normal   tr] rank 6 ✓                   CLIP görüntüleri ve metinleri aynı uzayda nasıl eşleştiriyor?
+1050 [normal   en] rank 7 ✓                   How does CLIP match images and texts in the same space?
+51 [normal   en] rank 2 ✓                   How does LLaVA connect a vision encoder to a language model?
+1051 [normal   tr] rank 1 ✓                   LLaVA bir görüntü kodlayıcıyı dil modeline nasıl bağlıyor?
+53 [normal   tr] rank 1 ✓                   Whisper neden zayıf denetimli ama çok büyük bir veriyle eğitildi?
+1053 [normal   en] rank 5 ✓                   Why was Whisper trained on weakly supervised but very large data?
+55 [normal   tr] rank 3 ✓                   GPT benzeri modeller iş gücünde hangi meslekleri daha çok etkiliyor?
+1055 [normal   en] rank 3 ✓                   Which occupations in the workforce are most affected by GPT-like model
+56 [normal   tr] rank 1 ✓                   Gemini 1.5 milyonlarca tokenlık bağlamda bilgiyi bulma yeteneği nasıl 
+1056 [normal   en] rank 1 ✓                   How was Gemini 1.5's ability to find information in a context of milli
+57 [normal   tr] rank 1 ✓                   Halüsinasyon türleri nelerdir, içsel ve dışsal halüsinasyon arasındaki
+1057 [normal   en] rank 1 ✓                   What are the types of hallucination, and what is the difference betwee
+59 [normal   en] rank 1 ✓                   What does TruthfulQA measure, and why do larger models sometimes score
+1059 [normal   tr] rank 3 ✓                   TruthfulQA neyi ölçüyor ve daha büyük modeller neden bazen bu testte d
+61 [normal   tr] rank 2 ✓                   DetectGPT yapay zeka tarafından yazılmış metni nasıl tespit ediyor?
+1061 [normal   en] rank 6 ✓                   How does DetectGPT detect text written by AI?
+62 [normal   tr] rank 2 ✓                   LLM filigranı (watermark) nasıl çalışıyor?
+1062 [normal   en] rank 5 ✓                   How does LLM watermarking work?
+64 [normal   tr] rank 1 ✓                   Sleeper agents çalışmasında arka kapılı davranış güvenlik eğitimiyle n
+1064 [normal   en] rank 1 ✓                   In the sleeper agents study, why couldn't backdoored behavior be remov
+66 [normal   tr] rank 1 ✓                   Llama Guard zararlı girdi ve çıktıları nasıl sınıflandırıyor?
+1066 [normal   en] rank 1 ✓                   How does Llama Guard classify harmful inputs and outputs?
+67 [normal   en] rank 4 ✓                   What is reward hacking and why is it considered an AI safety problem?
+1067 [normal   tr] rank 2 ✓                   Reward hacking nedir ve neden bir yapay zeka güvenliği sorunu olarak g
+69 [normal   tr] rank 6 ✓                   Dil modellerindeki toplumsal önyargı nasıl ölçülür ve nasıl azaltılır?
+1069 [normal   en] NOT FOUND ✗                How is social bias in language models measured and how can it be reduc
+71 [normal   tr] rank 1 ✓                   Constitutional AI'da model kendi cevabını eleştirip düzeltmeyi nasıl ö
+1071 [normal   en] rank 1 ✓                   How does the model learn to critique and revise its own answer in Cons
+72 [normal   tr] rank 1 ✓                   ZeRO optimizasyonu veri paralel eğitimde bellek kullanımını nasıl azal
+1072 [normal   en] rank 1 ✓                   How does ZeRO optimization reduce memory usage in data-parallel traini
+74 [normal   tr] rank 8 ✓                   Gradient checkpointing hesaplama karşılığında bellekten nasıl tasarruf
+1074 [normal   en] rank 4 ✓                   How does gradient checkpointing save memory at the cost of computation
+76 [normal   tr] rank 6 ✓                   GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?
+1076 [normal   en] rank 5 ✓                   How do GPTQ and AWQ compress weights to 4 bits?
+77 [normal   en] rank 1 ✓                   Why do activation outliers make LLM quantization hard, and how does Sm
+1077 [normal   tr] rank 1 ✓                   Aktivasyon aykırı değerleri (outliers) LLM nicemlemesini neden zorlaşt
+79 [normal   tr] rank 1 ✓                   vLLM'deki PagedAttention KV önbelleğini nasıl yönetiyor?
+1079 [normal   en] rank 1 ✓                   How does PagedAttention in vLLM manage the KV cache?
+81 [normal   en] rank 1 ✓                   How should a large Transformer be partitioned across chips for efficie
+1081 [normal   tr] rank 1 ✓                   Büyük bir Transformer verimli çıkarım için çipler arasında nasıl bölün
+82 [normal   tr] NOT FOUND ✗                Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntem
+1082 [normal   en] NOT FOUND ✗                How are parameter-efficient fine-tuning methods such as adapters, pref
+
+============================================================
+Hit@8: 84/100 (84%)   Hit@3: 57/100 (57%)   MRR: 0.482
+Right source not found for: [14, 1014, 17, 1017, 22, 1022, 1026, 27, 1027, 1031, 45, 1045, 1046, 1069, 82, 1082]
+Results: tests/results/eval_paralel_ft_20261211_1450.json
+elif@db01 AI-RAG % 
+elif@db01 AI-RAG % 
+elif@db01 AI-RAG % 
+elif@db01 AI-RAG % venv_mac/bin/python tests/eval.py paralel_dense --no-api --dataset bge_ft_v3 --file tests/questions_parallel.json --split dev --rerank=dense
+W1211 14:55:39.789000 19265 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Test: paralel_dense | file: questions_parallel.json | split: dev | model: bge_ft_v3 | reranker: dense hazir | search only | 100 questions
+
+Loading embedding model: /Users/elif/Desktop/AI-RAG/models/bge-m3-ai-v3
+Loading weights: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 391/391 [00:00<00:00, 6598.82it/s]
+Embedding model ready.
+ 1 [normal   tr] rank 8 ✓                   Batch normalization eğitim sırasında hangi sorunu çözmeyi amaçlar ve n
+1001 [normal   en] NOT FOUND ✗                What problem does batch normalization aim to solve during training, an
+ 3 [normal   tr] rank 2 ✓                   Layer normalization ile batch normalization arasındaki fark nedir, RMS
+1003 [normal   en] rank 2 ✓                   What is the difference between layer normalization and batch normaliza
+ 5 [normal   tr] rank 3 ✓                   Bilgi damıtma (knowledge distillation) nedir, küçük bir model büyük mo
+1005 [normal   en] rank 2 ✓                   What is knowledge distillation, and how does a small model learn from 
+ 6 [normal   en] rank 1 ✓                   What is the bias-variance tradeoff, and what is the double descent phe
+1006 [normal   tr] rank 1 ✓                   Bias-variance dengesi nedir ve double descent olgusu nedir?
+ 8 [normal   en] rank 1 ✓                   Why does training with very large minibatches require scaling the lear
+1008 [normal   tr] rank 1 ✓                   Çok büyük minibatch'lerle eğitim neden öğrenme oranının ölçeklenmesini
+10 [normal   tr] rank 2 ✓                   XOR problemi tek katmanlı bir algılayıcıyla neden çözülemez, gizli kat
+1010 [normal   en] rank 2 ✓                   Why can't the XOR problem be solved by a single-layer perceptron, and 
+11 [normal   tr] rank 1 ✓                   Tekrarlayan sinir ağlarında zaman içinde geri yayılım neden gradyanlar
+1011 [normal   en] rank 1 ✓                   Why does backpropagation through time in recurrent neural networks cau
+12 [normal   tr] rank 1 ✓                   word2vec'teki negatif örnekleme ne işe yarar?
+1012 [normal   en] rank 1 ✓                   What is negative sampling in word2vec used for?
+14 [normal   tr] NOT FOUND ✗                Bahdanau dikkat mekanizması seq2seq modellerindeki hangi darboğazı çöz
+1014 [normal   en] NOT FOUND ✗                Which bottleneck in seq2seq models did the Bahdanau attention mechanis
+16 [normal   en] rank 1 ✓                   What is a mixture-of-experts layer and how does the router choose whic
+1016 [normal   tr] rank 1 ✓                   Mixture-of-experts katmanı nedir ve yönlendirici (router) hangi uzmanl
+17 [normal   tr] rank 2 ✓                   Multi-query attention ve grouped-query attention çıkarımı nasıl hızlan
+1017 [normal   en] rank 7 ✓                   How do multi-query attention and grouped-query attention speed up infe
+19 [normal   en] rank 3 ✓                   What are emergent abilities in large language models?
+1019 [normal   tr] rank 2 ✓                   Büyük dil modellerinde ortaya çıkan yetenekler (emergent abilities) ne
+21 [normal   tr] rank 3 ✓                   DPO, RLHF'teki ayrı ödül modeline neden ihtiyaç duymaz?
+1021 [normal   en] rank 1 ✓                   Why doesn't DPO need the separate reward model used in RLHF?
+22 [normal   tr] NOT FOUND ✗                RLAIF yönteminde insan tercihleri yerine ne kullanılıyor?
+1022 [normal   en] NOT FOUND ✗                What is used instead of human preferences in the RLAIF method?
+24 [normal   en] rank 6 ✓                   How does FLAN show that instruction tuning improves zero-shot performa
+1024 [normal   tr] rank 7 ✓                   FLAN, instruction tuning'in zero-shot performansı artırdığını nasıl gö
+26 [normal   en] rank 2 ✓                   What is GRPO and how does it differ from PPO?
+1026 [normal   tr] rank 2 ✓                   GRPO nedir ve PPO'dan farkı nedir?
+27 [normal   tr] NOT FOUND ✗                E5 ve BGE-M3 gibi metin gömme modelleri nasıl eğitiliyor?
+1027 [normal   en] rank 8 ✓                   How are text embedding models like E5 and BGE-M3 trained?
+29 [normal   tr] rank 4 ✓                   BERT'te kelimeler nasıl maskeleniyor ve sonraki cümle tahmini görevi n
+1029 [normal   en] rank 3 ✓                   How are words masked in BERT, and what is the next sentence prediction
+31 [normal   tr] rank 4 ✓                   Zincirleme düşünme (chain-of-thought) prompting akıl yürütme görevleri
+1031 [normal   en] rank 6 ✓                   Why does chain-of-thought prompting work on reasoning tasks?
+33 [normal   tr] rank 2 ✓                   Self-Refine'da model kendi cevabını geri bildirimle nasıl iyileştirir?
+1033 [normal   en] rank 2 ✓                   How does the model improve its own answer with feedback in Self-Refine
+35 [normal   en] rank 7 ✓                   How does Toolformer learn when and how to call an external API?
+1035 [normal   tr] rank 6 ✓                   Toolformer harici bir API'yi ne zaman ve nasıl çağıracağını nasıl öğre
+36 [normal   tr] rank 1 ✓                   Dense Passage Retrieval (DPR) soruları ve pasajları nasıl eşleştirir?
+1036 [normal   en] rank 1 ✓                   How does Dense Passage Retrieval (DPR) match questions and passages?
+38 [normal   tr] rank 8 ✓                   REALM, RETRO ve Atlas dil modeline dış bilgiyi nasıl ekliyor?
+1038 [normal   en] NOT FOUND ✗                How do REALM, RETRO and Atlas add external knowledge to a language mod
+40 [normal   en] rank 7 ✓                   Why do language models use information placed in the middle of a long 
+1040 [normal   tr] rank 7 ✓                   Dil modelleri uzun bir bağlamın ortasına yerleştirilmiş bilgiyi neden 
+41 [normal   tr] rank 2 ✓                   Self-RAG'deki yansıtma (reflection) tokenları ne işe yarar?
+1041 [normal   en] rank 2 ✓                   What are the reflection tokens in Self-RAG used for?
+43 [normal   tr] rank 7 ✓                   LLM tabanlı otonom ajanların temel bileşenleri nelerdir?
+1043 [normal   en] rank 5 ✓                   What are the main components of LLM-based autonomous agents?
+45 [normal   tr] NOT FOUND ✗                Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniy
+1045 [normal   en] rank 5 ✓                   How do prefix tuning and prompt tuning learn continuous (soft) prompts
+46 [normal   tr] rank 2 ✓                   Codex'in kod üretme başarısı nasıl ölçüldü, pass@k ne demek?
+1046 [normal   en] rank 3 ✓                   How was Codex's code generation performance measured, and what does pa
+48 [normal   tr] rank 2 ✓                   StarCoder eğitim verisindeki kişisel bilgileri nasıl temizledi?
+1048 [normal   en] rank 2 ✓                   How did StarCoder remove personal information from its training data?
+50 [normal   tr] rank 3 ✓                   CLIP görüntüleri ve metinleri aynı uzayda nasıl eşleştiriyor?
+1050 [normal   en] rank 1 ✓                   How does CLIP match images and texts in the same space?
+51 [normal   en] rank 1 ✓                   How does LLaVA connect a vision encoder to a language model?
+1051 [normal   tr] rank 6 ✓                   LLaVA bir görüntü kodlayıcıyı dil modeline nasıl bağlıyor?
+53 [normal   tr] rank 5 ✓                   Whisper neden zayıf denetimli ama çok büyük bir veriyle eğitildi?
+1053 [normal   en] rank 4 ✓                   Why was Whisper trained on weakly supervised but very large data?
+55 [normal   tr] rank 3 ✓                   GPT benzeri modeller iş gücünde hangi meslekleri daha çok etkiliyor?
+1055 [normal   en] rank 1 ✓                   Which occupations in the workforce are most affected by GPT-like model
+56 [normal   tr] rank 4 ✓                   Gemini 1.5 milyonlarca tokenlık bağlamda bilgiyi bulma yeteneği nasıl 
+1056 [normal   en] rank 2 ✓                   How was Gemini 1.5's ability to find information in a context of milli
+57 [normal   tr] rank 1 ✓                   Halüsinasyon türleri nelerdir, içsel ve dışsal halüsinasyon arasındaki
+1057 [normal   en] rank 1 ✓                   What are the types of hallucination, and what is the difference betwee
+59 [normal   en] rank 7 ✓                   What does TruthfulQA measure, and why do larger models sometimes score
+1059 [normal   tr] rank 7 ✓                   TruthfulQA neyi ölçüyor ve daha büyük modeller neden bazen bu testte d
+61 [normal   tr] NOT FOUND ✗                DetectGPT yapay zeka tarafından yazılmış metni nasıl tespit ediyor?
+1061 [normal   en] NOT FOUND ✗                How does DetectGPT detect text written by AI?
+62 [normal   tr] NOT FOUND ✗                LLM filigranı (watermark) nasıl çalışıyor?
+1062 [normal   en] NOT FOUND ✗                How does LLM watermarking work?
+64 [normal   tr] rank 1 ✓                   Sleeper agents çalışmasında arka kapılı davranış güvenlik eğitimiyle n
+1064 [normal   en] rank 1 ✓                   In the sleeper agents study, why couldn't backdoored behavior be remov
+66 [normal   tr] rank 1 ✓                   Llama Guard zararlı girdi ve çıktıları nasıl sınıflandırıyor?
+1066 [normal   en] rank 1 ✓                   How does Llama Guard classify harmful inputs and outputs?
+67 [normal   en] rank 3 ✓                   What is reward hacking and why is it considered an AI safety problem?
+1067 [normal   tr] rank 3 ✓                   Reward hacking nedir ve neden bir yapay zeka güvenliği sorunu olarak g
+69 [normal   tr] rank 1 ✓                   Dil modellerindeki toplumsal önyargı nasıl ölçülür ve nasıl azaltılır?
+1069 [normal   en] NOT FOUND ✗                How is social bias in language models measured and how can it be reduc
+71 [normal   tr] rank 4 ✓                   Constitutional AI'da model kendi cevabını eleştirip düzeltmeyi nasıl ö
+1071 [normal   en] rank 4 ✓                   How does the model learn to critique and revise its own answer in Cons
+72 [normal   tr] NOT FOUND ✗                ZeRO optimizasyonu veri paralel eğitimde bellek kullanımını nasıl azal
+1072 [normal   en] rank 8 ✓                   How does ZeRO optimization reduce memory usage in data-parallel traini
+74 [normal   tr] NOT FOUND ✗                Gradient checkpointing hesaplama karşılığında bellekten nasıl tasarruf
+1074 [normal   en] rank 8 ✓                   How does gradient checkpointing save memory at the cost of computation
+76 [normal   tr] NOT FOUND ✗                GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?
+1076 [normal   en] NOT FOUND ✗                How do GPTQ and AWQ compress weights to 4 bits?
+77 [normal   en] rank 1 ✓                   Why do activation outliers make LLM quantization hard, and how does Sm
+1077 [normal   tr] rank 1 ✓                   Aktivasyon aykırı değerleri (outliers) LLM nicemlemesini neden zorlaşt
+79 [normal   tr] rank 1 ✓                   vLLM'deki PagedAttention KV önbelleğini nasıl yönetiyor?
+1079 [normal   en] rank 1 ✓                   How does PagedAttention in vLLM manage the KV cache?
+81 [normal   en] rank 1 ✓                   How should a large Transformer be partitioned across chips for efficie
+1081 [normal   tr] rank 3 ✓                   Büyük bir Transformer verimli çıkarım için çipler arasında nasıl bölün
+82 [normal   tr] NOT FOUND ✗                Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntem
+1082 [normal   en] NOT FOUND ✗                How are parameter-efficient fine-tuning methods such as adapters, pref
+
+============================================================
+Hit@8: 81/100 (81%)   Hit@3: 55/100 (55%)   MRR: 0.444
+Right source not found for: [1001, 14, 1014, 22, 1022, 27, 1038, 45, 61, 1061, 62, 1062, 1069, 72, 74, 76, 1076, 82, 1082]
+Results: tests/results/eval_paralel_dense_20261211_1455.json
+elif@db01 AI-RAG % 

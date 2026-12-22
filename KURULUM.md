@@ -24,7 +24,7 @@ Notlar
 - Bağlantıyı kontrol etmek için: `venv_mac/bin/python backend/embedding/qdrant.py`
 - Docker'sız çalıştırmak istersen: `export QDRANT_MODE=local` (veriler `qdrant_data/` klasörüne yazılır)
 - `.env` içinde geçerli bir OPENAI_API_KEY olmalı.
-- İlk soruda reranker modeli (bge-reranker-v2-m3, ~2.3 GB) bir kez iner; ilk cevap birkaç dakika sürebilir.
+- İlk soruda reranker modeli (jinaai/jina-reranker-v3.5) bir kez iner; ilk cevap birkaç dakika sürebilir.
 
 ## Fine-tune edilmiş modeller
 
@@ -37,7 +37,9 @@ Hepsini indirmek için: `bash models.sh`
 |---|---|---|
 | `bge-m3-ai` | Kısmi fine-tuning (Mac, son 4 katman) | `bge_ft` |
 | `bge-m3-ai-tam` | Tam fine-tuning (Colab T4, 24 katman) | `bge_ft_full` |
-| `bge-m3-ai-v2` | Zor negatiflerle, 2 tur (Colab T4) — sitenin kullandığı | `bge_ft_v2` |
+| `bge-m3-ai-v2` | Zor negatiflerle, 2 tur (Colab T4) — 11 Aralık 2026'ya kadar sitenin kullandığı model | `bge_ft_v2` |
+| `bge-m3-ai-v3` | Zor negatiflerle, 204 kaynağın tamamıyla (Kaggle) — **sitenin şu an kullandığı model** | `bge_ft_v3` (varsayılan) |
+| `bge-reranker-ai-v1` | Kendi verimizle fine-tune edilen reranker — denendi, site bunun yerine jina-reranker-v3.5 kullanıyor | — |
 
 Bir modeli kullanmak için önce onun Qdrant koleksiyonunu oluştur (30-60 dk), örneğin:
 `venv_mac/bin/python backend/ingest/indexer.py bge_ft_full`

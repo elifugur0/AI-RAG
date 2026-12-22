@@ -1,0 +1,53 @@
+W1218 16:00:35.557000 11506 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+! --site with --no-api: questions are split only if the split is already in the cache.
+
+Test: temel_once | file: questions_temel.json | split: dev | model: bge_ft_v3 | reranker: rerank default (jina v3.5)  candidates=30 | search only | site path (split + neighbors) | 32 questions
+
+Loading embedding model: /Users/elif/Desktop/AI-RAG/models/bge-m3-ai-v3
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 7413.01it/s]
+Embedding model ready.
+Loading jinaai/jina-reranker-v3.5 ...
+Loading weights:   0%|          | 0/312 [00:00<?, ?it/s]Loading weights:   0%|          | 1/312 [00:01<07:36,  1.47s/it]Loading weights: 100%|██████████| 312/312 [00:01<00:00, 203.98it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+Reranker ready (listwise, device: mps:0, dtype: torch.float16).
+301 [temel    tr] rank 2 ✓                   Overfitting nedir, neden olur ve nasıl önlenir?
+302 [temel    tr] rank 1 ✓                   Dropout nedir ve nasıl çalışır?
+303 [temel    tr] rank 6 ✓                   Geri yayılım (backpropagation) nedir, nasıl yapılır?
+304 [temel    tr] SECTION MISSING, DOC ✓     Konvolüsyonel sinir ağı (CNN) nedir, nasıl çalışır?
+305 [temel    tr] rank 1 ✓                   Pooling katmanı ne işe yarar?
+306 [temel    tr] rank 2 ✓                   LSTM ve GRU nedir, neden kullanılır?
+307 [temel    tr] rank 2 ✓                   Adam optimizer nedir, nasıl çalışır?
+308 [temel    tr] rank 1 ✓                   Cross-entropy ve KL divergence nedir?
+310 [temel    tr] rank 2 ✓                   Attention mekanizması nedir, query, key ve value ne anlama gelir?
+311 [temel    tr] rank 1 ✓                   Transformer nasıl çalışır?
+312 [temel    tr] rank 1 ✓                   Tokenizasyon nedir, BPE nasıl çalışır?
+313 [temel    tr] rank 2 ✓                   Embedding nedir, nasıl oluşturulur?
+314 [temel    tr] rank 4 ✓                   RAG nedir, nasıl çalışır ve neden kullanılır?
+315 [temel    tr] rank 1 ✓                   Vektör veritabanı nedir, normal veritabanından farkı ne?
+316 [temel    tr] rank 1 ✓                   Vektör indexleme nasıl yapılır, HNSW nedir?
+317 [temel    tr] rank 3 ✓                   BM25 nedir, nasıl puanlar?
+318 [temel    tr] SECTION MISSING, DOC ✓     Hybrid search nedir, dense ve sparse arama nasıl birleştirilir?
+319 [temel    tr] rank 2 ✓                   Reranker nedir, neden kullanılır?
+320 [temel    tr] rank 1 ✓                   Chunking nedir, metin parçalara nasıl bölünür?
+321 [temel    tr] rank 1 ✓                   Fine-tuning nedir, LoRA neden kullanılır?
+322 [temel    tr] rank 2 ✓                   Büyük modeller birden fazla GPU'da nasıl eğitilir?
+323 [temel    tr] EXPECTED SECTION MISSING ✗ RLHF nedir, nasıl yapılır?
+324 [temel    tr] rank 1 ✓                   Halüsinasyon nedir, neden olur?
+325 [temel    tr] EXPECTED SECTION MISSING ✗ GAN nedir, nasıl çalışır?
+326 [temel    tr] rank 6 ✓                   Diffusion modeli nedir, nasıl görüntü üretir?
+327 [temel    tr] rank 5 ✓                   Etkili bir prompt nasıl yazılır?
+328 [temel    tr] rank 1 ✓                   Few-shot prompting nedir, ne zaman kullanılır?
+329 [temel    tr] rank 1 ✓                   Chain-of-thought prompting neden işe yarar?
+330 [temel    tr] rank 2 ✓                   Bir problemde prompt mu, RAG mı, fine-tuning mi kullanmalıyım?
+331 [temel    tr] rank 1 ✓                   Prompt injection nedir, yapay zeka uygulamaları nasıl güvenli hale get
+332 [temel    tr] rank 1 ✓                   Üretken yapay zekayı sorumlu kullanmak ne demek?
+333 [temel    tr] rank 1 ✓                   Function calling nedir, LLM dış araçları nasıl kullanır?
+
+============================================================
+Hit@8: 28/32 (88%)   Hit@3: 24/32 (75%)   MRR: 0.629
+Right document found (any section): 30/32 (94%)
+Sent to the model (site path, all chunks): 28/32 (88%)
+Expected section missing for: [304, 318, 323, 325]
+Results: tests/results/eval_temel_once_20261218_1609.json
+BITTI

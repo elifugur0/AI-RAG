@@ -1,0 +1,659 @@
+{
+  "summary": {
+    "label": "final_temel_site",
+    "dataset": "bge_ft_v3",
+    "test_file": "questions_temel.json",
+    "split": null,
+    "mode": "site",
+    "ids": null,
+    "date": "2026-12-21T16:13:59",
+    "questions": 32,
+    "hit_at_8": 0.875,
+    "hit_at_3": 0.75,
+    "mrr": 0.635,
+    "found_site": 0.875,
+    "doc_found": 0.969
+  },
+  "questions": [
+    {
+      "id": 301,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Overfitting nedir, neden olur ve nasıl önlenir?",
+      "searched_question": "Overfitting nedir, neden olur ve nasıl önlenir?",
+      "rank": 2,
+      "doc_found": true,
+      "found": [
+        "makale_2015_cnn_giris | 1 Introduction > 1.1 Overfitting",
+        "stanford_cs229_ders_notlari | Regularization and model selection > 9.1 Regularization",
+        "stanford_cs229_ders_notlari | Part III Generalization and regularization Generalization",
+        "makale_2021_hiperparametre_optimizasyonu | 3 Supervised Machine Learning > 3.1 Terminology and Notations",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.6 Generalization > 2.6.2 Underfitting and Overfitting",
+        "stanford_cs229_ders_notlari | Part III Generalization and regularization Generalization > 8.1 Bias-variance tradeoff",
+        "makale_2020_egitim_verisi_cikarma | 1 Introduction",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Regression > … > 2.6.2 Underfitting and Overfitting > 2.6.2.4 Dataset Size"
+      ],
+      "seconds": 24.8
+    },
+    {
+      "id": 302,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Dropout nedir ve nasıl çalışır?",
+      "searched_question": "Dropout nedir ve nasıl çalışır?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.6 Dropout",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.6 Dropout > 4.6.4 Summary",
+        "makale_2012_dropout | ",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > … > 4.6.1 Noise in Hidden Layers > 4.6.1.1 Masking and Rescaling (Inverted Dropout)",
+        "makale_2017_regularization_taksonomi | 3 Regularization via data",
+        "jurafsky_06_sinir_aglari | 6.6 Training Neural Nets > 6.6.5 More details on learning",
+        "makale_2012_dropout | A Experiments on MNIST > A.3 Effect on features",
+        "makale_2017_mixture_of_experts_google | APPENDICES"
+      ],
+      "seconds": 18.7
+    },
+    {
+      "id": 303,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Geri yayılım (backpropagation) nedir, nasıl yapılır?",
+      "searched_question": "Geri yayılım (backpropagation) nedir, nasıl yapılır?",
+      "rank": 5,
+      "doc_found": true,
+      "found": [
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > … > 7.4 Backpropagation > 7.4.2 General strategy of backpropagation",
+        "makale_2019_lstm_tutorial | agation",
+        "makale_2015_rnn_incelemesi | 2 Background > 2.3 Feedforward networks and backpropagation",
+        "makale_2015_otomatik_turev | 1 Introduction",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > 4.3 Backpropagation > 4.3.4 Summary",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > Further reading > 7.4 Backpropagation",
+        "stanford_cs229_ders_notlari | Part II Deep learning Deep learning > … > 7.4 Backpropagation > 7.4.4 Back-propagation for MLPs",
+        "d2l_2_dogrusal_modeller_ve_mlp | Multilayer Perceptrons > … > 4.3.2 Backpropagation through an MLP > 4.3.2.2 The Backward Pass"
+      ],
+      "seconds": 19.9
+    },
+    {
+      "id": 304,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Konvolüsyonel sinir ağı (CNN) nedir, nasıl çalışır?",
+      "searched_question": "Konvolüsyonel sinir ağı (CNN) nedir, nasıl çalışır?",
+      "rank": null,
+      "doc_found": true,
+      "found": [
+        "makale_2015_cnn_giris | 2 CNN architecture > 2.1 Overall architecture",
+        "makale_2015_cnn_giris | 2 CNN architecture > 2.2 Convolutional layer",
+        "makale_2012_dropout | F Convolutional Neural Networks",
+        "makale_2015_cnn_giris | 1 Introduction",
+        "d2l_8_cnn | Convolutional Neural Networks",
+        "makale_2016_konvolusyon_aritmetigi | Introduction",
+        "makale_2014_adam | 6 EXPERIMENTS > 6.3 EXPERIMENT",
+        "makale_2021_flan_google | G TASKS AND DATASETS"
+      ],
+      "seconds": 16.5
+    },
+    {
+      "id": 305,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Pooling katmanı ne işe yarar?",
+      "searched_question": "Pooling katmanı ne işe yarar?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "d2l_8_cnn | Convolutional Neural Networks > Resources and Further Reading > 6.5 Pooling",
+        "d2l_8_cnn | Convolutional Neural Networks > … > 6.5 Pooling > 6.5.6 Summary",
+        "makale_2015_cnn_giris | 2 CNN architecture > 2.3 Pooling layer",
+        "makale_2012_dropout | F Convolutional Neural Networks > F.1 Pooling",
+        "makale_2016_konvolusyon_aritmetigi | Introduction > 1.2 Pooling",
+        "jurafsky_06_sinir_aglari | 6.5 Embeddings as the input to neural net classifiers",
+        "d2l_8_cnn | Convolutional Neural Networks > … > 6.5 Pooling > 6.5.1 Maximum Pooling and Average Pooling",
+        "makale_2016_konvolusyon_aritmetigi | Introduction > 2.4 Zero padding, non-unit strides"
+      ],
+      "seconds": 17.8
+    },
+    {
+      "id": 306,
+      "type": "temel",
+      "lang": "tr",
+      "question": "LSTM ve GRU nedir, neden kullanılır?",
+      "searched_question": "LSTM ve GRU nedir, neden kullanılır?",
+      "rank": 2,
+      "doc_found": true,
+      "found": [
+        "makale_2019_lstm_tutorial | 10 Problem specific topologies > 10.3 Gated Recurrent Unit (GRU)",
+        "d2l_9_lstm_gru_ve_state_space | State Space Models > 12.1 Gated Recurrent Networks > 12.1.5 Summary",
+        "makale_2018_paralel_dagitik_egitim | 4.1.2 Recurrent Operators",
+        "d2l_9_lstm_gru_ve_state_space | State Space Models > 12.1 Gated Recurrent Networks > 12.1.3 Gated Recurrent Units",
+        "makale_2015_rnn_incelemesi | 4 Modern RNN architectures > 4.1 Long short-term memory (LSTM)",
+        "makale_2017_oneri_sistemleri_survey | 2 OVERVIEW OF RECOMMENDER SYSTEMS AND DEEP LEARNING > 2.2 Deep Learning Techniques",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.5.1 Vanishing and Exploding Gradients > 8.5.1.1 Remedies for Exploding and Vanishing Gradients",
+        "d2l_9_lstm_gru_ve_state_space | State Space Models > … > 12.1.4 Training Gated Networks > 12.1.4.2 Gated Networks on Text"
+      ],
+      "seconds": 23.5
+    },
+    {
+      "id": 307,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Adam optimizer nedir, nasıl çalışır?",
+      "searched_question": "Adam optimizer nedir, nasıl çalışır?",
+      "rank": 2,
+      "doc_found": true,
+      "found": [
+        "makale_2016_gradient_descent_genel_bakis | 4 Gradient descent optimization algorithms > 4.6 Adam",
+        "makale_2014_adam | ABSTRACT",
+        "makale_2014_adam | 1 INTRODUCTION",
+        "makale_2014_adam | 2 ALGORITHM",
+        "d2l_4_optimizasyon | Optimization Algorithms > 9.5 Adam and AdamW",
+        "d2l_8_cnn | Modern Convolutional Neural Networks > 7.6 Modern Training Recipes for Convnets > 7.6.1 Training Recipes from 2015 to 2022",
+        "makale_2016_gradient_descent_genel_bakis | 4 Gradient descent optimization algorithms > 4.10 Which optimizer to use?",
+        "makale_2017_transformer_google | 5 Training > 5.3 Optimizer"
+      ],
+      "seconds": 22.6
+    },
+    {
+      "id": 308,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Cross-entropy ve KL divergence nedir?",
+      "searched_question": "Cross-entropy ve KL divergence nedir?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "d2l_16_bilgi_teorisi | Information Theory and Divergences > 25.1 Entropy, Cross‐Entropy, and KL Divergence",
+        "d2l_16_bilgi_teorisi | Information Theory and Divergences > 25.1 Entropy, Cross‐Entropy, and KL Divergence > 25.1.5 Summary",
+        "d2l_16_bilgi_teorisi | Information Theory and Divergences > 25.1 Entropy, Cross‐Entropy, and KL Divergence > 25.1.2.2 Gibbs’ Inequality",
+        "d2l_2_dogrusal_modeller_ve_mlp | Linear Classification > 3.1 Softmax Regression > 3.1.2.2 The Gradient",
+        "jurafsky_06_sinir_aglari | 6.6 Training Neural Nets > 6.6.1 Loss function",
+        "makale_2022_ortaya_cikan_yetenekler_google | References > A.1 Cross-entropy loss analysis",
+        "makale_2022_diffusion_anlamak_google | Introduction",
+        "d2l_8_cnn | Convolutional Neural Networks > … > 6.1.2 Constraints on the Fully Connected Layer > 6.1.2.2 Locality"
+      ],
+      "seconds": 28.6
+    },
+    {
+      "id": 310,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Attention mekanizması nedir, query, key ve value ne anlama gelir?",
+      "searched_question": "Attention mekanizması nedir, query, key ve value ne anlama gelir?",
+      "rank": 2,
+      "doc_found": true,
+      "found": [
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "jurafsky_07_transformer_ve_on_egitim | 7.1 Attention > 7.1.1 Attention more formally",
+        "makale_2017_transformer_google | 3 Model Architecture > 3.2 Attention",
+        "d2l_5_attention_ve_transformer | Attention > 10.1 Queries, Keys, and Values",
+        "makale_2022_galactica_meta | A Appendix > A.8 Evaluation Dataset Examples > A.8.5 Example Wikipedia Article Written by Galactica",
+        "d2l_5_attention_ve_transformer | Attention > 10.1 Queries, Keys, and Values > 10.1.3 Attention Weights as a Diagnostic",
+        "d2l_5_attention_ve_transformer | Attention > 10.1 Queries, Keys, and Values > 10.1.1 Attention as Differentiable Lookup",
+        "jurafsky_07_transformer_ve_on_egitim | Historical Notes"
+      ],
+      "seconds": 27.1
+    },
+    {
+      "id": 311,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Transformer nasıl çalışır?",
+      "searched_question": "Transformer nasıl çalışır?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "makale_2017_transformer_google | 3 Model Architecture",
+        "jurafsky_07_transformer_ve_on_egitim | 7.9 Summary",
+        "jurafsky_07_transformer_ve_on_egitim | 7 Transformers and Pretraining",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss",
+        "makale_2021_etik_ve_sosyal_riskler_deepmind | 1 Introduction > 1.2 A Brief history of Language Models > 1.2.2 Transformer models",
+        "stanford_cs229_ders_notlari | Large language models > prediction loss > 17.3 Transformer architecture",
+        "makale_2017_transformer_google | 1 Introduction",
+        "d2l_5_attention_ve_transformer | Transformers > 11.1 The Transformer Block > 11.1.1 Components of a Transformer Block"
+      ],
+      "seconds": 19.5
+    },
+    {
+      "id": 312,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Tokenizasyon nedir, BPE nasıl çalışır?",
+      "searched_question": "Tokenizasyon nedir, BPE nasıl çalışır?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.1 The Merge Rule",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization > 2.4.2 BPE encoder",
+        "jurafsky_02_kelimeler_ve_tokenlar | 2.4 Subword Tokenization > 2.4.3 BPE in practice",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > 8.2 From Text to Tokens > 8.2.6 Summary",
+        "makale_2015_bpe_alt_kelime | 3 Subword Translation > 3.2 Byte Pair Encoding (BPE)",
+        "d2l_3_dizi_modelleri_ve_tokenlar | Sequence Models > … > 8.2.3 Byte Pair Encoding > 8.2.3.2 Implementation",
+        "makale_2022_bloom_bigscience | Introduction > 3.3 Tokenization"
+      ],
+      "seconds": 24.4
+    },
+    {
+      "id": 313,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Embedding nedir, nasıl oluşturulur?",
+      "searched_question": "Embedding nedir, nasıl oluşturulur?",
+      "rank": 2,
+      "doc_found": true,
+      "found": [
+        "dokuman_milvus | 2 Embedding Overview > 2.1 Embedding Overview",
+        "dokuman_qdrant_temel_kavramlar | Qdrant: Embeddings, Vector Databases, Vector Search and RAG 1 Vector Embeddings Explained: How They Work in ML & Search > 1.2 How do embeddings work?",
+        "dokuman_qdrant_temel_kavramlar | Qdrant: Embeddings, Vector Databases, Vector Search and RAG 1 Vector Embeddings Explained: How They Work in ML & Search",
+        "jurafsky_06_sinir_aglari | 6.5 Embeddings as the input to neural net classifiers",
+        "makale_2024_faiss_meta | 1 Introduction",
+        "dokuman_genai_baslangic_kullanim | 2 Exploring and comparing different LLMs > 2.3 Understand different types of LLMs",
+        "dokuman_qdrant_temel_kavramlar | 2 What Is a Vector Database? > 2.3 What Is a Vector?",
+        "jurafsky_05_embeddingler | 5 Embeddings"
+      ],
+      "seconds": 17.8
+    },
+    {
+      "id": 314,
+      "type": "temel",
+      "lang": "tr",
+      "question": "RAG nedir, nasıl çalışır ve neden kullanılır?",
+      "searched_question": "RAG nedir, nasıl çalışır ve neden kullanılır?",
+      "rank": 4,
+      "doc_found": true,
+      "found": [
+        "makale_2024_blended_rag_ibm | Introduction",
+        "dokuman_prompt_engineering_guide | 13 Retrieval Augmented Generation (RAG)",
+        "makale_2023_rag_derleme | Introduction",
+        "jurafsky_11_bilgi_erisimi_ve_rag | 11.4 Retrieval-Augmented Generation (RAG)",
+        "makale_2023_rag_derleme | II. OVERVIEW OF RAG",
+        "dokuman_qdrant_temel_kavramlar | 4 Understanding Retrieval-Augmented Generation (RAG) > 4.2 Where is RAG being used?",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > introduction > 19.6.3 Marginalizing over Retrieved Documents",
+        "dokuman_qdrant_temel_kavramlar | 4 Understanding Retrieval-Augmented Generation (RAG) > 4.1 RAG architecture"
+      ],
+      "seconds": 17.5
+    },
+    {
+      "id": 315,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Vektör veritabanı nedir, normal veritabanından farkı ne?",
+      "searched_question": "Vektör veritabanı nedir, normal veritabanından farkı ne?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "dokuman_qdrant_temel_kavramlar | 2 What Is a Vector Database? > 2.6 The Architecture of a Vector Database",
+        "dokuman_qdrant_temel_kavramlar | 2 What Is a Vector Database? > 2.2 Traditional Databases vs Vector Databases",
+        "dokuman_qdrant_temel_kavramlar | 2 What Is a Vector Database? > 2.7 The Core Functionalities of Vector Databases > 2.7.11 Indexing",
+        "makale_2023_vektor_db_survey | 5 Current Systems",
+        "makale_2023_vektor_db_survey | 5 Current Systems > 5.1 Native",
+        "makale_2023_vektor_db_survey | Introduction",
+        "makale_2021_milvus | 1 INTRODUCTION",
+        "jurafsky_05_embeddingler | 5.3 Simple count-based embeddings"
+      ],
+      "seconds": 14.9
+    },
+    {
+      "id": 316,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Vektör indexleme nasıl yapılır, HNSW nedir?",
+      "searched_question": "Vektör indexleme nasıl yapılır, HNSW nedir?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "dokuman_qdrant | 5 Indexing > 5.4 Vector Index",
+        "dokuman_milvus | 4 HNSW > 4.2 Overview",
+        "dokuman_qdrant_temel_kavramlar | 2 What Is a Vector Database? > 2.7 The Core Functionalities of Vector Databases > 2.7.11 Indexing",
+        "dokuman_milvus | 4 HNSW > 4.3 Build index",
+        "makale_2023_vektor_db_survey | 3 Indexing > 3.4 Discussion",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.4.4 Approximate Nearest Neighbors > 19.4.4.2 Product Quantization",
+        "makale_2024_faiss_meta | 5 Non-exhaustive search > 5.2 Graph based",
+        "makale_2023_vektor_db_survey | 5 Current Systems > 5.2 Extended > 5.2.2 Relational"
+      ],
+      "seconds": 19.6
+    },
+    {
+      "id": 317,
+      "type": "temel",
+      "lang": "tr",
+      "question": "BM25 nedir, nasıl puanlar?",
+      "searched_question": "BM25 nedir, nasıl puanlar?",
+      "rank": 2,
+      "doc_found": true,
+      "found": [
+        "dokuman_milvus | 6 Metric Types > 6.8 BM25 similarity",
+        "jurafsky_11_bilgi_erisimi_ve_rag | 11.1 Information Retrieval > 11.1.3 Document Scoring",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.4.2 Word Indexes and BM25 > 19.4.2.2 The BM25 Score",
+        "makale_2009_bm25 | Introduction > 3.4.5 Document Length",
+        "dokuman_milvus | 7 Full Text Search > 7.2 BM25 implementation",
+        "makale_2009_bm25 | Introduction > 3.4.4 BM25 Precursor",
+        "dokuman_milvus | 7 Full Text Search > 7.3 Create a collection for BM25 full text search",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.3.1 Pooled Encoder States as Text Vectors > 19.3.1.2 Raw Vectors on the Book"
+      ],
+      "seconds": 24.7
+    },
+    {
+      "id": 318,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Hybrid search nedir, dense ve sparse arama nasıl birleştirilir?",
+      "searched_question": "Hybrid search nedir, dense ve sparse arama nasıl birleştirilir?",
+      "rank": null,
+      "doc_found": true,
+      "found": [
+        "dokuman_qdrant | 8 Hybrid Search in Qdrant > 8.1 Hybrid Search in Qdrant",
+        "dokuman_milvus | 8 Multi-Vector Hybrid Search > 8.1 Multi-Vector Hybrid Search",
+        "dokuman_langchain_rag | 2 Improve retrieval quality > 2.5 Combine semantic and keyword search",
+        "dokuman_qdrant_temel_kavramlar | 2 What Is a Vector Database? > 2.8 Hybrid Search",
+        "dokuman_qdrant | 8 Hybrid Search in Qdrant > 8.2 Dense and Sparse Retrieval Miss Different Things",
+        "dokuman_qdrant | 8 Hybrid Search in Qdrant > 8.4 What a Second Retriever Costs",
+        "dokuman_milvus | 8 Multi-Vector Hybrid Search > 8.5 Perform Hybrid Search",
+        "dokuman_milvus | 9 RRF Ranker > 9.5 Usage of RRF Ranker"
+      ],
+      "seconds": 23.2
+    },
+    {
+      "id": 319,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Reranker nedir, neden kullanılır?",
+      "searched_question": "Reranker nedir, neden kullanılır?",
+      "rank": 2,
+      "doc_found": true,
+      "found": [
+        "makale_2023_llm_bilgi_erisimi_survey | 5 RERANKER",
+        "dokuman_qdrant | 9 Reranking for Better Search > 9.4 Conclusion",
+        "makale_2023_llm_bilgi_erisimi_survey | 2 BACKGROUND > 2.1 Information Retrieval",
+        "makale_2022_dense_retrieval_survey | 7 INTEGRATION WITH RERANKING > 7.1 The Retrieval Pipeline",
+        "dokuman_qdrant | 9 Reranking for Better Search > 9.2 Understanding Reranking",
+        "dokuman_langchain_rag | 2 Improve retrieval quality > 2.7 Rerank retrieved documents",
+        "d2l_7_embedding_arama_ve_rag | Encoders, Embeddings and Retrieval > … > 19.4.3 Dense Retrieval, Fusion and Reranking > 19.4.3.3 Reranking",
+        "makale_2026_jina_reranker_v3_5 | 1 Introduction"
+      ],
+      "seconds": 24.7
+    },
+    {
+      "id": 320,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Chunking nedir, metin parçalara nasıl bölünür?",
+      "searched_question": "Chunking nedir, metin parçalara nasıl bölünür?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "dokuman_langchain_metin_bolme | 4 Chunk documents for retrieval",
+        "dokuman_langchain_metin_bolme | 3 Splitting by character - Text splitter integration guide",
+        "dokuman_langchain_metin_bolme | 4 Chunk documents for retrieval > 4.2 Start with recursive character splitting",
+        "makale_2024_semantik_chunking_maliyeti | 2 Chunking Strategies",
+        "dokuman_semchunk | semchunk Documentation (README) > 5 How It Works 🧩",
+        "dokuman_semchunk | semchunk Documentation (README) > 4 Usage",
+        "d2l_9_lstm_gru_ve_state_space | State Space Models > … > 12.6.3 The Dual Form > 12.6.3.2 Chunked Computation",
+        "makale_2023_rag_derleme | III. RETRIEVAL > B. Indexing Optimization"
+      ],
+      "seconds": 17.7
+    },
+    {
+      "id": 321,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Fine-tuning nedir, LoRA neden kullanılır?",
+      "searched_question": "Fine-tuning nedir, LoRA neden kullanılır?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "makale_2021_lora_microsoft | 8 CONCLUSION AND FUTURE WORK",
+        "stanford_cs229_ders_notlari | Foundation models overview > 15.2 Low-rank adaptation (LoRA).",
+        "makale_2021_lora_microsoft | ABSTRACT",
+        "makale_2023_verimli_fine_tuning_rehberi | 9 Reparametrization-based methods > 9.2 LoRA",
+        "jurafsky_08_post_training_fine_tuning | 8.2 Parameter Efficient Fine Tuning",
+        "makale_2021_lora_microsoft | 2 PROBLEM STATEMENT",
+        "makale_2023_yazilim_muhendisliginde_llm | 2.3.2 Study Quality Assessment",
+        "dokuman_genai_baslangic_uygulama | 2 Securing Your Generative AI Applications > 2.31.4 Identity, safety and evaluation"
+      ],
+      "seconds": 23.9
+    },
+    {
+      "id": 322,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Büyük modeller birden fazla GPU'da nasıl eğitilir?",
+      "searched_question": "Büyük modeller birden fazla GPU'da nasıl eğitilir?",
+      "rank": 2,
+      "doc_found": true,
+      "found": [
+        "makale_2021_temel_modeller_stanford | 4 TECHNOLOGY > 4.5 Systems > 4.5.1 Improving performance through co-design",
+        "d2l_17_dagitik_egitim_ve_servis | 27.6 Distributed Model Training",
+        "makale_2022_aktivasyon_yeniden_hesaplama_nvidia | 2 Related Work",
+        "makale_2021_megatron_gpu_kumeleri_nvidia | 2 MODES OF PARALLELISM",
+        "makale_2021_megatron_gpu_kumeleri_nvidia | ABSTRACT",
+        "makale_2019_zero_microsoft | 1 Extended Introduction",
+        "makale_2020_gpt3_openai | 2 Approach > 2.3 Training Process",
+        "makale_2021_megatron_gpu_kumeleri_nvidia | 1 INTRODUCTION"
+      ],
+      "seconds": 19.4
+    },
+    {
+      "id": 323,
+      "type": "temel",
+      "lang": "tr",
+      "question": "RLHF nedir, nasıl yapılır?",
+      "searched_question": "RLHF nedir, nasıl yapılır?",
+      "rank": null,
+      "doc_found": false,
+      "found": [
+        "makale_2023_llama2_meta | 3 Fine-tuning > 3.2 Reinforcement Learning with Human Feedback (RLHF)",
+        "makale_2023_rlaif_google | 1 Introduction",
+        "makale_2023_dpo_stanford | 3 Preliminaries",
+        "makale_2023_multimodal_llm_survey | 3 TRAINING STRATEGY AND DATA > 3.3 Alignment tuning",
+        "makale_2023_llm_derlemesi | 5 POST - TRAINING OF LLM S > 5.2 Alignment Tuning",
+        "makale_2023_dpo_stanford | 1 Introduction",
+        "makale_2024_gemini_15_google | 9.3 Training for Safety, Security, and Responsibility > 9.3.3 Reinforcement Learning from Human Feedback",
+        "makale_2023_halusinasyon_derlemesi | 2 DEFINITIONS > 2.2 Training Stages of Large Language Models > 2.2.3 Reinforcement Learning from Human Feedback"
+      ],
+      "seconds": 18.6
+    },
+    {
+      "id": 324,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Halüsinasyon nedir, neden olur?",
+      "searched_question": "Halüsinasyon nedir, neden olur?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "makale_2023_halusinasyon_derlemesi | 3 HALLUCINATION CAUSES > 3.1 Hallucination from Data > 3.1.1 Misinformation and biases",
+        "makale_2022_metin_uretiminde_halusinasyon | ",
+        "makale_2023_halusinasyon_derlemesi | 1 INTRODUCTION",
+        "makale_2023_llm_derlemesi | 9.7 Hallucination",
+        "makale_2022_metin_uretiminde_halusinasyon | summary > 13.4.5 Understanding Hallucination in LLMs",
+        "makale_2023_halusinasyon_derlemesi | 2 DEFINITIONS > 2.3 Hallucinations in Large Language Models",
+        "makale_2022_metin_uretiminde_halusinasyon | summary",
+        "makale_2023_multimodal_llm_survey | 6 MULTIMODAL HALLUCINATION > 6.1 Preliminaries"
+      ],
+      "seconds": 19.1
+    },
+    {
+      "id": 325,
+      "type": "temel",
+      "lang": "tr",
+      "question": "GAN nedir, nasıl çalışır?",
+      "searched_question": "GAN nedir, nasıl çalışır?",
+      "rank": null,
+      "doc_found": true,
+      "found": [
+        "makale_2016_gan_tutorial | 3 How do GANs work? > 3.1 The GAN framework",
+        "makale_2016_gan_tutorial | 9 Conclusion",
+        "makale_2018_paralel_dagitik_egitim | 2.1.2 Minibatch SGD",
+        "makale_2016_gan_tutorial | Abstract",
+        "d2l_12_gan | Generative Adversarial Networks",
+        "makale_2022_diffusion_survey | 5.3.2 Learned Manifolds",
+        "makale_2019_transfer_learning_survey | 5 MODEL -BASED INTERPRETATION > 5.4 Deep Learning Technique",
+        "d2l_12_gan | Generative Adversarial Networks > 16.7 Adversarial Losses Beyond GANs > 16.7.1 Conditional Means and Multimodal Targets"
+      ],
+      "seconds": 25.4
+    },
+    {
+      "id": 326,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Diffusion modeli nedir, nasıl görüntü üretir?",
+      "searched_question": "Diffusion modeli nedir, nasıl görüntü üretir?",
+      "rank": 6,
+      "doc_found": true,
+      "found": [
+        "makale_2022_imagen_google | 2 Imagen > 2.2 Diffusion models and classifier-free guidance",
+        "stanford_cs229_ders_notlari | Part V Generative models and Foundation Models Diffusion models",
+        "makale_2022_imagen_google | A Background",
+        "makale_2021_latent_diffusion | 3 Method > 3.2 Latent Diffusion Models",
+        "makale_2022_diffusion_survey | ",
+        "makale_2020_ddpm_difuzyon | 1 Introduction",
+        "makale_2020_ddpm_difuzyon | 2 Background",
+        "d2l_13_diffusion | Diffusion Models > … > 17.7.1 Perceptual Compression > 17.7.1.1 The Cost of Pixels"
+      ],
+      "seconds": 28.1
+    },
+    {
+      "id": 327,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Etkili bir prompt nasıl yazılır?",
+      "searched_question": "Etkili bir prompt nasıl yazılır?",
+      "rank": 5,
+      "doc_found": true,
+      "found": [
+        "dokuman_genai_baslangic_kullanim | 5 Creating Advanced prompts",
+        "dokuman_prompt_engineering_guide | 20 Adversarial Prompting in LLMs",
+        "dokuman_prompt_engineering_guide | Prompt Engineering Guide (DAIR.AI) 1 Basics of Prompting > 1.2 Prompt Formatting",
+        "dokuman_prompt_engineering_guide | Prompt Engineering Guide (DAIR.AI) 1 Basics of Prompting > 1.1 Prompting an LLM",
+        "dokuman_openai_llm_ile_calisma | OpenAI Cookbook: How to Work with Large Language Models and Techniques to Improve Reliability 1 How to work with large language models > 1.2 How to control a large language model",
+        "dokuman_anthropic_prompt_egitimi | 9 Chapter 9: Complex Prompts from Scratch > 9.4 Congratulations & Next Steps!",
+        "dokuman_anthropic_prompt_egitimi | 2 Chapter 2: Being Clear and Direct > 2.4 Example Playground",
+        "makale_2024_prompt_raporu | 1 Introduction > 1.2 Terminology > 1.2.1 Components of a Prompt"
+      ],
+      "seconds": 26.9
+    },
+    {
+      "id": 328,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Few-shot prompting nedir, ne zaman kullanılır?",
+      "searched_question": "Few-shot prompting nedir, ne zaman kullanılır?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "dokuman_prompt_engineering_guide | 7 Few-Shot Prompting",
+        "makale_2022_med_palm_google | 3.3 Modeling > 3.3.2 Aligning LLMs to the medical domain",
+        "makale_2024_prompt_muhendisligi_derlemesi | 2 Prompt Engineering > 2.1 New Tasks Without Extensive Training",
+        "dokuman_prompt_engineering_guide | Prompt Engineering Guide (DAIR.AI) 1 Basics of Prompting > 1.2 Prompt Formatting",
+        "makale_2022_sifir_atis_akil_yurutme | 2 Background",
+        "makale_2023_yazilim_muhendisliginde_llm | 2.3.2 Study Quality Assessment",
+        "dokuman_genai_baslangic_kullanim | 5 Creating Advanced prompts > 5.3 Prompt engineering",
+        "dokuman_genai_baslangic_kullanim | 4 Prompt Engineering Fundamentals > 4.11.1 Using Examples"
+      ],
+      "seconds": 28.2
+    },
+    {
+      "id": 329,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Chain-of-thought prompting neden işe yarar?",
+      "searched_question": "Chain-of-thought prompting neden işe yarar?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "makale_2022_chain_of_thought_google | 2 Chain-of-Thought Prompting",
+        "makale_2022_chain_of_thought_google | Abstract",
+        "stanford_cs229_ders_notlari | Reasoning in LLMs > 18.1 Chain of thoughts",
+        "makale_2022_self_consistency_google | 1 INTRODUCTION",
+        "makale_2022_chain_of_thought_google | 6 Discussion",
+        "dokuman_genai_baslangic_kullanim | 5 Creating Advanced prompts > 5.3 Prompt engineering",
+        "makale_2024_prompt_raporu | 2 A Meta-Analysis of Prompting > 2.2 Text-Based Techniques > 2.2.2 Thought Generation",
+        "makale_2023_llama2_meta | 6 Related Work"
+      ],
+      "seconds": 25.8
+    },
+    {
+      "id": 330,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Bir problemde prompt mu, RAG mı, fine-tuning mi kullanmalıyım?",
+      "searched_question": "Bir problemde prompt mu, RAG mı, fine-tuning mi kullanmalıyım?",
+      "rank": 2,
+      "doc_found": true,
+      "found": [
+        "dokuman_genai_baslangic_kullanim | 2 Exploring and comparing different LLMs > 2.6 Knowledge check",
+        "dokuman_genai_baslangic_kullanim | 2 Exploring and comparing different LLMs > 2.5 Improving LLM results",
+        "makale_2023_rag_derleme | II. OVERVIEW OF RAG > D. RAG vs Fine-tuning",
+        "dokuman_prompt_engineering_guide | 13 Retrieval Augmented Generation (RAG)",
+        "dokuman_genai_baslangic_uygulama | 2 Securing Your Generative AI Applications > 2.43.4 Foundry best practices",
+        "makale_2023_rag_derleme | III. RETRIEVAL > C. Hybrid Approaches",
+        "dokuman_genai_baslangic_uygulama | 2 Securing Your Generative AI Applications > 2.31.4 Identity, safety and evaluation",
+        "jurafsky_11_bilgi_erisimi_ve_rag | 11.4 Retrieval-Augmented Generation (RAG)"
+      ],
+      "seconds": 22.1
+    },
+    {
+      "id": 331,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Prompt injection nedir, yapay zeka uygulamaları nasıl güvenli hale getirilir?",
+      "searched_question": "Prompt injection nedir, yapay zeka uygulamaları nasıl güvenli hale getirilir?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "dokuman_prompt_engineering_guide | 20 Adversarial Prompting in LLMs",
+        "makale_2024_prompt_raporu | 5 Prompting Issues > 5.1 Security > 5.1.1 Types of Prompt Hacking",
+        "makale_2024_prompt_raporu | 5 Prompting Issues > 5.1 Security > 5.1.3 Hardening Measures",
+        "dokuman_genai_baslangic_uygulama | 2 Securing Your Generative AI Applications > 2.31.4 Identity, safety and evaluation",
+        "dokuman_genai_baslangic_uygulama | 2 Securing Your Generative AI Applications > 2.4 Understanding the threats and risks of AI",
+        "dokuman_prompt_engineering_guide | 20 Adversarial Prompting in LLMs > 20.2.5 Game Simulator",
+        "makale_2024_gemini_15_google | 9.4.3 Security and Privacy",
+        "makale_2024_llama3_meta | 5 Results > 5.4 Safety > 5.4.7 System Level Safety"
+      ],
+      "seconds": 28.4
+    },
+    {
+      "id": 332,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Üretken yapay zekayı sorumlu kullanmak ne demek?",
+      "searched_question": "Üretken yapay zekayı sorumlu kullanmak ne demek?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "dokuman_genai_baslangic_kullanim | 3 Using Generative AI Responsibly > 3.5 How to Use Generative AI Responsibly",
+        "dokuman_genai_baslangic_kullanim | 3 Using Generative AI Responsibly > 3.2 Learning Goals",
+        "dokuman_genai_baslangic_kullanim | 3 Using Generative AI Responsibly > 3.4 Why Should You Prioritize Responsible AI",
+        "makale_2021_codex_openai | 7 Broader Impacts and Hazard Analysis > 7.7 Legal implications",
+        "makale_2022_alphacode_deepmind | 8 Broader impact > 8.2 Potential risks and benefits",
+        "makale_2021_etik_ve_sosyal_riskler_deepmind | models > 2.6 Automation, access, and environmental harms > 2.6.4 Undermining creative economies",
+        "d2l_10_hesaplama_performansi | Computational Performance > … > 13.1.1 Arithmetic Intensity and the Roofline > 13.1.1.2 The Roofline Model",
+        "d2l_10_hesaplama_performansi | Computational Performance > … > 13.1.3 Three Regimes > 13.1.3.4 Diagnosis and Fixes"
+      ],
+      "seconds": 27.4
+    },
+    {
+      "id": 333,
+      "type": "temel",
+      "lang": "tr",
+      "question": "Function calling nedir, LLM dış araçları nasıl kullanır?",
+      "searched_question": "Function calling nedir, LLM dış araçları nasıl kullanır?",
+      "rank": 1,
+      "doc_found": true,
+      "found": [
+        "dokuman_prompt_engineering_guide | 18 Function Calling with LLMs",
+        "dokuman_genai_baslangic_uygulama | Generative AI for Beginners (Microsoft): Function Calling, Security, Application Lifecycle, Open Models, Agents, Fine- Tuning and Small Models 1 Integrating with function calling > 1.5 Illustrating the problem through a scenario",
+        "dokuman_genai_baslangic_uygulama | Generative AI for Beginners (Microsoft): Function Calling, Security, Application Lifecycle, Open Models, Agents, Fine- Tuning and Small Models 1 Integrating with function calling > 1.6 Use Cases for using function calls",
+        "dokuman_genai_baslangic_uygulama | Generative AI for Beginners (Microsoft): Function Calling, Security, Application Lifecycle, Open Models, Agents, Fine- Tuning and Small Models 1 Integrating with function calling > 1.4 Why Function Calling",
+        "dokuman_anthropic_prompt_egitimi | 11 Appendix 10.2: Tool Use",
+        "makale_2024_gemini_15_google | 6.1 Core Text Evals > 6.1.5 Function Calling",
+        "dokuman_anthropic_prompt_egitimi | 11 Appendix 10.2: Tool Use > 11.2.2 Examples",
+        "dokuman_anthropic_prompt_egitimi | 10 Appendix 10.1: Chaining Prompts > 10.2.1 Examples"
+      ],
+      "seconds": 24.2
+    }
+  ]
+}

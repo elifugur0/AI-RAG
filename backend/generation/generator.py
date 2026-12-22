@@ -1,37 +1,67 @@
-"""
-Answer generation: writes the answer from the retrieved chunks only, with [n] citations.
-
-The prompt (rules 1-6) is the heart of the answer style: language, citations that the
-highlighter can find in the PDF, broken formulas, and the "explain like an expert" tone.
-"""
 import json
 
 from openai import OpenAI
 
-from config import ANSWER_MODEL, OPENAI_API_KEY
-from generation.checker import prepare_sources
+from config import answerModel, openaiApiKey
+from generation.checker import prepareSources
 
-if not OPENAI_API_KEY:
+if not openaiApiKey:
     raise ValueError("OPENAI_API_KEY is missing. Check the .env file.")
 
-client = OpenAI(api_key=OPENAI_API_KEY, timeout=60, max_retries=2)   # retries once after 60 s
+client = OpenAI(api_key=openaiApiKey, timeout=60, max_retries=2)
 
-_TR_LETTERS = set("çğıöşüÇĞİÖŞÜ")
-_TR_WORDS = {"nedir", "nasıl", "neden", "nelerdir", "hangi", "mı", "mi", "mu", "mü", "ve", "ile",
+trLetters = set("çğıöşüÇĞİÖŞÜ")
+trWords = {"nedir", "nasıl", "neden", "nelerdir", "hangi", "mı", "mi", "mu", "mü", "ve", "ile",
               "bir", "bu", "ne", "kaç", "peki", "için", "arasındaki", "fark", "anlat", "açıkla"}
 
 
-def question_language(question):
-    """Sorunun dilini basitçe tespit et: Türkçe harf/kelime varsa 'tr', yoksa 'en'."""
-    if _TR_LETTERS & set(question):
-        return "tr"
-    words = {k.strip("?.,!:;'\"").lower() for k in question.split()}
-    return "tr" if words & _TR_WORDS else "en"
+# soru türkçe mi ingilizce mi
+def questionLanguage(question):
+    for ch in question:
+        if ch in trLetters:
+            return "tr"
+
+    for word in question.split():
+        word = word.strip("?.,!:;'\"").lower()
+        if word in trWords:
+            return "tr"
+    return "en"
 
 
-def generate_answer(question, results):
-    sources = prepare_sources(results)
+def generateAnswer(question, results, previousAnswer=None):
+    sources = prepareSources(results)
 
+    if questionLanguage(question) == "tr":
+        languageLine = "CEVAP DİLİ: TÜRKÇE."
+    else:
+        languageLine = "ANSWER LANGUAGE: ENGLISH. The question is in English, so write the whole answer in English (not Turkish)."
+
+    # kullanıcı anlamadıysa önceki cevabı ver, başka yoldan anlatsın
+    retryPart = ""
+    if previousAnswer:
+        retryPart = f"""
+TEKRAR ANLATMA İSTEĞİ:
+Kullanıcı bu konudaki önceki açıklamayı anlamadığını ya da başka türlü
+anlatılmasını istediğini söyledi. Önceki cevap aşağıda. Aynı konuyu
+farklı bir anlatım yoluyla, yine profesyonel ve akademik bir dille anlat;
+önceki cevabın yapısını, sırasını ve cümlelerini tekrarlama; ilk cümle
+dahil hiçbir cümleyi önceki cevaptakiyle aynı ya da çok benzer kurma.
+- Önce sezgiyi kur: konunun özünü ve neden gerektiğini bir iki sade cümleyle
+  ver; kaynakta uygun bir örnek varsa onu kullan (kaynakta olmayan örnek ya
+  da benzetme sezgi cümlesidir, numara koyma).
+- Sonra mekanizmaya geç: teknik ayrıntıları (formüller, matrisler, boyutlar,
+  çoklu başlık gibi parçalar) atlama; her birinin ne işe yaradığını ve
+  bir önceki adıma nasıl bağlandığını açıkla. Formülü kaynakta açıkça
+  okunabiliyorsa düz yazıyla ver ve içindeki her terimi tanımla.
+- Biçim ve uzunluk kural 6'daki gibi içeriğe göre seçilir; önceki cevap
+  madde listesiyse bu sefer akan paragraflarla, paragrafsa adım adım
+  maddelerle anlatmayı tercih et.
+- Kaynak gösterme kuralı (kural 3) aynen geçerli.
+Önceki cevap başka bir konudaysa onu dikkate alma.
+
+ÖNCEKİ CEVAP:
+{previousAnswer[:1500]}
+"""
 
     prompt = f"""
 Sen yapay zeka (makine öğrenmesi, derin öğrenme, büyük dil modelleri)
@@ -124,6 +154,8 @@ KULLANICI SORUSU:
 {question}
 
 
+{retryPart}
+
 KAYNAKLAR:
 
 {json.dumps(sources, ensure_ascii=False, indent=2)}
@@ -132,9 +164,8 @@ KAYNAKLAR:
 Şimdi kullanıcının sorusuna yalnızca yukarıdaki kaynaklara
 dayanarak, sorunun dilinde ve [no] biçiminde kaynak göstererek cevap ver.
 
-{"CEVAP DİLİ: TÜRKÇE." if question_language(question) == "tr" else "ANSWER LANGUAGE: ENGLISH. The question is in English, so write the whole answer in English (not Turkish)."}
+{languageLine}
 """
 
-
-    response = client.responses.create(model=ANSWER_MODEL, input=prompt)
+    response = client.responses.create(model=answerModel, input=prompt)
     return response.output_text.strip()

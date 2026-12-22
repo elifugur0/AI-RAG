@@ -1,52 +1,35 @@
-"""
-Question processing before the search (GPT).
-
-1) complete_question: a follow-up like "peki neden daha az bellek kullanıyor?" is turned
-   into a stand-alone question using the last two questions of the chat.
-2) split_question: a question that asks several things ("nedir, nasıl anlaşılır ve nasıl
-   önlenir?") is split into sub-questions that are searched separately. Asked in one piece,
-   all retrieved chunks went to one part and the other part was left unanswered
-   (docs/sunum_materyali/28_soru_bolme_ayri_vs_birlikte.md).
-3) write_search_query: rewrites the question as English technical search text. Used only
-   by models with "translate": True, and as a fallback when the first search finds nothing.
-
-Every GPT result is saved to data/query_cache.json: re-running the tests costs nothing and
-different search models are compared with exactly the same rewritten queries.
-If anything fails (internet, timeout) the original question is used.
-"""
 import json
 import re
 
 from openai import OpenAI
 
-from config import OPENAI_API_KEY, QUERY_CACHE, QUERY_MODEL, SPLIT_MODEL, api_disabled
+from config import openaiApiKey, queryCache, queryModel, splitModel, apiDisabled
 
-client = OpenAI(api_key=OPENAI_API_KEY, timeout=30, max_retries=1)
+client = OpenAI(api_key=openaiApiKey, timeout=30, max_retries=1)
 
 
-# ---- Disk cache ----
-def _read_cache():
+# gpt cevaplarını dosyada sakla, aynı soru için tekrar para harcanmasın
+def readCache():
     try:
-        return json.loads(QUERY_CACHE.read_text(encoding="utf-8"))
+        return json.loads(queryCache.read_text(encoding="utf-8"))
     except Exception:
         return {}
 
 
-def _write_cache(key, value):
+def writeCache(key, value):
     if not value:
         return
-    data = _read_cache()
+    data = readCache()
     data[key] = value
-    QUERY_CACHE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    queryCache.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def _ask_gpt(model, prompt):
+def askGpt(model, prompt):
     response = client.responses.create(model=model, input=prompt)
     return (response.output_text or "").strip()
 
 
-# ---- 1) Follow-up completion ----
-COMPLETE_PROMPT = """Bir yapay zeka (makine öğrenmesi, derin öğrenme, LLM) sohbet asistanına gelen
+completePrompt = """Bir yapay zeka (makine öğrenmesi, derin öğrenme, LLM) sohbet asistanına gelen
 son soruyu, önceki konuşmaya bakarak TEK BAŞINA anlaşılır bir soruya dönüştür.
 
 Kurallar:
@@ -54,6 +37,10 @@ Kurallar:
 - Son soru önceki konuşmaya dayanıyorsa ("peki", "bu durumda", "o zaman", "bu",
   "onlar", "it", "what about", eksik özne vb.) eksik modeli, yöntemi ve konuyu
   önceki SORULARDAN tamamla. (Örn. "peki BERT'te nasıl?" -> "BERT'te ön eğitim nasıl yapılır?")
+- Son mesaj sadece anlamadığını ya da konunun tekrar / daha basit / başka
+  türlü anlatılmasını istiyorsa ("anlamadım", "tekrar anlatır mısın",
+  "I don't get it"), önceki sorunun konusunu soru olarak yaz; "anlamadım"
+  gibi ifadeleri soruya ekleme.
 - Önceki cevaplardaki bilgileri (sayı, sonuç, açıklama) soruya EKLEME; cevabı
   tahmin etme. Sadece neyin sorulduğunu netleştir.
 - Son soru hangi dildeyse (Türkçe / İngilizce) aynı dilde yaz.
@@ -66,8 +53,8 @@ Son soru: {question}
 Tek başına anlaşılır soru:"""
 
 
-def complete_question(question, history):
-    """history: [{"question": ..., "answer": ...}, ...] (oldest first). None on error."""
+# "peki bu ne işe yarar" gibi takip sorularını tam soruya çevir
+def completeQuestion(question, history):
     lines = []
     for turn in history[-2:]:
         lines.append(f"Kullanıcı: {str(turn.get('question', ''))[:500]}")
@@ -75,32 +62,44 @@ def complete_question(question, history):
             lines.append(f"Asistan: {str(turn.get('answer'))[:600]}")
     if not lines:
         return None
-    key = f"complete|{QUERY_MODEL}|{' / '.join(lines)}|{question}"
-    cached = _read_cache().get(key)
-    if cached or api_disabled():
+    key = f"complete|{queryModel}|{' / '.join(lines)}|{question}"
+    cached = readCache().get(key)
+    if cached or apiDisabled():
         return cached
     try:
-        text = _ask_gpt(QUERY_MODEL, COMPLETE_PROMPT.format(history="\n".join(lines), question=question))
+        prompt = completePrompt.format(history="\n".join(lines), question=question)
+        text = askGpt(queryModel, prompt)
         text = text.strip('"').strip()
-        _write_cache(key, text)
+        writeCache(key, text)
         return text or None
     except Exception as error:
         print(f"[query] could not complete the question, using it as is: {type(error).__name__}")
         return None
 
 
-# ---- 2) Multi-part questions ----
-QUESTION_WORDS = (r"\b(nedir|ne demek|ne işe|nasıl|neden|niçin|niye|hangi|hangisi|ne zaman|"
+questionWords = (r"\b(nedir|ne demek|ne işe|nasıl|neden|niçin|niye|hangi|hangisi|ne zaman|"
                   r"ne kadar|kaç|what|how|why|which|when|where)\b")
 
 
-def is_multi_part(question):
-    """Cheap check before calling GPT: at least two question words or two question marks."""
+listWords = (r"(,|\bve\b|\bile\b|\bveya\b|\band\b|\bor\b|\bvs\.?|\bversus\b|"
+             r"\bfark|\bkarşılaştır|\bdifference|\bcompare)")
+
+
+# soruda iki soru kelimesi, iki soru işareti ya da "A, B ve C" gibi bir liste varsa
+# birden çok şey soruluyor olabilir
+def isMultiPart(question):
     q = str(question).lower()
-    return len(re.findall(QUESTION_WORDS, q)) >= 2 or q.count("?") >= 2
+    wordCount = len(re.findall(questionWords, q))
+    if wordCount >= 2:
+        return True
+    if q.count("?") >= 2:
+        return True
+    if wordCount >= 1 and re.search(listWords, q):
+        return True
+    return False
 
 
-SPLIT_PROMPT = """A user asked a question to an assistant about machine learning, deep learning
+splitPrompt = """A user asked a question to an assistant about machine learning, deep learning
 and large language models. The sources are English textbooks and papers (Dive into Deep
 Learning, Jurafsky & Martin, Stanford CS229, Transformer, BERT, GPT, LoRA, RLHF ...).
 
@@ -112,9 +111,18 @@ For each sub-question also write an ENGLISH search text: the sub-question in Eng
 Example: "How can overfitting be prevented? regularization, weight decay, dropout, early
 stopping, cross-validation, more training data"
 
+Lists and comparisons:
+- If the question asks the same thing about several items ("How do A, B and C work?",
+  "What are A and B?"), write one sub-question per item ("How does A work?", "How does B
+  work?", "How does C work?").
+- If it compares items ("What is the difference between A and B?", "A vs B"), write one
+  sub-question per item, each asking what that item is and how it works.
+- Do not split a single concept whose name contains "and" or a comma (e.g. "encoder-decoder",
+  "precision and recall" asked as one metric pair, "train and test split").
+
 Rules:
 - "question" is in the same language as the user's question; "search" is always English.
-- At most 3 sub-questions. Do not add anything the user did not ask. Do not answer.
+- At most 4 sub-questions. Do not add anything the user did not ask. Do not answer.
 - If the question really asks only one thing, return a single item.
 - Output ONLY JSON: [{{"question": "...", "search": "..."}}, ...]
 
@@ -122,36 +130,48 @@ Question: {question}
 JSON:"""
 
 
-def split_question(question):
-    """
-    Returns [{"question": ..., "search": ...}, ...] (at least 2 items) or None.
-    "search" is the sub-question enriched with English technical terms: for "Overfitting
-    nasıl önlenebilir?" the weight decay and dropout sections were outside the top 30
-    (33rd and 92nd); with the terms added they came 4th and 6th. Splitting and adding
-    terms is a single GPT call.
-    """
-    if not is_multi_part(question):
+# çok parçalı soruyu alt sorulara böl (en fazla 4)
+def splitQuestion(question):
+    if not isMultiPart(question):
         return None
-    key = f"split|{SPLIT_MODEL}|{question}"
-    cached = _read_cache().get(key)
-    if cached is None and not api_disabled():
+
+    key = f"split2|{splitModel}|{question}"
+    cached = readCache().get(key)
+
+    if cached is None and not apiDisabled():
         try:
-            text = _ask_gpt(SPLIT_MODEL, SPLIT_PROMPT.format(question=question))
+            text = askGpt(splitModel, splitPrompt.format(question=question))
+
+            # cevabın içindeki json listesini al
+            start = text.find("[")
+            end = text.rfind("]") + 1
+            parsed = json.loads(text[start:end])
+
             items = []
-            for x in json.loads(text[text.find("["): text.rfind("]") + 1])[:3]:
-                if isinstance(x, dict) and str(x.get("question", "")).strip():
-                    items.append({"question": str(x["question"]).strip(),
-                                  "search": str(x.get("search") or x["question"]).strip()})
-            cached = items or [{"question": question, "search": question}]
-            _write_cache(key, cached)
+            for x in parsed[:4]:
+                if not isinstance(x, dict):
+                    continue
+                subQuestion = str(x.get("question", "")).strip()
+                if not subQuestion:
+                    continue
+                search = x.get("search") or x["question"]
+                items.append({"question": str(x["question"]).strip(), "search": str(search).strip()})
+
+            if items:
+                cached = items
+            else:
+                cached = [{"question": question, "search": question}]
+            writeCache(key, cached)
         except Exception as error:
             print(f"[query] could not split the question, searching it in one piece: {type(error).__name__}")
             return None
-    return cached if isinstance(cached, list) and len(cached) >= 2 else None
+
+    if isinstance(cached, list) and len(cached) >= 2:
+        return cached
+    return None
 
 
-# ---- 3) English search text ----
-TRANSLATE_PROMPT = """You prepare search queries for a retrieval system over English
+translatePrompt = """You prepare search queries for a retrieval system over English
 textbooks and research papers about machine learning, deep learning and large
 language models (e.g. Dive into Deep Learning, Jurafsky & Martin, Stanford CS229,
 the Transformer, BERT, GPT, InstructGPT, LoRA, RAG, Constitutional AI papers).
@@ -173,15 +193,15 @@ Question: {question}
 English search text:"""
 
 
-def write_search_query(question):
-    """English technical search text for the question, or None."""
-    key = f"translate|{QUERY_MODEL}|{question}"
-    cached = _read_cache().get(key)
-    if cached or api_disabled():
+def writeSearchQuery(question):
+    key = f"translate|{queryModel}|{question}"
+    cached = readCache().get(key)
+    if cached or apiDisabled():
         return cached
     try:
-        text = _ask_gpt(QUERY_MODEL, TRANSLATE_PROMPT.format(question=question)).strip('"').strip()
-        _write_cache(key, text)
+        text = askGpt(queryModel, translatePrompt.format(question=question))
+        text = text.strip('"').strip()
+        writeCache(key, text)
         return text or None
     except Exception as error:
         print(f"[query] could not translate, using the original question: {type(error).__name__}")

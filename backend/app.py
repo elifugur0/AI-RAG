@@ -1,23 +1,7 @@
-"""
-Web server (Flask).
-
-Run from the project folder (venv active):
-    python backend/app.py        or simply:  bash start.sh
-Open in the browser:  http://127.0.0.1:5001
-
-Pages and API:
-    /                        chat page (frontend/templates/index.html, plain HTML + JavaScript)
-    /db                      answer cache table (view and delete entries)
-    POST /api/ask            question -> answer, sources and search steps (JSON)
-    POST /api/highlight      finds the source sentence behind an answer sentence, marks it in the PDF
-    GET  /api/sources        list of source documents (library)
-    GET  /api/search         search diagnostics without GPT (development only)
-    /static/pdfs/<file>      the source PDFs themselves
-    /cover/<doc_id>.png      small first-page thumbnail of a PDF
-    /highlighted/<id>.pdf    a PDF with the highlighted sentence
-"""
 import json
+import queue
 import sys
+import threading
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -25,49 +9,119 @@ if __package__ in (None, ""):
 
 from flask import Flask, Response, jsonify, redirect, render_template, request, send_from_directory
 
-from config import COVER_DIR, DATASETS, DEFAULT_DATASET, FRONTEND_DIR, PDF_DIR, ROOT
-from embedding.model import get_model
+from config import coverDir, datasets, defaultDataset, frontendDir, pdfDir, rootDir
+from embedding.model import getModel
 from generation import highlight
+from ingest.regions import regionOf
 from retrieval import cache
-from retrieval.bm25 import load_chunks
-from retrieval.pipeline import ask_question, preload, search_report
+from retrieval.bm25 import loadChunks
+from retrieval.pipeline import Stopped, askQuestion, preload, searchReport, setProgress
 
-app = Flask(__name__, template_folder=str(FRONTEND_DIR / "templates"),
-            static_folder=str(FRONTEND_DIR / "static"))
+app = Flask(__name__, template_folder=str(frontendDir / "templates"),
+            static_folder=str(frontendDir / "static"))
 
-# Source fields the page needs (scores etc. are left out)
-SOURCE_FIELDS = ("doc_id", "source_name", "source_type", "file", "section", "section_id",
-                 "page_start", "page_end", "part", "part_count", "text", "cited")
-LIBRARY_FILE = FRONTEND_DIR / "static" / "sources.json"
+# sayfaya gönderilecek kaynak alanları
+sourceFields = ("doc_id", "source_name", "source_type", "file", "section", "section_id",
+                "page_start", "page_end", "part", "part_count", "text", "cited",
+                "dense_score", "rerank_score")
+libraryFile = frontendDir / "static" / "sources.json"
+
+passages = {}
 
 
 @app.get("/")
 def home():
-    # sent as is, not through Jinja (so the JavaScript on the page is never touched)
-    return send_from_directory(FRONTEND_DIR / "templates", "index.html")
+    return send_from_directory(frontendDir / "templates", "index.html")
+
+
+# istekten soruyu ve son 2 soru-cevabı al
+def readQuestion():
+    body = request.get_json(silent=True) or {}
+    question = str(body.get("question") or "").strip()
+
+    if not question:
+        return None, None, "The question is empty. Write a question and send it again."
+    if len(question) > 1000:
+        return None, None, "The question is too long. Use at most 1000 characters."
+
+    history = body.get("history") or []
+    lastTwo = []
+    if isinstance(history, list):
+        for h in history[-2:]:
+            if isinstance(h, dict):
+                lastTwo.append(h)
+    return question, lastTwo, None
 
 
 @app.post("/api/ask")
 def ask():
-    body = request.get_json(silent=True) or {}
-    question = str(body.get("question") or "").strip()
-    if not question:
-        return jsonify({"error": "The question is empty. Write a question and send it again."}), 400
-    if len(question) > 1000:
-        return jsonify({"error": "The question is too long. Use at most 1000 characters."}), 400
-
-    # chat context: the last 2 question-answer turns (sent by the page)
-    history = body.get("history") or []
-    history = [h for h in history[-2:] if isinstance(h, dict)] if isinstance(history, list) else []
+    question, history, error = readQuestion()
+    if error:
+        return jsonify({"error": error}), 400
 
     try:
-        result = ask_question(question, DEFAULT_DATASET, history)
-    except Exception as error:   # a GPT/Qdrant error must not crash the page
+        result = askQuestion(question, defaultDataset, history)
+    except Exception as error:
         app.logger.exception("Error while answering")
         return jsonify({"error": f"Could not produce an answer ({type(error).__name__})"}), 500
+    return jsonify(pageResult(result))
 
-    sources = [{k: s.get(k) for k in SOURCE_FIELDS} for s in result.get("sources", [])]
-    return jsonify({
+
+# bekleme ekranı için: her adım bitince bir satır gönder
+@app.post("/api/askStream")
+def askStream():
+    question, history, error = readQuestion()
+    if error:
+        return jsonify({"error": error}), 400
+
+    events = queue.Queue()
+    stopEvent = threading.Event()
+
+    def work():
+        setProgress(events.put, stopEvent)
+        try:
+            result = askQuestion(question, defaultDataset, history)
+            events.put({"step": "done", "result": pageResult(result)})
+        except Stopped:
+            app.logger.info("Question stopped by the user")
+        except Exception as error:
+            app.logger.exception("Error while answering")
+            events.put({"step": "error", "error": f"Could not produce an answer ({type(error).__name__})"})
+        finally:
+            setProgress(None)
+
+    thread = threading.Thread(target=work, daemon=True)
+    thread.start()
+
+    # kullanıcı durdur'a basınca bağlantı kopar, boş satır yazarken bunu fark edip işi durduruyoruz
+    def lines():
+        try:
+            while True:
+                try:
+                    event = events.get(timeout=0.5)
+                except queue.Empty:
+                    yield "\n"
+                    continue
+
+                yield json.dumps(event, ensure_ascii=False) + "\n"
+                if event["step"] == "done" or event["step"] == "error":
+                    break
+        finally:
+            stopEvent.set()
+
+    headers = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
+    return Response(lines(), mimetype="application/x-ndjson", headers=headers)
+
+
+def pageResult(result):
+    sources = []
+    for s in result.get("sources", []):
+        item = {}
+        for field in sourceFields:
+            item[field] = s.get(field)
+        sources.append(item)
+
+    return {
         "answerable": result.get("answerable", False),
         "answer": result.get("answer", ""),
         "reason": result.get("reason", ""),
@@ -77,115 +131,165 @@ def ask():
         "retrieved_labels": result.get("retrieved_labels", []),
         "search_query": result.get("search_query"),
         "full_question": result.get("full_question"),
-        "cache": result.get("cache"),   # filled when the answer came from the cache
-    })
+        "cache": result.get("cache"),
+    }
 
 
-def source_list():
-    """The library list. Written by the chunker; rebuilt here only if the file is missing."""
-    if not LIBRARY_FILE.exists():
-        from ingest.chunker import write_library
-        write_library(load_chunks())
-    return json.loads(LIBRARY_FILE.read_text(encoding="utf-8"))
+# kütüphane sayfası için pdf listesi
+def sourceList():
+    if not libraryFile.exists():
+        from ingest.chunker import writeLibrary
+        writeLibrary(loadChunks())
+
+    items = json.loads(libraryFile.read_text(encoding="utf-8"))
+
+    # her pdf'in kaç parçası var
+    if not passages:
+        for c in loadChunks():
+            docId = c.get("doc_id")
+            if docId in passages:
+                passages[docId] = passages[docId] + 1
+            else:
+                passages[docId] = 1
+
+    for d in items:
+        d["region"] = regionOf(d["doc_id"])
+        d["passages"] = passages.get(d["doc_id"], d.get("passages", 0))
+    return items
 
 
 @app.get("/api/sources")
-def sources_api():
-    return jsonify(source_list())
+def sourcesApi():
+    return jsonify(sourceList())
 
 
-@app.get("/cover/<doc_id>.png")
-def cover(doc_id):
-    """Turns the first page of the PDF into a small PNG once and keeps it in data/covers."""
-    doc = next((d for d in source_list() if d["doc_id"] == doc_id), None)
+# pdf'in ilk sayfasından kapak resmi
+@app.get("/cover/<docId>.png")
+def cover(docId):
+    doc = None
+    for d in sourceList():
+        if d["doc_id"] == docId:
+            doc = d
+            break
+
     if not doc or not doc["file"]:
         return "", 404
-    target = COVER_DIR / f"{doc_id}.png"
+
+    target = coverDir / f"{docId}.png"
     if not target.exists():
-        import fitz   # pymupdf
-        COVER_DIR.mkdir(parents=True, exist_ok=True)
-        with fitz.open(PDF_DIR / doc["file"]) as pdf:
-            pdf[0].get_pixmap(matrix=fitz.Matrix(0.6, 0.6)).save(target)
-    return send_from_directory(COVER_DIR, target.name, max_age=86400)
+        import fitz
+        coverDir.mkdir(parents=True, exist_ok=True)
+        with fitz.open(pdfDir / doc["file"]) as pdf:
+            image = pdf[0].get_pixmap(matrix=fitz.Matrix(0.6, 0.6))
+            image.save(target)
+    return send_from_directory(coverDir, target.name, max_age=86400)
 
 
+# cevaptaki numaraya tıklanınca pdf'te cümleyi boya
 @app.post("/api/highlight")
-def highlight_api():
-    """Finds where an answer sentence comes from in the source and marks it in the PDF."""
+def highlightApi():
     body = request.get_json(silent=True) or {}
     sentence = str(body.get("sentence") or "").strip()[:800]
-    filename = Path(str(body.get("file") or "")).name   # file name only (no leaving the folder)
-    pdf_path = PDF_DIR / filename
+    filename = Path(str(body.get("file") or "")).name
+    pdfPath = pdfDir / filename
+
     try:
-        page_from = int(body.get("page_start") or 1)
-        page_to = int(body.get("page_end") or page_from)
+        pageFrom = int(body.get("page_start") or 1)
+        pageTo = int(body.get("page_end") or pageFrom)
     except (TypeError, ValueError):
-        page_from = page_to = 1
-    if not sentence or not filename or not pdf_path.is_file():
-        return jsonify({"highlight": None, "page": page_from})
+        pageFrom = 1
+        pageTo = 1
+
+    if not sentence or not filename or not pdfPath.is_file():
+        return jsonify({"highlight": None, "page": pageFrom})
+
     try:
-        model = get_model(DATASETS[DEFAULT_DATASET]["model"])
-        source_sentences = highlight.split_sentences(body.get("text"))
+        model = getModel(datasets[defaultDataset]["model"])
+        sourceSentences = highlight.splitSentences(body.get("text"))
+
+        # numaranın önündeki cümle + varsa ondan önceki cümle
+        answerSentences = [sentence]
         previous = str(body.get("previous") or "").strip()[:800]
-        answer_sentences = [sentence] + ([previous] if previous else [])
-        threshold = body.get("threshold")   # for experiments: a threshold sent with the request
-        threshold = float(threshold) if isinstance(threshold, (int, float)) else None
-        chosen, ranked, method = highlight.select_sentences(answer_sentences, source_sentences, model, threshold)
-        candidates = ranked[:3]   # shown in the terminal and the reply, to tune the threshold
+        if previous:
+            answerSentences.append(previous)
+
+        threshold = body.get("threshold")
+        if isinstance(threshold, (int, float)):
+            threshold = float(threshold)
+        else:
+            threshold = None
+
+        chosen, ranked, method = highlight.selectSentences(answerSentences, sourceSentences, model, threshold)
+
+        # terminalde ilk 3 adayın puanı görünsün
+        candidates = ranked[:3]
         print(f"[highlight] ({method}) answer: {sentence[:70]}")
         for text, score in candidates:
             print(f"[highlight]   {score:.2f}  {text[:80]}")
+
         if not chosen:
             print("[highlight]   -> below the threshold, only opening the page")
-            return jsonify({"highlight": None, "page": page_from, "candidates": candidates, "method": method})
-        highlight_id, page, real_page = highlight.highlight_pdf(pdf_path, [t for t, _ in chosen], page_from, page_to)
+            return jsonify({"highlight": None, "page": pageFrom, "candidates": candidates, "method": method})
+
+        chosenTexts = []
+        for text, score in chosen:
+            chosenTexts.append(text)
+        highlightId, page, realPage, top = highlight.highlightPdf(pdfPath, chosenTexts, pageFrom, pageTo)
     except Exception:
         app.logger.exception("Highlight error")
-        return jsonify({"highlight": None, "page": page_from})
-    return jsonify({"highlight": highlight_id, "page": page or page_from, "real_page": real_page or page_from,
-                    "sentences": [t for t, _ in chosen], "candidates": candidates, "method": method})
+        return jsonify({"highlight": None, "page": pageFrom})
+
+    return jsonify({
+        "highlight": highlightId,
+        "page": page or pageFrom,
+        "real_page": realPage or pageFrom,
+        "top": top,
+        "sentences": chosenTexts,
+        "candidates": candidates,
+        "method": method,
+    })
 
 
-@app.get("/highlighted/<highlight_id>.pdf")
-def highlighted(highlight_id):
-    body = highlight.highlighted_pdf(highlight_id)
+@app.get("/highlighted/<highlightId>.pdf")
+def highlighted(highlightId):
+    body = highlight.highlightedPdf(highlightId)
     if body is None:
         return "", 404
     return Response(body, mimetype="application/pdf")
 
 
 @app.get("/api/search")
-def search_api():
-    """Search diagnostics without GPT: /api/search?q=...&target=Weight Decay&target=Dropout"""
+def searchApi():
     question = (request.args.get("q") or "").strip()[:500]
     if not question:
         return jsonify({"error": "the q parameter is required"}), 400
-    return jsonify(search_report(question, targets=request.args.getlist("target")))
+    return jsonify(searchReport(question, targets=request.args.getlist("target")))
 
 
+# cevap önbelleği sayfası
 @app.get("/db")
-def db_page():
-    return render_template("db.html", entries=cache.list_entries(),
-                           db_path=cache.CACHE_DB.relative_to(ROOT),
-                           threshold=cache.CANDIDATE_THRESHOLD, enabled=cache.is_enabled())
+def dbPage():
+    return render_template("db.html", entries=cache.listEntries(),
+                           dbPath=cache.cacheDb.relative_to(rootDir),
+                           threshold=cache.candidateThreshold, enabled=cache.isEnabled())
 
 
-@app.post("/db/delete/<int:row_id>")
-def db_delete(row_id):
-    cache.delete_entry(row_id)
+@app.post("/db/delete/<int:rowId>")
+def dbDelete(rowId):
+    cache.deleteEntry(rowId)
     return redirect("/db")
 
 
 @app.post("/db/clear")
-def db_clear():
-    cache.delete_entry()
+def dbClear():
+    cache.deleteEntry()
     return redirect("/db")
 
 
 if __name__ == "__main__":
-    print(f"Search model: {DEFAULT_DATASET}")
-    preload()   # load the embedding model now, so the first question is fast
+    from retrieval.reranker import rerankerModel
+    print(f"Search model: {defaultDataset} | reranker: {rerankerModel}")
+    preload()
     print("Open in the browser: http://127.0.0.1:5001")
     print("Answer cache:        http://127.0.0.1:5001/db")
-    # port 5000 is used by AirPlay on Macs, hence 5001
     app.run(debug=True, use_reloader=False, port=5001)

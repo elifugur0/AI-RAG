@@ -1,29 +1,32 @@
-"""
-Answerability check: can the retrieved chunks really answer the question?
-
-GPT reads the question and the chunks and returns {"answerable": true/false, "reason": "..."}.
-If the answer is false the site says "Üzgünüm, şu an buna cevap veremiyorum." instead of
-letting the answer model guess. The chunk list built here is also what the answer model sees.
-"""
 import json
 
 from openai import OpenAI
 
-from config import CHECK_MODEL, OPENAI_API_KEY
+from config import checkModel, openaiApiKey
 
-if not OPENAI_API_KEY:
+if not openaiApiKey:
     raise ValueError("OPENAI_API_KEY is missing. Check the .env file.")
 
-client = OpenAI(api_key=OPENAI_API_KEY, timeout=60, max_retries=2)   # retries once after 60 s
+client = OpenAI(api_key=openaiApiKey, timeout=60, max_retries=2)
 
 
-def prepare_sources(results):
-    """The numbered source list GPT sees: number, source name, type, section, page and text."""
+# gpt'ye gidecek kaynak listesini hazırla
+def prepareSources(results):
     sources = []
-    for rank, result in enumerate(results, start=1):
+    rank = 0
+    for result in results:
+        rank = rank + 1
         payload = result.get("payload", {})
-        first, last = payload.get("page_start"), payload.get("page_end")
-        page = "" if not first else (f"s. {first}" if not last or last == first else f"s. {first}-{last}")
+        first = payload.get("page_start")
+        last = payload.get("page_end")
+
+        if not first:
+            page = ""
+        elif not last or last == first:
+            page = f"s. {first}"
+        else:
+            page = f"s. {first}-{last}"
+
         sources.append({
             "no": rank,
             "source": payload.get("source_name") or payload.get("doc_id"),
@@ -35,9 +38,9 @@ def prepare_sources(results):
     return sources
 
 
-def check_answerability(question, results):
-    sources = prepare_sources(results)
-
+# kaynaklarda cevap var mı, yoksa reddedelim mi
+def checkAnswerability(question, results):
+    sources = prepareSources(results)
 
     prompt = f"""
 Sen yapay zeka (makine öğrenmesi, derin öğrenme, büyük dil modelleri)
@@ -82,6 +85,12 @@ açıkça çıkarılıp çıkarılamayacağını belirlemek.
     bugünkü fiyat, belirli bir şirketin son sürümü vb.)
     soruluyorsa false ver.
 12. reason alanını Türkçe yaz.
+13. out_of_scope: Soru yapay zeka, makine öğrenmesi, derin öğrenme,
+    dil modelleri ya da bunların kullanımı ve uygulamaları
+    konusunun TAMAMEN dışındaysa (hava durumu, spor, yemek,
+    yapay zekayla ilgisi olmayan genel bilgi vb.) true ver.
+    Soru bu konuyla ilgiliyse ama kaynaklar cevaplamıyorsa false ver.
+    Emin değilsen false ver.
 
 KULLANICI SORUSU:
 
@@ -95,34 +104,29 @@ Sadece aşağıdaki JSON formatında cevap ver:
 
 {{
     "answerable": true veya false,
+    "out_of_scope": true veya false,
     "reason": "Kararın kısa açıklaması"
 }}
 """
 
-
     response = client.responses.create(
-        model=CHECK_MODEL,
+        model=checkModel,
         input=prompt
     )
 
+    responseText = response.output_text.strip()
 
-    response_text = response.output_text.strip()
-
-    if response_text.startswith("```"):
-        response_text = response_text.replace("```json", "")
-        response_text = response_text.replace("```", "")
-        response_text = response_text.strip()
-
+    if responseText.startswith("```"):
+        responseText = responseText.replace("```json", "")
+        responseText = responseText.replace("```", "")
+        responseText = responseText.strip()
 
     try:
-        result = json.loads(response_text)
-
+        result = json.loads(responseText)
     except json.JSONDecodeError:
-
         raise ValueError(
             "Could not parse the OpenAI reply as JSON.\n"
-            f"Reply:\n{response_text}"
+            f"Reply:\n{responseText}"
         )
-
 
     return result

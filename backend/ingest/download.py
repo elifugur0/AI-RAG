@@ -1,118 +1,137 @@
-"""
-Step 1 of ingest: download the arXiv papers listed in data/papers.json into data/pdfs.
-
-Each entry has the arXiv number, file name, title, institution and year. Before downloading,
-the real title is fetched from the arXiv API and compared with the title in the list; if they
-do not match (wrong number) the paper is skipped and shown in the report, so a wrong PDF never
-slips into the system quietly.
-
-Files already downloaded are skipped; if it stops halfway, just run it again. arXiv asks for
-3 seconds between requests (~10 minutes in total). Only the Python standard library is used.
-
-    python backend/ingest/download.py
-"""
 import difflib
 import json
 import re
 import sys
 import time
 import urllib.request
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ElementTree
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-PAPER_LIST = ROOT / "data" / "papers.json"
-PDF_DIR = ROOT / "data" / "pdfs"
-REPORT_FILE = ROOT / "data" / "download_report.txt"
-API = "https://export.arxiv.org/api/query?max_results=50&id_list="
-WAIT_SECONDS = 3.0
-HTTP_HEADERS = {"User-Agent": "AI-RAG bitirme projesi (download script)"}
-ATOM = "{http://www.w3.org/2005/Atom}"
+rootDir = Path(__file__).resolve().parents[2]
+paperList = rootDir / "data" / "papers.json"
+pdfDir = rootDir / "data" / "pdfs"
+reportFile = rootDir / "data" / "download_report.txt"
+arxivApi = "https://export.arxiv.org/api/query?max_results=50&id_list="
+waitSeconds = 3.0
+httpHeaders = {"User-Agent": "AI-RAG bitirme projesi (download script)"}
+atom = "{http://www.w3.org/2005/Atom}"
 
-# Mac'te python.org'dan kurulan Python sistemin sertifikalarını görmüyor
-# (CERTIFICATE_VERIFY_FAILED). venv'de zaten olan certifi paketinin sertifikaları kullanılır.
 try:
     import ssl
     import certifi
-    SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
+    sslContext = ssl.create_default_context(cafile=certifi.where())
 except ImportError:
-    SSL_CONTEXT = None
+    sslContext = None
 
 
-def http_get(url, tries=3):
+# hata olursa biraz bekleyip tekrar dene
+def httpGet(url, tries=3):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=HTTP_HEADERS), timeout=60, context=SSL_CONTEXT) as r:
+            req = urllib.request.Request(url, headers=httpHeaders)
+            with urllib.request.urlopen(req, timeout=60, context=sslContext) as r:
                 return r.read()
-        except Exception as err:  # ağ hatası: biraz bekleyip yeniden dene
+        except Exception as err:
             if i == tries - 1:
                 raise
             print(f"   tekrar deneniyor ({err})", flush=True)
-            time.sleep(WAIT_SECONDS * (i + 2))
+            time.sleep(waitSeconds * (i + 2))
 
 
 def simplify(content):
-    return re.sub(r"[^a-z0-9]+", " ", content.lower()).strip()
+    content = content.lower()
+    content = re.sub(r"[^a-z0-9]+", " ", content)
+    return content.strip()
 
 
-def arxiv_titles(numbers):
-    """arXiv numarası -> gerçek başlık (20'şerli gruplar hâlinde)."""
+# arxiv numaralarının gerçek başlıklarını al (20'şer 20'şer)
+def arxivTitles(numbers):
     outcome = {}
     for i in range(0, len(numbers), 20):
         group = numbers[i:i + 20]
-        root = ET.fromstring(http_get(API + ",".join(group)))
-        for e in root.findall(ATOM + "entry"):
-            num = e.findtext(ATOM + "id", "").rsplit("/abs/", 1)[-1]
+        root = ElementTree.fromstring(httpGet(arxivApi + ",".join(group)))
+        for e in root.findall(atom + "entry"):
+            num = e.findtext(atom + "id", "").rsplit("/abs/", 1)[-1]
             num = re.sub(r"v\d+$", "", num)
-            outcome[num] = " ".join(e.findtext(ATOM + "title", "").split())
-        time.sleep(WAIT_SECONDS)
+            title = e.findtext(atom + "title", "")
+            outcome[num] = " ".join(title.split())
+        time.sleep(waitSeconds)
     return outcome
 
 
-def same_title(expected, actual):
-    a, b = simplify(expected), simplify(actual)
-    return bool(b) and (a == b or a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.8)
+# listedeki başlık ile arxiv'deki başlık aynı makale mi
+def sameTitle(expected, actual):
+    a = simplify(expected)
+    b = simplify(actual)
+    if not b:
+        return False
+    if a == b or a in b or b in a:
+        return True
+    ratio = difflib.SequenceMatcher(None, a, b).ratio()
+    return ratio >= 0.8
 
 
 def main():
-    papers = json.loads(PAPER_LIST.read_text(encoding="utf-8"))
-    PDF_DIR.mkdir(parents=True, exist_ok=True)
-    missing = [m for m in papers if not (PDF_DIR / (m["file"] + ".pdf")).exists()]
+    papers = json.loads(paperList.read_text(encoding="utf-8"))
+    pdfDir.mkdir(parents=True, exist_ok=True)
+
+    missing = []
+    for m in papers:
+        if not (pdfDir / (m["file"] + ".pdf")).exists():
+            missing.append(m)
     print(f"Listede {len(papers)} makale, indirilecek {len(missing)}.")
     if not missing:
         return
 
     print("arXiv'den başlıklar kontrol ediliyor...", flush=True)
-    actual = arxiv_titles([m["arxiv"] for m in missing])
+    numbers = []
+    for m in missing:
+        numbers.append(m["arxiv"])
+    actual = arxivTitles(numbers)
 
-    downloaded, skipped, failed = [], [], []
-    for n, m in enumerate(missing, 1):
+    downloaded = []
+    skipped = []
+    failed = []
+    n = 0
+    for m in missing:
+        n = n + 1
         g = actual.get(m["arxiv"], "")
-        if not same_title(m["title"], g):
+
+        # başlık tutmazsa yanlış makaleyi indirmemek için atla
+        if not sameTitle(m["title"], g):
             skipped.append(f'{m["arxiv"]}  {m["file"]}\n    beklenen: {m["title"]}\n    arXiv   : {g or "(bulunamadı)"}')
             print(f"[{n}/{len(missing)}] ATLANDI (başlık tutmadı): {m['file']}", flush=True)
             continue
-        target = PDF_DIR / (m["file"] + ".pdf")
+
+        target = pdfDir / (m["file"] + ".pdf")
         try:
-            data = http_get(f"https://arxiv.org/pdf/{m['arxiv']}")
+            data = httpGet(f"https://arxiv.org/pdf/{m['arxiv']}")
             if not data.startswith(b"%PDF"):
                 raise ValueError("gelen dosya PDF değil")
-            tmp_path = target.with_suffix(".part")
-            tmp_path.write_bytes(data)
-            tmp_path.rename(target)
+
+            # önce .part olarak yaz, bitince adını değiştir
+            tmpPath = target.with_suffix(".part")
+            tmpPath.write_bytes(data)
+            tmpPath.rename(target)
             downloaded.append(m["file"])
             print(f"[{n}/{len(missing)}] {m['file']}.pdf ({len(data) / 1e6:.1f} MB)", flush=True)
         except Exception as err:
             failed.append(f'{m["arxiv"]}  {m["file"]}: {err}')
             print(f"[{n}/{len(missing)}] HATA: {m['file']} ({err})", flush=True)
-        time.sleep(WAIT_SECONDS)
+        time.sleep(waitSeconds)
 
-    report = [f"İndirilen: {len(downloaded)}", f"Başlığı tutmadığı için atlanan: {len(skipped)}",
-             *skipped, f"Hata veren: {len(failed)}", *failed,
-             f"data/pdfs içindeki toplam PDF: {len(list(PDF_DIR.glob('*.pdf')))}"]
-    REPORT_FILE.write_text("\n".join(report) + "\n", encoding="utf-8")
+    pdfCount = len(list(pdfDir.glob("*.pdf")))
+    report = []
+    report.append(f"İndirilen: {len(downloaded)}")
+    report.append(f"Başlığı tutmadığı için atlanan: {len(skipped)}")
+    report.extend(skipped)
+    report.append(f"Hata veren: {len(failed)}")
+    report.extend(failed)
+    report.append(f"data/pdfs içindeki toplam PDF: {pdfCount}")
+
+    reportFile.write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n" + "\n".join(report))
-    print(f"\nRapor: {REPORT_FILE}")
+    print(f"\nRapor: {reportFile}")
     if failed:
         print("Hata verenler için betiği tekrar çalıştırmak yeterli (inenler atlanır).")
 

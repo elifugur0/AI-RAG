@@ -1,0 +1,59 @@
+{
+  "summary": {
+    "label": "site_deneme",
+    "dataset": "bge_ft_v3",
+    "test_file": "questions_77.json",
+    "split": null,
+    "mode": "site",
+    "ids": [
+      113,
+      137
+    ],
+    "date": "2026-12-17T09:30:20",
+    "questions": 2,
+    "hit_at_8": 0.0,
+    "hit_at_3": 0.0,
+    "mrr": 0.0,
+    "found_site": 0.0
+  },
+  "questions": [
+    {
+      "id": 113,
+      "type": "normal",
+      "lang": "en",
+      "question": "What dataset was GPT-2 trained on and how was it collected?",
+      "searched_question": "What dataset was GPT-2 trained on and how was it collected?",
+      "rank": null,
+      "found": [
+        "makale_2020_egitim_verisi_cikarma | GPT-2 > 2 Background & Related Work > 2.1 Language Modeling",
+        "makale_2021_veri_tekilestirme_google | 2 Related Work",
+        "makale_2020_egitim_verisi_cikarma | GPT-2 > 3 Threat Model & Ethics > 3.2 Threat Model",
+        "makale_2019_gpt2_openai | Abstract",
+        "makale_2021_clip_openai | 2 Approach > 2.2 Creating a Sufficiently Large Dataset",
+        "makale_2019_megatron_lm_nvidia | 4 Setup > 4.1 Training Dataset",
+        "makale_2020_egitim_verisi_cikarma | GPT-2 > 6 Evaluating Memorization > 6.1 Methodology",
+        "makale_2020_egitim_verisi_cikarma | GPT-2 > Training Data Extraction Attack Evaluation"
+      ],
+      "seconds": 25.6
+    },
+    {
+      "id": 137,
+      "type": "normal",
+      "lang": "en",
+      "question": "How do verifiers improve performance on GSM8K math word problems?",
+      "searched_question": "How do verifiers improve performance on GSM8K math word problems?",
+      "rank": null,
+      "found": [
+        "makale_2021_gsm8k_openai | Abstract",
+        "makale_2021_gsm8k_openai | 1 Introduction",
+        "makale_2021_gsm8k_openai | 4 Methods",
+        "makale_2021_gsm8k_openai | 6 Conclusion",
+        "makale_2021_gsm8k_openai | 1 Introduction",
+        "makale_2021_gsm8k_openai | C Calculator Annotations",
+        "makale_2021_gsm8k_openai | 2 Dataset",
+        "makale_2021_gsm8k_openai | 2 Dataset"
+      ],
+      "seconds": 12.9
+    }
+  ]
+}

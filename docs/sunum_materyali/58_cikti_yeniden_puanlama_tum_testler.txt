@@ -1,0 +1,69 @@
+eval_apisiz_v2_204_20261210_1208.json
+   n=29 official=0.793 strict=23/29 parent=24/29 doc=27/29
+   misses -> 1(tr):D, 5(tr):P, 9(tr):X, 10(tr):X, 14(tr):D, 22(tr):D
+eval_paralel_dense_20261211_1455.json
+   n=100 official=0.81 strict=81/100 parent=81/100 doc=98/100
+   misses -> 1001(en):D, 14(tr):X, 1014(en):X, 22(tr):D, 1022(en):D, 27(tr):D, 1038(en):D, 45(tr):D, 61(tr):D, 1061(en):D, 62(tr):D, 1062(en):D, 1069(en):D, 72(tr):D, 74(tr):D, 76(tr):D, 1076(en):D, 82(tr):D, 1082(en):D
+eval_paralel_ft_20261211_1450.json
+   n=100 official=0.84 strict=84/100 parent=84/100 doc=99/100
+   misses -> 14(tr):D, 1014(en):X, 17(tr):D, 1017(en):D, 22(tr):D, 1022(en):D, 1026(tr):D, 27(tr):D, 1027(en):D, 1031(en):D, 45(tr):D, 1045(en):D, 1046(en):D, 1069(en):D, 82(tr):D, 1082(en):D
+eval_v2_100_dev_20261210_1220.json
+   n=56 official=0.804 strict=45/56 parent=45/56 doc=56/56
+   misses -> 14(tr):D, 22(tr):D, 35(en):D, 38(tr):D, 45(tr):D, 62(tr):D, 69(tr):D, 74(tr):D, 76(tr):D, 82(tr):D, 87(tr):D
+eval_v2_100_final_20261210_1238.json
+   n=34 official=0.735 strict=25/34 parent=25/34 doc=34/34
+   misses -> 2(en):D, 7(tr):D, 9(tr):D, 23(en):D, 42(tr):D, 52(tr):D, 75(tr):D, 80(tr):D, 88(tr):D
+eval_v2_dev_20261211_1057.json
+   n=56 official=0.804 strict=45/56 parent=45/56 doc=56/56
+   misses -> 14(tr):D, 22(tr):D, 35(en):D, 38(tr):D, 45(tr):D, 62(tr):D, 69(tr):D, 74(tr):D, 76(tr):D, 82(tr):D, 87(tr):D
+eval_v2_eski_20261211_1052.json
+   n=29 official=0.793 strict=23/29 parent=24/29 doc=27/29
+   misses -> 1(tr):D, 5(tr):P, 9(tr):X, 10(tr):X, 14(tr):D, 22(tr):D
+eval_v2_final_20261211_1102.json
+   n=34 official=0.735 strict=25/34 parent=25/34 doc=34/34
+   misses -> 2(en):D, 7(tr):D, 9(tr):D, 23(en):D, 42(tr):D, 52(tr):D, 75(tr):D, 80(tr):D, 88(tr):D
+eval_v3_dev_20261211_1041.json
+   n=56 official=0.821 strict=46/56 parent=46/56 doc=55/56
+   misses -> 14(tr):D, 22(tr):D, 35(en):D, 38(tr):D, 45(tr):D, 62(tr):D, 74(tr):D, 76(tr):D, 82(tr):D, 87(tr):X
+eval_v3_dev_dense_20261211_1440.json
+   n=56 official=0.804 strict=45/56 parent=45/56 doc=55/56
+   misses -> 14(tr):X, 22(tr):D, 27(tr):D, 45(tr):D, 61(tr):D, 62(tr):D, 72(tr):D, 74(tr):D, 76(tr):D, 82(tr):D, 86(tr):D
+eval_v3_dev_fuse_20261211_1127.json
+   n=56 official=0.821 strict=46/56 parent=46/56 doc=55/56
+   misses -> 14(tr):D, 21(tr):D, 35(en):D, 45(tr):D, 61(tr):D, 62(tr):D, 74(tr):D, 76(tr):D, 82(tr):D, 87(tr):X
+eval_v3_dev_jina_20261211_1531.json
+   n=56 official=0.911 strict=51/56 parent=51/56 doc=56/56
+   misses -> 14(tr):D, 38(tr):D, 45(tr):D, 76(tr):D, 82(tr):D
+eval_v3_dev_jina_f16_30_20261211_1624.json
+   n=56 official=0.911 strict=51/56 parent=51/56 doc=56/56
+   misses -> 14(tr):D, 38(tr):D, 45(tr):D, 76(tr):D, 82(tr):D
+eval_v3_dev_jina_hizli_20261211_1546.json
+   n=56 official=0.875 strict=49/56 parent=49/56 doc=56/56
+   misses -> 14(tr):D, 38(tr):D, 45(tr):D, 62(tr):D, 74(tr):D, 76(tr):D, 82(tr):D
+eval_v3_dev_none_20261211_1129.json
+   n=56 official=0.804 strict=45/56 parent=45/56 doc=56/56
+   misses -> 14(tr):D, 21(tr):D, 35(en):D, 43(tr):D, 45(tr):D, 50(tr):D, 53(tr):D, 62(tr):D, 74(tr):D, 76(tr):D, 82(tr):D
+eval_v3_dev_rerankerft_20261211_1306_GECERSIZ_model_yuklenmedi.json
+   n=56 official=0.804 strict=45/56 parent=45/56 doc=56/56
+   misses -> 14(tr):D, 21(tr):D, 35(en):D, 43(tr):D, 45(tr):D, 50(tr):D, 53(tr):D, 62(tr):D, 74(tr):D, 76(tr):D, 82(tr):D
+eval_v3_dev_rerankerft_20261211_1314.json
+   n=56 official=0.893 strict=50/56 parent=50/56 doc=56/56
+   misses -> 14(tr):D, 17(tr):D, 22(tr):D, 27(tr):D, 45(tr):D, 82(tr):D
+eval_v3_eski_20261211_1036.json
+   n=29 official=0.862 strict=25/29 parent=26/29 doc=27/29
+   misses -> 5(tr):P, 9(tr):X, 10(tr):X, 14(tr):D
+eval_v3_final_20261211_1045.json
+   n=34 official=0.765 strict=26/34 parent=26/34 doc=34/34
+   misses -> 2(en):D, 9(tr):D, 23(en):D, 42(tr):D, 52(tr):D, 75(tr):D, 80(tr):D, 88(tr):D
+eval_v3_final_jina_20261211_1646.json
+   n=34 official=0.882 strict=30/34 parent=30/34 doc=34/34
+   misses -> 49(tr):D, 65(tr):D, 75(tr):D, 88(tr):D
+eval_v3_final_rerankerft_20261211_1407.json
+   n=34 official=0.794 strict=27/34 parent=27/34 doc=34/34
+   misses -> 2(en):D, 9(tr):D, 15(tr):D, 39(tr):D, 49(tr):D, 52(tr):D, 68(tr):D
+eval_yeni77_dev_20261214_1423.json
+   n=52 official=0.962 strict=50/52 parent=51/52 doc=52/52
+   misses -> 113(en):D, 137(en):P
+eval_yeni77_final_20261214_1502.json
+   n=25 official=0.92 strict=23/25 parent=23/25 doc=25/25
+   misses -> 121(tr):D, 160(en):D

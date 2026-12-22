@@ -1,0 +1,43 @@
+elif@db01 AI-RAG % venv_mac/bin/python tests/eval.py yeni77_final --no-api --dataset bge_ft_v3 --file tests/questions_77.json --split final
+W1214 14:55:45.272000 17453 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Test: yeni77_final | file: questions_77.json | split: final | model: bge_ft_v3 | reranker: rerank default (jina v3.5)  candidates=30 | search only | 25 questions
+
+Loading embedding model: /Users/elif/Desktop/AI-RAG/models/bge-m3-ai-v3
+Loading weights: 100%|█████████████████████████████████████████████████████████████████████████████| 391/391 [00:00<00:00, 6853.15it/s]
+Embedding model ready.
+Loading jinaai/jina-reranker-v3.5 ...
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████| 312/312 [00:01<00:00, 160.22it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Reranker ready (listwise, device: mps:0, dtype: torch.float16).
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+103 [normal   tr] rank 5 ✓                   Dropout eğitim sırasında nöronlara ne yapar ve test zamanında ağ nasıl
+106 [normal   tr] rank 2 ✓                   GELU aktivasyonu ReLU'dan nasıl farklıdır, girdiyi neye göre ağırlıkla
+109 [normal   en] rank 1 ✓                   How does ELMo build contextual word representations from a bidirection
+112 [normal   tr] rank 2 ✓                   BART ön eğitiminde hangi gürültü ekleme (noising) yöntemleri kullanılı
+115 [normal   tr] rank 1 ✓                   T5 bütün NLP görevlerini neden metinden metne (text-to-text) formatına
+118 [normal   en] rank 8 ✓                   In the Gopher study, which kinds of tasks benefited most from scale an
+121 [normal   tr] NOT FOUND ✗                LaMDA'da güvenlik (safety) ve bilgiye dayanma (groundedness) nasıl iyi
+124 [normal   tr] rank 3 ✓                   Sparks of AGI makalesine göre GPT-4'ün planlama konusundaki sınırlamas
+127 [normal   tr] rank 1 ✓                   Llama 2-Chat'in RLHF sürecinde yardımcılık ve güvenlik için neden ayrı
+130 [normal   tr] rank 1 ✓                   Mamba'daki seçici (selective) state space mekanizması klasik SSM'lerde
+133 [normal   tr] rank 3 ✓                   Sentence-BERT cümle benzerliği aramada neden orijinal BERT'ten çok dah
+136 [normal   tr] rank 1 ✓                   RAG-Sequence ile RAG-Token modelleri arasındaki fark nedir?
+139 [normal   tr] rank 1 ✓                   WebGPT cevap verirken web'de nasıl gezinir ve kaynaklarını nasıl göste
+142 [normal   en] rank 4 ✓                   What is the difference between process supervision and outcome supervi
+145 [normal   tr] rank 2 ✓                   Tree of Thoughts, Game of 24 gibi problemlerde chain-of-thought'tan ne
+148 [normal   tr] rank 2 ✓                   Megatron-LM, Transformer katmanındaki MLP ve self-attention bloklarını
+151 [normal   tr] rank 4 ✓                   The Pile veri kümesi hangi tür kaynaklardan oluşur ve neden çeşitlilik
+154 [normal   en] rank 3 ✓                   According to the Chinchilla paper, how should model size and the numbe
+157 [normal   tr] rank 1 ✓                   DeepSeek-V3'teki auxiliary-loss-free yük dengeleme (load balancing) yö
+160 [normal   en] NOT FOUND ✗                What subjects does the MMLU benchmark cover and how are models evaluat
+163 [normal   tr] rank 1 ✓                   BIG-bench çalışmasında 'breakthrough' davranışı ne anlama gelir?
+166 [normal   tr] rank 5 ✓                   Dil modellerinin ahlaki öz-düzeltme yeteneği model boyutuna ve RLHF eğ
+169 [normal   tr] rank 1 ✓                   VAE'de reparameterization trick neden gereklidir?
+172 [normal   tr] rank 6 ✓                   Vision Transformer görüntüyü Transformer'a nasıl verir ve az veriyle n
+175 [normal   en] rank 1 ✓                   What is fill-in-the-middle (infilling) training in Code Llama?
+
+============================================================
+Hit@8: 23/25 (92%)   Hit@3: 17/25 (68%)   MRR: 0.568
+Right source not found for: [121, 160]
+Results: tests/results/eval_yeni77_final_20261214_1502.json

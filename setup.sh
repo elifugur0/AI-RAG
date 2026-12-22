@@ -1,6 +1,4 @@
 #!/bin/bash
-# One-time setup on a Mac:  bash setup.sh
-# Docker Desktop must be installed and running first: https://www.docker.com/products/docker-desktop/
 set -e
 cd "$(dirname "$0")"
 
@@ -33,8 +31,8 @@ python backend/ingest/download.py || echo "    WARNING: some papers could not be
 echo "4/6 Splitting the PDFs into chunks (data/pdfs -> data/chunks/chunks.json)..."
 python backend/ingest/chunker.py
 
-echo "5/6 Downloading the fine-tuned model the site uses (bge-m3-ai-v2, ~1.1 GB)..."
-bash models.sh bge-m3-ai-v2
+echo "5/6 Downloading the fine-tuned model the site uses (bge-m3-ai-v3, ~1.1 GB)..."
+bash models.sh bge-m3-ai-v3
 
 echo "6/6 Embedding the chunks and uploading them to Qdrant (30-60 min)..."
 python backend/ingest/indexer.py

@@ -1,81 +1,122 @@
-"""
-Cevaptaki atıf numaralarını düzenler.
-
-GPT kaynakları, arama sırasına göre verilen numaralarla gösterir ([5], [12], [3]...).
-Bu yüzden cevapta numaralar sırasız görünür ve aynı bölümden gelen iki parça
-(ör. bulunan parça + komşu parçası) iki ayrı numara alıp aynı yeri gösterebilir.
-
-Burada:
-  1. Aynı belgenin aynı bölümünden gelen parçalar tek kaynakta birleştirilir
-     (metinleri parça sırasıyla eklenir, sayfa aralığı genişletilir).
-  2. Numaralar cevapta ilk geçiş sırasına göre 1, 2, 3... diye yeniden verilir.
-  3. Yan yana numaralar sıralanır ve tekrarlar atılır: "[3][1][3]" -> "[1][3]".
-  4. Kaynak listesi yeni sıraya göre dizilir: önce atıf alanlar (numara = sıra),
-     sonra atıf almayan ama bakılan bölümler.
-
-GPT çağrısı yoktur; sadece metin işlemi.
-"""
 import re
 
-_CITATION_RE = re.compile(r"\[(\d+(?:\s*[,;]\s*\d+)*)\]")
-_CLUSTER_RE = re.compile(r"(?:\[\d+\][ \t]*)+")
+citationRe = re.compile(r"\[(\d+(?:\s*[,;]\s*\d+)*)\]")
+clusterRe = re.compile(r"(?:\[\d+\][ \t]*)+")
 
 
-def _group_key(k):
+def groupKey(k):
     section = k.get("section_id") or k.get("section") or f"page{k.get('page_start')}"
     return (k.get("doc_id"), section)
 
 
-def group_sources(source_rows):
-    """Aynı bölümün parçalarını birleştirir. Dönen: (groups, eski sıra -> grup no)."""
-    groups, index_map, group_index = [], {}, []
-    for k in source_rows:
-        a = _group_key(k)
-        if a not in index_map:
-            index_map[a] = len(groups)
-            groups.append({**k, "_parts": []})
-        g = groups[index_map[a]]
-        group_index.append(index_map[a])
+def partOrder(part):
+    return part[0]
+
+
+# aynı bölümden gelen parçaları tek kaynakta birleştir
+def groupSources(sourceRows):
+    groups = []
+    indexMap = {}
+    groupIndex = []
+
+    for k in sourceRows:
+        key = groupKey(k)
+        if key not in indexMap:
+            indexMap[key] = len(groups)
+            newGroup = dict(k)
+            newGroup["_parts"] = []
+            groups.append(newGroup)
+
+        g = groups[indexMap[key]]
+        groupIndex.append(indexMap[key])
+
         content = str(k.get("text") or "")
-        if content and all(content != p[1] for p in g["_parts"]):
+        alreadyAdded = False
+        for p in g["_parts"]:
+            if p[1] == content:
+                alreadyAdded = True
+        if content and not alreadyAdded:
             g["_parts"].append((k.get("part") or 99, content))
-        for field, smaller in (("page_start", True), ("page_end", False)):
-            v = k.get(field)
-            if v and (not g.get(field) or (v < g[field] if smaller else v > g[field])):
-                g[field] = v
+
+        # sayfa aralığını genişlet
+        start = k.get("page_start")
+        if start:
+            if not g.get("page_start") or start < g["page_start"]:
+                g["page_start"] = start
+
+        end = k.get("page_end")
+        if end:
+            if not g.get("page_end") or end > g["page_end"]:
+                g["page_end"] = end
+
     for g in groups:
-        g["text"] = "\n\n".join(m for _, m in sorted(g.pop("_parts"), key=lambda x: x[0]))
-    return groups, group_index
+        parts = sorted(g.pop("_parts"), key=partOrder)
+        texts = []
+        for part in parts:
+            texts.append(part[1])
+        g["text"] = "\n\n".join(texts)
+
+    return groups, groupIndex
 
 
-def renumber_citations(answer_text, source_rows):
-    """Dönen: (yeni cevap, yeni kaynaklar, atıf sayısı)."""
-    groups, group_index = group_sources(source_rows)
-    # "[2, 5]" -> "[2][5]"
-    answer_text = _CITATION_RE.sub(lambda m: "".join(f"[{n.strip()}]" for n in re.split(r"[,;]", m.group(1))), str(answer_text or ""))
+# [1, 3] gibi yazılmışsa [1][3] yap
+def splitCluster(match):
+    result = ""
+    for n in re.split(r"[,;]", match.group(1)):
+        result = result + "[" + n.strip() + "]"
+    return result
 
-    new_number = {}   # grup -> yeni numara
 
-    def group_of(n):
+# cevaptaki numaraları kaynakların sırasına göre 1, 2, 3 diye yeniden ver
+def renumberCitations(answerText, sourceRows):
+    groups, groupIndex = groupSources(sourceRows)
+
+    answerText = str(answerText or "")
+    answerText = citationRe.sub(splitCluster, answerText)
+
+    newNumber = {}
+
+    def groupOf(n):
         n = int(n)
-        return group_index[n - 1] if 1 <= n <= len(group_index) else None
+        if 1 <= n <= len(groupIndex):
+            return groupIndex[n - 1]
+        return None
 
-    for m in re.finditer(r"\[(\d+)\]", answer_text):
-        g = group_of(m.group(1))
-        if g is not None and g not in new_number:
-            new_number[g] = len(new_number) + 1
+    for m in re.finditer(r"\[(\d+)\]", answerText):
+        g = groupOf(m.group(1))
+        if g is not None and g not in newNumber:
+            newNumber[g] = len(newNumber) + 1
 
-    def fix_cluster(m):
-        trailing = m.group(0)[len(m.group(0).rstrip(" \t")):]
-        numbers = sorted({new_number[g] for n in re.findall(r"\d+", m.group(0))
-                            if (g := group_of(n)) is not None})
-        return "".join(f"[{n}]" for n in numbers) + trailing
+    def fixCluster(m):
+        text = m.group(0)
+        trailing = text[len(text.rstrip(" \t")):]
 
-    answer_text = _CLUSTER_RE.sub(fix_cluster, answer_text)
-    answer_text = re.sub(r"[ \t]+([.,;:])", r"\1", answer_text)   # numarası atılan yerde kalan boşluk
+        numbers = set()
+        for n in re.findall(r"\d+", text):
+            g = groupOf(n)
+            if g is not None:
+                numbers.add(newNumber[g])
 
-    cited = sorted(new_number, key=new_number.get)
-    others = [i for i in range(len(groups)) if i not in new_number]
-    new_sources = [{**groups[i], "cited": True} for i in cited] + \
-                     [{**groups[i], "cited": False} for i in others]
-    return answer_text, new_sources, len(cited)
+        result = ""
+        for n in sorted(numbers):
+            result = result + "[" + str(n) + "]"
+        return result + trailing
+
+    answerText = clusterRe.sub(fixCluster, answerText)
+    answerText = re.sub(r"[ \t]+([.,;:])", r"\1", answerText)
+
+    # önce cevapta geçenler, sonra geçmeyenler
+    cited = sorted(newNumber, key=newNumber.get)
+    newSources = []
+    for i in cited:
+        source = dict(groups[i])
+        source["cited"] = True
+        newSources.append(source)
+
+    for i in range(len(groups)):
+        if i not in newNumber:
+            source = dict(groups[i])
+            source["cited"] = False
+            newSources.append(source)
+
+    return answerText, newSources, len(cited)

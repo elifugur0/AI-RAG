@@ -112,6 +112,13 @@
   "year": 2016
  },
  {
+  "arxiv": "1606.06565",
+  "file": "makale_2016_concrete_problems_ai_safety",
+  "title": "Concrete Problems in AI Safety",
+  "author": "Google Brain / OpenAI (Amodei vd.)",
+  "year": 2016
+ },
+ {
   "arxiv": "1711.05101",
   "file": "makale_2017_adamw",
   "title": "Decoupled Weight Decay Regularization",
@@ -763,6 +770,27 @@
   "year": 2022
  },
  {
+  "arxiv": "2205.10625",
+  "file": "makale_2022_least_to_most_prompting_google",
+  "title": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
+  "author": "Google (Zhou vd.)",
+  "year": 2022
+ },
+ {
+  "arxiv": "2211.10438",
+  "file": "makale_2022_smoothquant_mit",
+  "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+  "author": "MIT (Xiao vd.)",
+  "year": 2022
+ },
+ {
+  "arxiv": "2211.05102",
+  "file": "makale_2022_verimli_transformer_cikarimi_google",
+  "title": "Efficiently Scaling Transformer Inference",
+  "author": "Google (Pope vd.)",
+  "year": 2022
+ },
+ {
   "arxiv": "2303.12712",
   "file": "makale_2023_agi_kivilcimlari_microsoft",
   "title": "Sparks of Artificial General Intelligence: Early experiments with GPT-4",
@@ -1071,6 +1099,55 @@
   "year": 2023
  },
  {
+  "arxiv": "2301.11305",
+  "file": "makale_2023_detectgpt_stanford",
+  "title": "DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability Curvature",
+  "author": "Stanford (Mitchell vd.)",
+  "year": 2023
+ },
+ {
+  "arxiv": "2302.00083",
+  "file": "makale_2023_in_context_ralm_ai21",
+  "title": "In-Context Retrieval-Augmented Language Models",
+  "author": "AI21 Labs (Ram vd.)",
+  "year": 2023
+ },
+ {
+  "arxiv": "2303.17651",
+  "file": "makale_2023_self_refine",
+  "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+  "author": "CMU (Madaan vd.)",
+  "year": 2023
+ },
+ {
+  "arxiv": "2305.16264",
+  "file": "makale_2023_veri_kisitli_olcekleme",
+  "title": "Scaling Data-Constrained Language Models",
+  "author": "Hugging Face (Muennighoff vd.)",
+  "year": 2023
+ },
+ {
+  "arxiv": "2307.15043",
+  "file": "makale_2023_adversarial_saldirilar_cmu",
+  "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models",
+  "author": "CMU (Zou vd.)",
+  "year": 2023
+ },
+ {
+  "arxiv": "2309.00267",
+  "file": "makale_2023_rlaif_google",
+  "title": "Scaling Reinforcement Learning from Human Feedback with AI Feedback",
+  "author": "Google (Lee vd.)",
+  "year": 2023
+ },
+ {
+  "arxiv": "2312.06674",
+  "file": "makale_2023_llama_guard_meta",
+  "title": "Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations",
+  "author": "Meta (Inan vd.)",
+  "year": 2023
+ },
+ {
   "arxiv": "2402.03216",
   "file": "makale_2024_bge_m3_baai",
   "title": "BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
@@ -1139,5 +1216,334 @@
   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
   "author": "DeepSeek",
   "year": 2025
+ },
+ {
+  "arxiv": "2410.13070",
+  "file": "makale_2024_semantik_chunking_maliyeti",
+  "title": "Is Semantic Chunking Worth the Computational Cost?",
+  "author": "Vectara (Qu vd.)",
+  "year": 2024
+ },
+ {
+  "arxiv": "2404.07220",
+  "file": "makale_2024_blended_rag_ibm",
+  "title": "Blended RAG: Improving RAG (Retriever-Augmented Generation) Accuracy with Semantic Search and Hybrid Query-Based Retrievers",
+  "author": "IBM (Sawarkar vd.)",
+  "year": 2024
+ },
+ {
+  "arxiv": "2104.08663",
+  "file": "makale_2021_beir",
+  "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+  "author": "Thakur vd.",
+  "year": 2021
+ },
+ {
+  "arxiv": "1901.04085",
+  "file": "makale_2019_bert_ile_reranking",
+  "title": "Passage Re-ranking with BERT",
+  "author": "Nogueira, Cho",
+  "year": 2019
+ },
+ {
+  "arxiv": "2509.25085",
+  "file": "makale_2025_jina_reranker_v3",
+  "title": "jina-reranker-v3: Last but Not Late Interaction for Listwise Document Reranking",
+  "author": "Jina AI",
+  "year": 2025
+ },
+ {
+  "arxiv": "2607.18152",
+  "file": "makale_2026_jina_reranker_v3_5",
+  "title": "jina-reranker-v3.5: An Efficient Listwise Reranker with Hybrid Attention and Self-Distillation",
+  "author": "Jina AI",
+  "year": 2026
+ },
+ {
+  "arxiv": "2210.07316",
+  "file": "makale_2022_mteb",
+  "title": "MTEB: Massive Text Embedding Benchmark",
+  "author": "Hugging Face (Muennighoff vd.)",
+  "year": 2022
+ },
+ {
+  "arxiv": "2309.12871",
+  "file": "makale_2023_angle_embedding",
+  "title": "AnglE-optimized Text Embeddings",
+  "author": "Li, Li",
+  "year": 2023
+ },
+ {
+  "arxiv": "2401.00368",
+  "file": "makale_2023_llm_ile_embedding_microsoft",
+  "title": "Improving Text Embeddings with Large Language Models",
+  "author": "Microsoft",
+  "year": 2023
+ },
+ {
+  "arxiv": "2310.14021",
+  "file": "makale_2023_vektor_db_survey",
+  "title": "Survey of Vector Database Management Systems",
+  "author": "Pan, Wang, Li",
+  "year": 2023
+ },
+ {
+  "arxiv": "1603.09320",
+  "file": "makale_2016_hnsw",
+  "title": "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+  "author": "Malkov, Yashunin",
+  "year": 2016
+ },
+ {
+  "arxiv": "2410.09871",
+  "file": "makale_2024_pdf_okuma_araclari",
+  "title": "A Comparative Study of PDF Parsing Tools Across Diverse Document Categories",
+  "author": "Adhikari, Agarwal",
+  "year": 2024
+ },
+ {
+  "arxiv": "2309.15217",
+  "file": "makale_2023_ragas",
+  "title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+  "author": "Es vd.",
+  "year": 2023
+ },
+ {
+  "arxiv": "2411.05276",
+  "file": "makale_2024_semantik_onbellek",
+  "title": "GPT Semantic Cache: Reducing LLM Costs and Latency via Semantic Embedding Caching",
+  "author": "Regmi, Pun",
+  "year": 2024
+ },
+ {
+  "arxiv": "2211.14876",
+  "file": "makale_2022_dense_retrieval_survey",
+  "title": "Dense Text Retrieval based on Pretrained Language Models: A Survey",
+  "author": "Zhao vd.",
+  "year": 2022
+ },
+ {
+  "arxiv": "2401.08281",
+  "file": "makale_2024_faiss_meta",
+  "title": "The Faiss library",
+  "author": "Meta (Douze vd.)",
+  "year": 2024
+ },
+ {
+  "arxiv": "2308.07107",
+  "file": "makale_2023_llm_bilgi_erisimi_survey",
+  "title": "Large Language Models for Information Retrieval: A Survey",
+  "author": "Zhu vd.",
+  "year": 2023
+ },
+ {
+  "arxiv": "1511.08458",
+  "file": "makale_2015_cnn_giris",
+  "title": "An Introduction to Convolutional Neural Networks",
+  "author": "O'Shea, Nash",
+  "year": 2015
+ },
+ {
+  "arxiv": "1603.07285",
+  "file": "makale_2016_konvolusyon_aritmetigi",
+  "title": "A guide to convolution arithmetic for deep learning",
+  "author": "Dumoulin, Visin",
+  "year": 2016
+ },
+ {
+  "arxiv": "1909.09586",
+  "file": "makale_2019_lstm_tutorial",
+  "title": "Understanding LSTM -- a tutorial into Long Short-Term Memory Recurrent Neural Networks",
+  "author": "Staudemeyer, Morris",
+  "year": 2019
+ },
+ {
+  "arxiv": "1506.00019",
+  "file": "makale_2015_rnn_incelemesi",
+  "title": "A Critical Review of Recurrent Neural Networks for Sequence Learning",
+  "author": "Lipton vd.",
+  "year": 2015
+ },
+ {
+  "arxiv": "1609.04747",
+  "file": "makale_2016_gradient_descent_genel_bakis",
+  "title": "An overview of gradient descent optimization algorithms",
+  "author": "Ruder",
+  "year": 2016
+ },
+ {
+  "arxiv": "1710.10686",
+  "file": "makale_2017_regularization_taksonomi",
+  "title": "Regularization for Deep Learning: A Taxonomy",
+  "author": "Kukačka, Golkov, Cremers",
+  "year": 2017
+ },
+ {
+  "arxiv": "1502.05767",
+  "file": "makale_2015_otomatik_turev",
+  "title": "Automatic Differentiation in Machine Learning: a Survey",
+  "author": "Baydin vd.",
+  "year": 2015
+ },
+ {
+  "arxiv": "2002.05709",
+  "file": "makale_2020_simclr_google",
+  "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+  "author": "Google",
+  "year": 2020
+ },
+ {
+  "arxiv": "2111.06377",
+  "file": "makale_2021_mae_meta",
+  "title": "Masked Autoencoders Are Scalable Vision Learners",
+  "author": "Meta",
+  "year": 2021
+ },
+ {
+  "arxiv": "1911.02685",
+  "file": "makale_2019_transfer_learning_survey",
+  "title": "A Comprehensive Survey on Transfer Learning",
+  "author": "Zhuang vd.",
+  "year": 2019
+ },
+ {
+  "arxiv": "2408.03314",
+  "file": "makale_2024_test_time_compute_deepmind",
+  "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+  "author": "Google DeepMind",
+  "year": 2024
+ },
+ {
+  "arxiv": "2306.13549",
+  "file": "makale_2023_multimodal_llm_survey",
+  "title": "A Survey on Multimodal Large Language Models",
+  "author": "Yin vd.",
+  "year": 2023
+ },
+ {
+  "arxiv": "2404.14219",
+  "file": "makale_2024_phi3_microsoft",
+  "title": "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone",
+  "author": "Microsoft",
+  "year": 2024
+ },
+ {
+  "arxiv": "1802.09941",
+  "file": "makale_2018_paralel_dagitik_egitim",
+  "title": "Demystifying Parallel and Distributed Deep Learning: An In-Depth Concurrency Analysis",
+  "author": "Ben-Nun, Hoefler",
+  "year": 2018
+ },
+ {
+  "arxiv": "2107.05847",
+  "file": "makale_2021_hiperparametre_optimizasyonu",
+  "title": "Hyperparameter Optimization: Foundations, Algorithms, Best Practices and Open Challenges",
+  "author": "Bischl vd.",
+  "year": 2021
+ },
+ {
+  "arxiv": "1701.00160",
+  "file": "makale_2016_gan_tutorial",
+  "title": "NIPS 2016 Tutorial: Generative Adversarial Networks",
+  "author": "OpenAI (Goodfellow)",
+  "year": 2016
+ },
+ {
+  "arxiv": "2208.11970",
+  "file": "makale_2022_diffusion_anlamak_google",
+  "title": "Understanding Diffusion Models: A Unified Perspective",
+  "author": "Google (Luo)",
+  "year": 2022
+ },
+ {
+  "arxiv": "2209.00796",
+  "file": "makale_2022_diffusion_survey",
+  "title": "Diffusion Models: A Comprehensive Survey of Methods and Applications",
+  "author": "Yang vd.",
+  "year": 2022
+ },
+ {
+  "arxiv": "1609.03499",
+  "file": "makale_2016_wavenet_deepmind",
+  "title": "WaveNet: A Generative Model for Raw Audio",
+  "author": "DeepMind",
+  "year": 2016
+ },
+ {
+  "arxiv": "2209.03143",
+  "file": "makale_2022_audiolm_google",
+  "title": "AudioLM: a Language Modeling Approach to Audio Generation",
+  "author": "Google",
+  "year": 2022
+ },
+ {
+  "arxiv": "1707.07435",
+  "file": "makale_2017_oneri_sistemleri_survey",
+  "title": "Deep Learning based Recommender System: A Survey and New Perspectives",
+  "author": "Zhang vd.",
+  "year": 2017
+ },
+ {
+  "arxiv": "2307.15818",
+  "file": "makale_2023_rt2_robotik_google",
+  "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+  "author": "Google DeepMind",
+  "year": 2023
+ },
+ {
+  "arxiv": "1702.08608",
+  "file": "makale_2017_yorumlanabilir_ml",
+  "title": "Towards A Rigorous Science of Interpretable Machine Learning",
+  "author": "Doshi-Velez, Kim",
+  "year": 2017
+ },
+ {
+  "arxiv": "1602.04938",
+  "file": "makale_2016_lime",
+  "title": "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+  "author": "Ribeiro, Singh, Guestrin",
+  "year": 2016
+ },
+ {
+  "arxiv": "1705.07874",
+  "file": "makale_2017_shap",
+  "title": "A Unified Approach to Interpreting Model Predictions",
+  "author": "Lundberg, Lee",
+  "year": 2017
+ },
+ {
+  "arxiv": "1412.6572",
+  "file": "makale_2014_adversarial_ornekler_google",
+  "title": "Explaining and Harnessing Adversarial Examples",
+  "author": "Google (Goodfellow vd.)",
+  "year": 2014
+ },
+ {
+  "arxiv": "1602.05629",
+  "file": "makale_2016_federated_learning_google",
+  "title": "Communication-Efficient Learning of Deep Networks from Decentralized Data",
+  "author": "Google",
+  "year": 2016
+ },
+ {
+  "arxiv": "1810.03993",
+  "file": "makale_2018_model_cards_google",
+  "title": "Model Cards for Model Reporting",
+  "author": "Google",
+  "year": 2018
+ },
+ {
+  "arxiv": "2302.06590",
+  "file": "makale_2023_copilot_verimlilik",
+  "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+  "author": "Peng vd.",
+  "year": 2023
+ },
+ {
+  "arxiv": "2308.10620",
+  "file": "makale_2023_yazilim_muhendisliginde_llm",
+  "title": "Large Language Models for Software Engineering: A Systematic Literature Review",
+  "author": "Hou vd.",
+  "year": 2023
  }
 ]

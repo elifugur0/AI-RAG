@@ -1,57 +1,122 @@
-"""
-Reranking.
+import os
+from pathlib import Path
 
-Hybrid search (bge-m3 + BM25) returns a wide list of candidates. A cross-encoder
-reads the question and each candidate TOGETHER and scores "does this text answer
-this question?". Because it does not rely on shared words, it can also lift
-passages that say the same thing differently ("the model memorizes its training
-data" ~ "overfitting") without a hand-made synonym list.
-"""
 from sentence_transformers import CrossEncoder
 
-RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"   # multilingual, same family as bge-m3, ~2.3 GB
-_state = {"model": None, "failed": False}
+rerankerModel = os.environ.get("RAG_RERANKER", "jinaai/jina-reranker-v3.5")
+
+# models klasöründe varsa oradan yükle
+local = Path(__file__).resolve().parents[2] / "models" / rerankerModel
+if local.is_dir():
+    rerankerModel = str(local)
+
+state = {"model": None, "failed": False}
 
 
-def get_reranker():
-    if _state["model"] is None and not _state["failed"]:
+# jina: soruyu ve tüm adayları tek seferde birlikte okuyup sıralar
+class ListwiseReranker:
+    def __init__(self, name):
+        import torch
+        from transformers import AutoModel
+
+        dtype = getattr(torch, os.environ.get("RAG_RERANK_DTYPE", "float16"))
+        self.model = AutoModel.from_pretrained(name, dtype=dtype, trust_remote_code=True)
+
+        if torch.backends.mps.is_available():
+            self.model = self.model.to("mps")
+        elif torch.cuda.is_available():
+            self.model = self.model.to("cuda")
+        self.model.eval()
+
+    def predict(self, pairs, **options):
+        # aynı soruya ait adayları bir araya topla
+        groups = {}
+        for i in range(len(pairs)):
+            question = pairs[i][0]
+            text = pairs[i][1]
+            if question not in groups:
+                groups[question] = []
+            groups[question].append((i, text))
+
+        scores = [0.0] * len(pairs)
+        for question, items in groups.items():
+            texts = []
+            for item in items:
+                texts.append(item[1])
+
+            results = self.model.rerank(question, texts)
+            for r in results:
+                originalIndex = items[r["index"]][0]
+                scores[originalIndex] = float(r["relevance_score"])
+        return scores
+
+
+def getReranker():
+    if state["model"] is None and not state["failed"]:
         try:
-            print(f"Loading {RERANKER_MODEL} ...")
-            _state["model"] = CrossEncoder(RERANKER_MODEL, max_length=512)
-            print(f"Reranker ready (device: {_state['model'].model.device}).")
+            print(f"Loading {rerankerModel} ...")
+            if "jina-reranker" in rerankerModel:
+                state["model"] = ListwiseReranker(rerankerModel)
+                print(f"Reranker ready (listwise, device: {state['model'].model.device}, dtype: {state['model'].model.dtype}).")
+            else:
+                state["model"] = CrossEncoder(rerankerModel, max_length=512)
+                print(f"Reranker ready (device: {state['model'].model.device}).")
         except Exception as error:
+            # yüklenemezse rrf sırası aynen kalır
             print(f"[reranker] could not load, keeping the RRF order: {type(error).__name__}: {error}")
-            _state["failed"] = True
-    return _state["model"]
+            state["failed"] = True
+    return state["model"]
 
 
-def rerank(question, candidates, top_k):
-    """candidates: RRF results (payload['text'] inside). Returns the best top_k."""
-    model = get_reranker()
+def rerankScore(candidate):
+    return candidate["rerank_score"]
+
+
+def rerank(question, candidates, topK):
+    model = getReranker()
     if model is None or not candidates:
-        return candidates[:top_k]
-    scores = model.predict([(question, c.get("payload", {}).get("text", "")) for c in candidates], batch_size=8)
+        return candidates[:topK]
+
+    pairs = []
+    for c in candidates:
+        pairs.append((question, c.get("payload", {}).get("text", "")))
+    scores = model.predict(pairs, batch_size=8)
+
     for c, score in zip(candidates, scores):
         c["rerank_score"] = float(score)
-    return sorted(candidates, key=lambda c: c["rerank_score"], reverse=True)[:top_k]
+
+    ordered = sorted(candidates, key=rerankScore, reverse=True)
+    return ordered[:topK]
 
 
-def rerank_multi(groups, top_k):
-    """
-    groups: [(question, candidates), ...]. Each group is scored against ITS OWN question,
-    but everything goes to the model in one batch (one call instead of one per sub-question).
-    Returns the best top_k candidates of every group.
-    """
-    model = get_reranker()
+# alt sorular varsa hepsinin adaylarını tek seferde puanla
+def rerankMulti(groups, topK):
+    model = getReranker()
     if model is None:
-        return [c[:top_k] for _, c in groups]
-    pairs, owners = [], []
-    for g, (question, candidates) in enumerate(groups):
+        result = []
+        for question, candidates in groups:
+            result.append(candidates[:topK])
+        return result
+
+    pairs = []
+    owners = []
+    for question, candidates in groups:
         for c in candidates:
             pairs.append((question, c.get("payload", {}).get("text", "")))
             owners.append(c)
+
     if not pairs:
-        return [[] for _ in groups]
-    for c, score in zip(owners, model.predict(pairs, batch_size=16)):
+        result = []
+        for g in groups:
+            result.append([])
+        return result
+
+    scores = model.predict(pairs, batch_size=16)
+    for c, score in zip(owners, scores):
         c["rerank_score"] = float(score)
-    return [sorted(c, key=lambda x: x["rerank_score"], reverse=True)[:top_k] for _, c in groups]
+
+    result = []
+    for question, candidates in groups:
+        ordered = sorted(candidates, key=rerankScore, reverse=True)
+        result.append(ordered[:topK])
+    return result

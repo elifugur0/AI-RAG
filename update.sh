@@ -1,8 +1,4 @@
 #!/bin/bash
-# Updates the sources: downloads the papers in data/papers.json, splits all PDFs again and
-# uploads them to Qdrant with the site's model (bge-m3-ai-v2).
-# Run in the project folder with Docker Desktop open:  bash update.sh
-# If it stops halfway, run it again: downloaded PDFs and processed documents are skipped.
 set -e
 cd "$(dirname "$0")"
 PY=venv_mac/bin/python

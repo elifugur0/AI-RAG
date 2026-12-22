@@ -1,0 +1,56 @@
+elif@db01 AI-RAG % venv_mac/bin/python tests/eval.py v3_final_rerankerft --no-api --dataset bge_ft_v3 --file tests/questions_100.json --split final --reranker=bge-reranker-ai-v1
+
+W1211 14:05:00.599000 17445 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Test: v3_final_rerankerft | file: questions_100.json | split: final | model: bge_ft_v3 | reranker: rerank bge-reranker-ai-v1 | search only | 38 questions
+
+Loading embedding model: /Users/elif/Desktop/AI-RAG/models/bge-m3-ai-v3
+Loading weights: 100%|█████████████████████████████████████████████████████████████████████████████████████| 391/391 [00:00<00:00, 6777.50it/s]
+Embedding model ready.
+Loading /Users/elif/Desktop/AI-RAG/models/bge-reranker-ai-v1 ...
+Loading weights: 100%|█████████████████████████████████████████████████████████████████████████████████████| 393/393 [00:00<00:00, 7881.39it/s]
+Reranker ready (device: mps:0).
+ 2 [normal   en] NOT FOUND ✗                Why do residual connections make it possible to train much deeper netw
+ 4 [normal   tr] rank 5 ✓                   Difüzyon modelleri gürültüden görüntü üretmeyi nasıl öğrenir?
+ 7 [normal   tr] rank 2 ✓                   AdamW, Adam'daki weight decay uygulamasını neden değiştiriyor?
+ 9 [normal   tr] NOT FOUND ✗                PPO algoritmasında clipping neden kullanılır?
+13 [normal   tr] rank 1 ✓                   BPE tokenizasyonunda en sık yan yana gelen sembol çiftleri birleştiril
+15 [normal   tr] NOT FOUND ✗                ALiBi, modelin eğitimde gördüğünden daha uzun metinlerle çalışmasını n
+18 [normal   tr] rank 1 ✓                   Sparse Transformer ve Longformer dikkat hesabını uzun dizilerde nasıl 
+20 [normal   tr] rank 2 ✓                   Veri sınırlıyken aynı veriyi birden fazla epoch tekrar ederek eğitmek 
+23 [normal   en] rank 6 ✓                   How did Anthropic use preference models and RLHF to train a helpful an
+25 [normal   tr] rank 1 ✓                   DeepSeek-R1-Zero, denetimli ince ayar olmadan akıl yürütmeyi nasıl öğr
+28 [normal   tr] rank 2 ✓                   Dil modeli çıktısında greedy decoding, top-k ve nucleus (top-p) örnekl
+30 [normal   tr] rank 5 ✓                   Decoder-only bir dil modelinde KV önbelleği neden gerekli?
+32 [normal   en] rank 1 ✓                   How does least-to-most prompting break a hard problem into easier subp
+34 [normal   tr] rank 1 ✓                   ReAct ajanları akıl yürütme ve eylem adımlarını nasıl birleştirir?
+37 [normal   en] rank 4 ✓                   What is HyDE and why does it first generate a hypothetical document?
+39 [normal   tr] NOT FOUND ✗                In-Context RALM'de getirilen belgeler modele nasıl veriliyor, modelin 
+42 [normal   tr] rank 5 ✓                   RAG sistemlerinde arama tarafında hangi iyileştirmeler yapılabilir, en
+44 [normal   tr] rank 2 ✓                   Few-shot ve zero-shot prompting arasındaki fark nedir, hangi prompt te
+47 [normal   en] rank 2 ✓                   What does SWE-bench measure and why is it hard for language models?
+49 [normal   tr] NOT FOUND ✗                Med-PaLM tıbbi soruları cevaplamada nasıl değerlendirildi?
+52 [normal   tr] NOT FOUND ✗                DALL-E 2 ve Imagen metinden görüntüyü nasıl üretiyor?
+54 [normal   tr] rank 1 ✓                   Büyük dil modelleri eğitimde öğretmenler ve öğrenciler için hangi fırs
+58 [normal   tr] rank 6 ✓                   SelfCheckGPT halüsinasyonu dış bir kaynak kullanmadan nasıl tespit edi
+60 [normal   tr] rank 5 ✓                   Dil modelleri eğitim verilerini ezberleyip dışarı sızdırabilir mi, ezb
+63 [normal   en] rank 3 ✓                   What is sycophancy in language models and why does human feedback enco
+65 [normal   tr] rank 3 ✓                   Hizalanmış dil modellerine karşı evrensel adversarial saldırılar nasıl
+68 [normal   tr] NOT FOUND ✗                Red teaming ile dil modellerinin zararlı çıktıları nasıl ortaya çıkarı
+70 [normal   en] rank 1 ✓                   Do language models know what they know? How is their calibration teste
+73 [normal   en] rank 1 ✓                   What is pipeline parallelism and how does GPipe reduce idle time?
+75 [normal   tr] rank 8 ✓                   FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hız
+78 [normal   tr] rank 1 ✓                   QLoRA 4 bitlik ağırlıklarla ince ayarı nasıl mümkün kılıyor?
+80 [normal   tr] rank 5 ✓                   Spekülatif kod çözme (speculative decoding) çıkarımı nasıl hızlandırır
+88 [followup tr] rank 7 ✓                   FlashAttention-2 bunun üzerine ne ekledi?
+89 [followup tr] rank 6 ✓                   NF4 veri tipi normal 4 bitlik sayılardan neden daha iyi?
+92 [trap     en] (skipped)                  What is the current price per million tokens for Gemini 2.5 Pro?
+94 [trap     tr] (skipped)                  Llama 4 modeli kaç uzman (expert) kullanıyor?
+97 [trap     tr] (skipped)                  ChatGPT'nin günlük aktif kullanıcı sayısı kaç?
+99 [trap     tr] (skipped)                  Kuantum bilgisayarlarda qubit hata düzeltmesi nasıl yapılır?
+
+============================================================
+Hit@8: 27/34 (79%)   Hit@3: 16/34 (47%)   MRR: 0.417
+Right source not found for: [2, 9, 15, 39, 49, 52, 68]
+Results: tests/results/eval_v3_final_rerankerft_20261211_1407.json
+elif@db01 AI-RAG % 

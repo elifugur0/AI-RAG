@@ -1,14 +1,10 @@
 #!/bin/bash
-# Downloads the fine-tuned bge-m3 models from the GitHub Release into models/.
-# The models are bigger than GitHub's 100 MB file limit, so they live in the Release, not in the repo.
-# Usage: bash models.sh                 (all)
-#        bash models.sh bge-m3-ai-tam   (one model)
 set -e
 cd "$(dirname "$0")"
 REPO="elifugur0/AI-RAG"
 TAG="models-v1"
 MODELS=("$@")
-[ ${#MODELS[@]} -eq 0 ] && MODELS=(bge-m3-ai bge-m3-ai-tam bge-m3-ai-v2)
+[ ${#MODELS[@]} -eq 0 ] && MODELS=(bge-m3-ai bge-m3-ai-tam bge-m3-ai-v2 bge-m3-ai-v3 bge-reranker-ai-v1)
 mkdir -p models
 for name in "${MODELS[@]}"; do
     if [ -f "models/$name/config.json" ]; then

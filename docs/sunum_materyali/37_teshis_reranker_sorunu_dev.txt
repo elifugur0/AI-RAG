@@ -1,0 +1,24 @@
+elif@db01 AI-RAG % venv_mac/bin/python tests/diagnose.py --dataset bge_ft_v3 --split dev
+
+Diagnose | model: bge_ft_v3 | split: dev | 56 questions
+
+ id  dense   bm25  rrf30  rerank   big  stage
+ 14    166      -      -       -     -  A
+ 22     20      6      8      10    12  B
+ 35      7     11     10      13    13  B
+ 38      8     15      2      19    23  B
+ 45     10     16     23      19    26  B
+ 62     16     16     11      20    35  B
+ 74     11     52     18      15    26  B
+ 76     13     27     22      23    41  B
+ 82     13     45     25      17     6  B
+ 87      1      -      1      22     8  B
+
+Missed: 10 | A (lost before reranker): 1 | B (lost in reranker): 9 | would be found with 100 candidates: 2
+Details: tests/results/diagnose_bge_ft_v3_dev.json
+
+Sutunlar: dense = fine-tune edilmis bge-m3 sirasi, bm25 = kelime aramasi sirasi,
+rrf30 = reranker'a giden 30 aday icindeki sira, rerank = reranker sonrasi sira (8'den kucuk olmali),
+big = 100 aday reranker'a gitseydi sira.
+Sonuc: 10 kacan sorunun 9'unda dogru parca reranker'a ulasiyor ama reranker onu 8'in altina itiyor.
+Ornek: soru 87'de fine-tune modelimiz dogru parcayi 1. siraya koyuyor, reranker 22'ye dusuruyor.

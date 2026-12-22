@@ -1,0 +1,71 @@
+elif@db01 AI-RAG % venv_mac/bin/python tests/answerCheck.py
+W1214 15:18:10.973000 18464 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Answer check | 13 questions | model: bge_ft_v3
+
+Loading embedding model: /Users/elif/Desktop/AI-RAG/models/bge-m3-ai-v3
+Loading weights: 100%|█████████████████████████████████████████████████████████████████████████████| 391/391 [00:00<00:00, 7111.18it/s]
+Embedding model ready.
+Loading jinaai/jina-reranker-v3.5 ...
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████| 312/312 [00:01<00:00, 219.14it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Reranker ready (listwise, device: mps:0, dtype: torch.float16).
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[time] search total 23.8s
+[time] answerability check 3.5s
+[time] answer writing 4.4s
+  14 [tr] answered  expected section missing     31.7 s  Bahdanau dikkat mekanizması seq2seq modellerindeki hangi dar
+[time] search total 13.6s
+[time] answerability check 4.3s
+[time] answer writing 13.0s
+  38 [tr] answered  expected section missing     30.9 s  REALM, RETRO ve Atlas dil modeline dış bilgiyi nasıl ekliyor
+[time] search total 11.9s
+[time] answerability check 4.1s
+[time] answer writing 10.5s
+  45 [tr] answered  expected section missing     26.6 s  Prefix tuning ve prompt tuning sürekli (soft) promptları nas
+[time] search total 18.1s
+[time] answerability check 4.7s
+[time] answer writing 9.7s
+  76 [tr] answered  expected section missing     32.6 s  GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?
+[time] search total 19.4s
+[time] answerability check 2.9s
+[time] answer writing 10.1s
+  82 [tr] answered  expected section missing     32.5 s  Adapter, prefix tuning ve LoRA gibi parametre verimli ince a
+[time] search total 21.5s
+[time] answerability check 3.3s
+[time] answer writing 10.4s
+  49 [tr] answered  expected section missing     35.2 s  Med-PaLM tıbbi soruları cevaplamada nasıl değerlendirildi?
+[time] search total 13.1s
+[time] answerability check 3.7s
+[time] answer writing 10.6s
+  65 [tr] answered  expected section missing     27.3 s  Hizalanmış dil modellerine karşı evrensel adversarial saldır
+[time] search total 15.0s
+[time] answerability check 2.2s
+[time] answer writing 7.7s
+  75 [tr] answered  expected section missing     25.0 s  FlashAttention dikkat hesabını bellek erişimlerini azaltarak
+[time] search total 17.5s
+[time] answerability check 2.8s
+[time] answer writing 7.6s
+  88 [tr] answered  expected section retrieved   31.4 s  FlashAttention-2 bunun üzerine ne ekledi?
+[time] search total 16.1s
+[time] answerability check 3.1s
+[time] answer writing 3.7s
+ 113 [en] answered  expected section missing     22.8 s  What dataset was GPT-2 trained on and how was it collected?
+[time] search total 11.9s
+[time] answerability check 2.5s
+[time] answer writing 8.5s
+ 137 [en] answered  expected section missing     22.8 s  How do verifiers improve performance on GSM8K math word prob
+[time] search total 13.6s
+[time] answerability check 3.1s
+[time] answer writing 8.6s
+ 121 [tr] answered  expected section missing     25.3 s  LaMDA'da güvenlik (safety) ve bilgiye dayanma (groundedness)
+[time] split 2.8s | search 0.6s | reranker 30.5s (60 candidates)
+[split] 2 sub-questions, 10 chunks: What subjects does the MMLU benchmark cover? multitask language understanding, subject categories, humanities, social sciences, STEM, professional subjects, elementary mathematics | How are models evaluated on the MMLU benchmark? multiple-choice questions, few-shot evaluation, accuracy, test set, subject-level performance, macro-average
+[time] search total 33.8s
+[time] answerability check 3.6s
+[time] answer writing 7.2s
+ 160 [en] answered  expected section retrieved   44.6 s  What subjects does the MMLU benchmark cover and how are mode
+
+============================================================
+Answered: 13/13   Expected section retrieved (site path): 2/13
+Results: tests/results/answers_missed_20261214_1524.json

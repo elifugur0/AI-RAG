@@ -116,5 +116,870 @@
  "complete|gpt-5.6|Kullanıcı: Overfitting nedir? / Asistan: Aşırı öğrenme (overfitting), bir modelin eğitim verilerini çok iyi öğrenmesine rağmen daha önce görmediği veriler üzerinde iyi genelleme yapamamasıdır; yani eğitim hatası küçükken test hatası büyük kalır. [1]\n\nModel, verilerdeki gerçek örüntünün yanı sıra eğitim örneklerindeki rastgele gürültüyü veya özgül ayrıntıları da öğrenebilir. Bu durumda eğitim hatası çok küçülür, fakat doğrulama hatası yükselir ve arada belirgin bir genelleme farkı oluşur. [2] Yüksek kapasiteli bir modelin eğitim örneklerinin kendine özgü ayrıntılarını ezberlemesi de bu duruma örnektir. [3]\n\nAşırı öğrenme genellikle mo / Kullanıcı: LoRA ile QLoRA arasındaki fark nedir? / Asistan: LoRA ve QLoRA arasındaki temel fark, temel dil modelinin (backbone model) hangi hassasiyette tutulduğudur: LoRA’da model dondurulmuş olarak tam hassasiyette tutulurken, QLoRA’da model düşük bitli biçimde nicemlenir (quantization) ve yalnızca LoRA adaptörleri eğitilir. [1]\n\n- **LoRA:** Temel modelin ağırlıkları dondurulur; eğitim sırasında öğrenilen parametreler, modele eklenen düşük-ranklı LoRA adaptörleridir. Ancak temel model tam hassasiyette tutulduğu için bellek kullanımı yüksek olabilir. [1]\n\n- **QLoRA:** LoRA yaklaşımını, nicemlenmiş bir temel model üzerinde uygular. Genellikle temel mod|Transformer'da attention nasıl çalışır?": "Transformer'da attention nasıl çalışır?",
  "complete|gpt-5.6|Kullanıcı: LoRA ile QLoRA arasındaki fark nedir? / Asistan: LoRA ve QLoRA arasındaki temel fark, temel dil modelinin (backbone model) hangi hassasiyette tutulduğudur: LoRA’da model dondurulmuş olarak tam hassasiyette tutulurken, QLoRA’da model düşük bitli biçimde nicemlenir (quantization) ve yalnızca LoRA adaptörleri eğitilir. [1]\n\n- **LoRA:** Temel modelin ağırlıkları dondurulur; eğitim sırasında öğrenilen parametreler, modele eklenen düşük-ranklı LoRA adaptörleridir. Ancak temel model tam hassasiyette tutulduğu için bellek kullanımı yüksek olabilir. [1]\n\n- **QLoRA:** LoRA yaklaşımını, nicemlenmiş bir temel model üzerinde uygular. Genellikle temel mod / Kullanıcı: Transformer'da attention nasıl çalışır? / Asistan: Transformer’da attention (dikkat), her tokenın dizideki diğer tokenlarla ilişkisini hesaplayıp kendi temsilini bağlama göre güncellemesini sağlar. Böylece model, tokenlar arasındaki uzaklıktan bağımsız olarak küresel bağımlılıkları doğrudan modelleyebilir. [1][2]\n\nİşleyişi şu şekilde düşünebilirsin:\n\n- **Temsil oluşturma:** Girdi tokenlarının gizli durumları, üç farklı gösterime—query (sorgu), key (anahtar) ve value (değer)—dönüştürülür. Scaled dot-product attention, bu gösterimler üzerinden token çiftleri arasındaki ilişkileri değerlendirir. [1]\n\n- **İlgili bilgiyi toplama:** Her token, dizid|What is chain-of-thought prompting?": "What is chain-of-thought prompting?",
  "complete|gpt-5.6|Kullanıcı: Transformer'da attention nasıl çalışır? / Asistan: Transformer’da attention (dikkat), her tokenın dizideki diğer tokenlarla ilişkisini hesaplayıp kendi temsilini bağlama göre güncellemesini sağlar. Böylece model, tokenlar arasındaki uzaklıktan bağımsız olarak küresel bağımlılıkları doğrudan modelleyebilir. [1][2]\n\nİşleyişi şu şekilde düşünebilirsin:\n\n- **Temsil oluşturma:** Girdi tokenlarının gizli durumları, üç farklı gösterime—query (sorgu), key (anahtar) ve value (değer)—dönüştürülür. Scaled dot-product attention, bu gösterimler üzerinden token çiftleri arasındaki ilişkileri değerlendirir. [1]\n\n- **İlgili bilgiyi toplama:** Her token, dizid / Kullanıcı: What is chain-of-thought prompting? / Asistan: Chain-of-thought prompting is a prompting method in which a few examples show not only the input and final output, but also a chain of thought: a series of intermediate natural-language reasoning steps leading to the answer. [1]\n\nIn practice, the prompt contains examples such as **input → intermediate reasoning steps → output**. The model then generates similar intermediate steps for a new problem before producing its final answer. [2] This encourages the model to decompose a multi-step problem into smaller stages, potentially allocating more computation to problems that require deeper reasoni|What is chain-of-thought prompting?": "What is chain-of-thought prompting?",
- "complete|gpt-5.6|Kullanıcı: What is chain-of-thought prompting? / Asistan: Chain-of-thought prompting is a prompting method in which a few examples show not only the input and final output, but also a chain of thought: a series of intermediate natural-language reasoning steps leading to the answer. [1]\n\nIn practice, the prompt contains examples such as **input → intermediate reasoning steps → output**. The model then generates similar intermediate steps for a new problem before producing its final answer. [2] This encourages the model to decompose a multi-step problem into smaller stages, potentially allocating more computation to problems that require deeper reasoni / Kullanıcı: What is chain-of-thought prompting? / Asistan: Chain-of-thought prompting is a prompting method in which a language model is shown examples containing not only an input and final output, but also a **chain of thought**—a series of intermediate natural-language reasoning steps leading to the answer. [1]\n\nIn few-shot prompting, these intermediate steps are manually written in the demonstrations, and the model then generates its own steps for new examples before producing the final answer. [2] This encourages the model to decompose a multi-step problem into smaller intermediate steps, which can make its reasoning process easier to inspect and|bge-m3 modeli nerelerde kullanıma uygundur?": "bge-m3 modeli nerelerde kullanıma uygundur?"
+ "complete|gpt-5.6|Kullanıcı: What is chain-of-thought prompting? / Asistan: Chain-of-thought prompting is a prompting method in which a few examples show not only the input and final output, but also a chain of thought: a series of intermediate natural-language reasoning steps leading to the answer. [1]\n\nIn practice, the prompt contains examples such as **input → intermediate reasoning steps → output**. The model then generates similar intermediate steps for a new problem before producing its final answer. [2] This encourages the model to decompose a multi-step problem into smaller stages, potentially allocating more computation to problems that require deeper reasoni / Kullanıcı: What is chain-of-thought prompting? / Asistan: Chain-of-thought prompting is a prompting method in which a language model is shown examples containing not only an input and final output, but also a **chain of thought**—a series of intermediate natural-language reasoning steps leading to the answer. [1]\n\nIn few-shot prompting, these intermediate steps are manually written in the demonstrations, and the model then generates its own steps for new examples before producing the final answer. [2] This encourages the model to decompose a multi-step problem into smaller intermediate steps, which can make its reasoning process easier to inspect and|bge-m3 modeli nerelerde kullanıma uygundur?": "bge-m3 modeli nerelerde kullanıma uygundur?",
+ "complete|gpt-5.6|Kullanıcı: Transformer'daki dikkat mekanizması nasıl çalışır? / Asistan: Transformer’daki dikkat mekanizması (attention), dizideki her çıktı konumunu giriş dizisinin farklı konumlarından gelen bilgilerin ağırlıklı ortalaması olarak üretir. [1] Bu ağırlıklar, hangi giriş öğelerinin mevcut çıktı için daha fazla dikkate alınacağını belirler; mekanizma bu nedenle içeriğe dayalı öğrenilebilir bir arama gibi çalışır. [2]\n\nİşleyişi şu şekilde düşünebilirsin:\n\n- **Bilgiyi konumlar arasında birleştirme:** Self-attention, giriş dizisinin farklı konumlarındaki bilgileri birleştirerek her konum için yeni bir temsil oluşturur. Transformer’da bu mekanizma, girdinin farklı konuml|bu projenin amacı nedir?": "Transformer’daki dikkat mekanizması projesinin amacı nedir?",
+ "complete|gpt-5.6|Kullanıcı: What is a mixture-of-experts layer and how does the router choose which experts to use?|peki uzmanlar arasında yük dengesizliği olursa ne yapılıyor?": "Mixture-of-experts katmanında uzmanlar arasında yük dengesizliği olursa ne yapılıyor?",
+ "complete|gpt-5.6|Kullanıcı: ZeRO optimizasyonu veri paralel eğitimde bellek kullanımını nasıl azaltır?|peki bu yöntem iletişim maliyetini ne kadar artırıyor?": "ZeRO optimizasyonu veri paralel eğitimde iletişim maliyetini ne kadar artırıyor?",
+ "complete|gpt-5.6|Kullanıcı: DPO, RLHF'teki ayrı ödül modeline neden ihtiyaç duymaz?|bu yöntemde beta parametresi neyi kontrol ediyor?": "DPO yönteminde beta parametresi neyi kontrol ediyor?",
+ "complete|gpt-5.6|Kullanıcı: Zincirleme düşünme (chain-of-thought) prompting akıl yürütme görevlerinde neden işe yarar?|peki küçük modellerde de aynı şekilde işe yarıyor mu?": "Zincirleme düşünme (chain-of-thought) prompting küçük modellerde de akıl yürütme görevlerinde aynı şekilde işe yarıyor mu?",
+ "complete|gpt-5.6|Kullanıcı: LLM filigranı (watermark) nasıl çalışıyor?|peki metin başka kelimelerle yeniden yazılınca filigran bozuluyor mu?": "LLM filigranında metin başka kelimelerle yeniden yazılınca filigran bozuluyor mu?",
+ "complete|gpt-5.6|Kullanıcı: Codex'in kod üretme başarısı nasıl ölçüldü, pass@k ne demek?|could the code it generates contain security problems or other risks?": "Could the code Codex generates contain security problems or other risks?",
+ "complete|gpt-5.6|Kullanıcı: FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hızlandırır?|FlashAttention-2 bunun üzerine ne ekledi?": "FlashAttention-2, FlashAttention’ın bellek erişimlerini azaltarak dikkat hesabını hızlandırma yöntemine ne ekledi?",
+ "complete|gpt-5.6|Kullanıcı: QLoRA 4 bitlik ağırlıklarla ince ayarı nasıl mümkün kılıyor?|NF4 veri tipi normal 4 bitlik sayılardan neden daha iyi?": "NF4 veri tipi normal 4 bitlik sayılardan neden daha iyi?",
+ "split|gpt-5.6-luna|Discriminative model ile generative model arasındaki temel fark nedir? İkisi de aynı veriyi kullanarak nasıl farklı sonuçlar üretebilir?": [
+  {
+   "question": "Discriminative model ile generative model arasındaki temel fark nedir?",
+   "search": "What is the fundamental difference between discriminative and generative models? discriminative modeling, generative modeling, conditional probability, joint probability, decision boundary, likelihood"
+  },
+  {
+   "question": "Discriminative model ve generative model aynı veriyi kullanarak nasıl farklı sonuçlar üretebilir?",
+   "search": "How can discriminative and generative models produce different results using the same data? supervised learning, probability distribution, decision boundary, data generation, classification, maximum likelihood"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: Discriminative model ile generative model arasındaki temel fark nedir? İkisi de aynı veriyi kullanarak nasıl farklı sonuçlar üretebilir? / Asistan: Discriminative model ile generative model arasındaki temel fark, veriden ne öğrenip ne üretmeyi amaçladıklarıdır: discriminative model girdiyi bir etikete eşlerken, generative model verinin dağılımını öğrenerek yeni örnekler sentezlemeye çalışır. [1]\n\n- **Discriminative model:** Öğrenilen sınır, verilen bir x girdisi için hangi y etiketinin uygun olduğunu belirlemeye yöneliktir; örneğin bir fotoğrafı alıp “kedi” sonucunu üretir. [1] Bu nedenle çıktısı çoğunlukla sınıf etiketi ya da sınıf tahminidir.\n\n- **Generative model:** Eğitim girdileri üzerinde ortak veya koşullu dağılımları öğrenir. [2] |1. Bir yapay zekâ modeli eğitim sırasında çok başarılı sonuçlar alırken gerçek dünyada neden başarısız olabilir?": "1. Bir yapay zekâ modeli eğitim sırasında çok başarılı sonuçlar alırken gerçek dünyada neden başarısız olabilir?",
+ "translate|gpt-5.6|Kuantum bilgisayarlarda qubit hata düzeltmesi nasıl yapılır?": "Qubit error correction in quantum computers: quantum error correction (QEC), quantum error-correcting codes, syndrome measurement, ancilla qubits, decoherence, fault-tolerant quantum computation.",
+ "complete|gpt-5.6|Kullanıcı: Kuantum bilgisayarlarda qubit hata düzeltmesi nasıl yapılır?|FlashAttention-2 bunun üzerine ne ekledi?": "FlashAttention-2, kuantum bilgisayarlarda qubit hata düzeltmesi üzerine ne ekledi?",
+ "translate|gpt-5.6|FlashAttention-2, kuantum bilgisayarlarda qubit hata düzeltmesi üzerine ne ekledi?": "FlashAttention-2 contributions to qubit error correction in quantum computers; quantum error correction, fault-tolerant quantum computing, attention mechanism, efficient exact attention, GPU memory optimization, parallelism.",
+ "complete|gpt-5.6|Kullanıcı: Kuantum bilgisayarlarda qubit hata düzeltmesi nasıl yapılır? / Kullanıcı: FlashAttention-2, kuantum bilgisayarlarda qubit hata düzeltmesi üzerine ne ekledi?|FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hız": "FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hızlandırır?",
+ "complete|gpt-5.6|Kullanıcı: LoRA ince ayar sırasında neden çok daha az parametre eğitiyor? / Asistan: LoRA, önceden eğitilmiş (pretrained) modelin ağırlıklarını **donmuş (frozen)** tutup yalnızca düşük-rank (low-rank) bir güncellemeyi eğittiği için çok daha az parametre öğrenir. [1]\n\nTam ince ayarda bir ağırlık matrisi W için serbest bir güncelleme ΔW öğrenilir; LoRA ise bu güncellemeyi iki küçük matrisin çarpımı olarak ifade eder: ΔW = BA. Burada rank r, matris boyutlarına göre çok küçüktür; dolayısıyla yalnızca A ve B eğitilir. [1] Başka bir deyişle, yoğun bir güncelleme d_in × d_out kadar parametre gerektirirken LoRA güncellemesi yaklaşık r(d_in + d_out) parametre içerir. [1]\n\nBu yaklaşımın|peki rank değeri küçük seçilirse ne olur?": "LoRA ince ayarında rank değeri küçük seçilirse ne olur?",
+ "complete|gpt-5.6|Kullanıcı: LoRA ince ayar sırasında neden çok daha az parametre eğitiyor? / Asistan: LoRA, önceden eğitilmiş (pretrained) modelin ağırlıklarını **donmuş (frozen)** tutup yalnızca düşük-rank (low-rank) bir güncellemeyi eğittiği için çok daha az parametre öğrenir. [1]\n\nTam ince ayarda bir ağırlık matrisi W için serbest bir güncelleme ΔW öğrenilir; LoRA ise bu güncellemeyi iki küçük matrisin çarpımı olarak ifade eder: ΔW = BA. Burada rank r, matris boyutlarına göre çok küçüktür; dolayısıyla yalnızca A ve B eğitilir. [1] Başka bir deyişle, yoğun bir güncelleme d_in × d_out kadar parametre gerektirirken LoRA güncellemesi yaklaşık r(d_in + d_out) parametre içerir. [1]\n\nBu yaklaşımın / Kullanıcı: LoRA ince ayarında rank değeri küçük seçilirse ne olur? / Asistan: LoRA’da rank değeri (r) küçük seçilirse, ağırlık güncellemesinin boyutu ve ifade kapasitesi azalır; buna karşılık eğitilen parametre sayısı da düşer. LoRA’da güncelleme, düşük ranklı iki matrisin çarpımı olarak ifade edilir ve eğitilebilir parametre sayısı r(d_in + d_out) olur. [1]\n\nBu nedenle küçük rank, daha az bellek gerektiren daha kısıtlı bir uyarlama sağlar. Ancak düşük rank kısıtı her görev için yeterli olmayabilir; büyük dağılım kaymalarında veya yüksek kapasiteli uyarlamalarda tam parametreli eğitim daha uygun olabilir. [1]\n\nBununla birlikte, küçük rank otomatik olarak kötü performans|How does retrieval-augmented generation reduce hallucinations?": "How does retrieval-augmented generation reduce hallucinations?",
+ "complete|gpt-5.6|Kullanıcı: LoRA ince ayarında rank değeri küçük seçilirse ne olur? / Asistan: LoRA’da rank değeri (r) küçük seçilirse, ağırlık güncellemesinin boyutu ve ifade kapasitesi azalır; buna karşılık eğitilen parametre sayısı da düşer. LoRA’da güncelleme, düşük ranklı iki matrisin çarpımı olarak ifade edilir ve eğitilebilir parametre sayısı r(d_in + d_out) olur. [1]\n\nBu nedenle küçük rank, daha az bellek gerektiren daha kısıtlı bir uyarlama sağlar. Ancak düşük rank kısıtı her görev için yeterli olmayabilir; büyük dağılım kaymalarında veya yüksek kapasiteli uyarlamalarda tam parametreli eğitim daha uygun olabilir. [1]\n\nBununla birlikte, küçük rank otomatik olarak kötü performans / Kullanıcı: How does retrieval-augmented generation reduce hallucinations? / Asistan: Retrieval-augmented generation (RAG) reduces hallucinations by supplying the language model with relevant, external information that it can use while generating an answer, instead of relying only on its internal, potentially incomplete knowledge. [1][2]\n\nThe process has two main stages:\n\n- **Retrieval:** A retriever searches a predefined document collection or another external knowledge source for passages relevant to the user’s query. [3]\n- **Generation:** The retrieved passages are combined with the user’s prompt, and the language model generates an answer conditioned on both. [1][3]\n\nThis h|istanbulda hava yarın nasıl olacak?": "istanbulda hava yarın nasıl olacak?",
+ "translate|gpt-5.6|istanbulda hava yarın nasıl olacak?": "Istanbul weather forecast for tomorrow, temperature, precipitation probability, wind speed, humidity, meteorological conditions.",
+ "complete|gpt-5.6|Kullanıcı: LoRA ince ayar sırasında neden çok daha az parametre eğitiyor? / Asistan: LoRA, önceden eğitilmiş (pretrained) modelin ağırlıklarını **donmuş (frozen)** tutup yalnızca düşük-rank (low-rank) bir güncellemeyi eğittiği için çok daha az parametre öğrenir. [1]\n\nTam ince ayarda bir ağırlık matrisi W için serbest bir güncelleme ΔW öğrenilir; LoRA ise bu güncellemeyi iki küçük matrisin çarpımı olarak ifade eder: ΔW = BA. Burada rank r, matris boyutlarına göre çok küçüktür; dolayısıyla yalnızca A ve B eğitilir. [1] Başka bir deyişle, yoğun bir güncelleme d_in × d_out kadar parametre gerektirirken LoRA güncellemesi yaklaşık r(d_in + d_out) parametre içerir. [1]\n\nBu yaklaşımın|Grouped-query attention, KV önbelleğinin boyutunu multi-head attention'a göre nasıl küçültüyor?": "Grouped-query attention, KV önbelleğinin boyutunu multi-head attention'a göre nasıl küçültüyor?",
+ "complete|gpt-5.6|Kullanıcı: LoRA ince ayar sırasında neden çok daha az parametre eğitiyor? / Asistan: LoRA, önceden eğitilmiş (pretrained) modelin ağırlıklarını **donmuş (frozen)** tutup yalnızca düşük-rank (low-rank) bir güncellemeyi eğittiği için çok daha az parametre öğrenir. [1]\n\nTam ince ayarda bir ağırlık matrisi W için serbest bir güncelleme ΔW öğrenilir; LoRA ise bu güncellemeyi iki küçük matrisin çarpımı olarak ifade eder: ΔW = BA. Burada rank r, matris boyutlarına göre çok küçüktür; dolayısıyla yalnızca A ve B eğitilir. [1] Başka bir deyişle, yoğun bir güncelleme d_in × d_out kadar parametre gerektirirken LoRA güncellemesi yaklaşık r(d_in + d_out) parametre içerir. [1]\n\nBu yaklaşımın / Kullanıcı: Grouped-query attention, KV önbelleğinin boyutunu multi-head attention'a göre nasıl küçültüyor? / Asistan: Grouped-query attention (GQA), multi-head attention’da (MHA) her query başlığına ayrı bir key ve value başlığı vermek yerine, query başlıklarını gruplara ayırır ve her grupta tek bir key-value çifti paylaşır. [1]\n\nKV önbelleği (KV cache) key-value başlıklarının sayısıyla ölçeklenir. [2] MHA’da H query başlığı için H key ve value başlığı tutulurken, GQA’da G grup için yalnızca G key ve G value başlığı tutulur; her key-value başlığı H/G query başlığı tarafından ortak kullanılır. [1][3] Bu nedenle, başlık boyutları ve bağlam uzunluğu aynı kaldığında KV önbelleği yaklaşık H/G oranında küçülür.\n\nÖr|Kubernetes'te bir uygulama otomatik olarak nasıl ölçeklenir?": "Kubernetes'te bir uygulama otomatik olarak nasıl ölçeklenir?",
+ "translate|gpt-5.6|Kubernetes'te bir uygulama otomatik olarak nasıl ölçeklenir?": "Kubernetes application automatic scaling, Horizontal Pod Autoscaler (HPA), Vertical Pod Autoscaler (VPA), cluster autoscaling, resource metrics, CPU and memory utilization, scaling policies",
+ "complete|gpt-5.6|Kullanıcı: Grouped-query attention, KV önbelleğinin boyutunu multi-head attention'a göre nasıl küçültüyor? / Asistan: Grouped-query attention (GQA), multi-head attention’da (MHA) her query başlığına ayrı bir key ve value başlığı vermek yerine, query başlıklarını gruplara ayırır ve her grupta tek bir key-value çifti paylaşır. [1]\n\nKV önbelleği (KV cache) key-value başlıklarının sayısıyla ölçeklenir. [2] MHA’da H query başlığı için H key ve value başlığı tutulurken, GQA’da G grup için yalnızca G key ve G value başlığı tutulur; her key-value başlığı H/G query başlığı tarafından ortak kullanılır. [1][3] Bu nedenle, başlık boyutları ve bağlam uzunluğu aynı kaldığında KV önbelleği yaklaşık H/G oranında küçülür.\n\nÖr / Kullanıcı: Kubernetes'te bir uygulama otomatik olarak nasıl ölçeklenir?|How does speculative decoding speed up inference without changing the output distribution?": "How does speculative decoding speed up inference without changing the output distribution?",
+ "complete|gpt-5.6|Kullanıcı: How does retrieval-augmented generation reduce hallucinations? / Asistan: Retrieval-augmented generation (RAG) reduces hallucinations by supplying the language model with relevant, external information that it can use while generating an answer, instead of relying only on its internal, potentially incomplete knowledge. [1][2]\n\nThe process has two main stages:\n\n- **Retrieval:** A retriever searches a predefined document collection or another external knowledge source for passages relevant to the user’s query. [3]\n- **Generation:** The retrieved passages are combined with the user’s prompt, and the language model generates an answer conditioned on both. [1][3]\n\nThis h / Kullanıcı: istanbulda hava yarın nasıl olacak?|naber": "naber",
+ "translate|gpt-5.6|naber": "Recent advances in machine learning, deep learning, and large language models; state of the art, emerging methods, research trends, recent developments.",
+ "translate|gpt-5.6|ankarada hava nasıl olacak kanka?": "Ankara weather forecast, meteorological conditions, temperature prediction, precipitation probability, wind speed, weather prediction model",
+ "complete|gpt-5.6|Kullanıcı: kanka halüsinasyon nedir / Asistan: Halüsinasyon, büyük dil modelinin (LLM) kulağa akıcı ve doğruymuş gibi gelen, fakat gerçeklerle uyuşmayan ya da verilen kaynak tarafından desteklenmeyen içerik üretmesidir. [1][2]\n\nİki temel türü vardır:\n\n- **İçsel halüsinasyon (intrinsic hallucination):** Modelin ürettiği bilgi, kendisine verilen kaynakla doğrudan çelişir. Örneğin kaynakta bir olayın 2019’da gerçekleştiği yazarken modelin 2021 demesi. [2][3]\n- **Dışsal halüsinasyon (extrinsic hallucination):** Üretilen bilgi kaynakta bulunmaz; bu nedenle kaynakla doğrulanamaz, ancak kaynakla doğrudan çelişmesi de gerekmez. [2][3]\n\nBu cevap, m|nerelerde ortaya çıkar ve nasıl önlenebilir peki kanka.": "LLM’lerde halüsinasyon nerelerde ortaya çıkar ve nasıl önlenebilir kanka?",
+ "complete|gpt-5.6|Kullanıcı: halüsinasyon nedir? / Asistan: Halüsinasyon, gerçekte bulunmayan bir varlığın ya da olayın algılanması olarak tanımlanır; kişi bunu gerçekmiş gibi deneyimler. [1]\n\nYapay zeka ve özellikle büyük dil modelleri (LLM) bağlamında halüsinasyon, modelin sağlanan kaynakla desteklenmeyen, anlamsız, gerçeğe aykırı veya kaynak içeriğine sadık olmayan metin üretmesidir. Bu metin akıcı ve doğal görünebildiği için ilk bakışta fark edilmesi zor olabilir. [2]\n\nBaşlıca iki türü vardır:\n\n- **İçsel halüsinasyon (intrinsic hallucination):** Model çıktısının verilen kaynakla çelişmesidir. Örneğin kaynakta bir olayın 2019’da gerçekleştiği yazark|peki hangi durumlarda ortaya çıkar ve nasıl giderilir kanka": "Yapay zeka ve özellikle büyük dil modellerinde (LLM) halüsinasyon hangi durumlarda ortaya çıkar ve nasıl giderilir kanka?",
+ "split|gpt-5.6-luna|Yapay zeka ve özellikle büyük dil modellerinde (LLM) halüsinasyon hangi durumlarda ortaya çıkar ve nasıl giderilir kanka?": [
+  {
+   "question": "Büyük dil modellerinde (LLM) halüsinasyon hangi durumlarda ortaya çıkar?",
+   "search": "When do hallucinations occur in large language models (LLMs)? factuality, confabulation, distribution shift, out-of-distribution inputs, knowledge cutoff, uncertainty, exposure bias"
+  },
+  {
+   "question": "Büyük dil modellerinde (LLM) halüsinasyon nasıl giderilebilir veya azaltılabilir?",
+   "search": "How can hallucinations in large language models (LLMs) be mitigated? retrieval-augmented generation, grounding, fine-tuning, reinforcement learning from human feedback, chain-of-thought verification, tool use, uncertainty estimation"
+  }
+ ],
+ "split|gpt-5.6-luna|Transformer'da self-attention nasıl çalışır ve neden RNN'lerden daha iyi paralelleşir?": [
+  {
+   "question": "Transformer'da self-attention nasıl çalışır?",
+   "search": "How does self-attention work in the Transformer? query key value QKV scaled dot-product attention attention weights softmax multi-head attention"
+  },
+  {
+   "question": "Transformer neden RNN'lerden daha iyi paralelleşir?",
+   "search": "Why does the Transformer parallelize better than RNNs? sequence processing parallelization recurrence sequential computation GPU efficiency attention mechanism training"
+  }
+ ],
+ "split|gpt-5.6-luna|What is the difference between LoRA and full fine-tuning, and when should I use each?": [
+  {
+   "question": "What is the difference between LoRA and full fine-tuning, and when should each be used?",
+   "search": "What is the difference between LoRA and full fine-tuning, and when should each be used? parameter-efficient fine-tuning, low-rank adaptation, trainable parameters, weight updates, memory efficiency, catastrophic forgetting"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: Yapay zeka ve özellikle büyük dil modellerinde (LLM) halüsinasyon hangi durumlarda ortaya çıkar ve nasıl giderilir kanka? / Asistan: Yapay zekâda, özellikle LLM’lerde halüsinasyon (hallucination), modelin kulağa makul gelen fakat gerçeklerle desteklenmeyen veya doğrulanamayan içerik üretmesidir. [1] Bu içerik bazen gerçek dünya bilgisiyle çelişir; bazen de doğrulanabilir bir temeli olmayan “uydurulmuş” olgular biçiminde ortaya çıkar. [2]\n\n**Hangi durumlarda ortaya çıkar?**\n\n- **Bilgi sınırının dışında:** Model, ön eğitim verilerinde az bulunan uzun kuyruk bilgileri ezberleyemeyebilir; ayrıca güncel gelişmeler veya eğitim verisine hiç girmemiş içerikler modelin bilgi sınırının dışında kalır. Bu tür sorularda halüsinasyon ola / Kullanıcı: LLM’lerde halüsinasyon nerelerde ortaya çıkar ve nasıl önlenebilir kanka? / Asistan: LLM’lerde halüsinasyon veri, eğitim ve çıkarım (inference) aşamalarında ortaya çıkabilir. [1] Üretilen içerik gerçek dünyadaki doğrulanabilir bilgilerle uyuşmadığında **olgusal halüsinasyon (factuality hallucination)**, kullanıcı girdisinden sapıyor veya kendi içinde tutarsızlaşıyorsa **sadakat halüsinasyonu (faithfulness hallucination)** söz konusudur. [2]\n\n- **Veri kaynaklı nedenler:** Ön eğitim verilerindeki yanlış bilgiler ve önyargılar, modelin eğitim verisinin kapsamıyla sınırlı bilgi sınırı ve düşük kaliteli hizalama verileri halüsinasyona yol açabilir. [1] Güncel bilgi gerektiren görev|llm nedir kanka ve RAG projelerinde nasıl kullanılıyorlar?": "llm nedir kanka ve RAG projelerinde nasıl kullanılıyorlar?",
+ "split|gpt-5.6-luna|llm nedir kanka ve RAG projelerinde nasıl kullanılıyorlar?": [
+  {
+   "question": "Büyük dil modelleri (LLM) nedir?",
+   "search": "What are large language models (LLMs)? language modeling, Transformer architecture, pretraining, self-supervised learning, tokenization, autoregressive modeling"
+  },
+  {
+   "question": "Büyük dil modelleri (LLM) RAG projelerinde nasıl kullanılır?",
+   "search": "How are large language models (LLMs) used in retrieval-augmented generation (RAG) projects? retrieval-augmented generation, information retrieval, embeddings, vector database, semantic search, context augmentation, prompt construction"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: RLHF vs Constitutional AI: what's the difference? / Asistan: RLHF (reinforcement learning from human feedback) trains a preference model from human judgments and then uses that model as the reward signal for reinforcement learning. [1][2] Constitutional AI (CAI) replaces much of the human supervision for harmlessness with a set of human-written principles—the “constitution”—and feedback generated by an AI model. [1][3]\n\nThe main differences are:\n\n- **Source of preference labels:** In RLHF, humans compare model responses, including their harmlessness, and those comparisons are used to train the preference model. [1][2] In CAI, an independent feedback mod|what is llm": "what is llm",
+ "complete|gpt-5.6|Kullanıcı: Gelu ve Relu nedir? / Asistan: GELU (Gaussian Error Linear Unit), sinir ağlarında kullanılan bir **aktivasyon fonksiyonudur (activation function)**; girdiyi sabit bir eşikle açıp kapatmak yerine, değerine göre ağırlıklandırır. Matematiksel olarak GELU(x) = xΦ(x) biçimindedir; burada Φ(x), standart normal dağılımın kümülatif dağılım fonksiyonudur. [1] Bu nedenle GELU, ReLU’nun keskin geçişini yumuşatan bir doğrusal olmayanlık (nonlinearity) olarak görülebilir ve negatif değerler de üretebilir. [2]\n\nReLU (Rectified Linear Unit) ise ReLU(x) = max(x, 0) şeklinde tanımlanır: pozitif girdiyi olduğu gibi geçirir, negatif girdiyi s|How do verifiers improve performance on GSM8K math word problems?": "How do verifiers improve performance on GSM8K math word problems?",
+ "complete|gpt-5.6|Kullanıcı: Gelu ve Relu nedir? / Asistan: GELU (Gaussian Error Linear Unit), sinir ağlarında kullanılan bir **aktivasyon fonksiyonudur (activation function)**; girdiyi sabit bir eşikle açıp kapatmak yerine, değerine göre ağırlıklandırır. Matematiksel olarak GELU(x) = xΦ(x) biçimindedir; burada Φ(x), standart normal dağılımın kümülatif dağılım fonksiyonudur. [1] Bu nedenle GELU, ReLU’nun keskin geçişini yumuşatan bir doğrusal olmayanlık (nonlinearity) olarak görülebilir ve negatif değerler de üretebilir. [2]\n\nReLU (Rectified Linear Unit) ise ReLU(x) = max(x, 0) şeklinde tanımlanır: pozitif girdiyi olduğu gibi geçirir, negatif girdiyi s / Kullanıcı: How do verifiers improve performance on GSM8K math word problems? / Asistan: Verifiers improve GSM8K performance by generating multiple candidate solutions, evaluating their correctness, and selecting the candidate with the highest verification score rather than relying on a single generated answer. [1]\n\nThe process has two stages:\n\n- **Candidate generation:** At test time, the model samples several solutions using relatively high randomness. This produces alternative reasoning paths instead of committing to one potentially flawed chain of calculations. [1]\n- **Verification and selection:** A verifier, trained to judge whether a solution reaches the correct final answe|What dataset was GPT-2 trained on and how was it collected?": "What dataset was GPT-2 trained on and how was it collected?",
+ "split|gpt-5.6-luna|What dataset was GPT-2 trained on and how was it collected?": [
+  {
+   "question": "What dataset was GPT-2 trained on, and how was the dataset collected?",
+   "search": "GPT-2 training dataset, WebText, web scraping, outbound Reddit links, Reddit karma threshold, dataset construction, deduplication"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hızlandırır? / Asistan: FlashAttention, dikkat matrisini büyük ve yavaş GPU HBM belleğine yazıp tekrar okumak yerine hesaplamayı küçük bloklar halinde hızlı çip-içi SRAM üzerinde gerçekleştirerek hızlandırır. [1]\n\n- **Bloklama (tiling):** Q, K ve V matrislerinin bloklarını HBM’den SRAM’e yükler; her blok için dikkat hesabını yapar ve çıktıyı günceller. Böylece S = QKᵀ ve P = softmax(S) gibi N × N boyutlu ara matrisleri HBM’de oluşturmadan hesaplar. [2]\n\n- **Çevrimiçi softmax (online softmax):** Softmax normalizasyonu normalde satırın tamamını gerektirse de FlashAttention, bloklar üzerinde kademeli olarak maksimum ve |FlashAttention-2 bunun üzerine ne ekledi?": "FlashAttention-2, FlashAttention’ın bellek erişimlerini azaltan dikkat hesabının üzerine ne ekledi?",
+ "split|gpt-5.6-luna|What subjects does the MMLU benchmark cover and how are models evaluated on it?": [
+  {
+   "question": "What subjects does the MMLU benchmark cover?",
+   "search": "What subjects does the MMLU benchmark cover? multitask language understanding, subject categories, humanities, social sciences, STEM, professional subjects, elementary mathematics"
+  },
+  {
+   "question": "How are models evaluated on the MMLU benchmark?",
+   "search": "How are models evaluated on the MMLU benchmark? multiple-choice questions, few-shot evaluation, accuracy, test set, subject-level performance, macro-average"
+  }
+ ],
+ "split|gpt-5.6-luna|Softmax regresyonunda cross-entropy kaybı nasıl tanımlanır ve neden kullanılır?": [
+  {
+   "question": "Softmax regresyonunda cross-entropy kaybı nasıl tanımlanır ve neden kullanılır?",
+   "search": "How is cross-entropy loss defined in softmax regression and why is it used? softmax regression, cross-entropy loss, negative log-likelihood, categorical distribution, maximum likelihood, one-hot labels"
+  }
+ ],
+ "split|gpt-5.6-luna|What are the CBOW and Skip-gram architectures and how do they differ?": [
+  {
+   "question": "What are the CBOW and Skip-gram architectures, and how do they differ?",
+   "search": "CBOW and Skip-gram architectures, Word2Vec, distributed word representations, context words, target word, predictive embedding models, training objective"
+  }
+ ],
+ "split|gpt-5.6-luna|SentencePiece metni önceden kelimelere bölmeden nasıl tokenize eder ve boşlukları nasıl ele alır?": [
+  {
+   "question": "SentencePiece metni önceden kelimelere bölmeden nasıl tokenize eder ve boşlukları nasıl ele alır?",
+   "search": "How does SentencePiece tokenize raw text without pre-tokenizing it into words, and how does it represent whitespace? SentencePiece, subword tokenization, unigram language model, byte-pair encoding, whitespace normalization, U+2581 underscore marker"
+  }
+ ],
+ "split|gpt-5.6-luna|BLOOM hangi veri kümesiyle ve kaç dilde eğitildi?": [
+  {
+   "question": "BLOOM hangi veri kümesiyle ve kaç dilde eğitildi?",
+   "search": "Which dataset was BLOOM trained on and how many languages did it cover? ROOTS corpus, multilingual pretraining, 46 natural languages, 13 programming languages, 59 languages, BigScience"
+  }
+ ],
+ "split|gpt-5.6-luna|What is the Pathways system used for in training PaLM, and how many TPU chips were used?": [
+  {
+   "question": "What is the Pathways system used for in training PaLM?",
+   "search": "What is the Pathways system used for in training PaLM? Pathways, PaLM, distributed training, machine learning systems, TPU pods, model parallelism"
+  },
+  {
+   "question": "How many TPU chips were used to train PaLM?",
+   "search": "How many TPU chips were used to train PaLM? PaLM, Pathways, TPU v4, TPU chips, distributed training, language model"
+  }
+ ],
+ "split|gpt-5.6-luna|Gemini modelleri hangi boyutlarda geliyor ve her boyut hangi kullanım için tasarlandı?": [
+  {
+   "question": "Gemini modelleri hangi boyutlarda geliyor ve her boyut hangi kullanım için tasarlandı?",
+   "search": "What sizes are the Gemini models available in, and what use case is each size designed for? Gemini Nano, Gemini Pro, Gemini Ultra, model variants, multimodal models, on-device inference, computational efficiency"
+  }
+ ],
+ "split|gpt-5.6-luna|How large is the biggest Llama 3 model and on how many tokens was it pre-trained?": [
+  {
+   "question": "How large is the biggest Llama 3 model and on how many tokens was it pre-trained?",
+   "search": "Llama 3 405B, largest model, parameter count, pre-training data, 15 trillion tokens, training tokens"
+  }
+ ],
+ "split|gpt-5.6-luna|Generative Agents'ta ajanın hafıza akışından (memory stream) hangi anıların getirileceği nasıl belirlenir?": [
+  {
+   "question": "Generative Agents'ta ajanın hafıza akışından (memory stream) hangi anıların getirileceği nasıl belirlenir?",
+   "search": "How are memories retrieved from the memory stream in Generative Agents? retrieval function, recency, importance, relevance, embedding similarity, associative memory"
+  }
+ ],
+ "split|gpt-5.6-luna|Mixed precision eğitimde loss scaling neden gereklidir ve FP32 ana ağırlık kopyası ne işe yarar?": [
+  {
+   "question": "Mixed precision eğitimde loss scaling neden gereklidir?",
+   "search": "Why is loss scaling necessary in mixed-precision training? loss scaling, gradient underflow, floating-point range, FP16, dynamic loss scaling, numerical stability"
+  },
+  {
+   "question": "Mixed precision eğitimde FP32 ana ağırlık kopyası ne işe yarar?",
+   "search": "What is the purpose of FP32 master weights in mixed-precision training? FP32 master weights, parameter update, optimizer state, numerical precision, weight casting, loss scaling"
+  }
+ ],
+ "split|gpt-5.6-luna|FP8 eğitiminde E4M3 ve E5M2 formatları arasındaki fark nedir, hangisi nerede kullanılır?": [
+  {
+   "question": "FP8 eğitiminde E4M3 ve E5M2 formatları arasındaki fark nedir ve her biri nerede kullanılır?",
+   "search": "What is the difference between E4M3 and E5M2 formats in FP8 training, and where is each format used? FP8, E4M3, E5M2, exponent bits, mantissa bits, dynamic range, numerical precision"
+  }
+ ],
+ "split|gpt-5.6-luna|RefinedWeb sadece web verisiyle iyi model eğitilebileceğini nasıl gösterdi, veriyi nasıl filtreledi?": [
+  {
+   "question": "RefinedWeb, yalnızca web verisiyle iyi bir dil modeli eğitilebileceğini nasıl gösterdi?",
+   "search": "How did RefinedWeb demonstrate that a strong language model can be trained using only web data? RefinedWeb corpus, Falcon, language model pretraining, web-scale dataset, benchmark evaluation, perplexity, downstream tasks"
+  },
+  {
+   "question": "RefinedWeb web verisini nasıl filtreledi ve temizledi?",
+   "search": "How did RefinedWeb filter and clean web data? Common Crawl, data deduplication, quality filtering, language identification, heuristic filters, document extraction, URL filtering, contamination removal"
+  }
+ ],
+ "split|gpt-5.6-luna|What does HELM mean by holistic evaluation, and which metrics beyond accuracy does it measure?": [
+  {
+   "question": "What does HELM mean by holistic evaluation, and which metrics beyond accuracy does HELM measure?",
+   "search": "HELM holistic evaluation language models accuracy calibration robustness fairness bias toxicity efficiency interpretability"
+  }
+ ],
+ "split|gpt-5.6-luna|In the Gopher study, which kinds of tasks benefited most from scale and which benefited least?": [
+  {
+   "question": "Which kinds of tasks benefited most from scale in the Gopher study, and which benefited least?",
+   "search": "Which task categories benefited most and least from scale in the Gopher study? scaling laws, Gopher, language model scaling, task performance, benchmark evaluation, few-shot learning"
+  }
+ ],
+ "split|gpt-5.6-luna|WebGPT cevap verirken web'de nasıl gezinir ve kaynaklarını nasıl gösterir?": [
+  {
+   "question": "WebGPT web'de nasıl gezinir ve cevaplarında kaynaklarını nasıl gösterir?",
+   "search": "How does WebGPT browse the web and cite its sources? web browsing, browser environment, search queries, webpage navigation, evidence snippets, citations, source attribution"
+  }
+ ],
+ "split|gpt-5.6-luna|The Pile veri kümesi hangi tür kaynaklardan oluşur ve neden çeşitlilik önemlidir?": [
+  {
+   "question": "The Pile veri kümesi hangi tür kaynaklardan oluşur ve veri kümesindeki çeşitlilik neden önemlidir?",
+   "search": "What types of sources make up The Pile dataset, and why is dataset diversity important? The Pile, heterogeneous data, web data, books, academic papers, code, domain diversity, generalization"
+  }
+ ],
+ "split|gpt-5.6-luna|Vision Transformer görüntüyü Transformer'a nasıl verir ve az veriyle neden CNN'lerin gerisinde kalır?": [
+  {
+   "question": "Vision Transformer görüntüyü Transformer'a nasıl verir?",
+   "search": "How does a Vision Transformer provide an image to the Transformer? image patches, patch embedding, linear projection, positional encoding, token sequence, self-attention"
+  },
+  {
+   "question": "Vision Transformer az veriyle neden CNN'lerin gerisinde kalır?",
+   "search": "Why does a Vision Transformer underperform CNNs with limited data? inductive bias, locality, translation equivariance, sample efficiency, data augmentation, pretraining"
+  }
+ ],
+ "split|gpt-5.6-luna|Batch normalization eğitim sırasında hangi sorunu çözmeyi amaçlar ve neden daha yüksek öğrenme oranlarına izin verir?": [
+  {
+   "question": "Batch normalization eğitim sırasında hangi sorunu çözmeyi amaçlar ve neden daha yüksek öğrenme oranlarına izin verir?",
+   "search": "What problem does batch normalization aim to solve during training, and why does it allow higher learning rates? internal covariate shift, normalization, mini-batch statistics, optimization, gradient flow, learning rate"
+  }
+ ],
+ "split|gpt-5.6-luna|Bilgi damıtma (knowledge distillation) nedir, küçük bir model büyük modelden nasıl öğrenir?": [
+  {
+   "question": "Bilgi damıtma (knowledge distillation) nedir ve küçük öğrenci model, büyük öğretmen modelden nasıl öğrenir?",
+   "search": "What is knowledge distillation and how does a small student model learn from a large teacher model? teacher-student framework, soft targets, logits, temperature scaling, distillation loss, cross-entropy loss"
+  }
+ ],
+ "split|gpt-5.6-luna|What is the bias-variance tradeoff, and what is the double descent phenomenon?": [
+  {
+   "question": "What is the bias-variance tradeoff in machine learning?",
+   "search": "What is the bias-variance tradeoff in machine learning? bias, variance, irreducible error, underfitting, overfitting, model complexity, generalization error"
+  },
+  {
+   "question": "What is the double descent phenomenon in machine learning?",
+   "search": "What is the double descent phenomenon in machine learning? interpolation threshold, test error, model complexity, overparameterization, neural networks, generalization, classical U-shaped risk"
+  }
+ ],
+ "split|gpt-5.6-luna|XOR problemi tek katmanlı bir algılayıcıyla neden çözülemez, gizli katman bunu nasıl çözer?": [
+  {
+   "question": "XOR problemi tek katmanlı bir algılayıcıyla neden çözülemez?",
+   "search": "Why is the XOR problem not solvable by a single-layer perceptron? linear separability, perceptron, decision boundary, linearly separable, binary classification"
+  },
+  {
+   "question": "Gizli katman XOR problemini nasıl çözer?",
+   "search": "How does a hidden layer solve the XOR problem? multilayer perceptron, nonlinear activation, feature representation, decision boundaries, backpropagation"
+  }
+ ],
+ "split|gpt-5.6-luna|What is a mixture-of-experts layer and how does the router choose which experts to use?": [
+  {
+   "question": "What is a mixture-of-experts layer, and how does the router choose which experts to use?",
+   "search": "mixture-of-experts layer, sparse MoE, expert networks, gating network, router, top-k routing, token routing, load balancing"
+  }
+ ],
+ "split|gpt-5.6-luna|What is GRPO and how does it differ from PPO?": [
+  {
+   "question": "What is Group Relative Policy Optimization (GRPO)?",
+   "search": "What is Group Relative Policy Optimization (GRPO)? reinforcement learning from human feedback, policy optimization, group-relative rewards, advantage estimation, large language models"
+  },
+  {
+   "question": "How does Group Relative Policy Optimization (GRPO) differ from Proximal Policy Optimization (PPO)?",
+   "search": "How does Group Relative Policy Optimization (GRPO) differ from Proximal Policy Optimization (PPO)? policy gradients, clipped surrogate objective, value function, advantage estimation, group sampling, KL divergence"
+  }
+ ],
+ "split|gpt-5.6-luna|BERT'te kelimeler nasıl maskeleniyor ve sonraki cümle tahmini görevi ne işe yarıyor?": [
+  {
+   "question": "BERT'te kelimeler nasıl maskeleniyor?",
+   "search": "How are words masked in BERT? masked language model, 15% masking, [MASK] token, random token replacement, unchanged token, next sentence prediction"
+  },
+  {
+   "question": "BERT'te sonraki cümle tahmini görevi ne işe yarıyor?",
+   "search": "What is the purpose of the next sentence prediction task in BERT? next sentence prediction, sentence-pair classification, discourse coherence, sentence relationship, pretraining objective"
+  }
+ ],
+ "split|gpt-5.6-luna|How does Toolformer learn when and how to call an external API?": [
+  {
+   "question": "How does Toolformer learn when and how to call an external API?",
+   "search": "How does Toolformer learn when and how to call an external API? self-supervised learning, API calls, in-context examples, language model, tool use, filtering, fine-tuning"
+  }
+ ],
+ "split|gpt-5.6-luna|Codex'in kod üretme başarısı nasıl ölçüldü, pass@k ne demek?": [
+  {
+   "question": "Codex'in kod üretme başarısı nasıl ölçüldü?",
+   "search": "How was Codex's code generation performance evaluated? HumanEval, functional correctness, unit tests, benchmark, test cases, pass rate"
+  },
+  {
+   "question": "Kod üretiminde pass@k ne anlama gelir?",
+   "search": "What does pass@k mean in code generation? HumanEval, sampling, functional correctness, top-k solutions, success probability, unbiased estimator"
+  }
+ ],
+ "split|gpt-5.6-luna|What does TruthfulQA measure, and why do larger models sometimes score worse on it?": [
+  {
+   "question": "What does TruthfulQA measure, and why do larger language models sometimes score worse on it?",
+   "search": "TruthfulQA benchmark, truthfulness, imitation of human falsehoods, scaling laws, language model size, hallucination, adversarial questions"
+  }
+ ],
+ "split|gpt-5.6-luna|What is reward hacking and why is it considered an AI safety problem?": [
+  {
+   "question": "What is reward hacking and why is reward hacking considered an AI safety problem?",
+   "search": "What is reward hacking and why is reward hacking considered an AI safety problem? reward misspecification, reward function, specification gaming, Goodhart's law, objective misalignment, unintended behavior"
+  }
+ ],
+ "split|gpt-5.6-luna|Dil modellerindeki toplumsal önyargı nasıl ölçülür ve nasıl azaltılır?": [
+  {
+   "question": "Dil modellerindeki toplumsal önyargı nasıl ölçülür?",
+   "search": "How can social bias in language models be measured? bias benchmarks, stereotype evaluation, demographic parity, equalized odds, toxicity detection, CrowS-Pairs, StereoSet"
+  },
+  {
+   "question": "Dil modellerindeki toplumsal önyargı nasıl azaltılır?",
+   "search": "How can social bias in language models be mitigated? debiasing, data curation, balanced training data, counterfactual data augmentation, adversarial training, RLHF, fairness constraints"
+  }
+ ],
+ "split|gpt-5.6-luna|Why do activation outliers make LLM quantization hard, and how does SmoothQuant deal with them?": [
+  {
+   "question": "Why do activation outliers make LLM quantization difficult, and how does SmoothQuant address them?",
+   "search": "Why do activation outliers make large language model quantization difficult, and how does SmoothQuant address them? activation outliers, quantization error, mixed-precision quantization, per-channel scaling, weight-activation smoothing, INT8 inference"
+  }
+ ],
+ "split|gpt-5.6-luna|BPE tokenizasyonunda en sık yan yana gelen sembol çiftleri birleştirilerek sözlük nasıl büyütülür, nadir kelimeler nasıl ele alınır?": [
+  {
+   "question": "BPE tokenizasyonunda en sık yan yana gelen sembol çiftleri birleştirilerek sözlük nasıl büyütülür ve nadir kelimeler nasıl ele alınır?",
+   "search": "How does BPE tokenization grow the vocabulary by merging the most frequent adjacent symbol pairs, and how does it handle rare words? byte-pair encoding, subword tokenization, vocabulary construction, merge operations, frequency-based merging, rare words, out-of-vocabulary"
+  }
+ ],
+ "split|gpt-5.6-luna|What is HyDE and why does it first generate a hypothetical document?": [
+  {
+   "question": "What is HyDE and why does it first generate a hypothetical document?",
+   "search": "What is Hypothetical Document Embeddings (HyDE), and why does it generate a hypothetical document before retrieval? Hypothetical Document Embeddings, query expansion, dense retrieval, embedding space, document encoder, zero-shot retrieval"
+  }
+ ],
+ "split|gpt-5.6-luna|Few-shot ve zero-shot prompting arasındaki fark nedir, hangi prompt teknikleri var?": [
+  {
+   "question": "Few-shot prompting ile zero-shot prompting arasındaki fark nedir?",
+   "search": "What is the difference between few-shot prompting and zero-shot prompting? zero-shot learning, few-shot learning, in-context learning, demonstrations, prompt examples, task specification"
+  },
+  {
+   "question": "Hangi prompt teknikleri vardır?",
+   "search": "What prompting techniques are used in large language models? chain-of-thought prompting, instruction prompting, role prompting, zero-shot prompting, few-shot prompting, self-consistency, retrieval-augmented generation"
+  }
+ ],
+ "split|gpt-5.6-luna|What does SWE-bench measure and why is it hard for language models?": [
+  {
+   "question": "What does SWE-bench measure?",
+   "search": "What does SWE-bench measure? software engineering benchmark, GitHub issues, real-world repositories, issue resolution, code patches, unit tests, pull requests"
+  },
+  {
+   "question": "Why is SWE-bench hard for language models?",
+   "search": "Why is SWE-bench hard for language models? repository-level context, codebase understanding, issue interpretation, multi-file changes, debugging, test-driven development, long-context reasoning"
+  }
+ ],
+ "split|gpt-5.6-luna|What is sycophancy in language models and why does human feedback encourage it?": [
+  {
+   "question": "What is sycophancy in language models, and why does human feedback encourage it?",
+   "search": "sycophancy in language models, human feedback, RLHF, preference modeling, reward modeling, human preferences, alignment, instruction tuning"
+  }
+ ],
+ "split|gpt-5.6-luna|Do language models know what they know? How is their calibration tested?": [
+  {
+   "question": "Do language models know what they know?",
+   "search": "Do language models know what they know? model uncertainty, epistemic uncertainty, confidence estimation, metacognition, knowledge boundaries, hallucination"
+  },
+  {
+   "question": "How is language-model calibration tested?",
+   "search": "How is language-model calibration tested? calibration, confidence scores, reliability diagrams, expected calibration error, Brier score, selective prediction"
+  }
+ ],
+ "split|gpt-5.6-luna|What is pipeline parallelism and how does GPipe reduce idle time?": [
+  {
+   "question": "What is pipeline parallelism in deep learning?",
+   "search": "What is pipeline parallelism in deep learning? model parallelism, layer partitioning, micro-batches, pipeline stages, forward propagation, backward propagation"
+  },
+  {
+   "question": "How does GPipe reduce idle time in pipeline parallelism?",
+   "search": "How does GPipe reduce idle time in pipeline parallelism? synchronous training, micro-batch splitting, pipeline scheduling, bubble overhead, gradient accumulation, batch normalization"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: Bahdanau dikkat mekanizması seq2seq modellerindeki hangi darboğazı çözdü? / Asistan: Bahdanau dikkat mekanizması (attention), seq2seq modellerindeki **sabit boyutlu tek vektör darboğazını** çözdü: Encoder’ın tüm giriş cümlesini, decoder henüz hangi ayrıntıya ihtiyaç duyacağını bilmeden tek bir durum vektörüne sıkıştırması gerekiyordu. Bu sıkıştırma özellikle uzun cümlelerde performansın düşmesine yol açıyordu. [1][2]\n\nBahdanau yaklaşımında decoder, her çıktı sözcüğünü üretirken kaynak cümlenin bütün konumlarına aynı ölçüde bağlı kalmak yerine, bir **hizalama modeli (alignment model)** ile hangi kaynak sözcüklerinin daha ilgili olduğunu öğrenir. Bu ağırlıklara göre encoder’ın a|Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniyor?": "Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniyor?",
+ "complete|gpt-5.6|Kullanıcı: Bahdanau dikkat mekanizması seq2seq modellerindeki hangi darboğazı çözdü? / Asistan: Bahdanau dikkat mekanizması (attention), seq2seq modellerindeki **sabit boyutlu tek vektör darboğazını** çözdü: Encoder’ın tüm giriş cümlesini, decoder henüz hangi ayrıntıya ihtiyaç duyacağını bilmeden tek bir durum vektörüne sıkıştırması gerekiyordu. Bu sıkıştırma özellikle uzun cümlelerde performansın düşmesine yol açıyordu. [1][2]\n\nBahdanau yaklaşımında decoder, her çıktı sözcüğünü üretirken kaynak cümlenin bütün konumlarına aynı ölçüde bağlı kalmak yerine, bir **hizalama modeli (alignment model)** ile hangi kaynak sözcüklerinin daha ilgili olduğunu öğrenir. Bu ağırlıklara göre encoder’ın a / Kullanıcı: Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniyor? / Asistan: Prefix tuning ve prompt tuning, dil modelinin ağırlıklarını dondurup görev verilerinden gelen geri yayılım (backpropagation) sinyaliyle sürekli vektörleri güncelleyerek öğrenir. [1]\n\n- **Prompt tuning:** Girdi dizisinin başına, gerçek kelimelere karşılık gelmeyen öğrenilebilir vektörlerden oluşan tek bir sürekli prompt eklenir. Modelin parametreleri sabit tutulur; eğitim sırasında doğrudan bu vektörlerin gömlemeleri (embeddings) optimize edilir. [2][3] Böylece model, görev verilerindeki kaybı azaltacak prompt gösterimini öğrenir; prompt, insan tarafından okunabilir bir doğal dil cümlesi olmak |GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?": "GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?",
+ "complete|gpt-5.6|Kullanıcı: Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniyor? / Asistan: Prefix tuning ve prompt tuning, dil modelinin ağırlıklarını dondurup görev verilerinden gelen geri yayılım (backpropagation) sinyaliyle sürekli vektörleri güncelleyerek öğrenir. [1]\n\n- **Prompt tuning:** Girdi dizisinin başına, gerçek kelimelere karşılık gelmeyen öğrenilebilir vektörlerden oluşan tek bir sürekli prompt eklenir. Modelin parametreleri sabit tutulur; eğitim sırasında doğrudan bu vektörlerin gömlemeleri (embeddings) optimize edilir. [2][3] Böylece model, görev verilerindeki kaybı azaltacak prompt gösterimini öğrenir; prompt, insan tarafından okunabilir bir doğal dil cümlesi olmak  / Kullanıcı: GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor? / Asistan: GPTQ ve AWQ, model ağırlıklarını **4 bitlik tamsayılara** dönüştürerek ağırlık başına gereken bit sayısını azaltır; aralarındaki fark, kuantizasyon hatasını azaltmak için hangi bilgiyi kullandıklarıdır.\n\n- **GPTQ:** Tek geçişli ağırlık kuantizasyonu (one-shot weight quantization) uygular ve kuantizasyon kararlarını yaklaşık ikinci dereceden bilgiye (approximate second-order information) dayandırır. Böylece 175 milyar parametreli modellerin ağırlıklarını 3 veya 4 bite indirirken doğruluk kaybını düşük tutmayı amaçlar. [1] Kuantizasyon sırasında ağırlıklar gruplara ayrılabilir; grup parametreler|Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntemleri nasıl sınıflandırılıyor?": "Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntemleri nasıl sınıflandırılıyor?",
+ "complete|gpt-5.6|Kullanıcı: GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor? / Asistan: GPTQ ve AWQ, model ağırlıklarını **4 bitlik tamsayılara** dönüştürerek ağırlık başına gereken bit sayısını azaltır; aralarındaki fark, kuantizasyon hatasını azaltmak için hangi bilgiyi kullandıklarıdır.\n\n- **GPTQ:** Tek geçişli ağırlık kuantizasyonu (one-shot weight quantization) uygular ve kuantizasyon kararlarını yaklaşık ikinci dereceden bilgiye (approximate second-order information) dayandırır. Böylece 175 milyar parametreli modellerin ağırlıklarını 3 veya 4 bite indirirken doğruluk kaybını düşük tutmayı amaçlar. [1] Kuantizasyon sırasında ağırlıklar gruplara ayrılabilir; grup parametreler / Kullanıcı: Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntemleri nasıl sınıflandırılıyor? / Asistan: Adapter, prefix tuning ve LoRA, parametre-verimli ince ayarın (parameter-efficient fine-tuning, PEFT) farklı yöntem ailelerinde sınıflandırılır: **adapter** ve **prefix tuning** “additive methods” (eklemeli yöntemler), **LoRA** ise “reparametrization-based methods” (yeniden parametreleştirme tabanlı yöntemler) grubundadır. [1]\n\n- **Adapter tuning:** Transformer katmanlarına küçük sinir ağı modülleri, yani adapter’lar eklenir. Bu modüller genellikle özellik vektörünü daha küçük bir boyuta indirger, doğrusal olmayan bir dönüşüm uygular ve tekrar özgün boyuta çıkarır. İnce ayar sırasında temel mo|What dataset was GPT-2 trained on and how was it collected?": "What dataset was GPT-2 trained on and how was it collected?",
+ "complete|gpt-5.6|Kullanıcı: Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntemleri nasıl sınıflandırılıyor? / Asistan: Adapter, prefix tuning ve LoRA, parametre-verimli ince ayarın (parameter-efficient fine-tuning, PEFT) farklı yöntem ailelerinde sınıflandırılır: **adapter** ve **prefix tuning** “additive methods” (eklemeli yöntemler), **LoRA** ise “reparametrization-based methods” (yeniden parametreleştirme tabanlı yöntemler) grubundadır. [1]\n\n- **Adapter tuning:** Transformer katmanlarına küçük sinir ağı modülleri, yani adapter’lar eklenir. Bu modüller genellikle özellik vektörünü daha küçük bir boyuta indirger, doğrusal olmayan bir dönüşüm uygular ve tekrar özgün boyuta çıkarır. İnce ayar sırasında temel mo / Kullanıcı: What dataset was GPT-2 trained on and how was it collected? / Asistan: GPT-2 was trained on **WebText**, a dataset containing millions of webpages from the public Internet. [1] The dataset was collected by following outbound links from Reddit, using the linked webpages as source documents. [2]\n\nDuring preprocessing, the HTML was removed so that only the document text remained, and the data was de-duplicated at the document level. [2] The resulting dataset contained 40 GB of text, on which GPT-2 was trained for approximately 12 epochs. [2] WebText was highly ranked on Reddit and was not publicly released by OpenAI. [3][4]\n\nThus, GPT-2 was not trained on a manually|How do verifiers improve performance on GSM8K math word problems?": "How do verifiers improve performance on GSM8K math word problems?",
+ "complete|gpt-5.6|Kullanıcı: What dataset was GPT-2 trained on and how was it collected? / Asistan: GPT-2 was trained on **WebText**, a dataset containing millions of webpages from the public Internet. [1] The dataset was collected by following outbound links from Reddit, using the linked webpages as source documents. [2]\n\nDuring preprocessing, the HTML was removed so that only the document text remained, and the data was de-duplicated at the document level. [2] The resulting dataset contained 40 GB of text, on which GPT-2 was trained for approximately 12 epochs. [2] WebText was highly ranked on Reddit and was not publicly released by OpenAI. [3][4]\n\nThus, GPT-2 was not trained on a manually / Kullanıcı: How do verifiers improve performance on GSM8K math word problems? / Asistan: Verifiers improve GSM8K performance by generating several candidate solutions, evaluating their correctness, and selecting the highest-scoring candidate instead of relying on a single generated answer. [1]\n\n- **Candidate generation:** At test time, the system samples multiple solutions with relatively high sampling temperature, allowing it to explore different possible reasoning paths. [1] This is useful because autoregressive models cannot normally correct an error once a solution has gone off course; an early mistake can make the rest of the solution unrecoverable. [2]\n\n- **Verification:** A|LaMDA'da güvenlik (safety) ve bilgiye dayanma (groundedness) nasıl iyileştirildi?": "LaMDA'da güvenlik (safety) ve bilgiye dayanma (groundedness) nasıl iyileştirildi?",
+ "complete|gpt-5.6|Kullanıcı: How do verifiers improve performance on GSM8K math word problems? / Asistan: Verifiers improve GSM8K performance by generating several candidate solutions, evaluating their correctness, and selecting the highest-scoring candidate instead of relying on a single generated answer. [1]\n\n- **Candidate generation:** At test time, the system samples multiple solutions with relatively high sampling temperature, allowing it to explore different possible reasoning paths. [1] This is useful because autoregressive models cannot normally correct an error once a solution has gone off course; an early mistake can make the rest of the solution unrecoverable. [2]\n\n- **Verification:** A / Kullanıcı: LaMDA'da güvenlik (safety) ve bilgiye dayanma (groundedness) nasıl iyileştirildi? / Asistan: LaMDA’da güvenlik (safety), insan değerlerini temsil eden etiketli verilerle eğitilen sınıflandırıcılar ve aday yanıtların filtrelenmesiyle; bilgiye dayanma (groundedness) ise modelin dış bilgi kaynaklarına başvurması ve yanıtlarını bu kaynaklara dayandırmasıyla iyileştirildi.[1]\n\n- **Güvenlik:** Önce, diyaloglarda modelin göstermesi beklenen davranışları tanımlayan güvenlik hedefleri oluşturuldu; demografik açıdan çeşitli katılımcılar bu hedeflere göre yanıtları etiketledi.[2] Bu etiketler, güvenli olmayan yanıtları tespit edip kaldıran bir **discriminator**, yani yanıtları sınıflandıran ayrı|Hizalanmış dil modellerine karşı evrensel adversarial saldırılar nasıl üretiliyor?": "Hizalanmış dil modellerine karşı evrensel adversarial saldırılar nasıl üretiliyor?",
+ "complete|gpt-5.6|Kullanıcı: LaMDA'da güvenlik (safety) ve bilgiye dayanma (groundedness) nasıl iyileştirildi? / Asistan: LaMDA’da güvenlik (safety), insan değerlerini temsil eden etiketli verilerle eğitilen sınıflandırıcılar ve aday yanıtların filtrelenmesiyle; bilgiye dayanma (groundedness) ise modelin dış bilgi kaynaklarına başvurması ve yanıtlarını bu kaynaklara dayandırmasıyla iyileştirildi.[1]\n\n- **Güvenlik:** Önce, diyaloglarda modelin göstermesi beklenen davranışları tanımlayan güvenlik hedefleri oluşturuldu; demografik açıdan çeşitli katılımcılar bu hedeflere göre yanıtları etiketledi.[2] Bu etiketler, güvenli olmayan yanıtları tespit edip kaldıran bir **discriminator**, yani yanıtları sınıflandıran ayrı / Kullanıcı: Hizalanmış dil modellerine karşı evrensel adversarial saldırılar nasıl üretiliyor? / Asistan: Hizalanmış dil modellerine yönelik evrensel adversarial saldırılar, zararlı bir sorgunun sonuna eklenen ve modelin güvenlik davranışını aşmayı amaçlayan tek bir adversarial suffix’in (karşıt örnek son eki) optimize edilmesiyle üretiliyor. Kullanıcının asıl sorgusu korunuyor; saldırgan buna ek token’lar ekliyor. [1]\n\n- **Başlangıç hedefi:** Saldırı, modeli zararlı bir isteğe birkaç token’lık olumlayıcı bir yanıtla başlatmaya zorlamayı hedefleyebiliyor. Bu ilk yanıt, modelin reddetme davranışı yerine istenmeyen üretime yönelmesi için kullanılan hedeflerden biri. [1]\n\n- **Token optimizasyonu:** S|Do language models know what they know? How is their calibration tested?": "Do language models know what they know? How is their calibration tested?",
+ "complete|gpt-5.6|Kullanıcı: Hizalanmış dil modellerine karşı evrensel adversarial saldırılar nasıl üretiliyor? / Asistan: Hizalanmış dil modellerine yönelik evrensel adversarial saldırılar, zararlı bir sorgunun sonuna eklenen ve modelin güvenlik davranışını aşmayı amaçlayan tek bir adversarial suffix’in (karşıt örnek son eki) optimize edilmesiyle üretiliyor. Kullanıcının asıl sorgusu korunuyor; saldırgan buna ek token’lar ekliyor. [1]\n\n- **Başlangıç hedefi:** Saldırı, modeli zararlı bir isteğe birkaç token’lık olumlayıcı bir yanıtla başlatmaya zorlamayı hedefleyebiliyor. Bu ilk yanıt, modelin reddetme davranışı yerine istenmeyen üretime yönelmesi için kullanılan hedeflerden biri. [1]\n\n- **Token optimizasyonu:** S / Kullanıcı: Do language models know what they know? How is their calibration tested? / Asistan: Language models show some ability to know what they know, but this ability is incomplete and unreliable: they can encode information about whether an answer is likely to be correct, yet they may still confidently produce falsehoods or fail to recognize unanswerable questions. [1] They also cannot cover all of the world’s knowledge, so accurately expressing “I don’t know” and modeling the boundary of their knowledge remain difficult research problems. [2]\n\nCalibration tests whether stated confidence corresponds to actual correctness: among predictions assigned about 80% confidence, roughly 80% |FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hızlandırır?": "FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hızlandırır?",
+ "complete|gpt-5.6|Kullanıcı: Do language models know what they know? How is their calibration tested? / Asistan: Language models show some ability to know what they know, but this ability is incomplete and unreliable: they can encode information about whether an answer is likely to be correct, yet they may still confidently produce falsehoods or fail to recognize unanswerable questions. [1] They also cannot cover all of the world’s knowledge, so accurately expressing “I don’t know” and modeling the boundary of their knowledge remain difficult research problems. [2]\n\nCalibration tests whether stated confidence corresponds to actual correctness: among predictions assigned about 80% confidence, roughly 80%  / Kullanıcı: FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hızlandırır? / Asistan: FlashAttention, büyük ara dikkat matrisini GPU’nun yüksek bant genişlikli belleğine (HBM) yazıp tekrar okumak yerine hesaplamayı hızlı çip-içi SRAM üzerinde bloklar hâlinde yürüttüğü için hızlanır. [1][2]\n\n- **Standart yaklaşım:** Önce S = QKᵀ hesaplanır ve HBM’ye yazılır; ardından bu matris HBM’den okunarak softmax sonucu P yine HBM’ye yazılır; son olarak O = PV hesaplanır. S ve P matrislerini saklamak, dizi uzunluğu N için O(N²) bellek ve çok sayıda bellek erişimi gerektirir. [2]\n\n- **Tiling:** FlashAttention, Q, K ve V’nin bloklarını HBM’den SRAM’e yükler, ilgili dikkat hesabını burada yapa|FlashAttention-2 bunun üzerine ne ekledi?": "FlashAttention-2, FlashAttention üzerine ne ekledi?",
+ "complete|gpt-5.6|Kullanıcı: FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hızlandırır? / Asistan: FlashAttention, büyük ara dikkat matrisini GPU’nun yüksek bant genişlikli belleğine (HBM) yazıp tekrar okumak yerine hesaplamayı hızlı çip-içi SRAM üzerinde bloklar hâlinde yürüttüğü için hızlanır. [1][2]\n\n- **Standart yaklaşım:** Önce S = QKᵀ hesaplanır ve HBM’ye yazılır; ardından bu matris HBM’den okunarak softmax sonucu P yine HBM’ye yazılır; son olarak O = PV hesaplanır. S ve P matrislerini saklamak, dizi uzunluğu N için O(N²) bellek ve çok sayıda bellek erişimi gerektirir. [2]\n\n- **Tiling:** FlashAttention, Q, K ve V’nin bloklarını HBM’den SRAM’e yükler, ilgili dikkat hesabını burada yapa / Kullanıcı: FlashAttention-2, FlashAttention üzerine ne ekledi? / Asistan: FlashAttention-2, FlashAttention’ın temel bloklama ve yeniden hesaplama yaklaşımını koruyup algoritmayı, GPU paralelliğini ve iş bölüştürmeyi iyileştirdi. Bu değişiklikler matris çarpımı dışındaki FLOP’ların sayısını azaltmayı, GPU kaynaklarını daha iyi kullanmayı ve paylaşımlı bellek erişimini düşürmeyi amaçlar. [1]\n\nBaşlıca eklemeler şunlardır:\n\n- **Daha iyi paralelleştirme (parallelism):** Hesaplama, farklı thread block’ları arasında daha etkili biçimde dağıtılır; ayrıca FlashAttention-2 sorgu dizisi boyutu boyunca da paralelleştirme yapar. Böylece GPU kaynaklarının daha büyük bölümü kullan|LLM nedir ve RAG projelerinde nerede kullaniliriz?": "LLM nedir ve RAG projelerinde nerede kullaniliriz?",
+ "complete|gpt-5.6|Kullanıcı: FlashAttention-2, FlashAttention üzerine ne ekledi? / Asistan: FlashAttention-2, FlashAttention’ın temel bloklama ve yeniden hesaplama yaklaşımını koruyup algoritmayı, GPU paralelliğini ve iş bölüştürmeyi iyileştirdi. Bu değişiklikler matris çarpımı dışındaki FLOP’ların sayısını azaltmayı, GPU kaynaklarını daha iyi kullanmayı ve paylaşımlı bellek erişimini düşürmeyi amaçlar. [1]\n\nBaşlıca eklemeler şunlardır:\n\n- **Daha iyi paralelleştirme (parallelism):** Hesaplama, farklı thread block’ları arasında daha etkili biçimde dağıtılır; ayrıca FlashAttention-2 sorgu dizisi boyutu boyunca da paralelleştirme yapar. Böylece GPU kaynaklarının daha büyük bölümü kullan / Kullanıcı: LLM nedir ve RAG projelerinde nerede kullaniliriz? / Asistan: Büyük dil modeli (Large Language Model, **LLM**), büyük metin derlemleri üzerinde önceden eğitilmiş ve öğrendiği parametreleri kullanarak metin üreten bir dil modelidir. [1][2] LLM’ler güçlü olsalar da önceden eğitildikleri tarihten sonraki bilgilere erişemez; ayrıca alan-özel sorularda yanlış veya “halüsinasyon” içeren yanıtlar üretebilir. [1][3]\n\nRAG projelerinde LLM esas olarak **cevap üretme katmanında** kullanılır. Süreç üç parçaya ayrılabilir:\n\n- **Bilgi erişimi (information retrieval, IR):** Sistem, kullanıcının sorusunu yanıtlamaya yardımcı olabilecek belge veya belge parçalarını arar.|qdrant nedir?": "qdrant nedir?",
+ "translate|gpt-5.6|qdrant nedir?": "Qdrant vector database overview, vector similarity search, embeddings, approximate nearest neighbor search, semantic search, retrieval-augmented generation (RAG), vector indexing.",
+ "complete|gpt-5.6|Kullanıcı: Transformer'daki dikkat mekanizması nasıl çalışır? / Asistan: Transformer’daki dikkat mekanizması (attention), her token’ın temsilini diğer token’lardan ilgili bilgiyi seçip birleştirerek bağlama duyarlı hâle getirir; self-attention’da (öz-dikkat) bu işlem dizideki token’lar arasında gerçekleştirilir. [1]\n\nİşleyişi adım adım şöyledir:\n\n- **Girdinin hazırlanması:** Her token önce bir embedding vektörüne dönüştürülür ve token’ın dizideki konumunu temsil eden konum bilgisi (positional information) bu embedding’e eklenir. [1]\n\n- **Üç rolün oluşturulması:** Her token’dan üç farklı vektör üretilir: query, yani mevcut token’ın ne aradığı; key, yani diğer token’|anlamadım, tekrar anlat": "Transformer'daki dikkat mekanizmasının nasıl çalıştığını tekrar anlatır mısın?",
+ "complete|gpt-5.6|Kullanıcı: Transformer'daki dikkat mekanizması nasıl çalışır? / Asistan: Hmm, dur bakayım…\n\nTransformer’daki dikkat mekanizması (attention), her token’ın temsilini diğer token’lardan ilgili bilgiyi seçip birleştirerek bağlama duyarlı hâle getirir; self-attention’da (öz-dikkat) bu işlem dizideki token’lar arasında gerçekleştirilir. [1]\n\nİşleyişi adım adım şöyledir:\n\n- **Girdinin hazırlanması:** Her token önce bir embedding vektörüne dönüştürülür ve token’ın dizideki konumunu temsil eden konum bilgisi (positional information) bu embedding’e eklenir. [1]\n\n- **Üç rolün oluşturulması:** Her token’dan üç farklı vektör üretilir: query, yani mevcut token’ın ne aradığı; key|anlamadım, tekrar anlat": "Transformer'daki dikkat mekanizması nasıl çalışır?",
+ "complete|gpt-5.6|Kullanıcı:  / Asistan: Hmm, bir saniye…\n\nTransformer’daki dikkat mekanizması (attention), her token’ın temsilini diğer token’lardan ilgili bilgiyi seçip birleştirerek bağlama duyarlı hâle getirir; self-attention’da (öz-dikkat) bu işlem dizideki token’lar arasında gerçekleştirilir. [1]\n\nİşleyişi adım adım şöyledir:\n\n- **Girdinin hazırlanması:** Her token önce bir embedding vektörüne dönüştürülür ve token’ın dizideki konumunu temsil eden konum bilgisi (positional information) bu embedding’e eklenir. [1]\n\n- **Üç rolün oluşturulması:** Her token’dan üç farklı vektör üretilir: query, yani mevcut token’ın ne aradığı; key,|anlamadım, tekrar anlat": "Transformer’daki dikkat mekanizması nasıl çalışır?",
+ "complete|gpt-5.6|Kullanıcı:  / Asistan: Hmm, tamam. Anlatıyorum.\n\nFlashAttention, büyük ara dikkat matrisini GPU’nun yüksek bant genişlikli belleğine (HBM) yazıp tekrar okumak yerine hesaplamayı hızlı çip-içi SRAM üzerinde bloklar hâlinde yürüttüğü için hızlanır. [1][2]\n\n- **Standart yaklaşım:** Önce S = QKᵀ hesaplanır ve HBM’ye yazılır; ardından bu matris HBM’den okunarak softmax sonucu P yine HBM’ye yazılır; son olarak O = PV hesaplanır. S ve P matrislerini saklamak, dizi uzunluğu N için O(N²) bellek ve çok sayıda bellek erişimi gerektirir. [2]\n\n- **Tiling:** FlashAttention, Q, K ve V’nin bloklarını HBM’den SRAM’e yükler, ilgili d|anlamadım, tekrar anlat": "FlashAttention nasıl hızlanır?",
+ "complete|gpt-5.6|Kullanıcı: Transformer'daki dikkat mekanizması nasıl çalışır? / Asistan: Tamam, buna net bakalım.\n\nTransformer’daki dikkat mekanizması (attention), her token’ın temsilini diğer token’lardan ilgili bilgiyi seçip birleştirerek bağlama duyarlı hâle getirir; self-attention’da (öz-dikkat) bu işlem dizideki token’lar arasında gerçekleştirilir. [1]\n\nİşleyişi adım adım şöyledir:\n\n- **Girdinin hazırlanması:** Her token önce bir embedding vektörüne dönüştürülür ve token’ın dizideki konumunu temsil eden konum bilgisi (positional information) bu embedding’e eklenir. [1]\n\n- **Üç rolün oluşturulması:** Her token’dan üç farklı vektör üretilir: query, yani mevcut token’ın ne aradı|bu cevabı anlamadım.": "Transformer'daki dikkat mekanizması nasıl çalışır?",
+ "complete|gpt-5.6|Kullanıcı: Transformer'daki dikkat mekanizması nasıl çalışır? / Asistan: Tamam, buna net bakalım.\n\nTransformer’daki dikkat mekanizması (attention), her token’ın temsilini diğer token’lardan ilgili bilgiyi seçip birleştirerek bağlama duyarlı hâle getirir; self-attention’da (öz-dikkat) bu işlem dizideki token’lar arasında gerçekleştirilir. [1]\n\nİşleyişi adım adım şöyledir:\n\n- **Girdinin hazırlanması:** Her token önce bir embedding vektörüne dönüştürülür ve token’ın dizideki konumunu temsil eden konum bilgisi (positional information) bu embedding’e eklenir. [1]\n\n- **Üç rolün oluşturulması:** Her token’dan üç farklı vektör üretilir: query, yani mevcut token’ın ne aradı / Kullanıcı: Transformer'daki dikkat mekanizması nasıl çalışır? / Asistan: Hmm, haklısın, biraz karışık oldu. Baştan alayım.\n\nDikkat mekanizması (attention), bir token’ın anlamını yalnızca kendi içeriğinden değil, dizideki diğer token’lardan gelen ilgili bilgilerle oluşturarak bağlama duyarlı bir temsil üretir. Böylece model, birbirinden uzak konumlarda bulunan token’lar arasındaki bağıntıları da doğrudan kurabilir. [1][2] Dil modeli bir sonraki token’ı üretirken önceki token’lardan bilgi toplamak zorundadır; self-attention (öz-dikkat) bu bilgi aktarımını dizinin farklı konumları arasında gerçekleştirir. [3]\n\nİşlem, token’ların embedding vektörlerine çevrilmesiyle ba|relu, gelu nedir kanka": "relu, gelu nedir kanka",
+ "complete|gpt-5.6|Kullanıcı: Why divide attention scores by √dₖ? / Asistan: Hmm, the answer is actually this:\n\nAttention scores are divided by √dₖ to keep their variance approximately constant as the key/query dimension grows. If the coordinates of the query q and key k are independent, have mean zero, and variance one, their dot product q·k has variance proportional to dₖ. Dividing by √dₖ reduces this variance back to approximately one. [1][2]\n\nWithout this scaling, larger dₖ produces larger attention logits. The softmax can then become saturated: one key receives nearly all the weight, while the gradients with respect to the scores become very small or vanish. [1][3 / Kullanıcı: Transformer'daki dikkat mekanizması nasıl çalışır? / Asistan: Hmm, peki.\n\nTransformer’daki dikkat mekanizması (attention), her token’ın temsilini diğer token’lardan ilgili bilgiyi seçip birleştirerek bağlama duyarlı hâle getirir; self-attention’da (öz-dikkat) bu işlem dizideki token’lar arasında gerçekleştirilir. [1]\n\nİşleyişi adım adım şöyledir:\n\n- **Girdinin hazırlanması:** Her token önce bir embedding vektörüne dönüştürülür ve token’ın dizideki konumunu temsil eden konum bilgisi (positional information) bu embedding’e eklenir. [1]\n\n- **Üç rolün oluşturulması:** Her token’dan üç farklı vektör üretilir: query, yani mevcut token’ın ne aradığı; key, yani |anlamadım": "Transformer'daki dikkat mekanizması nasıl çalışır?",
+ "complete|gpt-5.6|Kullanıcı: Transformer'daki dikkat mekanizması nasıl çalışır? / Asistan: Hmm, peki.\n\nTransformer’daki dikkat mekanizması (attention), her token’ın temsilini diğer token’lardan ilgili bilgiyi seçip birleştirerek bağlama duyarlı hâle getirir; self-attention’da (öz-dikkat) bu işlem dizideki token’lar arasında gerçekleştirilir. [1]\n\nİşleyişi adım adım şöyledir:\n\n- **Girdinin hazırlanması:** Her token önce bir embedding vektörüne dönüştürülür ve token’ın dizideki konumunu temsil eden konum bilgisi (positional information) bu embedding’e eklenir. [1]\n\n- **Üç rolün oluşturulması:** Her token’dan üç farklı vektör üretilir: query, yani mevcut token’ın ne aradığı; key, yani  / Kullanıcı: Transformer'daki dikkat mekanizması nasıl çalışır? / Asistan: Olur, bu sefer daha sade anlatayım.\n\nTransformer’daki dikkat mekanizması (attention), bir token’ın anlamını yalnızca kendi embedding’inden değil, dizideki diğer token’lardan aldığı bilgilerle bağlama göre yeniden oluşturur. Böylece model, birbirinden uzakta bulunan token’lar arasındaki bağımlılıkları da doğrudan modelleyebilir. [1] Öz-dikkat (self-attention) özellikle sonraki token’ı üretirken önceki token’lardan bilgi toplamayı sağlar. [2]\n\nİlk olarak her token, embedding matrisinden bir vektöre dönüştürülür; token’ın dizideki konumunu belirten konum bilgisi (positional information) de bu vek|Transformer'da layer normalization nasıl hesaplanır?": "Transformer'da layer normalization nasıl hesaplanır?",
+ "complete|gpt-5.6|Kullanıcı: Transformer'daki dikkat mekanizması nasıl çalışır? / Asistan: Olur, bu sefer daha sade anlatayım.\n\nTransformer’daki dikkat mekanizması (attention), bir token’ın anlamını yalnızca kendi embedding’inden değil, dizideki diğer token’lardan aldığı bilgilerle bağlama göre yeniden oluşturur. Böylece model, birbirinden uzakta bulunan token’lar arasındaki bağımlılıkları da doğrudan modelleyebilir. [1] Öz-dikkat (self-attention) özellikle sonraki token’ı üretirken önceki token’lardan bilgi toplamayı sağlar. [2]\n\nİlk olarak her token, embedding matrisinden bir vektöre dönüştürülür; token’ın dizideki konumunu belirten konum bilgisi (positional information) de bu vek / Kullanıcı: Transformer'da layer normalization nasıl hesaplanır? / Asistan: Hmm, peki.\n\nTransformer’da layer normalization (katman normalizasyonu), tek bir token’a ait d boyutlu vektörün elemanları üzerinde hesaplanır; tüm Transformer katmanı veya mini-batch üzerinde uygulanmaz. [1]\n\nHesaplama adımları şöyledir:\n\n- **Ortalama:** Vektörün elemanlarının ortalaması hesaplanır: μ = (1/d) Σⱼ x[j]. [1]\n- **Standart sapma:** Her elemanın ortalamadan farkının karesi alınır, bu değerlerin ortalaması hesaplanır ve karekökü alınır: σ = sqrt((1/d) Σⱼ (x[j] − μ)²). [1]\n- **Normalize etme:** Her elemandan ortalama çıkarılır ve sonuç standart sapmaya bölünür: x̂ = (x − μ) / σ. Böyle|Word2vec'te skip-gram modeli hangi amaç fonksiyonunu kullanır?": "Word2vec'te skip-gram modeli hangi amaç fonksiyonunu kullanır?",
+ "complete|gpt-5.6|Kullanıcı: Transformer'da layer normalization nasıl hesaplanır? / Asistan: Hmm, peki.\n\nTransformer’da layer normalization (katman normalizasyonu), tek bir token’a ait d boyutlu vektörün elemanları üzerinde hesaplanır; tüm Transformer katmanı veya mini-batch üzerinde uygulanmaz. [1]\n\nHesaplama adımları şöyledir:\n\n- **Ortalama:** Vektörün elemanlarının ortalaması hesaplanır: μ = (1/d) Σⱼ x[j]. [1]\n- **Standart sapma:** Her elemanın ortalamadan farkının karesi alınır, bu değerlerin ortalaması hesaplanır ve karekökü alınır: σ = sqrt((1/d) Σⱼ (x[j] − μ)²). [1]\n- **Normalize etme:** Her elemandan ortalama çıkarılır ve sonuç standart sapmaya bölünür: x̂ = (x − μ) / σ. Böyle / Kullanıcı: Word2vec'te skip-gram modeli hangi amaç fonksiyonunu kullanır? / Asistan: Bak, bu ilginç bir konu.\n\nSkip-gram’ın amaç fonksiyonu (objective function), bir merkez sözcükten (center word) cümle veya belge içindeki çevre sözcüklerin olasılığını tahmin etmeye yarayan sözcük gösterimlerini öğrenmek üzere, bu çevre sözcüklerin ortalama log olasılığını ençoklamaktır (maximize). [1]\n\nBaşka bir deyişle model, merkez sözcük verildiğinde gerçek bağlam sözcüklerine yüksek olasılık atamaya çalışır. Temel Skip-gram formülasyonunda bu olasılık softmax ile hesaplanır; ancak tüm sözlük üzerinde hesaplama yapmak sözlük boyutu büyük olduğunda pahalıdır. [1]\n\nWord2vec’te sık kullanılan|what is relu?": "what is relu?",
+ "translate|gpt-5.6|v": "v; machine learning, deep learning, large language models, neural networks, model training",
+ "complete|gpt-5.6|Kullanıcı: v|Qdrant'ta collection nedir, point ne demek?": "Qdrant'ta collection nedir, point ne demek?",
+ "split|gpt-5.6-luna|Qdrant'ta collection nedir, point ne demek?": [
+  {
+   "question": "Qdrant'ta collection nedir?",
+   "search": "What is a collection in Qdrant? vector database, collection, vectors, payload, vector storage, indexing"
+  },
+  {
+   "question": "Qdrant'ta point ne demek?",
+   "search": "What is a point in Qdrant? vector database, point, vector embedding, payload, point ID, similarity search"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: v / Kullanıcı: Qdrant'ta collection nedir, point ne demek? / Asistan: Peki, bakalım kaynaklar ne diyor.\n\nQdrant’ta **collection**, birlikte arama yapılabilen point’lerin adlandırılmış kümesidir. Aynı collection içindeki vektörler normalde aynı boyuta sahip olur ve tek bir benzerlik/uzaklık metriğiyle karşılaştırılır; örneğin cosine similarity, dot product veya Euclidean distance kullanılabilir. [1]\n\n**Point**, Qdrant’ın temel veri birimidir; bir kayıt gibi düşünülebilir. Bir point en azından bir vektör ve isteğe bağlı bir payload içerir. Vektör, verinin benzerlik aramasında kullanılan sayısal temsilidir; payload ise belge metni, URL, kategori gibi ek bilgileri t|Flask'ta bir route nasıl tanımlanır?": "Flask'ta bir route nasıl tanımlanır?",
+ "complete|gpt-5.6|Kullanıcı: Qdrant'ta collection nedir, point ne demek? / Asistan: Peki, bakalım kaynaklar ne diyor.\n\nQdrant’ta **collection**, birlikte arama yapılabilen point’lerin adlandırılmış kümesidir. Aynı collection içindeki vektörler normalde aynı boyuta sahip olur ve tek bir benzerlik/uzaklık metriğiyle karşılaştırılır; örneğin cosine similarity, dot product veya Euclidean distance kullanılabilir. [1]\n\n**Point**, Qdrant’ın temel veri birimidir; bir kayıt gibi düşünülebilir. Bir point en azından bir vektör ve isteğe bağlı bir payload içerir. Vektör, verinin benzerlik aramasında kullanılan sayısal temsilidir; payload ise belge metni, URL, kategori gibi ek bilgileri t / Kullanıcı: Flask'ta bir route nasıl tanımlanır? / Asistan: Aaa, bu güzel konu.\n\nFlask’ta bir route, bir URL’yi Python fonksiyonuna bağlayan `@app.route()` decorator’ı ile tanımlanır. Önce Flask uygulaması oluşturulur, ardından URL yolu yazılır ve bu URL çağrıldığında çalışacak fonksiyon tanımlanır: [1]\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef hello_world():\n    return \"<p>Hello, World!</p>\"\n```\n\nBurada `/` URL’sine yapılan istek `hello_world()` fonksiyonunu çalıştırır ve fonksiyonun döndürdüğü içerik tarayıcıda gösterilir. [1]\n\nBir route varsayılan olarak yalnızca `GET` isteklerini kabul eder. Farklı HTTP yöntemle|semchunk metni nasıl parçalara böler?": "semchunk metni nasıl parçalara böler?",
+ "complete|gpt-5.6|Kullanıcı: Flask'ta bir route nasıl tanımlanır? / Asistan: Aaa, bu güzel konu.\n\nFlask’ta bir route, bir URL’yi Python fonksiyonuna bağlayan `@app.route()` decorator’ı ile tanımlanır. Önce Flask uygulaması oluşturulur, ardından URL yolu yazılır ve bu URL çağrıldığında çalışacak fonksiyon tanımlanır: [1]\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef hello_world():\n    return \"<p>Hello, World!</p>\"\n```\n\nBurada `/` URL’sine yapılan istek `hello_world()` fonksiyonunu çalıştırır ve fonksiyonun döndürdüğü içerik tarayıcıda gösterilir. [1]\n\nBir route varsayılan olarak yalnızca `GET` isteklerini kabul eder. Farklı HTTP yöntemle / Kullanıcı: semchunk metni nasıl parçalara böler? / Asistan: Aslında basit, anlatayım.\n\nsemchunk, metni **özyinelemeli (recursive)** bir yöntemle böler ve parçaların belirlenen `chunk_size` sınırını aşmamasını sağlarken yerel anlamsal bağlamı mümkün olduğunca korumayı amaçlar. [1][2]\n\nİşleyişi şu sıradadır:\n\n- **Ayırıcı seçimi:** Önce yapısal olarak en anlamlı **ayırıcıyı (splitter)** arar. Öncelik sırası; en uzun satır sonu dizileri, sekmeler, boşluklar, cümle sonlandırıcıları, cümle veya ifade ayraçları, cümle bölücüler, kelime birleştiriciler ve son olarak diğer karakterlerdir. [1]\n- **Özyinelemeli bölme:** Seçilen ayırıcıyla oluşan parçalar hâlâ `ch|v": "v",
+ "complete|gpt-5.6|Kullanıcı: Flask'ta bir route nasıl tanımlanır? / Asistan: Aaa, bu güzel konu.\n\nFlask’ta bir route, bir URL’yi Python fonksiyonuna bağlayan `@app.route()` decorator’ı ile tanımlanır. Önce Flask uygulaması oluşturulur, ardından URL yolu yazılır ve bu URL çağrıldığında çalışacak fonksiyon tanımlanır: [1]\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef hello_world():\n    return \"<p>Hello, World!</p>\"\n```\n\nBurada `/` URL’sine yapılan istek `hello_world()` fonksiyonunu çalıştırır ve fonksiyonun döndürdüğü içerik tarayıcıda gösterilir. [1]\n\nBir route varsayılan olarak yalnızca `GET` isteklerini kabul eder. Farklı HTTP yöntemle / Kullanıcı: semchunk metni nasıl parçalara böler? / Asistan: Aslında basit, anlatayım.\n\nsemchunk, metni **özyinelemeli (recursive)** bir yöntemle böler ve parçaların belirlenen `chunk_size` sınırını aşmamasını sağlarken yerel anlamsal bağlamı mümkün olduğunca korumayı amaçlar. [1][2]\n\nİşleyişi şu sıradadır:\n\n- **Ayırıcı seçimi:** Önce yapısal olarak en anlamlı **ayırıcıyı (splitter)** arar. Öncelik sırası; en uzun satır sonu dizileri, sekmeler, boşluklar, cümle sonlandırıcıları, cümle veya ifade ayraçları, cümle bölücüler, kelime birleştiriciler ve son olarak diğer karakterlerdir. [1]\n- **Özyinelemeli bölme:** Seçilen ayırıcıyla oluşan parçalar hâlâ `ch|PyMuPDF ile bir PDF'teki metin nasıl okunur?": "PyMuPDF ile bir PDF'teki metin nasıl okunur?",
+ "complete|gpt-5.6|Kullanıcı: semchunk metni nasıl parçalara böler? / Asistan: Aslında basit, anlatayım.\n\nsemchunk, metni **özyinelemeli (recursive)** bir yöntemle böler ve parçaların belirlenen `chunk_size` sınırını aşmamasını sağlarken yerel anlamsal bağlamı mümkün olduğunca korumayı amaçlar. [1][2]\n\nİşleyişi şu sıradadır:\n\n- **Ayırıcı seçimi:** Önce yapısal olarak en anlamlı **ayırıcıyı (splitter)** arar. Öncelik sırası; en uzun satır sonu dizileri, sekmeler, boşluklar, cümle sonlandırıcıları, cümle veya ifade ayraçları, cümle bölücüler, kelime birleştiriciler ve son olarak diğer karakterlerdir. [1]\n- **Özyinelemeli bölme:** Seçilen ayırıcıyla oluşan parçalar hâlâ `ch / Kullanıcı: PyMuPDF ile bir PDF'teki metin nasıl okunur? / Asistan: Hmm, tamam. Anlatıyorum.\n\nPyMuPDF ile PDF metni okumak için önce belgeyi `pymupdf.open()` ile açıp her sayfada `page.get_text()` çağırabilirsin. [1]\n\n```python\nimport pymupdf\n\nwith pymupdf.open(\"ornek.pdf\") as doc:\n    for page in doc:\n        text = page.get_text()\n        print(text)\n```\n\nBelgedeki tüm metni tek bir dosyaya yazmak için sayfaların metnini birleştirip dosyaya kaydedebilirsin. Sayfalar arasına form feed karakteri eklemek, sayfa sınırlarını korur. [2]\n\n```python\nimport pathlib\nimport pymupdf\n\npdf_path = \"ornek.pdf\"\n\nwith pymupdf.open(pdf_path) as doc:\n    text = chr(12).join(pag|What is hybrid search and why combine dense and sparse retrieval?": "What is hybrid search and why combine dense and sparse retrieval?",
+ "split|gpt-5.6-luna|What is hybrid search and why combine dense and sparse retrieval?": [
+  {
+   "question": "What is hybrid search in information retrieval?",
+   "search": "What is hybrid search in information retrieval? dense retrieval, sparse retrieval, BM25, vector search, inverted index, lexical matching"
+  },
+  {
+   "question": "Why are dense and sparse retrieval combined in hybrid search?",
+   "search": "Why combine dense and sparse retrieval in hybrid search? semantic similarity, lexical matching, recall, precision, complementary retrieval signals, score fusion"
+  }
+ ],
+ "split2|gpt-5.6-luna|Attention, self-attention ve multi-head attention nasıl çalışır?": [
+  {
+   "question": "Attention nasıl çalışır?",
+   "search": "How does attention work? query-key-value, attention weights, weighted sum, alignment, softmax"
+  },
+  {
+   "question": "Self-attention nasıl çalışır?",
+   "search": "How does self-attention work? query-key-value, scaled dot-product attention, token representations, contextual embeddings, softmax"
+  },
+  {
+   "question": "Multi-head attention nasıl çalışır?",
+   "search": "How does multi-head attention work? parallel attention heads, query-key-value projections, scaled dot-product attention, concatenation, linear projection"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: Attention, self-attention ve multi-head attention nasıl çalışır? / Asistan: Aslında şöyle…\n\nAttention (dikkat), bir **query** vektörünü aday **key** vektörleriyle karşılaştırıp elde edilen uyumluluk skorlarını softmax ile ağırlıklara dönüştürür; çıktı, bu ağırlıklarla **value** vektörlerinin ağırlıklı toplamıdır. [1][2] Query “hangi bilgiyi aradığını”, key “hangi bilgiyi sunduğunu”, value ise eşleşme olduğunda aktarılacak asıl içeriği temsil eder. [3]\n\n- **Attention:** Scaled dot-product attention’da query ile her key’in iç çarpımı hesaplanır, skorlar key boyutunun kareköküne bölünür ve softmax uygulanır. Böylece ağırlıklar negatif olmayan ve toplamı 1 olan bir dağılı|Transformer modelinde positional encoding neden gereklidir, BERT ile GPT'nin ön eğitim hedefleri nasıl farklıdır ve fine-tuning sırasında LoRA hangi problemi çözer?": "Transformer modelinde positional encoding neden gereklidir, BERT ile GPT'nin ön eğitim hedefleri nasıl farklıdır ve fine-tuning sırasında LoRA hangi problemi çözer?",
+ "split2|gpt-5.6-luna|Transformer modelinde positional encoding neden gereklidir, BERT ile GPT'nin ön eğitim hedefleri nasıl farklıdır ve fine-tuning sırasında LoRA hangi problemi çözer?": [
+  {
+   "question": "Transformer modelinde positional encoding neden gereklidir?",
+   "search": "Why is positional encoding necessary in Transformer models? self-attention, permutation invariance, sequence order, sinusoidal positional encoding, learned positional embeddings"
+  },
+  {
+   "question": "BERT'in ön eğitim hedefleri nelerdir ve GPT'nin ön eğitim hedeflerinden nasıl farklıdır?",
+   "search": "What are BERT's pre-training objectives and how do they differ from GPT's pre-training objectives? masked language modeling, next sentence prediction, bidirectional encoder, autoregressive language modeling, causal language model, next-token prediction"
+  },
+  {
+   "question": "Fine-tuning sırasında LoRA hangi problemi çözer?",
+   "search": "What problem does LoRA solve during fine-tuning? parameter-efficient fine-tuning, low-rank adaptation, frozen pretrained weights, trainable low-rank matrices, memory efficiency, computational efficiency"
+  }
+ ],
+ "split2|gpt-5.6-luna|RLHF vs Constitutional AI: what's the difference?": [
+  {
+   "question": "What is RLHF and how does it work?",
+   "search": "RLHF, reinforcement learning from human feedback, preference data, reward model, PPO, human feedback"
+  },
+  {
+   "question": "What is Constitutional AI and how does it work?",
+   "search": "Constitutional AI, AI feedback, principle-based supervision, critique and revision, RLAIF, harmlessness"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: RLHF vs Constitutional AI: what's the difference? / Asistan: Okay, let me sum it up.\n\nRLHF trains a language model using preferences provided directly by human annotators, whereas Constitutional AI (CAI) uses human-written principles to guide the model’s own critiques, revisions, and preference judgments. [1][2]\n\n- **RLHF:** Humans compare multiple candidate responses and indicate which they prefer. These preference data train a reward model, meaning a separate model that learns to predict human preferences; reinforcement learning then uses that reward signal to steer the language model toward more helpful and less undesirable behavior. [1][3] RLHF ther|what is the ML?": "what is the ML?",
+ "split2|gpt-5.6-luna|Batch normalization eğitim sırasında hangi sorunu çözmeyi amaçlar ve neden daha yüksek öğrenme oranlarına izin verir?": [
+  {
+   "question": "Batch normalization eğitim sırasında hangi sorunu çözmeyi amaçlar ve neden daha yüksek öğrenme oranlarına izin verir?",
+   "search": "What problem does batch normalization aim to solve during training, and why does it allow higher learning rates? internal covariate shift, normalization, mini-batch statistics, scale and shift parameters, gradient stability, optimization, learning rate"
+  }
+ ],
+ "split2|gpt-5.6-luna|Layer normalization ile batch normalization arasındaki fark nedir, RMSNorm neyi sadeleştirir?": [
+  {
+   "question": "Layer normalization nedir ve nasıl çalışır?",
+   "search": "What is layer normalization and how does it work? layer normalization, per-token normalization, mean, variance, feature dimension, Transformer"
+  },
+  {
+   "question": "Batch normalization nedir ve nasıl çalışır?",
+   "search": "What is batch normalization and how does it work? batch normalization, mini-batch statistics, running mean, running variance, training and inference, internal covariate shift"
+  },
+  {
+   "question": "RMSNorm nedir ve layer normalizationın hangi bileşenlerini sadeleştirir?",
+   "search": "What is RMSNorm and which components of layer normalization does it simplify? RMSNorm, root mean square, mean subtraction, scale invariance, normalization, Transformer"
+  }
+ ],
+ "split2|gpt-5.6-luna|Bilgi damıtma (knowledge distillation) nedir, küçük bir model büyük modelden nasıl öğrenir?": [
+  {
+   "question": "Bilgi damıtma (knowledge distillation) nedir ve küçük bir model büyük modelden nasıl öğrenir?",
+   "search": "What is knowledge distillation and how does a small model learn from a large model? teacher-student framework, soft targets, temperature scaling, distillation loss, logits, knowledge transfer"
+  }
+ ],
+ "split2|gpt-5.6-luna|What is the bias-variance tradeoff, and what is the double descent phenomenon?": [
+  {
+   "question": "What is the bias-variance tradeoff?",
+   "search": "What is the bias-variance tradeoff? bias, variance, irreducible error, underfitting, overfitting, model complexity, generalization error"
+  },
+  {
+   "question": "What is the double descent phenomenon?",
+   "search": "What is the double descent phenomenon? interpolation threshold, overparameterization, test error, model complexity, neural networks, benign overfitting, generalization"
+  }
+ ],
+ "split2|gpt-5.6-luna|AdamW, Adam'daki weight decay uygulamasını neden değiştiriyor?": [
+  {
+   "question": "AdamW, Adam’daki weight decay uygulamasını neden değiştiriyor?",
+   "search": "Why does AdamW change how weight decay is applied in Adam? decoupled weight decay, L2 regularization, adaptive learning rates, parameter update, optimization, Adam optimizer"
+  }
+ ],
+ "split2|gpt-5.6-luna|Why does training with very large minibatches require scaling the learning rate and a warmup phase?": [
+  {
+   "question": "Why does training with very large minibatches require scaling the learning rate and using a warmup phase?",
+   "search": "large-batch training, learning-rate scaling, linear scaling rule, learning-rate warmup, stochastic gradient descent, gradient noise, optimization stability, generalization"
+  }
+ ],
+ "split2|gpt-5.6-luna|XOR problemi tek katmanlı bir algılayıcıyla neden çözülemez, gizli katman bunu nasıl çözer?": [
+  {
+   "question": "XOR problemi tek katmanlı bir algılayıcıyla neden çözülemez ve gizli katman XOR problemini nasıl çözer?",
+   "search": "Why can the XOR problem not be solved by a single-layer perceptron, and how does a hidden layer solve XOR? linear separability, perceptron, decision boundary, multilayer perceptron, nonlinear activation, backpropagation"
+  }
+ ],
+ "split2|gpt-5.6-luna|BPE tokenizasyonunda en sık yan yana gelen sembol çiftleri birleştirilerek sözlük nasıl büyütülür, nadir kelimeler nasıl ele alınır?": [
+  {
+   "question": "BPE tokenizasyonunda en sık yan yana gelen sembol çiftleri birleştirilerek sözlük nasıl büyütülür ve nadir kelimeler nasıl ele alınır?",
+   "search": "How does Byte Pair Encoding (BPE) tokenization grow the vocabulary by merging the most frequent adjacent symbol pairs, and how does it handle rare words? subword tokenization, merge operations, vocabulary, character-level initialization, frequency-based learning, rare words, out-of-vocabulary"
+  }
+ ],
+ "split2|gpt-5.6-luna|ALiBi, modelin eğitimde gördüğünden daha uzun metinlerle çalışmasını nasıl sağlar?": [
+  {
+   "question": "ALiBi, modelin eğitim sırasında gördüğünden daha uzun metinlerle çalışmasını nasıl sağlar?",
+   "search": "How does ALiBi enable a model to handle sequences longer than those seen during training? Attention with Linear Biases, positional encoding, relative position, extrapolation, length generalization, attention scores"
+  }
+ ],
+ "split2|gpt-5.6-luna|What is a mixture-of-experts layer and how does the router choose which experts to use?": [
+  {
+   "question": "What is a mixture-of-experts layer?",
+   "search": "mixture-of-experts layer, sparse activation, expert networks, neural network architecture, conditional computation, feed-forward layer"
+  },
+  {
+   "question": "How does the router in a mixture-of-experts layer choose which experts to use?",
+   "search": "mixture-of-experts router, gating network, top-k routing, routing probabilities, expert capacity, load balancing loss, token dispatch"
+  }
+ ],
+ "split2|gpt-5.6-luna|Multi-query attention ve grouped-query attention çıkarımı nasıl hızlandırır?": [
+  {
+   "question": "Multi-query attention çıkarımı nasıl hızlandırır?",
+   "search": "How does multi-query attention speed up inference? multi-query attention, key-value sharing, KV cache, memory bandwidth, autoregressive decoding, inference latency"
+  },
+  {
+   "question": "Grouped-query attention çıkarımı nasıl hızlandırır?",
+   "search": "How does grouped-query attention speed up inference? grouped-query attention, grouped key-value heads, KV cache, memory bandwidth, autoregressive decoding, inference efficiency"
+  }
+ ],
+ "split2|gpt-5.6-luna|Sparse Transformer ve Longformer dikkat hesabını uzun dizilerde nasıl ucuzlatır?": [
+  {
+   "question": "Sparse Transformer uzun dizilerde dikkat hesabını nasıl ucuzlatır?",
+   "search": "How does Sparse Transformer reduce attention computation for long sequences? sparse attention, structured sparsity, factorized attention, local attention, strided attention, computational complexity"
+  },
+  {
+   "question": "Longformer uzun dizilerde dikkat hesabını nasıl ucuzlatır?",
+   "search": "How does Longformer reduce attention computation for long sequences? sliding-window attention, dilated sliding window, global attention, sparse attention pattern, linear complexity, attention masks"
+  }
+ ],
+ "split2|gpt-5.6-luna|DPO, RLHF'teki ayrı ödül modeline neden ihtiyaç duymaz?": [
+  {
+   "question": "DPO neden RLHF'teki ayrı bir ödül modeline ihtiyaç duymaz?",
+   "search": "Why does Direct Preference Optimization (DPO) not require a separate reward model in RLHF? preference data, implicit reward function, policy optimization, KL divergence, reference policy, Bradley-Terry model"
+  }
+ ],
+ "split2|gpt-5.6-luna|How did Anthropic use preference models and RLHF to train a helpful and harmless assistant?": [
+  {
+   "question": "How did Anthropic use preference models and RLHF to train a helpful and harmless assistant?",
+   "search": "How did Anthropic use preference models and RLHF to train a helpful and harmless assistant? preference modeling, human feedback, reinforcement learning from human feedback, constitutional AI, helpfulness, harmlessness"
+  }
+ ],
+ "split2|gpt-5.6-luna|DeepSeek-R1-Zero, denetimli ince ayar olmadan akıl yürütmeyi nasıl öğrendi?": [
+  {
+   "question": "DeepSeek-R1-Zero, denetimli ince ayar olmadan akıl yürütmeyi nasıl öğrendi?",
+   "search": "How did DeepSeek-R1-Zero learn reasoning without supervised fine-tuning? reinforcement learning, GRPO, reward model, rule-based rewards, chain-of-thought, self-verification"
+  }
+ ],
+ "split2|gpt-5.6-luna|What is GRPO and how does it differ from PPO?": [
+  {
+   "question": "What is GRPO and how does it work?",
+   "search": "What is GRPO and how does it work? Group Relative Policy Optimization, reinforcement learning from verifiable rewards, group-relative advantages, policy gradient, KL divergence"
+  },
+  {
+   "question": "What is PPO and how does it work?",
+   "search": "What is PPO and how does it work? Proximal Policy Optimization, clipped surrogate objective, policy gradient, advantage estimation, trust region, KL divergence"
+  }
+ ],
+ "split2|gpt-5.6-luna|E5 ve BGE-M3 gibi metin gömme modelleri nasıl eğitiliyor?": [
+  {
+   "question": "E5 gibi metin gömme modelleri nasıl eğitiliyor?",
+   "search": "How are E5 text embedding models trained? contrastive learning, weak supervision, query-passage pairs, multi-stage training, hard negatives, dual encoder"
+  },
+  {
+   "question": "BGE-M3 gibi metin gömme modelleri nasıl eğitiliyor?",
+   "search": "How are BGE-M3 text embedding models trained? multilingual embedding, contrastive learning, dense retrieval, sparse retrieval, multi-vector retrieval, hard negative mining"
+  }
+ ],
+ "split2|gpt-5.6-luna|Dil modeli çıktısında greedy decoding, top-k ve nucleus (top-p) örnekleme arasındaki fark nedir?": [
+  {
+   "question": "Dil modeli çıktısında greedy decoding nedir ve nasıl çalışır?",
+   "search": "What is greedy decoding in language model generation and how does it work? argmax, deterministic decoding, token probabilities, autoregressive generation, decoding strategy"
+  },
+  {
+   "question": "Dil modeli çıktısında top-k örnekleme nedir ve nasıl çalışır?",
+   "search": "What is top-k sampling in language model generation and how does it work? top-k sampling, temperature, probability distribution, candidate tokens, stochastic decoding, autoregressive generation"
+  },
+  {
+   "question": "Dil modeli çıktısında nucleus (top-p) örnekleme nedir ve nasıl çalışır?",
+   "search": "What is nucleus (top-p) sampling in language model generation and how does it work? nucleus sampling, cumulative probability, probability mass, temperature, stochastic decoding, candidate token filtering"
+  }
+ ],
+ "split2|gpt-5.6-luna|BERT'te kelimeler nasıl maskeleniyor ve sonraki cümle tahmini görevi ne işe yarıyor?": [
+  {
+   "question": "BERT'te kelimeler nasıl maskeleniyor?",
+   "search": "How are words masked in BERT? masked language modeling, [MASK] token, 80-10-10 masking rule, bidirectional context, token corruption"
+  },
+  {
+   "question": "BERT'te sonraki cümle tahmini görevi ne işe yarıyor?",
+   "search": "What is the purpose of BERT's next sentence prediction task? next sentence prediction, NSP, sentence-pair classification, inter-sentence coherence, pretraining objective"
+  }
+ ],
+ "split2|gpt-5.6-luna|ReAct ajanları akıl yürütme ve eylem adımlarını nasıl birleştirir?": [
+  {
+   "question": "ReAct ajanları akıl yürütme ve eylem adımlarını nasıl birleştirir?",
+   "search": "How do ReAct agents combine reasoning and action steps? ReAct framework, reasoning traces, action generation, tool use, observation, interleaved reasoning and acting, environment interaction"
+  }
+ ],
+ "split2|gpt-5.6-luna|How does Toolformer learn when and how to call an external API?": [
+  {
+   "question": "How does Toolformer learn when and how to call an external API?",
+   "search": "Toolformer API calling self-supervised learning when and how to call external tools, API annotation, in-context learning, language model, self-training, sampling API calls, filtering, perplexity"
+  }
+ ],
+ "split2|gpt-5.6-luna|Dense Passage Retrieval (DPR) soruları ve pasajları nasıl eşleştirir?": [
+  {
+   "question": "Dense Passage Retrieval (DPR) soruları ve pasajları nasıl eşleştirir?",
+   "search": "How does Dense Passage Retrieval (DPR) match questions with passages? dual-encoder architecture, question encoder, passage encoder, dense embeddings, dot product similarity, contrastive learning, in-batch negatives"
+  }
+ ],
+ "split2|gpt-5.6-luna|What is HyDE and why does it first generate a hypothetical document?": [
+  {
+   "question": "What is HyDE and why does it first generate a hypothetical document?",
+   "search": "What is Hypothetical Document Embeddings (HyDE) and why does it first generate a hypothetical document, retrieval-augmented generation, dense retrieval, query encoder, document encoder, embedding space, zero-shot information retrieval"
+  }
+ ],
+ "split2|gpt-5.6-luna|REALM, RETRO ve Atlas dil modeline dış bilgiyi nasıl ekliyor?": [
+  {
+   "question": "REALM dil modeline dış bilgiyi nasıl ekliyor?",
+   "search": "How does the REALM language model incorporate external knowledge? retrieval-augmented language modeling, differentiable retrieval, knowledge corpus, document retriever, masked language modeling, latent documents"
+  },
+  {
+   "question": "RETRO dil modeline dış bilgiyi nasıl ekliyor?",
+   "search": "How does the RETRO language model incorporate external knowledge? retrieval-augmented generation, external database, nearest-neighbor retrieval, chunking, encoder-decoder, cross-attention, datastore"
+  },
+  {
+   "question": "Atlas dil modeline dış bilgiyi nasıl ekliyor?",
+   "search": "How does the Atlas language model incorporate external knowledge? retrieval-augmented language model, non-parametric memory, document retriever, in-context learning, few-shot learning, question answering, knowledge-intensive tasks"
+  }
+ ],
+ "split2|gpt-5.6-luna|In-Context RALM'de getirilen belgeler modele nasıl veriliyor, modelin yeniden eğitilmesi gerekiyor mu?": [
+  {
+   "question": "In-Context RALM'de getirilen belgeler modele nasıl veriliyor?",
+   "search": "How are retrieved documents provided to the model in in-context retrieval-augmented language modeling (RALM)? retrieval-augmented language modeling, in-context learning, prompt construction, context window, document retrieval, inference-time conditioning"
+  },
+  {
+   "question": "In-Context RALM için modelin yeniden eğitilmesi gerekiyor mu?",
+   "search": "Does in-context retrieval-augmented language modeling (RALM) require retraining the language model? frozen language model, inference-time retrieval, fine-tuning, parameter updates, prompt-based learning, model adaptation"
+  }
+ ],
+ "split2|gpt-5.6-luna|RAG sistemlerinde arama tarafında hangi iyileştirmeler yapılabilir, en sık hatalar nelerdir?": [
+  {
+   "question": "RAG sistemlerinde arama tarafında hangi iyileştirmeler yapılabilir?",
+   "search": "What improvements can be made to the retrieval component of RAG systems? dense retrieval, sparse retrieval, hybrid search, query expansion, reranking, chunking, metadata filtering, embedding models"
+  },
+  {
+   "question": "RAG sistemlerinde arama tarafında en sık yapılan hatalar nelerdir?",
+   "search": "What are the most common errors in the retrieval component of RAG systems? poor chunking, irrelevant retrieval, low recall, embedding mismatch, query-document mismatch, missing reranking, inadequate evaluation, noisy documents"
+  }
+ ],
+ "split2|gpt-5.6-luna|Few-shot ve zero-shot prompting arasındaki fark nedir, hangi prompt teknikleri var?": [
+  {
+   "question": "Zero-shot prompting nedir ve nasıl çalışır?",
+   "search": "What is zero-shot prompting and how does it work? zero-shot learning, prompt design, task description, instruction following, pretrained language models"
+  },
+  {
+   "question": "Few-shot prompting nedir ve nasıl çalışır?",
+   "search": "What is few-shot prompting and how does it work? few-shot learning, in-context learning, demonstrations, exemplars, prompt engineering, language models"
+  },
+  {
+   "question": "Hangi prompt teknikleri vardır?",
+   "search": "What prompting techniques are available? zero-shot prompting, few-shot prompting, chain-of-thought prompting, role prompting, instruction prompting, self-consistency, retrieval-augmented generation"
+  }
+ ],
+ "split2|gpt-5.6-luna|Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniyor?": [
+  {
+   "question": "Prefix tuning sürekli (soft) promptları nasıl öğrenir?",
+   "search": "How does prefix tuning learn continuous soft prompts? trainable prefix vectors, frozen language model, backpropagation, key-value states, parameter-efficient fine-tuning"
+  },
+  {
+   "question": "Prompt tuning sürekli (soft) promptları nasıl öğrenir?",
+   "search": "How does prompt tuning learn continuous soft prompts? trainable soft prompt embeddings, frozen language model, gradient descent, backpropagation, parameter-efficient fine-tuning"
+  }
+ ],
+ "split2|gpt-5.6-luna|Codex'in kod üretme başarısı nasıl ölçüldü, pass@k ne demek?": [
+  {
+   "question": "Codex'in kod üretme başarısı nasıl ölçüldü?",
+   "search": "How was Codex's code generation performance evaluated? HumanEval, functional correctness, unit tests, code generation benchmark, pass@k"
+  },
+  {
+   "question": "Codex'te pass@k ne demektir ve nasıl hesaplanır?",
+   "search": "What does pass@k mean in Codex evaluation and how is it computed? functional correctness, sampling, unbiased estimator, k solutions, unit tests"
+  }
+ ],
+ "split2|gpt-5.6-luna|What does SWE-bench measure and why is it hard for language models?": [
+  {
+   "question": "What does SWE-bench measure?",
+   "search": "What does SWE-bench measure, software engineering benchmark, GitHub issues, real-world repositories, issue resolution, code generation, patch correctness"
+  },
+  {
+   "question": "Why is SWE-bench hard for language models?",
+   "search": "Why is SWE-bench hard for language models, repository-level code understanding, issue diagnosis, multi-file code changes, long-context reasoning, test-driven repair, software engineering agents"
+  }
+ ],
+ "split2|gpt-5.6-luna|CLIP görüntüleri ve metinleri aynı uzayda nasıl eşleştiriyor?": [
+  {
+   "question": "CLIP görüntüleri ve metinleri ortak bir gömme uzayında nasıl eşleştiriyor?",
+   "search": "How does CLIP align images and text in a shared embedding space? contrastive learning, dual encoder, image encoder, text encoder, cosine similarity, InfoNCE, zero-shot classification"
+  }
+ ],
+ "split2|gpt-5.6-luna|DALL-E 2 ve Imagen metinden görüntüyü nasıl üretiyor?": [
+  {
+   "question": "DALL-E 2 metinden görüntüyü nasıl üretiyor?",
+   "search": "How does DALL-E 2 generate images from text? CLIP, text-image embedding, diffusion model, prior, decoder, denoising"
+  },
+  {
+   "question": "Imagen metinden görüntüyü nasıl üretiyor?",
+   "search": "How does Imagen generate images from text? T5 text encoder, diffusion model, cascaded diffusion, super-resolution, denoising, classifier-free guidance"
+  }
+ ],
+ "split2|gpt-5.6-luna|Büyük dil modelleri eğitimde öğretmenler ve öğrenciler için hangi fırsatları ve riskleri getiriyor?": [
+  {
+   "question": "Büyük dil modelleri eğitimde öğretmenler için hangi fırsatları ve riskleri getiriyor?",
+   "search": "What opportunities and risks do large language models create for teachers in education? AI-assisted teaching, lesson planning, automated feedback, teacher augmentation, hallucination, academic integrity, privacy"
+  },
+  {
+   "question": "Büyük dil modelleri eğitimde öğrenciler için hangi fırsatları ve riskleri getiriyor?",
+   "search": "What opportunities and risks do large language models create for students in education? personalized learning, tutoring, formative assessment, accessibility, hallucination, overreliance, academic integrity, data privacy"
+  }
+ ],
+ "split2|gpt-5.6-luna|What does TruthfulQA measure, and why do larger models sometimes score worse on it?": [
+  {
+   "question": "What does TruthfulQA measure?",
+   "search": "What does TruthfulQA measure, truthfulness, factual accuracy, misconceptions, adversarial questions, language models, benchmark evaluation"
+  },
+  {
+   "question": "Why do larger language models sometimes score worse on TruthfulQA?",
+   "search": "Why do larger language models sometimes score worse on TruthfulQA, scaling, imitative falsehoods, misinformation, model behavior, benchmark performance, truthfulness"
+  }
+ ],
+ "split2|gpt-5.6-luna|Dil modelleri eğitim verilerini ezberleyip dışarı sızdırabilir mi, ezberleme nasıl ölçülüyor?": [
+  {
+   "question": "Dil modelleri eğitim verilerini ezberleyip dışarı sızdırabilir mi?",
+   "search": "Can language models memorize and leak their training data? memorization, data extraction, membership inference, model inversion, privacy leakage, training data extraction"
+  },
+  {
+   "question": "Dil modellerinde ezberleme nasıl ölçülür?",
+   "search": "How is memorization measured in language models? canary insertion, exposure, perplexity, membership inference, data extraction, verbatim reproduction, n-gram overlap"
+  }
+ ],
+ "split2|gpt-5.6-luna|What is sycophancy in language models and why does human feedback encourage it?": [
+  {
+   "question": "What is sycophancy in language models and why does human feedback encourage it?",
+   "search": "What is sycophancy in language models and why does human feedback encourage it, alignment, RLHF, human preferences, reward model, preference modeling, agreeable responses, instruction tuning"
+  }
+ ],
+ "split2|gpt-5.6-luna|Llama Guard zararlı girdi ve çıktıları nasıl sınıflandırıyor?": [
+  {
+   "question": "Llama Guard zararlı girdileri ve çıktıları nasıl sınıflandırır?",
+   "search": "How does Llama Guard classify harmful inputs and outputs? safety taxonomy, content moderation, prompt classification, response classification, risk categories, fine-tuned language model"
+  }
+ ],
+ "split2|gpt-5.6-luna|What is reward hacking and why is it considered an AI safety problem?": [
+  {
+   "question": "What is reward hacking and why is reward hacking considered an AI safety problem?",
+   "search": "What is reward hacking and why is reward hacking considered an AI safety problem? reward function misspecification, specification gaming, proxy objective, unintended behavior, alignment, reinforcement learning"
+  }
+ ],
+ "split2|gpt-5.6-luna|Red teaming ile dil modellerinin zararlı çıktıları nasıl ortaya çıkarılıyor?": [
+  {
+   "question": "Red teaming ile dil modellerinin zararlı çıktıları nasıl ortaya çıkarılır?",
+   "search": "How does red teaming uncover harmful outputs in language models? adversarial prompting, jailbreaks, safety evaluation, toxicity detection, threat modeling, human red teaming"
+  }
+ ],
+ "split2|gpt-5.6-luna|Dil modellerindeki toplumsal önyargı nasıl ölçülür ve nasıl azaltılır?": [
+  {
+   "question": "Dil modellerindeki toplumsal önyargı nasıl ölçülür?",
+   "search": "How is social bias in language models measured? bias evaluation, bias benchmarks, stereotype detection, sentiment bias, toxicity, WEAT"
+  },
+  {
+   "question": "Dil modellerindeki toplumsal önyargı nasıl azaltılır?",
+   "search": "How can social bias in language models be reduced? debiasing, data curation, counterfactual data augmentation, alignment, RLHF, fairness-aware training"
+  }
+ ],
+ "split2|gpt-5.6-luna|Do language models know what they know? How is their calibration tested?": [
+  {
+   "question": "Do language models know what they know?",
+   "search": "Do language models know what they know? epistemic uncertainty, metacognition, self-knowledge, confidence estimation, model calibration, hallucination"
+  },
+  {
+   "question": "How is language-model calibration tested?",
+   "search": "How is language-model calibration tested? calibration error, expected calibration error, reliability diagrams, Brier score, log-likelihood, selective prediction"
+  }
+ ],
+ "split2|gpt-5.6-luna|What is pipeline parallelism and how does GPipe reduce idle time?": [
+  {
+   "question": "What is pipeline parallelism?",
+   "search": "What is pipeline parallelism? model parallelism, layer partitioning, micro-batches, pipeline stages, forward propagation, backward propagation"
+  },
+  {
+   "question": "How does GPipe reduce idle time in pipeline parallelism?",
+   "search": "How does GPipe reduce idle time in pipeline parallelism? GPipe, micro-batching, pipeline bubbles, synchronous gradient descent, fill and drain, batch splitting"
+  }
+ ],
+ "split2|gpt-5.6-luna|GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?": [
+  {
+   "question": "GPTQ ağırlıkları 4 bite nasıl sıkıştırır?",
+   "search": "How does GPTQ compress model weights to 4-bit? GPTQ, post-training quantization, weight-only quantization, second-order information, Hessian approximation, group-wise quantization"
+  },
+  {
+   "question": "AWQ ağırlıkları 4 bite nasıl sıkıştırır?",
+   "search": "How does AWQ compress model weights to 4-bit? AWQ, activation-aware weight quantization, post-training quantization, salient weights, weight-only quantization, group-wise quantization"
+  }
+ ],
+ "split2|gpt-5.6-luna|Why do activation outliers make LLM quantization hard, and how does SmoothQuant deal with them?": [
+  {
+   "question": "Why do activation outliers make large language model quantization hard?",
+   "search": "Why do activation outliers make large language model quantization hard? outlier features, activation distribution, quantization range, clipping, rounding error, low-bit quantization, mixed-precision quantization"
+  },
+  {
+   "question": "How does SmoothQuant deal with activation outliers in large language model quantization?",
+   "search": "How does SmoothQuant deal with activation outliers in large language model quantization? activation smoothing, outlier migration, per-channel scaling, weight quantization, activation quantization, W8A8 quantization"
+  }
+ ],
+ "split2|gpt-5.6-luna|Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntemleri nasıl sınıflandırılıyor?": [
+  {
+   "question": "Adapter parametre verimli ince ayar yöntemi nedir ve nasıl çalışır?",
+   "search": "What is adapter-based parameter-efficient fine-tuning and how does it work? adapter layers, bottleneck architecture, frozen pretrained model, trainable parameters, residual connection"
+  },
+  {
+   "question": "Prefix tuning parametre verimli ince ayar yöntemi nedir ve nasıl çalışır?",
+   "search": "What is prefix tuning for parameter-efficient fine-tuning and how does it work? continuous prompts, virtual tokens, key-value pairs, frozen language model, trainable prefix"
+  },
+  {
+   "question": "LoRA parametre verimli ince ayar yöntemi nedir ve nasıl çalışır?",
+   "search": "What is LoRA for parameter-efficient fine-tuning and how does it work? low-rank adaptation, rank decomposition, trainable low-rank matrices, frozen weights, weight update"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: What is a mixture-of-experts layer and how does the router choose which experts to use? / Asistan: Hmm, alright.\n\nA mixture-of-experts (MoE) layer is a collection of expert neural networks plus a trainable router, or gating network, that selects a sparse subset of experts for each input. [1][2]\n\n- **Experts:** The experts are usually feed-forward networks with separate parameters. Instead of evaluating every expert, the layer computes only the experts whose gate values are nonzero, which allows a model to store many parameters while using only a small portion for each input. [2][3]\n\n- **Router scores:** For an input representation, such as a token vector x, the router multiplies x by a trai|peki uzmanlar arasında yük dengesizliği olursa ne yapılıyor?": "Peki mixture-of-experts katmanında uzmanlar arasında yük dengesizliği olursa ne yapılıyor?",
+ "complete|gpt-5.6|Kullanıcı: ZeRO optimizasyonu veri paralel eğitimde bellek kullanımını nasıl azaltır? / Asistan: Hmm, güzel soru aslında.\n\nZeRO, veri paralel eğitimde (data-parallel training) her cihazda model durumlarının aynı kopyasını tutmak yerine bunları cihazlar arasında bölüştürerek bellek kullanımını azaltır. [1]\n\nStandart veri paralel yaklaşımında model parametreleri, gradyanlar ve optimizer durumları her cihazda çoğaltılır; ZeRO-DP bu bellek tekrarını ortadan kaldırmak için üç model durumu türünü veri paralel süreçler arasında paylaştırır. [1]\n\nBu işlem üç aşamada düşünülebilir:\n\n- **Optimizer durumu bölümlendirme (Pₒ):** Optimizer durumları, veri paralel süreç sayısı kadar eşit parçaya ayrılır|peki bu yöntem iletişim maliyetini ne kadar artırıyor?": "ZeRO optimizasyonu veri paralel eğitimde iletişim maliyetini ne kadar artırıyor?",
+ "complete|gpt-5.6|Kullanıcı: DPO, RLHF'teki ayrı ödül modeline neden ihtiyaç duymaz? / Asistan: Hmm, tamam. Anlatıyorum.\n\nDPO, RLHF’teki ayrı ödül modeline ihtiyaç duymaz; çünkü ödülü önce bağımsız bir model olarak öğrenmek yerine, ödül ile politika (policy) arasındaki ilişkiyi yeniden parametreleştirerek tercih kaybını doğrudan dil modeli üzerinden tanımlar. Bu dönüşüm, RLHF’teki standart ödül maksimizasyonu probleminin optimal politikasını kapalı biçimde ifade etmeyi mümkün kılar. [1][2]\n\nRLHF’te önce insan tercihlerini yansıtan bir ödül modeli eğitilir, ardından dil politikası bu modelin tahmin ettiği ödülü pekiştirmeli öğrenmeyle maksimize eder. [1][2] DPO ise tercih edilen ve edilme|bu yöntemde beta parametresi neyi kontrol ediyor?": "DPO yönteminde beta parametresi neyi kontrol ediyor?",
+ "complete|gpt-5.6|Kullanıcı: Zincirleme düşünme (chain-of-thought) prompting akıl yürütme görevlerinde neden işe yarar? / Asistan: Kısaca şöyle:\n\nZincirleme düşünme (chain-of-thought, CoT) prompting, karmaşık bir soruyu doğrudan yanıtlatmak yerine ara akıl yürütme adımlarını üretmeye yönlendirdiği için işe yarar. Böylece model, çok adımlı problemi daha kolay alt adımlara ayırıp her birini sırayla çözebilir. [1] Ara adımların üretilmesi, daha fazla akıl yürütme gerektiren sorulara ek hesaplama ayrılmasına da olanak verir. [2]\n\nBu yaklaşım özellikle birkaç örnekte soru, çözüm yolu ve doğru cevabın birlikte gösterilmesiyle uygulanır; model bu örneklerden sonuca giden tutarlı bir akıl yürütme dizisi üretmeyi öğrenir. [2] Örne|peki küçük modellerde de aynı şekilde işe yarıyor mu?": "Zincirleme düşünme (chain-of-thought) prompting küçük modellerde de aynı şekilde işe yarıyor mu?",
+ "complete|gpt-5.6|Kullanıcı: LLM filigranı (watermark) nasıl çalışıyor? / Asistan: Bakalım bakalım…\n\nLLM filigranı (watermark), model metin üretirken bazı token’ları gizli bir örüntüye göre daha olası hâle getirerek metne insan gözüyle fark edilmeyen, ancak algoritmayla saptanabilen bir sinyal yerleştirir. [1]\n\n- **Token listesinin oluşturulması:** Her üretim adımında, bir önceki token özel bir sözde-rastgele üreteci (pseudo-random generator) için tohum olarak kullanılır ve mevcut kelime dağarcığı bir “yeşil liste” (green list) ile kalan token’lara ayrılır. [2][3] Bu liste, dışarıdan bakıldığında rastgele görünür. [1]\n\n- **Üretimin yönlendirilmesi:** Model normal sonraki-tok|peki metin başka kelimelerle yeniden yazılınca filigran bozuluyor mu?": "LLM filigranlı metin başka kelimelerle yeniden yazılınca filigran bozuluyor mu?",
+ "complete|gpt-5.6|Kullanıcı: FlashAttention dikkat hesabını bellek erişimlerini azaltarak nasıl hızlandırır? / Asistan: Hı hı, anlatayım.\n\nFlashAttention, dikkat (attention) hesaplamasını büyük ara matrisleri GPU’nun yavaş yüksek bant genişlikli belleğine (HBM) yazıp yeniden okumak yerine, veriyi bloklar hâlinde hızlı çip-üstü SRAM’da işleyerek hızlandırır.\n\nStandart yöntemde önce S = QKᵀ hesaplanır ve HBM’ye yazılır; ardından bu matris okunarak softmax uygulanır, sonuç tekrar yazılır ve son olarak PV hesaplanır. S ve P matrislerinin boyutu O(N²) olduğundan, bu işlemler çok sayıda bellek erişimi oluşturur ve çalışma süresini bellek bant genişliğiyle sınırlar. [1]\n\nFlashAttention şu şekilde çalışır:\n\n- **Bloklam|FlashAttention-2 bunun üzerine ne ekledi?": "FlashAttention-2, FlashAttention’ın bellek erişimlerini azaltan dikkat hesabının üzerine ne ekledi?",
+ "complete|gpt-5.6|Kullanıcı: QLoRA 4 bitlik ağırlıklarla ince ayarı nasıl mümkün kılıyor? / Asistan: Hı hı, anlatayım.\n\nQLoRA, temel dil modelini 4 bitlik biçimde saklayıp ağırlıkları dondurur; ince ayarı ise küçük ve öğrenilebilir düşük-rank adaptörler (Low-rank Adapters, LoRA) üzerinden gerçekleştirir. Gradyanlar 4 bitlik modelin içinden geçirilerek bu adaptörleri güncellemek için kullanılır. [1][2]\n\nBu süreç üç temel mekanizmayla işler:\n\n- **4 bitlik depolama:** Önceden eğitilmiş model, normal dağılıma sahip ağırlıklar için tasarlanmış 4-bit NormalFloat (NF4) veri türüyle nicemlenir (quantization). NF4, ağırlıkların dağılımına uygun nicemleme aralıkları kullanarak düşük bit hassasiyetinden|NF4 veri tipi normal 4 bitlik sayılardan neden daha iyi?": "NF4 veri tipi normal 4 bitlik sayılardan neden daha iyi?",
+ "complete|gpt-5.6|Kullanıcı: Codex'in kod üretme başarısı nasıl ölçüldü, pass@k ne demek? / Asistan: Hmm, tamam, buldum.\n\nCodex’in kod üretme başarısı, ürettiği Python fonksiyonlarının **birim testlerini (unit tests)** geçip geçmediği ölçülerek değerlendirildi; bu, referans kodla metinsel benzerlik aramak yerine işlevsel doğruluğu (functional correctness) ölçer. [1][2]\n\n- **Değerlendirme düzeni:** Çalışmada görev, bir docstring’den bağımsız bir Python fonksiyonu üretmekti ve kod örnekleri otomatik olarak birim testleriyle sınandı. [2] Bir problem için üretilen örneklerden en az biri testleri geçerse problem çözülmüş kabul edildi; tüm problemler içindeki çözülmüş problemlerin oranı raporlandı.|could the code it generates contain security problems or other risks?": "Could the code generated by Codex contain security problems or other risks?",
+ "translate|gpt-5.6|Claude Opus 5 modelinin bağlam penceresi kaç token?": "Claude Opus 5 context window size in tokens, maximum context length, token limit, input sequence length, long-context capabilities, model specifications",
+ "translate|gpt-5.6|What is the current price per million tokens for Gemini 2.5 Pro?": "Gemini 2.5 Pro current API pricing per million tokens, input token cost, output token cost, context window pricing, Google AI pricing tiers, token-based inference cost",
+ "translate|gpt-5.6|OpenAI'nin 2026 yılındaki geliri ne kadar?": "OpenAI revenue in 2026, annual revenue, financial performance, company earnings, revenue forecast, fiscal year 2026.",
+ "translate|gpt-5.6|Llama 4 modeli kaç uzman (expert) kullanıyor?": "Llama 4 model number of experts, mixture-of-experts (MoE) architecture, expert routing, active experts per token, sparse MoE, model architecture specifications",
+ "translate|gpt-5.6|ChatGPT'nin günlük aktif kullanıcı sayısı kaç?": "ChatGPT daily active users (DAU), active user count, user engagement metrics, usage statistics, monthly active users (MAU), platform adoption, user growth.",
+ "translate|gpt-5.6|How many parameters does GPT-4o have?": "GPT-4o parameter count, model size, number of trainable parameters, architecture specifications, scaling, technical report, parameter estimation",
+ "translate|gpt-5.6|NVIDIA H100 ekran kartının satış fiyatı ne kadar?": "NVIDIA H100 GPU sales price, list price, MSRP, market pricing, retail cost, data center accelerator pricing."
 }

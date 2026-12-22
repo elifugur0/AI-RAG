@@ -1,0 +1,1163 @@
+{
+ "description": "New test set (14 Dec 2026): one question for each of the 77 sources that no question in questions_100.json covered. Same format and topic numbers as questions_100.json; ids start at 101. Expected sections were located by searching the chunk text for key phrases. makale_2012_dropout has no section titles in its main body, so its expected section is empty (any chunk of that PDF counts).",
+ "questions": [
+  {
+   "id": 101,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Denetimli öğrenme ile denetimsiz öğrenme arasındaki fark nedir, bir makine öğrenmesi probleminin temel bileşenleri nelerdir?",
+   "expected": [
+    {
+     "doc": "d2l_1_giris",
+     "section": "Kinds of Machine Learning Problems"
+    },
+    {
+     "doc": "d2l_1_giris",
+     "section": "Key Components"
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Softmax regresyonunda cross-entropy kaybı nasıl tanımlanır ve neden kullanılır?",
+   "expected": [
+    {
+     "doc": "d2l_2_dogrusal_modeller_ve_mlp",
+     "section": "3.1 Softmax Regression"
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "Dropout eğitim sırasında nöronlara ne yapar ve test zamanında ağ nasıl kullanılır?",
+   "expected": [
+    {
+     "doc": "makale_2012_dropout",
+     "section": ""
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "topic": 1,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What are the CBOW and Skip-gram architectures and how do they differ?",
+   "expected": [
+    {
+     "doc": "makale_2013_word2vec",
+     "section": "3 New Log-linear Models"
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Adam optimizasyonunda yanlılık düzeltmesi (bias correction) neden gereklidir?",
+   "expected": [
+    {
+     "doc": "makale_2014_adam",
+     "section": "3 INITIALIZATION BIAS CORRECTION"
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "topic": 1,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "GELU aktivasyonu ReLU'dan nasıl farklıdır, girdiyi neye göre ağırlıklandırır?",
+   "expected": [
+    {
+     "doc": "makale_2016_gelu",
+     "section": "2 GELU FORMULATION"
+    },
+    {
+     "doc": "makale_2016_gelu",
+     "section": "ABSTRACT"
+    }
+   ]
+  },
+  {
+   "id": 107,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Transformer'da scaled dot-product attention'da skorlar neden boyutun kareköküne bölünür?",
+   "expected": [
+    {
+     "doc": "makale_2017_transformer_google",
+     "section": "3.2.1 Scaled Dot-Product Attention"
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "BERT ön eğitiminde seçilen token'ların hepsi neden [MASK] ile değiştirilmez?",
+   "expected": [
+    {
+     "doc": "makale_2018_bert_google",
+     "section": "3.1 Pre-training BERT"
+    },
+    {
+     "doc": "makale_2018_bert_google",
+     "section": "C.2 Ablation for Different Masking Procedures"
+    }
+   ]
+  },
+  {
+   "id": 109,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "final",
+   "question": "How does ELMo build contextual word representations from a bidirectional language model?",
+   "expected": [
+    {
+     "doc": "makale_2018_elmo_allenai",
+     "section": "3.1 Bidirectional language models"
+    },
+    {
+     "doc": "makale_2018_elmo_allenai",
+     "section": "3.2 ELMo"
+    }
+   ]
+  },
+  {
+   "id": 110,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "GPT-1'de üretken ön eğitimden sonra farklı görevler için girdiler nasıl dönüştürülür?",
+   "expected": [
+    {
+     "doc": "makale_2018_gpt1_openai",
+     "section": "3.3 Task-specific input transformations"
+    }
+   ]
+  },
+  {
+   "id": 111,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "SentencePiece metni önceden kelimelere bölmeden nasıl tokenize eder ve boşlukları nasıl ele alır?",
+   "expected": [
+    {
+     "doc": "makale_2018_sentencepiece_google",
+     "section": "3.1 Lossless Tokenization"
+    }
+   ]
+  },
+  {
+   "id": 112,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "BART ön eğitiminde hangi gürültü ekleme (noising) yöntemleri kullanılır?",
+   "expected": [
+    {
+     "doc": "makale_2019_bart_facebook",
+     "section": "2.2 Pre-training BART"
+    }
+   ]
+  },
+  {
+   "id": 113,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What dataset was GPT-2 trained on and how was it collected?",
+   "expected": [
+    {
+     "doc": "makale_2019_gpt2_openai",
+     "section": "2.1 Training Dataset"
+    }
+   ]
+  },
+  {
+   "id": 114,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "RoBERTa, BERT'in eğitiminde neleri değiştirdi; next sentence prediction'ı kaldırmanın etkisi ne oldu?",
+   "expected": [
+    {
+     "doc": "makale_2019_roberta_facebook",
+     "section": "4.1 Static vs"
+    },
+    {
+     "doc": "makale_2019_roberta_facebook",
+     "section": "4.2 Model Input Format and Next Sentence Prediction"
+    }
+   ]
+  },
+  {
+   "id": 115,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "T5 bütün NLP görevlerini neden metinden metne (text-to-text) formatına çevirir?",
+   "expected": [
+    {
+     "doc": "makale_2019_t5_google",
+     "section": "2.4 Input and Output Format"
+    }
+   ]
+  },
+  {
+   "id": 116,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "ELECTRA'daki replaced token detection görevi masked language modeling'den neden daha verimlidir?",
+   "expected": [
+    {
+     "doc": "makale_2020_electra_google",
+     "section": "2 METHOD"
+    }
+   ]
+  },
+  {
+   "id": 117,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "GPT-3 makalesinde zero-shot, one-shot ve few-shot ayarları nasıl tanımlanır?",
+   "expected": [
+    {
+     "doc": "makale_2020_gpt3_openai",
+     "section": "2 Approach"
+    }
+   ]
+  },
+  {
+   "id": 118,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "final",
+   "question": "In the Gopher study, which kinds of tasks benefited most from scale and which benefited least?",
+   "expected": [
+    {
+     "doc": "makale_2021_gopher_deepmind",
+     "section": "4.2 Comparisons with State of the Art"
+    }
+   ]
+  },
+  {
+   "id": 119,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "RoPE (rotary position embedding) göreli konum bilgisini attention'a nasıl katar?",
+   "expected": [
+    {
+     "doc": "makale_2021_rope_roformer",
+     "section": "3 Proposed approach"
+    }
+   ]
+  },
+  {
+   "id": 120,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "BLOOM hangi veri kümesiyle ve kaç dilde eğitildi?",
+   "expected": [
+    {
+     "doc": "makale_2022_bloom_bigscience",
+     "section": "3.1 Training Dataset"
+    }
+   ]
+  },
+  {
+   "id": 121,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "LaMDA'da güvenlik (safety) ve bilgiye dayanma (groundedness) nasıl iyileştirildi?",
+   "expected": [
+    {
+     "doc": "makale_2022_lamda_google",
+     "section": "external information retrieval system"
+    },
+    {
+     "doc": "makale_2022_lamda_google",
+     "section": "4.1 Foundation metrics"
+    }
+   ]
+  },
+  {
+   "id": 122,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What is the Pathways system used for in training PaLM, and how many TPU chips were used?",
+   "expected": [
+    {
+     "doc": "makale_2022_palm_google",
+     "section": "4 Training Infrastructure"
+    }
+   ]
+  },
+  {
+   "id": 123,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Self-Instruct yöntemi talimat verisini insan yazmadan nasıl üretir?",
+   "expected": [
+    {
+     "doc": "makale_2022_self_instruct",
+     "section": "2.2 Automatic Instruction Data Generation"
+    }
+   ]
+  },
+  {
+   "id": 124,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "Sparks of AGI makalesine göre GPT-4'ün planlama konusundaki sınırlaması nereden kaynaklanır?",
+   "expected": [
+    {
+     "doc": "makale_2023_agi_kivilcimlari_microsoft",
+     "section": "8.3 Lack of planning in text generation"
+    }
+   ]
+  },
+  {
+   "id": 125,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Gemini modelleri hangi boyutlarda geliyor ve her boyut hangi kullanım için tasarlandı?",
+   "expected": [
+    {
+     "doc": "makale_2023_gemini_google",
+     "section": "2 Model Architecture"
+    }
+   ]
+  },
+  {
+   "id": 126,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How did OpenAI predict GPT-4's final loss before training it?",
+   "expected": [
+    {
+     "doc": "makale_2023_gpt4_openai",
+     "section": "3 Predictable Scaling"
+    }
+   ]
+  },
+  {
+   "id": 127,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "Llama 2-Chat'in RLHF sürecinde yardımcılık ve güvenlik için neden ayrı ödül modelleri kullanıldı?",
+   "expected": [
+    {
+     "doc": "makale_2023_llama2_meta",
+     "section": "3.2.2 Reward Modeling"
+    }
+   ]
+  },
+  {
+   "id": 128,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "LLaMA neden daha küçük modelleri çok daha fazla token ile eğitmeyi tercih etti?",
+   "expected": [
+    {
+     "doc": "makale_2023_llama_meta",
+     "section": "1 Introduction"
+    }
+   ]
+  },
+  {
+   "id": 129,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "LLM derlemesine göre büyük dil modellerinin ortaya çıkan (emergent) tipik yetenekleri nelerdir?",
+   "expected": [
+    {
+     "doc": "makale_2023_llm_derlemesi",
+     "section": "2.1 Background for LLMs"
+    }
+   ]
+  },
+  {
+   "id": 130,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "Mamba'daki seçici (selective) state space mekanizması klasik SSM'lerden neyi farklı yapar?",
+   "expected": [
+    {
+     "doc": "makale_2023_mamba",
+     "section": "3.2 Improving SSMs with Selection"
+    },
+    {
+     "doc": "makale_2023_mamba",
+     "section": "3.5 Properties of Selection Mechanisms"
+    }
+   ]
+  },
+  {
+   "id": 131,
+   "topic": 2,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Mistral 7B, sliding window attention ve rolling buffer cache'i ne amaçla kullanır?",
+   "expected": [
+    {
+     "doc": "makale_2023_mistral_7b",
+     "section": "2 Architectural details"
+    }
+   ]
+  },
+  {
+   "id": 132,
+   "topic": 2,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How large is the biggest Llama 3 model and on how many tokens was it pre-trained?",
+   "expected": [
+    {
+     "doc": "makale_2024_llama3_meta",
+     "section": "2 General Overview"
+    },
+    {
+     "doc": "makale_2024_llama3_meta",
+     "section": "1 Introduction"
+    }
+   ]
+  },
+  {
+   "id": 133,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "Sentence-BERT cümle benzerliği aramada neden orijinal BERT'ten çok daha hızlıdır?",
+   "expected": [
+    {
+     "doc": "makale_2019_sentence_bert",
+     "section": "3 Model"
+    },
+    {
+     "doc": "makale_2019_sentence_bert",
+     "section": "1 Introduction"
+    }
+   ]
+  },
+  {
+   "id": 134,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "ColBERT'teki late interaction mekanizması nasıl çalışır?",
+   "expected": [
+    {
+     "doc": "makale_2020_colbert",
+     "section": "3.1 Architecture"
+    }
+   ]
+  },
+  {
+   "id": 135,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Fusion-in-Decoder modelinde getirilen pasajlar encoder ve decoder'da nasıl işlenir?",
+   "expected": [
+    {
+     "doc": "makale_2020_fusion_in_decoder_facebook",
+     "section": "3 Method"
+    }
+   ]
+  },
+  {
+   "id": 136,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "RAG-Sequence ile RAG-Token modelleri arasındaki fark nedir?",
+   "expected": [
+    {
+     "doc": "makale_2020_rag_meta",
+     "section": "2.1 Models"
+    }
+   ]
+  },
+  {
+   "id": 137,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How do verifiers improve performance on GSM8K math word problems?",
+   "expected": [
+    {
+     "doc": "makale_2021_gsm8k_openai",
+     "section": "4.2 Verification"
+    }
+   ]
+  },
+  {
+   "id": 138,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Denetimsiz SimCSE'de pozitif çift olarak ne kullanılır, dropout burada nasıl rol oynar?",
+   "expected": [
+    {
+     "doc": "makale_2021_simcse",
+     "section": "3 Unsupervised SimCSE"
+    }
+   ]
+  },
+  {
+   "id": 139,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "WebGPT cevap verirken web'de nasıl gezinir ve kaynaklarını nasıl gösterir?",
+   "expected": [
+    {
+     "doc": "makale_2021_webgpt_openai",
+     "section": "2 Environment design"
+    }
+   ]
+  },
+  {
+   "id": 140,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Automatic Prompt Engineer (APE) en iyi talimatı nasıl bulur?",
+   "expected": [
+    {
+     "doc": "makale_2022_otomatik_prompt_muhendisi",
+     "section": "3 NATURAL LANGUAGE PROGRAM SYNTHESIS USING LLM"
+    }
+   ]
+  },
+  {
+   "id": 141,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Self-consistency yönteminde birden çok akıl yürütme yolu örneklendikten sonra nihai cevap nasıl seçilir?",
+   "expected": [
+    {
+     "doc": "makale_2022_self_consistency_google",
+     "section": "2 SELF -CONSISTENCY OVER DIVERSE REASONING PATHS"
+    }
+   ]
+  },
+  {
+   "id": 142,
+   "topic": 3,
+   "lang": "en",
+   "type": "normal",
+   "split": "final",
+   "question": "What is the difference between process supervision and outcome supervision?",
+   "expected": [
+    {
+     "doc": "makale_2023_adim_adim_dogrulama_openai",
+     "section": "4.1 Process vs Outcome Supervision"
+    },
+    {
+     "doc": "makale_2023_adim_adim_dogrulama_openai",
+     "section": "7.1 Outcome vs Process Supervision"
+    }
+   ]
+  },
+  {
+   "id": 143,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Pratikte hangi durumlarda fine-tune edilmiş küçük bir model yerine büyük bir LLM tercih edilmelidir?",
+   "expected": [
+    {
+     "doc": "makale_2023_llm_pratikte_kullanim",
+     "section": "4.3 Knowledge-intensive tasks"
+    },
+    {
+     "doc": "makale_2023_llm_pratikte_kullanim",
+     "section": "4.1 Traditional NLU tasks"
+    }
+   ]
+  },
+  {
+   "id": 144,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Reflexion ajanları hatalarından ağırlık güncellemeden nasıl öğrenir?",
+   "expected": [
+    {
+     "doc": "makale_2023_reflexion",
+     "section": "3 Reflexion: reinforcement via verbal reflection"
+    }
+   ]
+  },
+  {
+   "id": 145,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "Tree of Thoughts, Game of 24 gibi problemlerde chain-of-thought'tan neden daha başarılıdır?",
+   "expected": [
+    {
+     "doc": "makale_2023_tree_of_thoughts",
+     "section": "4.1 Game of 24"
+    },
+    {
+     "doc": "makale_2023_tree_of_thoughts",
+     "section": "3 Tree of Thoughts"
+    }
+   ]
+  },
+  {
+   "id": 146,
+   "topic": 3,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Generative Agents'ta ajanın hafıza akışından (memory stream) hangi anıların getirileceği nasıl belirlenir?",
+   "expected": [
+    {
+     "doc": "makale_2023_uretken_ajanlar_stanford",
+     "section": "4.1 Memory and Retrieval"
+    }
+   ]
+  },
+  {
+   "id": 147,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Mixed precision eğitimde loss scaling neden gereklidir ve FP32 ana ağırlık kopyası ne işe yarar?",
+   "expected": [
+    {
+     "doc": "makale_2017_karma_hassasiyet_nvidia",
+     "section": "3 IMPLEMENTATION"
+    }
+   ]
+  },
+  {
+   "id": 148,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "Megatron-LM, Transformer katmanındaki MLP ve self-attention bloklarını GPU'lar arasında nasıl böler?",
+   "expected": [
+    {
+     "doc": "makale_2019_megatron_lm_nvidia",
+     "section": "3 Model Parallel Transformers"
+    }
+   ]
+  },
+  {
+   "id": 149,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Ölçekleme yasalarına göre kayıp; model boyutu, veri miktarı ve hesap gücüyle nasıl ilişkilidir?",
+   "expected": [
+    {
+     "doc": "makale_2020_olcekleme_yasalari_openai",
+     "section": "1.2 Summary of Scaling Laws"
+    }
+   ]
+  },
+  {
+   "id": 150,
+   "topic": 6,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How does PyTorch DistributedDataParallel overlap gradient communication with the backward pass?",
+   "expected": [
+    {
+     "doc": "makale_2020_pytorch_distributed_facebook",
+     "section": "3.2.3 Overlap Computation with Communication"
+    },
+    {
+     "doc": "makale_2020_pytorch_distributed_facebook",
+     "section": "4.2 Core Gradient Reduction"
+    }
+   ]
+  },
+  {
+   "id": 151,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "The Pile veri kümesi hangi tür kaynaklardan oluşur ve neden çeşitlilik önemlidir?",
+   "expected": [
+    {
+     "doc": "makale_2020_the_pile_eleutherai",
+     "section": "2 The Pile Datasets"
+    }
+   ]
+  },
+  {
+   "id": 152,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "LoRA ağırlık güncellemesini neden düşük ranklı iki matrisle temsil eder, çıkarımda ek gecikme yaratır mı?",
+   "expected": [
+    {
+     "doc": "makale_2021_lora_microsoft",
+     "section": "4 OUR METHOD"
+    }
+   ]
+  },
+  {
+   "id": 153,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Eğitim verisindeki tekrarlar (duplicate) dil modellerinde hangi sorunlara yol açar?",
+   "expected": [
+    {
+     "doc": "makale_2021_veri_tekilestirme_google",
+     "section": "6 Impact on Trained Models"
+    },
+    {
+     "doc": "makale_2021_veri_tekilestirme_google",
+     "section": "7 Discussion"
+    }
+   ]
+  },
+  {
+   "id": 154,
+   "topic": 6,
+   "lang": "en",
+   "type": "normal",
+   "split": "final",
+   "question": "According to the Chinchilla paper, how should model size and the number of training tokens scale with compute?",
+   "expected": [
+    {
+     "doc": "makale_2022_chinchilla_deepmind",
+     "section": "3.4 Optimal model scaling"
+    }
+   ]
+  },
+  {
+   "id": 155,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "FP8 eğitiminde E4M3 ve E5M2 formatları arasındaki fark nedir, hangisi nerede kullanılır?",
+   "expected": [
+    {
+     "doc": "makale_2022_fp8_nvidia",
+     "section": "3 FP8 Binary Interchange Format"
+    }
+   ]
+  },
+  {
+   "id": 156,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "RefinedWeb sadece web verisiyle iyi model eğitilebileceğini nasıl gösterdi, veriyi nasıl filtreledi?",
+   "expected": [
+    {
+     "doc": "makale_2023_refinedweb_falcon",
+     "section": "3 Macrodata Refinement and RefinedWeb"
+    }
+   ]
+  },
+  {
+   "id": 157,
+   "topic": 6,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "DeepSeek-V3'teki auxiliary-loss-free yük dengeleme (load balancing) yöntemi nasıl çalışır?",
+   "expected": [
+    {
+     "doc": "makale_2024_deepseek_v3",
+     "section": "Auxiliary-Loss-Free Load Balancing"
+    }
+   ]
+  },
+  {
+   "id": 158,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "İnsan tercihlerinden pekiştirmeli öğrenme yönteminde ödül fonksiyonu insan karşılaştırmalarından nasıl öğrenilir?",
+   "expected": [
+    {
+     "doc": "makale_2017_insan_tercihinden_rl_openai",
+     "section": "2.2.3 Fitting the Reward Function"
+    }
+   ]
+  },
+  {
+   "id": 159,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Büyük NLP modellerini eğitmenin enerji maliyeti ve karbon ayak izi neden önemli bir sorun olarak görülüyor?",
+   "expected": [
+    {
+     "doc": "makale_2019_enerji_ve_maliyet",
+     "section": "4.1 Cost of training"
+    },
+    {
+     "doc": "makale_2019_enerji_ve_maliyet",
+     "section": "1 Introduction"
+    }
+   ]
+  },
+  {
+   "id": 160,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "final",
+   "question": "What subjects does the MMLU benchmark cover and how are models evaluated on it?",
+   "expected": [
+    {
+     "doc": "makale_2020_mmlu",
+     "section": "3 A MULTITASK TEST"
+    }
+   ]
+  },
+  {
+   "id": 161,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "İnsan geri bildirimiyle özetleme çalışmasında ödül modeline aşırı optimize edilince ne olur?",
+   "expected": [
+    {
+     "doc": "makale_2020_ozetleme_insan_geri_bildirimi_openai",
+     "section": "4.3 Understanding the reward model"
+    }
+   ]
+  },
+  {
+   "id": 162,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Foundation model kavramı ne anlama gelir, homojenleşme (homogenization) neden risk taşır?",
+   "expected": [
+    {
+     "doc": "makale_2021_temel_modeller_stanford",
+     "section": "1.1 Emergence and homogenization"
+    },
+    {
+     "doc": "makale_2021_temel_modeller_stanford",
+     "section": "5.6.1 Homogenization and scale"
+    }
+   ]
+  },
+  {
+   "id": 163,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "BIG-bench çalışmasında 'breakthrough' davranışı ne anlama gelir?",
+   "expected": [
+    {
+     "doc": "makale_2022_big_bench",
+     "section": "breakthrough"
+    }
+   ]
+  },
+  {
+   "id": 164,
+   "topic": 5,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "What does HELM mean by holistic evaluation, and which metrics beyond accuracy does it measure?",
+   "expected": [
+    {
+     "doc": "makale_2022_helm_stanford",
+     "section": "1.1 HELM"
+    },
+    {
+     "doc": "makale_2022_helm_stanford",
+     "section": "2.3 Metrics"
+    }
+   ]
+  },
+  {
+   "id": 165,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "InstructGPT'nin eğitim süreci hangi üç adımdan oluşur?",
+   "expected": [
+    {
+     "doc": "makale_2022_instructgpt_openai",
+     "section": "3.1 High-level methodology"
+    }
+   ]
+  },
+  {
+   "id": 166,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "Dil modellerinin ahlaki öz-düzeltme yeteneği model boyutuna ve RLHF eğitimine göre nasıl değişiyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_ahlaki_oz_duzeltme_anthropic",
+     "section": "4 Results"
+    },
+    {
+     "doc": "makale_2023_ahlaki_oz_duzeltme_anthropic",
+     "section": "1 Introduction"
+    }
+   ]
+  },
+  {
+   "id": 167,
+   "topic": 5,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Bir LLM'i hakem olarak kullanırken hangi önyargılar ortaya çıkar?",
+   "expected": [
+    {
+     "doc": "makale_2023_llm_hakem_mt_bench",
+     "section": "3.3 Limitations of LLM-as-a-Judge"
+    }
+   ]
+  },
+  {
+   "id": 168,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "DQN'de experience replay ne işe yarar?",
+   "expected": [
+    {
+     "doc": "makale_2013_dqn_atari",
+     "section": "4 Deep Reinforcement Learning"
+    }
+   ]
+  },
+  {
+   "id": 169,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "VAE'de reparameterization trick neden gereklidir?",
+   "expected": [
+    {
+     "doc": "makale_2013_vae",
+     "section": "2.4 The reparameterization trick"
+    }
+   ]
+  },
+  {
+   "id": 170,
+   "topic": 4,
+   "lang": "en",
+   "type": "normal",
+   "split": "dev",
+   "question": "How are the generator and the discriminator trained against each other in a GAN?",
+   "expected": [
+    {
+     "doc": "makale_2014_gan",
+     "section": "3 Adversarial nets"
+    }
+   ]
+  },
+  {
+   "id": 171,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "StyleGAN'deki mapping network ve AdaIN stil kontrolünü nasıl sağlar?",
+   "expected": [
+    {
+     "doc": "makale_2018_stylegan_nvidia",
+     "section": "2 Style-based generator"
+    }
+   ]
+  },
+  {
+   "id": 172,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "final",
+   "question": "Vision Transformer görüntüyü Transformer'a nasıl verir ve az veriyle neden CNN'lerin gerisinde kalır?",
+   "expected": [
+    {
+     "doc": "makale_2020_vit_google",
+     "section": "3 METHOD"
+    }
+   ]
+  },
+  {
+   "id": 173,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "AlphaCode ürettiği çok sayıda çözüm arasından gönderilecekleri nasıl seçer?",
+   "expected": [
+    {
+     "doc": "makale_2022_alphacode_deepmind",
+     "section": "4.5 Filtering"
+    },
+    {
+     "doc": "makale_2022_alphacode_deepmind",
+     "section": "4.6 Clustering"
+    }
+   ]
+  },
+  {
+   "id": 174,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "Galactica'da adım adım akıl yürütme için kullanılan <work> token'ı ne işe yarar?",
+   "expected": [
+    {
+     "doc": "makale_2022_galactica_meta",
+     "section": "3.1 Tokenization"
+    }
+   ]
+  },
+  {
+   "id": 175,
+   "topic": 4,
+   "lang": "en",
+   "type": "normal",
+   "split": "final",
+   "question": "What is fill-in-the-middle (infilling) training in Code Llama?",
+   "expected": [
+    {
+     "doc": "makale_2023_code_llama_meta",
+     "section": "2.3 Infilling"
+    }
+   ]
+  },
+  {
+   "id": 176,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "GPT-4V hangi görsel girdi türlerini ve prompt yöntemlerini destekliyor?",
+   "expected": [
+    {
+     "doc": "makale_2023_gpt4v_goruntu_anlama_microsoft",
+     "section": "3.2 Visual Pointing and Visual Referring Prompting"
+    },
+    {
+     "doc": "makale_2023_gpt4v_goruntu_anlama_microsoft",
+     "section": "2 GPT-4V"
+    }
+   ]
+  },
+  {
+   "id": 177,
+   "topic": 4,
+   "lang": "tr",
+   "type": "normal",
+   "split": "dev",
+   "question": "phi-1 makalesine göre 'ders kitabı kalitesinde' veri küçük bir kod modelini nasıl güçlendirir?",
+   "expected": [
+    {
+     "doc": "makale_2023_textbooks_phi1_microsoft",
+     "section": "2 Training details and the importance of high-quality data"
+    }
+   ]
+  }
+ ]
+}

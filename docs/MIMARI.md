@@ -19,7 +19,7 @@ Sistem iki aşamadan oluşur:
   data/papers.json ──► download.py ──► data/pdfs/*.pdf
                                          │
                                          ▼
-                                    chunker.py ──► data/chunks/chunks.json (15.962 parça)
+                                    chunker.py ──► data/chunks/chunks.json (16.761 parça)
                                          │              │
                                          │              └──► frontend/static/sources.json (kitaplık)
                                          ▼
@@ -92,7 +92,7 @@ bu numarayla birleştirilir. Parçalar değişmediyse yükleme atlanır.
 | 4. Anlam araması | `retrieval/pipeline.py`, `embedding/` | bge-m3 vektörüyle Qdrant'ta en yakın 30 parça | Hayır |
 | 5. Kelime araması | `retrieval/bm25.py` | BM25 ile en iyi 30 parça (Türkçe + İngilizce kök bulma) | Hayır |
 | 6. Birleştirme | `retrieval/pipeline.py` | Reciprocal Rank Fusion: iki listenin sıralarını tek listede toplar | Hayır |
-| 7. Yeniden sıralama | `retrieval/reranker.py` | Cross-encoder soruyla her adayı birlikte okur, en iyi 8'i seçer | Hayır |
+| 7. Yeniden sıralama | `retrieval/reranker.py` | jina-reranker-v3.5 soruyu 30 adayın hepsiyle birlikte okuyup sıralar, en iyi 8'i seçer | Hayır |
 | 8. Komşu parçalar | `retrieval/pipeline.py` | Bulunan parçanın öncesi/sonrası eklenir (en fazla 12) | Hayır |
 | 9. Kontrol | `generation/checker.py` | Bu parçalar soruyu cevaplıyor mu? Hayırsa İngilizce terimlerle bir kez daha aranır, yine yoksa ret | Evet |
 | 10. Cevap | `generation/generator.py` | Sadece parçalara dayanarak, sorunun dilinde, [n] numaralı cevap | Evet |
@@ -123,7 +123,7 @@ adımı "kaynakta yoksa söyle" kuralını garanti eder; test setindeki 4 tuzak 
 Hazır bge-m3, kaynaklarımızdaki terimleri ve Türkçe soru → İngilizce metin eşleşmesini yeterince
 iyi bilmiyordu. `backend/finetune/dataset.py` ile GPT her parça için 1 Türkçe + 1 İngilizce soru
 yazdı (~6.400 soru-parça çifti). Test sorularına çok benzeyen üretilmiş sorular eğitimden çıkarıldı.
-Üç deneme yapıldı (kısmi, tam, zor negatiflerle v2); site **v2**'yi kullanıyor (Hit@8 %97, MRR 0.631).
+Dört deneme yapıldı (kısmi, tam, zor negatiflerle v2, 204 kaynakla v3); site **v3**'ü kullanıyor. Güncel ölçümler README'de.
 Ayrıntılar README'de ve `docs/sunum_materyali/Fine_Tuning_Raporu.pdf`'te.
 
 ## 6. API
@@ -148,4 +148,4 @@ Ayrıntılar README'de ve `docs/sunum_materyali/Fine_Tuning_Raporu.pdf`'te.
 | `RAG_CACHE=0` | açık | önbelleği kapatır |
 | `RAG_NO_API=1` | kapalı | OpenAI'yi hiç çağırmaz (bedava test) |
 | `QDRANT_MODE=local` | docker | Docker'sız Qdrant (`qdrant_data/`) |
-| `DEFAULT_DATASET` | bge_ft_v2 | sitenin kullandığı arama modeli |
+| `RAG_DATASET` | bge_ft_v3 | sitenin kullandığı arama modeli |

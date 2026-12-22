@@ -1,0 +1,162 @@
+[
+  {
+    "id": 14,
+    "question": "Bahdanau dikkat mekanizması seq2seq modellerindeki hangi darboğazı çözdü?",
+    "searched": "Bahdanau dikkat mekanizması seq2seq modellerindeki hangi darboğazı çözdü?",
+    "dense": 166,
+    "bm25": null,
+    "rrf30": null,
+    "rerank": null,
+    "big": null,
+    "top3": [
+      "d2l_1_giris | Introduction > The Road to Deep Learning",
+      "makale_2014_seq2seq_google | 4 Related work",
+      "d2l_5_attention_ve_transformer | nd Its Normalization > 10.8.1.2 Monotone Alignment"
+    ],
+    "stage": "A: never reaches the reranker (dense/BM25 too low)"
+  },
+  {
+    "id": 22,
+    "question": "RLAIF yönteminde insan tercihleri yerine ne kullanılıyor?",
+    "searched": "RLAIF yönteminde insan tercihleri yerine ne kullanılıyor?",
+    "dense": 20,
+    "bm25": 6,
+    "rrf30": 8,
+    "rerank": 10,
+    "big": 12,
+    "top3": [
+      "makale_2023_rlaif_google | 6 Related Work",
+      "makale_2023_rlaif_google | 1 Introduction",
+      "makale_2022_constitutional_ai_anthropic |  Introduction > 1.2 The Constitutional AI Approach"
+    ],
+    "stage": "B: reaches the reranker but ranked below 8"
+  },
+  {
+    "id": 35,
+    "question": "How does Toolformer learn when and how to call an external API?",
+    "searched": "How does Toolformer learn when and how to call an external API?",
+    "dense": 7,
+    "bm25": 11,
+    "rrf30": 10,
+    "rerank": 13,
+    "big": 13,
+    "top3": [
+      "makale_2023_toolformer_meta | Abstract",
+      "makale_2023_llm_ajan_derlemesi | 2 LLM-based Autonomous Agent Con- struction",
+      "makale_2023_toolformer_meta | 8 Conclusion"
+    ],
+    "stage": "B: reaches the reranker but ranked below 8"
+  },
+  {
+    "id": 38,
+    "question": "REALM, RETRO ve Atlas dil modeline dış bilgiyi nasıl ekliyor?",
+    "searched": "REALM, RETRO ve Atlas dil modeline dış bilgiyi nasıl ekliyor?",
+    "dense": 8,
+    "bm25": 15,
+    "rrf30": 2,
+    "rerank": 19,
+    "big": 23,
+    "top3": [
+      "makale_2023_in_context_ralm_ai21 | 1 Introduction",
+      "makale_2023_in_context_ralm_ai21 | 2 Related Work",
+      "makale_2020_realm_google | 1 Panupong Pasupat 1 Ming-Wei Chang 1"
+    ],
+    "stage": "B: reaches the reranker but ranked below 8"
+  },
+  {
+    "id": 45,
+    "question": "Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniyor?",
+    "searched": "Prefix tuning ve prompt tuning sürekli (soft) promptları nasıl öğreniyor?",
+    "dense": 10,
+    "bm25": 16,
+    "rrf30": 23,
+    "rerank": 19,
+    "big": 26,
+    "top3": [
+      "makale_2021_prompt_tuning_google | Abstract",
+      "makale_2022_med_palm_google | Med-PaLM",
+      "makale_2022_med_palm_google | Med-PaLM > 3.3.3 Instruction prompt tuning"
+    ],
+    "stage": "B: reaches the reranker but ranked below 8"
+  },
+  {
+    "id": 62,
+    "question": "LLM filigranı (watermark) nasıl çalışıyor?",
+    "searched": "LLM filigranı (watermark) nasıl çalışıyor?",
+    "dense": 16,
+    "bm25": 16,
+    "rrf30": 11,
+    "rerank": 20,
+    "big": 35,
+    "top3": [
+      "makale_2023_llm_filigran | 1 Introduction",
+      "makale_2023_yapay_zeka_metni_tespiti |  Details on Spoofing > D.1 Soft Watermark Detector",
+      "makale_2023_yapay_zeka_metni_tespiti | 1 Introduction"
+    ],
+    "stage": "B: reaches the reranker but ranked below 8"
+  },
+  {
+    "id": 74,
+    "question": "Gradient checkpointing hesaplama karşılığında bellekten nasıl tasarruf eder?",
+    "searched": "Gradient checkpointing hesaplama karşılığında bellekten nasıl tasarruf eder?",
+    "dense": 11,
+    "bm25": 52,
+    "rrf30": 18,
+    "rerank": 15,
+    "big": 26,
+    "top3": [
+      "makale_2022_flashattention |  Attention Algorithm With Tiling and Recomputation",
+      "makale_2019_sparse_transformer_openai | 5.4 Saving memory by recomputing attention weights",
+      "makale_2022_flashattention | rithm Details > B.2 Memory-efficient backward pass"
+    ],
+    "stage": "B: reaches the reranker but ranked below 8"
+  },
+  {
+    "id": 76,
+    "question": "GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?",
+    "searched": "GPTQ ve AWQ ağırlıkları 4 bite nasıl sıkıştırıyor?",
+    "dense": 13,
+    "bm25": 27,
+    "rrf30": 22,
+    "rerank": 23,
+    "big": 41,
+    "top3": [
+      "makale_2022_gptq | 5 EXPERIMENTAL VALIDATION",
+      "makale_2023_awq_mit | 4 TINY CHAT > 4.2 Deploy AWQ with TinyChat",
+      "makale_2023_awq_mit | 4 TINY CHAT > 4.2 Deploy AWQ with TinyChat"
+    ],
+    "stage": "B: reaches the reranker but ranked below 8"
+  },
+  {
+    "id": 82,
+    "question": "Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntemleri nasıl sınıflandırılıyor?",
+    "searched": "Adapter, prefix tuning ve LoRA gibi parametre verimli ince ayar yöntemleri nasıl sınıflandırılıyor?",
+    "dense": 13,
+    "bm25": 45,
+    "rrf30": 25,
+    "rerank": 17,
+    "big": 6,
+    "top3": [
+      "makale_2023_llm_derlemesi | F LLM S > 5.3 Parameter-Efficient Model Adaptation",
+      "makale_2023_llm_derlemesi | F LLM S > 5.3 Parameter-Efficient Model Adaptation",
+      "makale_2023_verimli_fine_tuning_rehberi | 4 A Deep Dive into PEFT"
+    ],
+    "stage": "B: reaches the reranker but ranked below 8"
+  },
+  {
+    "id": 87,
+    "question": "peki metin başka kelimelerle yeniden yazılınca filigran bozuluyor mu?",
+    "searched": "LLM filigranında metin başka kelimelerle yeniden yazılınca filigran bozuluyor mu?",
+    "dense": 1,
+    "bm25": null,
+    "rrf30": 1,
+    "rerank": 22,
+    "big": 8,
+    "top3": [
+      "makale_2023_rag_derleme | III. RETRIEVAL > A. Context Curation",
+      "makale_2023_refinedweb_falcon | data Refinement pipeline > G.2 Line-wise filtering",
+      "makale_2023_llm_derlemesi | E - TRAINING > 4.1 Data Collection and Preparation"
+    ],
+    "stage": "B: reaches the reranker but ranked below 8"
+  }
+]

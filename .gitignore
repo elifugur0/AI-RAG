@@ -48,3 +48,10 @@ frontend/static/pdfs
 
 # download.py report
 data/download_report.txt
+yedek_qdrant_v3_21aralik/
+
+# Old reranker model and chunker test output
+backend/finetune/bge-reranker-ai-v1/
+data/chunks/chunks_test.json
+data/chunks/report_test.txt
+*.log
