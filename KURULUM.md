@@ -48,3 +48,14 @@ Bir modeli kullanmak için önce onun Qdrant koleksiyonunu oluştur (30-60 dk), 
 
 Kaynak PDF'ler aynı Release'te `kaynak_pdfler.zip` olarak duruyor.
 `data/pdfs/` boşsa `bash setup.sh` onları kendiliğinden indirip açar; zip'te olmayan makaleler arXiv'den iner.
+
+## Uygulamayı Docker ile çalıştırma (isteğe bağlı)
+
+Önce `bash setup.sh` çalışmış olmalı (PDF, model ve veriler hazır).
+
+- İlk kurulum: `bash dockerStart.sh`
+- Açma: `docker compose --profile app up -d`
+- Kapatma: `docker compose --profile app stop`
+- Adres: http://127.0.0.1:5001 (`start.sh` ile aynı anda çalışmaz)
+
+macOS'ta Docker ekran kartını kullanamadığı için cevaplar yavaş gelir. Mac'te `bash start.sh` kullan.

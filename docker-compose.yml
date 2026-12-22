@@ -8,3 +8,23 @@ services:
       - "6334:6334"
     volumes:
       - ./qdrant_storage:/qdrant/storage
+
+  app:
+    profiles: ["app"]
+    build: .
+    container_name: ai_rag_app
+    depends_on:
+      - qdrant
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      QDRANT_HOST: qdrant
+      APP_HOST: 0.0.0.0
+      RAG_RERANK_DTYPE: float32
+    ports:
+      - "127.0.0.1:5001:5001"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models:ro
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface

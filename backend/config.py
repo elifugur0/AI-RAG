@@ -36,7 +36,7 @@ def cacheEnabled():
 
 
 # qdrant docker'da çalışıyor
-qdrantHost = "localhost"
+qdrantHost = os.getenv("QDRANT_HOST", "localhost")
 qdrantPort = 6333
 qdrantLocalDir = rootDir / "qdrant_data"
 

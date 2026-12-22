@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!backend
+!frontend
+**/__pycache__
+backend/finetune

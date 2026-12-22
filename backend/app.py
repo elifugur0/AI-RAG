@@ -7,6 +7,8 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import os
+
 from flask import Flask, Response, jsonify, redirect, render_template, request, send_from_directory
 
 from config import coverDir, datasets, defaultDataset, frontendDir, pdfDir, rootDir
@@ -292,4 +294,5 @@ if __name__ == "__main__":
     preload()
     print("Open in the browser: http://127.0.0.1:5001")
     print("Answer cache:        http://127.0.0.1:5001/db")
-    app.run(debug=True, use_reloader=False, port=5001)
+    host = os.getenv("APP_HOST", "127.0.0.1")
+    app.run(host=host, debug=host == "127.0.0.1", use_reloader=False, port=5001)
