@@ -9,4 +9,4 @@ maxPerDoc = int(os.environ.get("RAG_MAX_PER_DOC", 3))
 maxChunks = 12
 rrfK = 60
 rerankMode = os.environ.get("RAG_RERANK", "rerank")
-answerStyle = "style6"
+answerStyle = "style14"
