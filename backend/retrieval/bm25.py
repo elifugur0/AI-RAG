@@ -72,7 +72,12 @@ def tokenize(text):
 
 def loadChunks(path=chunksFile):
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        chunks = json.load(f)
+    # şekil açıklamalarını da parçalara ekle
+    figuresFile = path.with_name("figures.json")
+    if path == chunksFile and figuresFile.exists():
+        chunks = chunks + json.loads(figuresFile.read_text(encoding="utf-8"))
+    return chunks
 
 
 def getIndex():

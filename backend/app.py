@@ -219,7 +219,7 @@ def highlightApi():
         else:
             threshold = None
 
-        chosen, ranked, method = highlight.selectSentences(answerSentences, sourceSentences, model, threshold)
+        chosen, ranked, method = highlight.selectSentences(answerSentences, sourceSentences, model, threshold, bool(body.get("shared")))
 
         # terminalde ilk 3 adayın puanı görünsün
         candidates = ranked[:3]
@@ -234,7 +234,7 @@ def highlightApi():
         chosenTexts = []
         for text, score in chosen:
             chosenTexts.append(text)
-        highlightId, page, realPage, top = highlight.highlightPdf(pdfPath, chosenTexts, pageFrom, pageTo)
+        highlightId, page, realPage, top = highlight.highlightPdf(pdfPath, chosenTexts, pageFrom, pageTo, sentence)
     except Exception:
         app.logger.exception("Highlight error")
         return jsonify({"highlight": None, "page": pageFrom})

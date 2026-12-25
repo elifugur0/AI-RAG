@@ -79,16 +79,22 @@ function refSentence(b) {
   const copy = box.cloneNode(true);
   copy.querySelectorAll("button.ref").forEach((r, i) => r.replaceWith(`⟦${i}⟧`));
   const before = copy.textContent
-    .split(`⟦${refs.indexOf(b)}⟧`)[0]
+    .split(`⟦${refs.indexOf(b)}⟧`)[0];
+  const text = before
     .replace(/⟦\d+⟧/g, "")
     .trim()
     .replace(/[.!?;:]+$/, "");
-  const parts = before
+  const parts = text
     .split(/(?<=[.!?])\s+/)
     .map(x => x.trim())
     .filter(Boolean);
 
+  // önceki cümlenin kendi numarası yoksa bu numara ikisini de kapsar
+  const last = parts[parts.length - 1] || "";
+  const head = before.slice(0, before.lastIndexOf(last.slice(0, 20)));
+
   return {
+    shared: parts.length > 1 && !/⟧[.!?;:]?\s*$/.test(head),
     sentence: parts[parts.length - 1] || "",
     previous: parts.length > 1 ? parts[parts.length - 2] : ""
   };

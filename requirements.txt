@@ -6,6 +6,8 @@ sentence-transformers
 rank-bm25
 pdfplumber
 pymupdf
+pymupdf-layout
+onnxruntime
 certifi
 datasets
 accelerate

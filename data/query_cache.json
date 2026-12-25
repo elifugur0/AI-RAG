@@ -1147,5 +1147,202 @@
    "question": "Chain-of-thought prompting nedir ve ne zaman işe yarar?",
    "search": "What is chain-of-thought prompting and when is it effective? chain-of-thought prompting, reasoning, few-shot prompting, intermediate reasoning steps, arithmetic reasoning, zero-shot chain-of-thought"
   }
+ ],
+ "split2|openai/gpt-oss-120b|LoRA nedir, nerelerde kullanılır?": [
+  {
+   "question": "LoRA nedir?",
+   "search": "What is LoRA? low-rank adaptation, parameter-efficient fine-tuning, linear projection, rank decomposition, transformer, fine-tuning"
+  },
+  {
+   "question": "LoRA nerelerde kullanılır?",
+   "search": "Where is LoRA used? applications, large language models, computer vision, speech processing, domain adaptation, model compression, parameter-efficient adaptation"
+  }
+ ],
+ "complete|openai/gpt-oss-120b|Kullanıcı: LoRA nedir, nerelerde kullanılır? / Asistan: Olay şu aslında.\n\nLoRA (Low‑Rank Adaptation), önceden eğitilmiş bir modelin ağırlıklarını (pretrained weights) sabitleyip yalnızca düşük mertebeden (low‑rank) bir güncelleme matrisiyle (ΔW = BA) ince ayar (fine‑tuning) yapan bir parametre‑verimli yöntemdir [1].  \n\n- **Mekanik**: Bir lineer katmanda orijinal ağırlık matrisi **W** dondurulur; sadece iki düşük boyutlu matris **A** ∈ ℝ^{out × r} ve **B** ∈ ℝ^{r × in} (r ≪ min(in,out)) öğrenilir ve model çıktısı h = Wx + α·BAx şeklinde güncellenir [1].  \n- **Parametre tasarrufu**: Tam ince ayarda d × d parametre güncellenirken, LoRA’da yalnızca r(d|RAG halüsinasyonu nasıl azaltır?": "RAG halüsinasyonu nasıl azaltır?",
+ "complete|openai/gpt-oss-120b|Kullanıcı: LoRA nedir, nerelerde kullanılır? / Asistan: Olay şu aslında.\n\nLoRA (Low‑Rank Adaptation), önceden eğitilmiş bir modelin ağırlıklarını (pretrained weights) sabitleyip yalnızca düşük mertebeden (low‑rank) bir güncelleme matrisiyle (ΔW = BA) ince ayar (fine‑tuning) yapan bir parametre‑verimli yöntemdir [1].  \n\n- **Mekanik**: Bir lineer katmanda orijinal ağırlık matrisi **W** dondurulur; sadece iki düşük boyutlu matris **A** ∈ ℝ^{out × r} ve **B** ∈ ℝ^{r × in} (r ≪ min(in,out)) öğrenilir ve model çıktısı h = Wx + α·BAx şeklinde güncellenir [1].  \n- **Parametre tasarrufu**: Tam ince ayarda d × d parametre güncellenirken, LoRA’da yalnızca r(d / Kullanıcı: RAG halüsinasyonu nasıl azaltır? / Asistan: Kısaca şöyle:\n\nRAG, dış veri depolarından alınan belgeleri yanıt üretimine ekleyerek LLM’in bilgi boşluğunu doldurur ve bu sayede halüsinasyon (gerçek dışı çıktı) olasılığını azaltır[1][2].  \n\nBu yaklaşım, “retrieve‑then‑read” (ilk önce al, sonra oku) şeklinde iki aşamalı bir akış izler: ilgili belgeler bir alıcı (retriever) tarafından dış kaynaklardan getirilir, ardından üretici (generator) hem kullanıcı sorusuna hem de getirilen belgelere dayanarak yanıt üretir[1][2].  \n\nAlınan belgeler, tek seferlik (one‑time) bir sorguyla elde edilip doğrudan modele ön ek olarak eklenebilir; bu yöntem, seç|What is chain-of-thought prompting?": "What is chain-of-thought prompting?",
+ "complete|openai/gpt-oss-120b|Kullanıcı: RAG halüsinasyonu nasıl azaltır? / Asistan: Kısaca şöyle:\n\nRAG, dış veri depolarından alınan belgeleri yanıt üretimine ekleyerek LLM’in bilgi boşluğunu doldurur ve bu sayede halüsinasyon (gerçek dışı çıktı) olasılığını azaltır[1][2].  \n\nBu yaklaşım, “retrieve‑then‑read” (ilk önce al, sonra oku) şeklinde iki aşamalı bir akış izler: ilgili belgeler bir alıcı (retriever) tarafından dış kaynaklardan getirilir, ardından üretici (generator) hem kullanıcı sorusuna hem de getirilen belgelere dayanarak yanıt üretir[1][2].  \n\nAlınan belgeler, tek seferlik (one‑time) bir sorguyla elde edilip doğrudan modele ön ek olarak eklenebilir; bu yöntem, seç / Kullanıcı: What is chain-of-thought prompting? / Asistan: Hmm, I like this one. Let me explain.\n\nChain‑of‑thought prompting is a technique that asks a large language model to generate a series of intermediate natural‑language reasoning steps (the “chain of thought”) before producing the final answer [1][2]. These steps are incorporated into the prompt either as demonstrations (few‑shot) or as a simple instruction, guiding the model to articulate its reasoning process [3][4]. In the few‑shot version the prompt consists of triples: input, chain‑of‑thought, output, where the chain‑of‑thought is a short rationale linking the question to the answer [1]. Z|En iyi mantı tarifi nedir?": "En iyi mantı tarifi nedir?",
+ "split2|openai/gpt-oss-120b|LoRA nedir, neden kullanılır?": [
+  {
+   "question": "LoRA nedir ve neden kullanılır?",
+   "search": "What is LoRA and why is it used? low-rank adaptation, parameter-efficient fine-tuning, transformers, rank decomposition, adapter layers, training efficiency"
+  }
+ ],
+ "complete|openai/gpt-oss-120b|Kullanıcı: Orca Max'ta KV cache'in yüzde kaç internal fragmentation'a için kullanılıyor? / Asistan: Bak, olay şu:\n\nOrca (Max) konfigürasyonunda KV cache'in %57.3’ü internal fragmentation (iç parçalanma) nedeniyle boşa harcanıyor. [1] Bu durum, bir isteğin gerçek uzunluğu modelin maksimum uzunluğundan (ör. 2048 token) kısa olduğunda, önceden tahsis edilen blokların kullanılmayan kısmının boş kalmasıyla ortaya çıkar. [2]\n\nBaşka merak ettiğin var mı?|vLLM'de KV cache'in yüzde kaçı token states için kullanılıyor?": "vLLM'de KV cache'in yüzde kaçı token states için kullanılıyor?",
+ "complete|openai/gpt-oss-120b|Kullanıcı: Orca Max'ta KV cache'in yüzde kaç internal fragmentation'a için kullanılıyor? / Asistan: Bak, olay şu:\n\nOrca (Max) konfigürasyonunda KV cache'in %57.3’ü internal fragmentation (iç parçalanma) nedeniyle boşa harcanıyor. [1] Bu durum, bir isteğin gerçek uzunluğu modelin maksimum uzunluğundan (ör. 2048 token) kısa olduğunda, önceden tahsis edilen blokların kullanılmayan kısmının boş kalmasıyla ortaya çıkar. [2]\n\nBaşka merak ettiğin var mı? / Kullanıcı: vLLM'de KV cache'in yüzde kaçı token states için kullanılıyor? / Asistan: Şimdi şöyle…\n\nvLLM’de KV cache’in yaklaşık %96,3’ü token durumları (token states) için kullanılıyor [1].  \n\nBu oran, vLLM’in KV cache’in büyük çoğunluğunu gerçek token temsillerine ayırdığı ve geri kalan bölümlerin çok küçük olduğu anlamına gelir. (Kaynakta diğer sistemlerde bu oran %20‑38 arasında değişirken, vLLM çok daha yüksek bir kullanım oranına sahiptir.)\n\nİyi çalışmalar!|Bahdanau makalesindeki hizalama ısı haritalarında hangi İngilizce ifade Fransızcada ters sırayla eşleşiyor?": "Bahdanau makalesindeki hizalama ısı haritalarında hangi İngilizce ifade Fransızcada ters sırayla eşleşiyor?",
+ "complete|openai/gpt-oss-120b|Kullanıcı: vLLM'de KV cache'in yüzde kaçı token states için kullanılıyor? / Asistan: Şimdi şöyle…\n\nvLLM’de KV cache’in yaklaşık %96,3’ü token durumları (token states) için kullanılıyor [1].  \n\nBu oran, vLLM’in KV cache’in büyük çoğunluğunu gerçek token temsillerine ayırdığı ve geri kalan bölümlerin çok küçük olduğu anlamına gelir. (Kaynakta diğer sistemlerde bu oran %20‑38 arasında değişirken, vLLM çok daha yüksek bir kullanım oranına sahiptir.)\n\nİyi çalışmalar! / Kullanıcı: Bahdanau makalesindeki hizalama ısı haritalarında hangi İngilizce ifade Fransızcada ters sırayla eşleşiyor? / Asistan: Aslında şöyle…\n\nBahdanau ve arkadaşlarının 2015 makalesindeki Figure 3’te, (a) numaralı ısı haritasında ters sırayla eşleşen İngilizce ifade **European Economic Area**’dır; bu ifade, Fransızca karşılığı “zone économique européenne” ile ters yönde hizalanmıştır [1].\n\nBir yer eksik kaldıysa söyle.|RAG'ın kaç farklı tipi var ve birbirinden farkları nedir?": "RAG'ın kaç farklı tipi var ve birbirinden farkları nedir?",
+ "split2|openai/gpt-oss-120b|RAG'ın kaç farklı tipi var ve birbirinden farkları nedir?": [
+  {
+   "question": "RAG'ın kaç farklı tipi var ve birbirinden farkları nedir?",
+   "search": "How many different types of Retrieval-Augmented Generation (RAG) are there and what are their differences? retrieval, dense retrieval, sparse retrieval, hybrid retrieval, cross-encoder, bi-encoder"
+  }
+ ],
+ "complete|openai/gpt-oss-120b|Kullanıcı: Bahdanau makalesindeki hizalama ısı haritalarında hangi İngilizce ifade Fransızcada ters sırayla eşleşiyor? / Asistan: Aslında şöyle…\n\nBahdanau ve arkadaşlarının 2015 makalesindeki Figure 3’te, (a) numaralı ısı haritasında ters sırayla eşleşen İngilizce ifade **European Economic Area**’dır; bu ifade, Fransızca karşılığı “zone économique européenne” ile ters yönde hizalanmıştır [1].\n\nBir yer eksik kaldıysa söyle. / Kullanıcı: RAG'ın kaç farklı tipi var ve birbirinden farkları nedir? / Asistan: Olay şu aslında.\n\nRAG üç farklı tipte sınıflandırılır: **Naive RAG**, **Advanced RAG** ve **Modular RAG** [1].\n\n- **Naive RAG** en temel biçimdir; bir sorgu dış veri tabanından alınan belgelerle birleştirilir ve LLM’ye tek bir prompt olarak sunulur. Bu yapı, dış bilgi eklemede basit ama sıkça güncellik, ölçeklenebilirlik ve kaynak seçimi gibi sınırlamalara sahiptir [1].\n\n- **Advanced RAG**, Naive RAG’in bu sınırlamalarını gidermek üzere geliştirilmiştir. Daha iyi belge seçimi, yeniden‑sıralama, ince ayar (fine‑tuning) ve pekiştirmeli öğrenme (RLHF) gibi tekniklerle retrieval‑generation entegra|How to RAG process applied to question answering?": "How to RAG process applied to question answering?",
+ "complete|openai/gpt-oss-120b|Kullanıcı: RAG'ın kaç farklı tipi var ve birbirinden farkları nedir? / Asistan: Olay şu aslında.\n\nRAG üç farklı tipte sınıflandırılır: **Naive RAG**, **Advanced RAG** ve **Modular RAG** [1].\n\n- **Naive RAG** en temel biçimdir; bir sorgu dış veri tabanından alınan belgelerle birleştirilir ve LLM’ye tek bir prompt olarak sunulur. Bu yapı, dış bilgi eklemede basit ama sıkça güncellik, ölçeklenebilirlik ve kaynak seçimi gibi sınırlamalara sahiptir [1].\n\n- **Advanced RAG**, Naive RAG’in bu sınırlamalarını gidermek üzere geliştirilmiştir. Daha iyi belge seçimi, yeniden‑sıralama, ince ayar (fine‑tuning) ve pekiştirmeli öğrenme (RLHF) gibi tekniklerle retrieval‑generation entegra / Kullanıcı: How to RAG process applied to question answering? / Asistan: Let's see, let's see…\n\nIn question answering, a Retrieval‑Augmented Generation (RAG) system first retrieves relevant passages from a knowledge base and then generates a response conditioned on both the user query and those passages [1].\n\n- **Encode query:** The user’s question is encoded into a vector q(x) by a query encoder, which will be used for similarity search in the document index [2].  \n- **Retrieve documents:** A dense retriever (e.g., using Maximum Inner Product Search) returns the top‑k passages most similar to the query vector [1][2].  \n- **Build prompt:** The original question and|Bir RAG projesinde embedding ve vectorization işlemleri nasıl yapılıyor,açıkla.": "Bir RAG projesinde embedding ve vectorization işlemleri nasıl yapılıyor, açıkla.",
+ "split2|openai/gpt-oss-120b|Bir RAG projesinde embedding ve vectorization işlemleri nasıl yapılıyor, açıkla.": [
+  {
+   "question": "RAG projesinde embedding işlemi nasıl yapılır?",
+   "search": "embedding process in RAG project, dense retrieval, text encoder, sentence transformer, tokenization, pre-trained language model, vector representation"
+  },
+  {
+   "question": "RAG projesinde vectorization işlemi nasıl gerçekleştirilir?",
+   "search": "vectorization in RAG project, vector store, FAISS, Annoy, similarity search, indexing, high-dimensional vectors, nearest neighbor search"
+  }
+ ],
+ "split2|gpt-5.6-luna|Bir RAG projesinde embedding ve vectorization işlemleri nasıl yapılıyor, açıkla": [
+  {
+   "question": "Bir RAG projesinde embedding işlemi nasıl yapılır?",
+   "search": "How is embedding performed in a retrieval-augmented generation (RAG) project? text embeddings, embedding model, semantic representation, tokenization, dense vectors, cosine similarity"
+  },
+  {
+   "question": "Bir RAG projesinde vectorization işlemi nasıl yapılır?",
+   "search": "How is vectorization performed in a retrieval-augmented generation (RAG) project? vector database, vector index, dense vector, chunking, metadata, nearest-neighbor search"
+  }
+ ],
+ "split2|gpt-5.6-luna|Attention Is All You Need makalesindeki Tablo 2'ye göre Transformer (big) modelinin İngilizce–Almanca BLEU skoru ve eğitim maliyeti kaç? ConvS2S Ensemble ile karşılaştır.": [
+  {
+   "question": "Attention Is All You Need makalesindeki Tablo 2'ye göre Transformer (big) modelinin İngilizce–Almanca BLEU skoru ve eğitim maliyeti nedir?",
+   "search": "What are the English-German BLEU score and training cost of the Transformer (big) model in Table 2 of Attention Is All You Need? Transformer big, WMT 2014 English-German, BLEU, training cost, GPU hours"
+  },
+  {
+   "question": "Attention Is All You Need makalesindeki Tablo 2'ye göre ConvS2S Ensemble modelinin İngilizce–Almanca BLEU skoru ve eğitim maliyeti nedir ve Transformer (big) ile nasıl karşılaştırılır?",
+   "search": "What are the English-German BLEU score and training cost of the ConvS2S Ensemble in Table 2 of Attention Is All You Need, and how does it compare with Transformer big? ConvS2S Ensemble, WMT 2014 English-German, BLEU, training cost, GPU hours, sequence-to-sequence"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: Attention Is All You Need makalesindeki Tablo 2'ye göre Transformer (big) modelinin İngilizce–Almanca BLEU skoru ve eğitim maliyeti kaç? ConvS2S Ensemble ile karşılaştır. / Asistan: Tamamdır, bakalım.\n\nTransformer (big) modelinin İngilizce–Almanca (EN-DE) BLEU skoru **28,4**, eğitim maliyeti ise **2,3 × 10¹⁹ FLOPs**’tur. [1]\n\nConvS2S Ensemble ile karşılaştırıldığında, Transformer (big) **2,04 BLEU puanı daha yüksek** skor elde eder: ConvS2S Ensemble’ın skoru **26,36**’dır. [1] Eğitim maliyeti ConvS2S Ensemble için **7,7 × 10¹⁹ FLOPs** olduğundan, Transformer (big)’in maliyeti yaklaşık **3,35 kat daha düşüktür**. [1]\n\nTakılırsan birlikte çözeriz.|vLLM makalesindeki Şekil 2'ye göre Orca (Pow2) sisteminde belleğin en büyük israfı hangi türden ve yüzde kaç?": "vLLM makalesindeki Şekil 2'ye göre Orca (Pow2) sisteminde belleğin en büyük israfı hangi türden ve yüzde kaç?",
+ "split2|gpt-5.6-luna|vLLM makalesindeki Şekil 2'ye göre Orca (Pow2) sisteminde belleğin en büyük israfı hangi türden ve yüzde kaç?": [
+  {
+   "question": "vLLM makalesindeki Şekil 2'ye göre Orca (Pow2) sisteminde en büyük bellek israfı türü nedir ve oranı yüzde kaçtır?",
+   "search": "What is the largest type of memory waste in the Orca (Pow2) system according to Figure 2 of the vLLM paper? memory waste, KV cache, internal fragmentation, external fragmentation, reserved memory"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: Bir RAG projesinde embedding ve vectorization işlemleri nasıl yapılıyor, açıkla / Asistan: Evet, buna bakalım.\n\nBir RAG projesinde embedding ve vektörleştirme (vectorization), belgeleri aranabilir sayısal temsillere dönüştürüp kullanıcı sorgusuyla karşılaştırma sürecidir. Bu işlem iki akıştan oluşur: verilerin önceden işlenip saklandığı ingestion path ve sorgunun depolanmış vektörlerle eşleştirildiği query path. [1]\n\n- **Belgelerin hazırlanması:** Bir loader belgeleri toplar, splitter metni paragraf gibi daha küçük parçalara ayırır ve embedding modeli her parçayı bir vektör embedding’e dönüştürür. Vektör veritabanı, bu vektörü kaynak metinle birlikte saklar. [2] Ham verinin PDF, HTM / Kullanıcı: Attention Is All You Need makalesindeki Tablo 2'ye göre Transformer (big) modelinin İngilizce–Almanca BLEU skoru ve eğitim maliyeti kaç? ConvS2S Ensemble ile karşılaştır. / Asistan: Hmm, güzel soru aslında.\n\nTransformer (big) modelinin İngilizce–Almanca (EN-DE) BLEU skoru **28,4**, eğitim maliyeti ise **2,3 × 10¹⁹ FLOPs**’tur. [1]\n\nConvS2S Ensemble ile karşılaştırıldığında, Transformer (big) **2,04 BLEU puanı daha yüksek** skor elde eder: ConvS2S Ensemble’ın skoru **26,36**’dır. [1] Eğitim maliyeti ConvS2S Ensemble için **7,7 × 10¹⁹ FLOPs** olduğundan, Transformer (big)’in maliyeti yaklaşık **3,35 kat daha düşüktür**. [1]\n\nBaşka bir açıdan bakmak istersen söyle.|ColBERT makalesindeki Tablo 1'e göre ColBERT (re-rank) modelinin MS MARCO MRR@10 değeri kaç? BERT base ile karşılaştır.": "ColBERT makalesindeki Tablo 1'e göre ColBERT (re-rank) modelinin MS MARCO MRR@10 değeri kaç? BERT base ile karşılaştır.",
+ "split2|gpt-5.6-luna|ColBERT makalesindeki Tablo 1'e göre ColBERT (re-rank) modelinin MS MARCO MRR@10 değeri kaç? BERT base ile karşılaştır.": [
+  {
+   "question": "ColBERT (re-rank) modelinin ColBERT makalesi Tablo 1'deki MS MARCO MRR@10 değeri kaçtır?",
+   "search": "What is the MS MARCO MRR@10 score of the ColBERT (re-rank) model in Table 1 of the ColBERT paper? ColBERT, re-ranking, MS MARCO, MRR@10, Table 1, neural information retrieval"
+  },
+  {
+   "question": "BERT base modelinin ColBERT makalesi Tablo 1'deki MS MARCO MRR@10 değeri kaçtır ve ColBERT (re-rank) ile karşılaştırıldığında nasıldır?",
+   "search": "What is the MS MARCO MRR@10 score of BERT base in Table 1 of the ColBERT paper, and how does it compare with ColBERT (re-rank)? BERT base, ColBERT, MS MARCO, MRR@10, re-ranking, neural information retrieval"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: Attention Is All You Need makalesindeki Tablo 2'ye göre Transformer (big) modelinin İngilizce–Almanca BLEU skoru ve eğitim maliyeti kaç? ConvS2S Ensemble ile karşılaştır. / Asistan: Hmm, güzel soru aslında.\n\nTransformer (big) modelinin İngilizce–Almanca (EN-DE) BLEU skoru **28,4**, eğitim maliyeti ise **2,3 × 10¹⁹ FLOPs**’tur. [1]\n\nConvS2S Ensemble ile karşılaştırıldığında, Transformer (big) **2,04 BLEU puanı daha yüksek** skor elde eder: ConvS2S Ensemble’ın skoru **26,36**’dır. [1] Eğitim maliyeti ConvS2S Ensemble için **7,7 × 10¹⁹ FLOPs** olduğundan, Transformer (big)’in maliyeti yaklaşık **3,35 kat daha düşüktür**. [1]\n\nBaşka bir açıdan bakmak istersen söyle. / Kullanıcı: ColBERT makalesindeki Tablo 1'e göre ColBERT (re-rank) modelinin MS MARCO MRR@10 değeri kaç? BERT base ile karşılaştır. / Asistan: Tamam, biraz açayım.\n\nColBERT (re-rank) modelinin MS MARCO MRR@10 değeri **Dev setinde 34.9**, Eval setinde ise **34.9**’dur. [1]\n\nBERT base ile karşılaştırıldığında, Tablo 1’deki BERT base karşılığı olan **BERT (our training)** Dev MRR@10 değeri **36.0**’dır; dolayısıyla ColBERT (re-rank), bu değerin **1.1 puan altındadır**. [1]\n\nBir örnek daha ister misin?|RoBERTa makalesinde SQuAD sonuçları tablosunda RoBERTa modelinin SQuAD 2.0 F1 skoru kaç? XLNet ile karşılaştır.": "RoBERTa makalesinde SQuAD sonuçları tablosunda RoBERTa modelinin SQuAD 2.0 F1 skoru kaç? XLNet ile karşılaştır.",
+ "split2|gpt-5.6-luna|RoBERTa makalesinde SQuAD sonuçları tablosunda RoBERTa modelinin SQuAD 2.0 F1 skoru kaç? XLNet ile karşılaştır.": [
+  {
+   "question": "RoBERTa modelinin SQuAD 2.0 F1 skoru kaçtır?",
+   "search": "What is RoBERTa's SQuAD 2.0 F1 score? RoBERTa, SQuAD 2.0, F1 score, question answering, benchmark results"
+  },
+  {
+   "question": "XLNet modelinin SQuAD 2.0 F1 skoru kaçtır?",
+   "search": "What is XLNet's SQuAD 2.0 F1 score? XLNet, SQuAD 2.0, F1 score, question answering, benchmark comparison"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: ColBERT makalesindeki Tablo 1'e göre ColBERT (re-rank) modelinin MS MARCO MRR@10 değeri kaç? BERT base ile karşılaştır. / Asistan: Tamam, biraz açayım.\n\nColBERT (re-rank) modelinin MS MARCO MRR@10 değeri **Dev setinde 34.9**, Eval setinde ise **34.9**’dur. [1]\n\nBERT base ile karşılaştırıldığında, Tablo 1’deki BERT base karşılığı olan **BERT (our training)** Dev MRR@10 değeri **36.0**’dır; dolayısıyla ColBERT (re-rank), bu değerin **1.1 puan altındadır**. [1]\n\nBir örnek daha ister misin? / Kullanıcı: RoBERTa makalesinde SQuAD sonuçları tablosunda RoBERTa modelinin SQuAD 2.0 F1 skoru kaç? XLNet ile karşılaştır. / Asistan: Hmm, peki.\n\nRoBERTa’nın SQuAD 2.0 geliştirme (dev) setindeki F1 skoru **89.4**’tür. XLNet’in F1 skoru ise **88.8**’dir. [1]\n\nBuna göre RoBERTa, XLNet’ten **0.6 F1 puanı** daha yüksektir. [1]\n\nKolay gelsin, sorularını beklerim.|Sentence-BERT makalesindeki STS benchmark tablosunda SBERT-NLI-large ve BERT-STSb-large skorları kaç?": "Sentence-BERT makalesindeki STS benchmark tablosunda SBERT-NLI-large ve BERT-STSb-large skorları kaç?",
+ "split2|gpt-5.6-luna|Sentence-BERT makalesindeki STS benchmark tablosunda SBERT-NLI-large ve BERT-STSb-large skorları kaç?": [
+  {
+   "question": "Sentence-BERT makalesindeki STS benchmark tablosunda SBERT-NLI-large skoru kaçtır?",
+   "search": "What is the SBERT-NLI-large score in the STS benchmark table of the Sentence-BERT paper? Sentence-BERT, SBERT-NLI-large, semantic textual similarity, STS benchmark, Spearman correlation, sentence embeddings"
+  },
+  {
+   "question": "Sentence-BERT makalesindeki STS benchmark tablosunda BERT-STSb-large skoru kaçtır?",
+   "search": "What is the BERT-STSb-large score in the STS benchmark table of the Sentence-BERT paper? Sentence-BERT, BERT-STSb-large, semantic textual similarity, STS benchmark, Spearman correlation, sentence embeddings"
+  }
+ ],
+ "translate|gpt-5.6|Sentence-BERT makalesindeki STS benchmark tablosunda SBERT-NLI-large ve BERT-STSb-large skorları kaç?": "Sentence-BERT paper STS benchmark table SBERT-NLI-large and BERT-STSb-large scores, semantic textual similarity, Spearman correlation, sentence embeddings, STS datasets, evaluation results.",
+ "complete|gpt-5.6|Kullanıcı: RoBERTa makalesinde SQuAD sonuçları tablosunda RoBERTa modelinin SQuAD 2.0 F1 skoru kaç? XLNet ile karşılaştır. / Asistan: Hmm, peki.\n\nRoBERTa’nın SQuAD 2.0 geliştirme (dev) setindeki F1 skoru **89.4**’tür. XLNet’in F1 skoru ise **88.8**’dir. [1]\n\nBuna göre RoBERTa, XLNet’ten **0.6 F1 puanı** daha yüksektir. [1]\n\nKolay gelsin, sorularını beklerim. / Kullanıcı: Sentence-BERT makalesindeki STS benchmark tablosunda SBERT-NLI-large ve BERT-STSb-large skorları kaç?|DistilBERT makalesindeki GLUE tablosuna göre DistilBERT'in genel skoru ve SST-2 skoru kaç? BERT-base ile karşılaştır.": "DistilBERT makalesindeki GLUE tablosuna göre DistilBERT'in genel skoru ve SST-2 skoru kaç? BERT-base ile karşılaştır.",
+ "split2|gpt-5.6-luna|DistilBERT makalesindeki GLUE tablosuna göre DistilBERT'in genel skoru ve SST-2 skoru kaç? BERT-base ile karşılaştır.": [
+  {
+   "question": "DistilBERT'in GLUE tablosundaki genel skoru ve SST-2 skoru kaçtır?",
+   "search": "What are DistilBERT's overall GLUE score and SST-2 score in the GLUE results table? DistilBERT, GLUE benchmark, SST-2, average score, evaluation results"
+  },
+  {
+   "question": "BERT-base'in GLUE tablosundaki genel skoru ve SST-2 skoru kaçtır?",
+   "search": "What are BERT-base's overall GLUE score and SST-2 score in the GLUE results table? BERT-base, GLUE benchmark, SST-2, average score, evaluation results"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: Sentence-BERT makalesindeki STS benchmark tablosunda SBERT-NLI-large ve BERT-STSb-large skorları kaç? / Kullanıcı: DistilBERT makalesindeki GLUE tablosuna göre DistilBERT'in genel skoru ve SST-2 skoru kaç? BERT-base ile karşılaştır. / Asistan: Peki, şöyle başlayalım.\n\nDistilBERT’in GLUE tablosundaki genel skoru **77.0**, SST-2 skoru ise **91.3**’tür. [1]\n\nBERT-base ile karşılaştırıldığında genel skor **79.5**, SST-2 skoru **92.7**’dir. [1] Buna göre DistilBERT, genel GLUE skorunda BERT-base’in **2.5 puan**, SST-2’de ise **1.4 puan** gerisindedir.\n\nBaşka bir şey var mı?|ResNet makalesinde ImageNet tablosuna göre ResNet-152 modelinin top-1 ve top-5 hata oranı kaç?": "ResNet makalesinde ImageNet tablosuna göre ResNet-152 modelinin top-1 ve top-5 hata oranı kaç?",
+ "split2|gpt-5.6-luna|ResNet makalesinde ImageNet tablosuna göre ResNet-152 modelinin top-1 ve top-5 hata oranı kaç?": [
+  {
+   "question": "ResNet makalesindeki ImageNet tablosuna göre ResNet-152 modelinin top-1 hata oranı kaçtır?",
+   "search": "What is the top-1 error rate of ResNet-152 in the ImageNet table of the ResNet paper? ResNet-152, ImageNet, top-1 error, classification error, deep residual network"
+  },
+  {
+   "question": "ResNet makalesindeki ImageNet tablosuna göre ResNet-152 modelinin top-5 hata oranı kaçtır?",
+   "search": "What is the top-5 error rate of ResNet-152 in the ImageNet table of the ResNet paper? ResNet-152, ImageNet, top-5 error, classification error, deep residual network"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: DistilBERT makalesindeki GLUE tablosuna göre DistilBERT'in genel skoru ve SST-2 skoru kaç? BERT-base ile karşılaştır. / Asistan: Peki, şöyle başlayalım.\n\nDistilBERT’in GLUE tablosundaki genel skoru **77.0**, SST-2 skoru ise **91.3**’tür. [1]\n\nBERT-base ile karşılaştırıldığında genel skor **79.5**, SST-2 skoru **92.7**’dir. [1] Buna göre DistilBERT, genel GLUE skorunda BERT-base’in **2.5 puan**, SST-2’de ise **1.4 puan** gerisindedir.\n\nBaşka bir şey var mı? / Kullanıcı: ResNet makalesinde ImageNet tablosuna göre ResNet-152 modelinin top-1 ve top-5 hata oranı kaç? / Asistan: Hmm, dur düşüneyim…\n\nResNet-152’nin ImageNet doğrulama tablosundaki hata oranları:\n\n- **Top-1 hata oranı:** %19,38\n- **Top-5 hata oranı:** %4,49 [1]\n\nUmarım aradığın buydu.|LoRA makalesindeki Tablo 4'e göre GPT-3 (LoRA) modelinin MNLI-matched doğruluğu kaç? Fine-tuning ile karşılaştır.": "LoRA makalesindeki Tablo 4'e göre GPT-3 (LoRA) modelinin MNLI-matched doğruluğu kaç? Fine-tuning ile karşılaştır.",
+ "split2|gpt-5.6-luna|LoRA makalesindeki Tablo 4'e göre GPT-3 (LoRA) modelinin MNLI-matched doğruluğu kaç? Fine-tuning ile karşılaştır.": [
+  {
+   "question": "LoRA makalesindeki Tablo 4'e göre GPT-3 (LoRA) modelinin MNLI-matched doğruluğu kaçtır?",
+   "search": "What is the MNLI-matched accuracy of GPT-3 fine-tuned with LoRA according to Table 4 of the LoRA paper? LoRA, GPT-3, MNLI-matched, accuracy, parameter-efficient fine-tuning, GLUE benchmark"
+  },
+  {
+   "question": "LoRA makalesindeki Tablo 4'e göre GPT-3 modelinin tam fine-tuning ile MNLI-matched doğruluğu kaçtır ve LoRA ile nasıl karşılaştırılır?",
+   "search": "What is the MNLI-matched accuracy of GPT-3 with full fine-tuning according to Table 4 of the LoRA paper, and how does it compare with LoRA? full fine-tuning, GPT-3, MNLI-matched, accuracy, GLUE benchmark, parameter-efficient fine-tuning"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: ResNet makalesinde ImageNet tablosuna göre ResNet-152 modelinin top-1 ve top-5 hata oranı kaç? / Asistan: Hmm, dur düşüneyim…\n\nResNet-152’nin ImageNet doğrulama tablosundaki hata oranları:\n\n- **Top-1 hata oranı:** %19,38\n- **Top-5 hata oranı:** %4,49 [1]\n\nUmarım aradığın buydu. / Kullanıcı: LoRA makalesindeki Tablo 4'e göre GPT-3 (LoRA) modelinin MNLI-matched doğruluğu kaç? Fine-tuning ile karşılaştır. / Asistan: Hmm, evet…\n\nTablo 4’e göre GPT-3 (LoRA) modelinin MNLI-matched doğruluğu **%91,7**’dir. Tam fine-tuning (GPT-3 (FT)) ile elde edilen doğruluk ise **%89,5**’tir. [1]\n\nBuna göre LoRA, fine-tuning’e kıyasla **2,2 yüzde puan daha yüksek** doğruluk sağlamıştır. Makale ayrıca LoRA’nın üç veri kümesinin tamamında fine-tuning temel çizgisini yakaladığını veya aştığını belirtir. [1]\n\nBence güzel bir konu, devamına da bak.|RAG makalesindeki açık alan soru cevaplama tablosunda RAG-Sequence modelinin WebQuestions ve CuratedTrec skorları kaç?": "RAG makalesindeki açık alan soru cevaplama tablosunda RAG-Sequence modelinin WebQuestions ve CuratedTrec skorları kaç?",
+ "split2|gpt-5.6-luna|RAG makalesindeki açık alan soru cevaplama tablosunda RAG-Sequence modelinin WebQuestions ve CuratedTrec skorları kaç?": [
+  {
+   "question": "RAG-Sequence modelinin WebQuestions veri kümesindeki skoru kaçtır?",
+   "search": "What is the RAG-Sequence model score on the WebQuestions dataset? RAG paper, open-domain question answering, retrieval-augmented generation, WebQuestions, exact match"
+  },
+  {
+   "question": "RAG-Sequence modelinin CuratedTrec veri kümesindeki skoru kaçtır?",
+   "search": "What is the RAG-Sequence model score on the CuratedTrec dataset? RAG paper, open-domain question answering, retrieval-augmented generation, CuratedTrec, exact match"
+  }
+ ],
+ "translate|gpt-5.6|RAG makalesindeki açık alan soru cevaplama tablosunda RAG-Sequence modelinin WebQuestions ve CuratedTrec skorları kaç?": "RAG paper open-domain question answering results table: RAG-Sequence model scores on WebQuestions and CuratedTrec; Retrieval-Augmented Generation, exact match (EM), test set performance, knowledge-intensive NLP, benchmark evaluation.",
+ "split2|gpt-5.6-luna|DistilBERT'in GLUE skoru ve SST-2 skoru kaç?": [
+  {
+   "question": "DistilBERT'in GLUE skoru kaçtır?",
+   "search": "What is DistilBERT's GLUE score? GLUE benchmark, natural language understanding, benchmark score, task average, DistilBERT"
+  },
+  {
+   "question": "DistilBERT'in SST-2 skoru kaçtır?",
+   "search": "What is DistilBERT's SST-2 score? Stanford Sentiment Treebank, sentiment classification, GLUE task, accuracy, DistilBERT"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: ResNet makalesinde ImageNet tablosuna göre ResNet-152 modelinin top-1 ve top-5 hata oranı kaç? / Asistan: Tamam, ne sorduğunu anladım.\n\nResNet-152’nin ImageNet doğrulama tablosundaki hata oranları:\n\n- **Top-1 hata oranı:** %19,38\n- **Top-5 hata oranı:** %4,49 [1]\n\nUmarım anlatabilmişimdir. / Kullanıcı: LoRA makalesindeki Tablo 4'e göre GPT-3 (LoRA) modelinin MNLI-matched doğruluğu kaç? Fine-tuning ile karşılaştır. / Asistan: Olur, anlatayım.\n\nTablo 4’e göre GPT-3 (LoRA) modelinin MNLI-matched doğruluğu **%91,7**’dir. Tam fine-tuning (GPT-3 (FT)) ile elde edilen doğruluk ise **%89,5**’tir. [1]\n\nBuna göre LoRA, fine-tuning’e kıyasla **2,2 yüzde puan daha yüksek** doğruluk sağlamıştır. Makale ayrıca LoRA’nın üç veri kümesinin tamamında fine-tuning temel çizgisini yakaladığını veya aştığını belirtir. [1]\n\nİstersen örnekle de anlatırım.|DPR makalesindeki Tablo 2'ye göre Natural Questions veri kümesinde BM25 ve DPR'ın top-20 retrieval accuracy değerleri kaç?": "DPR makalesindeki Tablo 2'ye göre Natural Questions veri kümesinde BM25 ve DPR'ın top-20 retrieval accuracy değerleri kaç?",
+ "split2|gpt-5.6-luna|DPR makalesindeki Tablo 2'ye göre Natural Questions veri kümesinde BM25 ve DPR'ın top-20 retrieval accuracy değerleri kaç?": [
+  {
+   "question": "DPR makalesindeki Tablo 2'ye göre Natural Questions veri kümesinde BM25 ve DPR'ın top-20 retrieval accuracy değerleri kaçtır?",
+   "search": "What are the BM25 and DPR top-20 retrieval accuracy values on the Natural Questions dataset in Table 2 of the DPR paper? Dense Passage Retrieval, BM25, Natural Questions, top-k retrieval accuracy, open-domain question answering"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: DPR makalesindeki Tablo 2'ye göre Natural Questions veri kümesinde BM25 ve DPR'ın top-20 retrieval accuracy değerleri kaç? / Asistan: Kısaca şöyle:\n\nNatural Questions veri kümesinde top-20 retrieval accuracy değerleri:\n\n- **BM25:** %59,1\n- **DPR:** %78,4 [1]\n\nKaynaklara da bir göz at bence.|ELECTRA makalesine göre ELECTRA-Large modelinin SQuAD 2.0 F1 skoru kaç? RoBERTa ve XLNet ile karşılaştır.": "ELECTRA makalesine göre ELECTRA-Large modelinin SQuAD 2.0 F1 skoru kaç? RoBERTa ve XLNet ile karşılaştır.",
+ "split2|gpt-5.6-luna|ELECTRA makalesine göre ELECTRA-Large modelinin SQuAD 2.0 F1 skoru kaç? RoBERTa ve XLNet ile karşılaştır.": [
+  {
+   "question": "ELECTRA-Large modelinin SQuAD 2.0 F1 skoru kaçtır?",
+   "search": "ELECTRA-Large SQuAD 2.0 F1 score, ELECTRA paper, extractive question answering, benchmark results"
+  },
+  {
+   "question": "RoBERTa modelinin SQuAD 2.0 F1 skoru kaçtır?",
+   "search": "RoBERTa SQuAD 2.0 F1 score, RoBERTa paper, extractive question answering, benchmark comparison"
+  },
+  {
+   "question": "XLNet modelinin SQuAD 2.0 F1 skoru kaçtır?",
+   "search": "XLNet SQuAD 2.0 F1 score, XLNet paper, extractive question answering, benchmark comparison"
+  }
+ ],
+ "complete|gpt-5.6|Kullanıcı: ELECTRA makalesine göre ELECTRA-Large modelinin SQuAD 2.0 F1 skoru kaç? RoBERTa ve XLNet ile karşılaştır. / Asistan: Şöyle ki…\n\nELECTRA makalesindeki tabloda **ELECTRA-Large** adı yerine 335M parametreli **ELECTRA-1.75M** modeli listeleniyor; bu modelin SQuAD 2.0 test F1 skoru **91,4**. Geliştirme (dev) setindeki F1 skoru ise **90,6**. [1]\n\nKarşılaştırma:\n\n- **XLNet:** SQuAD 2.0 dev F1 skoru **90,6**, test F1 skoru **90,7**. [1]\n- **RoBERTa:** SQuAD 2.0 dev F1 skoru **89,4**, test F1 skoru **89,8**. [1][2]\n\nBuna göre ELECTRA-1.75M, test setinde XLNet’i **0,7**, RoBERTa’yı **1,6 F1 puanı** ile geçiyor. Dev setinde ise XLNet ile aynı skoru alırken RoBERTa’dan **1,2 puan** daha yüksek sonuç veriyor. [1]\n\nİşte b|supervisor model nedir, nasıl eğitilir kanka": "supervisor model nedir, nasıl eğitilir kanka",
+ "split2|gpt-5.6-luna|supervisor model nedir, nasıl eğitilir kanka": [
+  {
+   "question": "Supervisor model nedir ve nasıl eğitilir?",
+   "search": "What is a supervisor model and how is it trained? supervised learning, labeled data, teacher model, loss function, gradient descent, fine-tuning"
+  }
+ ],
+ "translate|gpt-5.6|supervisor model nedir, nasıl eğitilir kanka": "Supervisor model definition and training in large language model alignment; AI oversight, supervised learning, human feedback, preference data, reward modeling, process supervision, RLHF.",
+ "complete|gpt-5.6|Kullanıcı: ELECTRA makalesine göre ELECTRA-Large modelinin SQuAD 2.0 F1 skoru kaç? RoBERTa ve XLNet ile karşılaştır. / Asistan: Şöyle ki…\n\nELECTRA makalesindeki tabloda **ELECTRA-Large** adı yerine 335M parametreli **ELECTRA-1.75M** modeli listeleniyor; bu modelin SQuAD 2.0 test F1 skoru **91,4**. Geliştirme (dev) setindeki F1 skoru ise **90,6**. [1]\n\nKarşılaştırma:\n\n- **XLNet:** SQuAD 2.0 dev F1 skoru **90,6**, test F1 skoru **90,7**. [1]\n- **RoBERTa:** SQuAD 2.0 dev F1 skoru **89,4**, test F1 skoru **89,8**. [1][2]\n\nBuna göre ELECTRA-1.75M, test setinde XLNet’i **0,7**, RoBERTa’yı **1,6 F1 puanı** ile geçiyor. Dev setinde ise XLNet ile aynı skoru alırken RoBERTa’dan **1,2 puan** daha yüksek sonuç veriyor. [1]\n\nİşte b / Kullanıcı: supervisor model nedir, nasıl eğitilir kanka / Asistan: Peki, hemen anlatayım.\n\n**Supervisor model**, başka bir modelin ürettiği çıktıları değerlendirerek ona bir öğrenme sinyali sağlayan modeldir; kaynaklarda bu rol çoğunlukla **ödül modeli (reward model)** veya **tercih modeli (preference model)** tarafından üstlenilir. Örneğin büyük bir ödül modeli, daha küçük modellerin eğitimini denetlemek için kullanılabilir. [1]\n\nEğitimi genellikle şu şekilde ilerler:\n\n- **Tercih verisi oluşturma:** Aynı istem için üretilmiş iki yanıt toplanır ve insan değerlendiriciler hangi yanıtı tercih ettiklerini belirtir. Tercih modeli, verilen istem ve yanıt çiftinden|Mistral 7B, MMLU ve GSM8K'da LLaMA 2 13B'ye göre nasıl sonuç almış?": "Mistral 7B, MMLU ve GSM8K'da LLaMA 2 13B'ye göre nasıl sonuç almış?",
+ "split2|gpt-5.6-luna|Mistral 7B, MMLU ve GSM8K'da LLaMA 2 13B'ye göre nasıl sonuç almış?": [
+  {
+   "question": "Mistral 7B, MMLU benchmarkında LLaMA 2 13B'ye göre nasıl sonuç almıştır?",
+   "search": "How does Mistral 7B compare with LLaMA 2 13B on the MMLU benchmark? MMLU, 7B, 13B, zero-shot evaluation, few-shot evaluation, accuracy"
+  },
+  {
+   "question": "Mistral 7B, GSM8K benchmarkında LLaMA 2 13B'ye göre nasıl sonuç almıştır?",
+   "search": "How does Mistral 7B compare with LLaMA 2 13B on the GSM8K benchmark? GSM8K, 7B, 13B, mathematical reasoning, chain-of-thought, accuracy"
+  }
  ]
 }

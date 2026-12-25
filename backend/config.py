@@ -26,6 +26,13 @@ queryModel = os.getenv("QUERY_MODEL", "gpt-5.6")
 splitModel = os.getenv("SPLIT_MODEL", "gpt-5.6-luna")
 
 
+# LLM=groq verilirse cevaplar ücretsiz Groq modelinden gelir
+if os.getenv("LLM") == "groq":
+    openaiApiKey = os.getenv("GROQ_API_KEY")
+    os.environ["OPENAI_BASE_URL"] = "https://api.groq.com/openai/v1"
+    answerModel = checkModel = queryModel = splitModel = "openai/gpt-oss-120b"
+    os.environ["RAG_CACHE"] = "0"
+
 # testlerde --no-api verilince 1 oluyor
 def apiDisabled():
     return os.getenv("RAG_NO_API", "0") == "1"

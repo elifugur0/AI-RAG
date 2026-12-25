@@ -7,6 +7,7 @@ from generation.pdfWords import findEquation, findInWords, pageWords, textQuad
 # app.py bu ikisini highlight üzerinden çağırıyor
 from generation.selector import selectSentences
 from generation.sentences import splitSentences
+from generation.tableFrame import captionBoxes, findTable, isInside
 
 cache = OrderedDict()
 
@@ -23,7 +24,18 @@ def boxEquation(page, box):
     annot.update(opacity=0.4, blend_mode="Multiply")
 
 
-def highlightPdf(pdfPath, sentences, pageFrom, pageTo):
+# tablonun etrafına sarı çerçeve çizme fonksiyonu
+def drawFrame(page, box):
+    import fitz
+
+    annot = page.add_rect_annot(fitz.Rect(box) + (-4, -4, 4, 4))
+    annot.set_colors(stroke=(1, 0.75, 0))
+    annot.set_border(width=3)
+    annot.update()
+
+
+# cümleleri boyama, cevap tablodan geliyorsa tabloyu çerçeveleme fonksiyonu
+def highlightPdf(pdfPath, sentences, pageFrom, pageTo, answer=""):
     import fitz
 
     with fitz.open(pdfPath) as doc:
@@ -49,9 +61,25 @@ def highlightPdf(pdfPath, sentences, pageFrom, pageTo):
                 word[p] = pageWords(doc[p - 1], p)
             return word[p]
 
+        # tablo aracı çalışmazsa eski boyama devam eder
+        table, tableBoxes = None, {}
+        try:
+            table, tableBoxes = findTable(pdfPath, doc, candidates, answer)
+        except Exception as error:
+            print(f"[highlight] table frame skipped: {error!r}")
+
         firstPage = None
         marked = set()
         focus = None
+        if table:
+            page, box = table
+            drawFrame(doc[page - 1], box)
+            marked.add(page)
+            firstPage = page
+            top = (fitz.Rect(box) * doc[page - 1].rotation_matrix).y0 / doc[page - 1].rect.height
+            focus = (page, top, True)
+            print(f"[highlight]   -> table frame on page {page}")
+
         for sentence in sentences:
             found = None
             equationFound = False
@@ -88,14 +116,22 @@ def highlightPdf(pdfPath, sentences, pageFrom, pageTo):
                         boxEquation(doc[p - 1], box)
                     marked.add(p)
                     continue
+                # çerçeve varsa tablo içleri ve tablo başlıkları ayrıca boyanmaz
+                skipped = tableBoxes.get(p, []) + captionBoxes(doc[p - 1]) if table else []
                 rects = []
                 for box in boxes:
+                    if any(isInside(box, t) for t in skipped):
+                        continue
                     rects.append(textQuad(doc[p - 1], box))
+                if not rects:
+                    continue
                 doc[p - 1].add_highlight_annot(rects)
                 marked.add(p)
 
             if firstPage is None:
                 firstPage = min(found)
+            if table:
+                continue
 
             # panel ilk boyanan yere gitsin, formül varsa formüle
             page = min(found)

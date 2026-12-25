@@ -48,7 +48,7 @@ def rescueSentences(matrix, answerCount, sourceSentences, ordered, threshold):
     return []
 
 
-def selectSentences(answerSentences, sourceSentences, embedModel=None, threshold=None):
+def selectSentences(answerSentences, sourceSentences, embedModel=None, threshold=None, shared=False):
     if not sourceSentences or not answerSentences:
         return [], [], None
 
@@ -203,6 +203,33 @@ def selectSentences(answerSentences, sourceSentences, embedModel=None, threshold
 
         if row[best] >= threshold and not alreadyChosen and len(chosen) < 3:
             chosen.append((sentence, row[best]))
+
+    # numarasız önceki cümlenin kaynağı da boyansın
+    if shared and len(answerSentences) > 1:
+        row = matrix[1]
+        best = row.index(max(row))
+        sentence = sourceSentences[best]
+        if row[best] >= threshold and sentence not in [c[0] for c in chosen]:
+            chosen.append((sentence, row[best]))
+
+    # "They, It" diye devam eden cümle öncekiyle birlikte daha çok benziyorsa o da boyansın
+    if method == "rerank":
+        ownQueries = [answerSentences[0]] + clauses
+        for c in list(chosen):
+            i = order[c[0]] + 1
+            if i >= n or i in blocked or not re.match(r"(They|It|These|This)\b", cleanLines[i]):
+                continue
+            if sourceSentences[i] in [x[0] for x in chosen]:
+                continue
+            pairs = []
+            for query in ownQueries:
+                pairs.append((query, cleanLines[i - 1]))
+                pairs.append((query, cleanLines[i - 1] + " " + cleanLines[i]))
+            scores = [float(v) for v in model.predict(pairs, batch_size=16)]
+            alone = max(scores[0::2])
+            together = max(scores[1::2])
+            if together >= threshold and together > alone * 1.1:
+                chosen.append((sourceSentences[i], together))
 
     # cevaptaki formülün denklemi de boyansın
     for equation in equations:

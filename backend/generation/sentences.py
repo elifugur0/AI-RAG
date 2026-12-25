@@ -44,6 +44,9 @@ def splitSentences(content):
             break
         content = newText
 
+    # bitişik başlık numaralarından da böl (4.1.3Adding)
+    content = re.sub(r"\s+(?=\d+\.\d+(?:\.\d+)*[A-Z][a-z])", "¶", content)
+
     sentences = []
     for block in markEquations(content).split("¶"):
         block = block.strip()
