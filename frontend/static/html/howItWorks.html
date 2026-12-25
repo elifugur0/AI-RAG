@@ -1,0 +1,82 @@
+<div class="modal fade" id="how" tabindex="-1" aria-labelledby="howTitle" aria-hidden="true" data-bs-focus="false">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header align-items-start">
+<div>
+        <h2 class="modal-title" id="howTitle">How it works</h2>
+        <p class="sub">Follow one real question through the system. Click a step to see what happens there. Search and reranking run locally on this laptop; only the check and the answer call GPT.</p>
+      </div>
+        <button type="button" class="btn close-button ms-auto" data-bs-dismiss="modal">Close</button>
+      </div>
+      <div class="modal-body">
+    <ol class="hiw-steps nav" role="tablist" aria-label="Pipeline steps">
+      <li><button type="button" role="tab" class="active" data-bs-toggle="pill" data-bs-target="#hiw-1"><span class="no">1</span><b>You ask</b><small>Turkish or English</small></button></li>
+      <li><button type="button" role="tab" class="" data-bs-toggle="pill" data-bs-target="#hiw-2"><span class="no">2</span><b>Retrieve</b><small>Fine-tuned bge-m3 + BM25</small></button></li>
+      <li><button type="button" role="tab" class="" data-bs-toggle="pill" data-bs-target="#hiw-3"><span class="no">3</span><b>Rerank</b><small>Reranker keeps 8</small></button></li>
+      <li><button type="button" role="tab" class="" data-bs-toggle="pill" data-bs-target="#hiw-4"><span class="no">4</span><b>Check</b><small>Can the sources answer it?</small></button></li>
+      <li><button type="button" role="tab" class="" data-bs-toggle="pill" data-bs-target="#hiw-5"><span class="no">5</span><b>Answer</b><small>Every claim cited</small></button></li>
+    </ol>
+
+    <div class="tab-content">
+    <div class="tab-pane fade show active" id="hiw-1" role="tabpanel"><div class="hiw-scene">
+      <div><span class="label">Step 1 of 5</span><h3>You ask, in your own words</h3>
+        <p>The question can be Turkish or English and doesn't need the textbook's vocabulary. This one is Turkish, while every source is in English.</p>
+        <p>There's no translation step: the retrieval model was fine-tuned on Turkish and English questions, so it matches the Turkish wording to English passages directly. Follow-ups like “what about LoRA?” are first rewritten into a full question using the chat so far.</p></div>
+      <div class="hiw-screen"><div class="hiw-question">Attention hesaplanırken skorlar neden anahtar boyutunun kareköküne bölünüyor?</div>
+        <p style="margin:16px 0 0;font-size:13px;color:var(--muted)">Language detected: Turkish. The answer will be written in Turkish too.</p></div>
+    </div></div>
+
+    <div class="tab-pane fade" id="hiw-2" role="tabpanel"><div class="hiw-scene">
+      <div><span class="label">Step 2 of 5</span><h3>Retrieve: two searches, one list</h3>
+        <p>All <span class="source-count">204</span> PDFs were split into <span class="passage-count">16 761</span> passages along their own headings, so a passage never mixes two sections.</p>
+        <p>Two searches run at once: our fine-tuned <code>bge-m3</code> finds passages that mean the same thing, and BM25 finds exact terms like “softmax” or “LoRA”. Their rankings are merged and the top 30 move on.</p></div>
+      <div class="hiw-screen"><span class="label">Top candidates out of <span class="passage-count">16 761</span> passages</span><ol>
+        <li><span class="s">1</span>Stanford CS229, 17.3 Transformer architecture<span class="k">lecture notes</span></li>
+        <li><span class="s">2</span>Dive into Deep Learning, 10.1.1 Attention as Differentiable Lookup<span class="k">textbook</span></li>
+        <li class="correct"><span class="s">3</span>Dive into Deep Learning, 10.2.1.2 Score Variance and the √d Factor<span class="k">textbook</span></li>
+        <li><span class="s">4</span>Dive into Deep Learning, 10.2.1.1 A Worked Example<span class="k">textbook</span></li>
+        <li><span class="s">…</span>26 more candidates<span class="k"></span></li></ol></div>
+    </div></div>
+
+    <div class="tab-pane fade" id="hiw-3" role="tabpanel"><div class="hiw-scene">
+      <div><span class="label">Step 3 of 5</span><h3>Rerank: read each candidate next to the question</h3>
+        <p>Search is fast but rough. <code>jina-reranker-v3.5</code> is slower and sharper: it reads the question together with all 30 candidates at once and ranks them by how well they answer it.</p>
+        <p>The 8 best passages go forward, together with their neighbouring paragraphs so no sentence is cut in half.</p></div>
+      <div class="hiw-screen"><span class="label">30 candidates in, 8 passages out</span><ol>
+        <li><span class="s">1</span>CS229, 17.3 Transformer architecture<span class="k">kept</span></li>
+        <li><span class="s">2</span>D2L, 10.1.1 Attention as Differentiable Lookup<span class="k">kept</span></li>
+        <li class="correct"><span class="s">3</span>D2L, 10.2.1.2 Score Variance and the √d Factor<span class="k">the right one</span></li>
+        <li><span class="s">4–8</span>D2L 10.2.1.1, 10.5.2.2 and neighbours<span class="k">kept</span></li>
+        <li><span class="s">9+</span>22 weaker candidates<span class="k">dropped</span></li></ol></div>
+    </div></div>
+
+    <div class="tab-pane fade" id="hiw-4" role="tabpanel"><div class="hiw-scene">
+      <div><span class="label">Step 4 of 5</span><h3>Check: is the answer really in there?</h3>
+        <p>Before writing anything, the language model reads the 8 passages and decides whether they actually answer the question.</p>
+        <p>If they don't, the assistant says so and shows what it searched, instead of filling the gap from memory. In our test it refused all 4 trick questions.</p></div>
+      <div class="hiw-screen">
+        <div class="hiw-question">Attention hesaplanırken skorlar neden anahtar boyutunun kareköküne bölünüyor?</div>
+        <p style="margin:10px 0 18px"><span class="badge yes">Answerable: D2L 10.2.1.2 explains it</span></p>
+        <div class="hiw-question">GPT-5'in API fiyatı ne kadar?</div>
+        <p style="margin:10px 0 0"><span class="badge refuse">Not in the sources: refuses instead of guessing</span></p>
+      </div>
+    </div></div>
+
+    <div class="tab-pane fade" id="hiw-5" role="tabpanel"><div class="hiw-scene">
+      <div><span class="label">Step 5 of 5</span><h3>Answer, with a source on every claim</h3>
+        <p><code>GPT-5.6 Luna</code> writes the answer from the 8 passages only, in the language of the question, and tags each claim with the passage it came from.</p>
+        <p>Click a number in a real answer to open the PDF at the right page. A similar question asked again comes from the cache in under a second.</p></div>
+      <div class="hiw-screen"><div class="answer-sample">Attention skorları, anahtar boyutunun kareköküne bölünür; çünkü böylece skorların varyansı yaklaşık 1 düzeyinde tutulur <sup>1</sup>. Ölçekleme yapılmazsa boyut arttıkça skorlar büyür ve softmax doygunluğa girer; gradyanlar küçülür <sup>5</sup><sup>6</sup>.</div>
+        <div class="source-line">[1] Dive into Deep Learning, 10.2.1.2 Score Variance and the √d Factor</div></div>
+    </div></div>
+    </div>
+
+    <div class="hiw-cards">
+      <div class="hiw-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4z"/></svg>The sources</h4><p>Two textbooks (Dive into Deep Learning, Jurafsky &amp; Martin), Stanford CS229 notes and <span class="paper-count">189</span> papers, from the Transformer to Constitutional AI. <span class="source-count">204</span> PDFs, <span class="passage-count">16 761</span> passages.</p></div>
+      <div class="hiw-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>The fine-tuning</h4><p><code>bge-m3</code> was trained on 32,424 questions generated from 204 of these sources, with hard negatives: passages that look right but aren't. One epoch on a Colab T4 GPU.</p></div>
+      <div class="hiw-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>The guardrails</h4><p>An answerability check before every answer, a citation on every claim, and a semantic cache so repeated questions cost nothing.</p></div>
+    </div>
+      </div>
+    </div>
+  </div>
+</div>

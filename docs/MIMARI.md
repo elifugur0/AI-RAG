@@ -47,17 +47,16 @@ Sistem iki aşamadan oluşur:
 
 | Klasör | Görevi |
 | --- | --- |
-| `frontend/` | Arayüz. `templates/index.html` sohbet sayfası (HTML + CSS + JavaScript tek dosyada), `templates/db.html` önbellek tablosu, `static/` favicon ve kaynak listesi |
+| `frontend/` | Arayüz. `index.html` sayfanın iskeleti, `static/html/` sayfa parçaları (libraries, header, city, chat, library, howItWorks, reader, pdf), `db.html` önbellek tablosu, `static/css/` ve `static/js/` içinde aynı bölüm adını taşıyan stil ve kod dosyaları, `static/` favicon ve kaynak listesi |
 | `backend/app.py` | Flask web sunucusu: sayfaları ve API'yi sunar |
 | `backend/config.py` | Bütün yollar, model adları ve ayarlar tek yerde |
 | `backend/ingest/` | Hazırlık: indirme, parçalama, Qdrant'a yükleme |
 | `backend/embedding/` | Embedding modeli (metin → vektör) ve Qdrant bağlantısı |
 | `backend/retrieval/` | Arama tarafı: soru işleme, hibrit arama, yeniden sıralama, önbellek |
 | `backend/generation/` | GPT tarafı: cevaplanabilirlik kontrolü, cevap yazma, atıf düzeni, PDF vurgusu |
-| `backend/finetune/` | Arama modelinin fine-tuning'i (eğitim verisi üretimi, Mac/Colab/Kaggle betikleri) |
-| `tests/` | 33 soruluk test seti, değerlendirme ve önbellek eşik testleri |
+| `backend/finetune/` | Arama modelinin fine-tuning'i (eğitim verisi üretimi ve kullanılan v3 modelinin Colab betiği) |
+| `tests/` | 100 ve 77 soruluk test setleri, değerlendirme ve önbellek eşik testleri |
 | `data/` | PDF'ler, parçalar, önbellek veritabanı, makale listesi |
-| `tools/` | Tek seferlik yardımcı betikler |
 
 ## 3. Hazırlık aşaması (ingest)
 

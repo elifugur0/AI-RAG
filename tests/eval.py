@@ -29,7 +29,7 @@ import retrieval.pipeline as pipeline
 from retrieval.pipeline import askQuestion, search, searchSplit
 from retrieval.query import completeQuestion
 
-defaultTestFile = rootDir / "tests" / "questions.json"
+defaultTestFile = rootDir / "tests" / "questions_100.json"
 resultsDir = rootDir / "tests" / "results"
 
 # --site --full: cevap verilirken sitenin bulduğu parçaları da kaydet (aynı aramayı iki kez yapmamak için)

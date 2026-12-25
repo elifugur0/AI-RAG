@@ -14,12 +14,11 @@ from flask import Flask, Response, jsonify, redirect, render_template, request, 
 from config import coverDir, datasets, defaultDataset, frontendDir, pdfDir, rootDir
 from embedding.model import getModel
 from generation import highlight
-from ingest.regions import regionOf
 from retrieval import cache
 from retrieval.bm25 import loadChunks
 from retrieval.pipeline import Stopped, askQuestion, preload, searchReport, setProgress
 
-app = Flask(__name__, template_folder=str(frontendDir / "templates"),
+app = Flask(__name__, template_folder=str(frontendDir),
             static_folder=str(frontendDir / "static"))
 
 # sayfaya gönderilecek kaynak alanları
@@ -33,7 +32,7 @@ passages = {}
 
 @app.get("/")
 def home():
-    return send_from_directory(frontendDir / "templates", "index.html")
+    return render_template("index.html")
 
 
 # istekten soruyu ve son 2 soru-cevabı al
@@ -155,7 +154,6 @@ def sourceList():
                 passages[docId] = 1
 
     for d in items:
-        d["region"] = regionOf(d["doc_id"])
         d["passages"] = passages.get(d["doc_id"], d.get("passages", 0))
     return items
 

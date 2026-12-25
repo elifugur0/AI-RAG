@@ -45,7 +45,7 @@ Ayrıntılı anlatım: [docs/MIMARI.md](docs/MIMARI.md)
 
 ## Fine-tuning
 
-Arama modeli bge-m3, kaynaklardan GPT ile üretilen Türkçe ve İngilizce sorularla fine-tune edildi. Test sorularına benzeyen sorular eğitimden çıkarıldı. Sitenin kullandığı model, zor negatiflerle eğitilen **v3** (`backend/finetune/kagglev3.py`). Ayrıntılı rapor: `docs/sunum_materyali/`
+Arama modeli bge-m3, kaynaklardan GPT ile üretilen Türkçe ve İngilizce sorularla fine-tune edildi. Test sorularına benzeyen sorular eğitimden çıkarıldı. Sitenin kullandığı model, zor negatiflerle eğitilen **v3** (`backend/finetune/colabv3.py`). Ayrıntılı rapor: `docs/sunum_materyali/`
 
 **Son ölçüm** (17 Aralık 2026, 204 kaynaklı sürüm; 276 kaynaklı sürümün ölçümü yapılacak):
 
@@ -70,10 +70,9 @@ Ayrıntılar: [KURULUM.md](KURULUM.md). Yeni kaynak eklemek için `data/papers.j
 
 ```bash
 python tests/eval.py deneme --site --file tests/questions_100.json --split dev
-python tests/eval.py deneme --no-api --file tests/questions_temel.json --split dev
 ```
 
-Test setleri: `questions_100.json` (tuzak sorular dahil), `questions_77.json` (diğer kaynaklar), `questions_temel.json` ("nedir, nasıl çalışır" tipi temel sorular).
+Test setleri: `questions_100.json` (tuzak sorular dahil), `questions_77.json` (diğer kaynaklar).
 
 ## Klasör yapısı
 

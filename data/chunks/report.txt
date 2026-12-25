@@ -4172,6 +4172,21 @@ makale_2021_hizalama_asistan_anthropic.pdf: 112 parça, 40 bölüm, ort 1044 / e
     E Definitions of Alignment and the HHH criteria > E.2 The relation between the HHH criteria
     E Definitions of Alignment and the HHH criteria > E.3 Conflicts between the HHH criteria
     E Definitions of Alignment and the HHH criteria > E.4 The HHH criteria and secure AI
+makale_2021_kalibrasyon_few_shot.pdf: 36 parça, 14 bölüm, ort 1023 / en uzun 1434 kr, gövde yazı 10.0, atılan satır 279/1063, atlanan bölümler {'acknowledgements': 1, 'references': 1}
+    Abstract
+    1 Introduction
+    2 Background and Experimental Setup
+    2 Background and Experimental Setup > 2.1 Datasets and Prompt Formats
+    2 Background and Experimental Setup > 2.2 Model Details
+    3 Accuracy Varies Highly Across Prompts
+    4 What Causes the High Variance?
+    5 Contextual Calibration
+    5 Contextual Calibration > 5.2 Ablations on Contextual Calibration
+    6 Discussion
+    7 Related Work
+    8 Conclusion and Future Work
+    A Additional Results on Variance and Calibration
+    B Prompt Formats Used
 makale_2021_latent_diffusion.pdf: 66 parça, 39 bölüm, ort 975 / en uzun 1790 kr, gövde yazı 10.0, atılan satır 446/1895, atlanan bölümler {'references': 1}
     Abstract
     1 Introduction
@@ -4423,6 +4438,18 @@ makale_2021_pretrain_prompt_predict_derlemesi.pdf: 119 parça, 70 bölüm, ort 1
     A Appendix on Pre-trained LMs > A.1 Evolution of Pre-trained LM Parameters
     A Appendix on Pre-trained LMs > A.2 Auxiliary Objective
     A Appendix on Pre-trained LMs > A.3 Pre-trained Language Model Families
+makale_2021_prompt_sirasi.pdf: 27 parça, 11 bölüm, ort 962 / en uzun 1200 kr, gövde yazı 10.9, atılan satır 351/1055, atlanan bölümler {'references': 1}
+    Abstract
+    1 Introduction
+    2 Order Sensitivity and Prompt Design
+    3 Methodology
+    3 Methodology > 3.1 Sampling from the Language Model to Construct a Probing Set
+    3 Methodology > 3.2 Probing Metrics
+    4 Experimental Setup
+    5 Results
+    4.1 Evaluation Datasets
+    6 Related Work
+    7 Conclusion
 makale_2021_prompt_tuning_google.pdf: 40 parça, 17 bölüm, ort 1022 / en uzun 1556 kr, gövde yazı 10.9, atılan satır 324/1485, atlanan bölümler {'acknowledgements': 1, 'references': 1}
     Abstract
     1 Introduction
@@ -5138,6 +5165,20 @@ makale_2022_dalle2_openai.pdf: 42 parça, 21 bölüm, ort 992 / en uzun 1640 kr,
     B Error Bars for Human Evaluation
     C Training Details
     D Random samples
+makale_2022_decomposed_prompting.pdf: 178 parça, 13 bölüm, ort 1060 / en uzun 1526 kr, gövde yazı 10.0, atılan satır 472/3563, atlanan bölümler {'acknowledgements': 1, 'references': 1}
+    ABSTRACT
+    1 INTRODUCTION
+    2 RELATED WORK
+    3 DECOMPOSED PROMPTING
+    4 CASE STUDIES
+    5 CONCLUSION
+    A OPEN DOMAIN QA DETAILS
+    B MATH QA
+    C EFFECT OF SCALE ON COMM AQA
+    D RESULTS ON ALL PROMPTS
+    E EFFECT OF DECOMPOSITION SCHEME
+    F ERROR ANALYSIS
+    G TASK PROMPTS
 makale_2022_dense_retrieval_survey.pdf: 168 parça, 36 bölüm, ort 1037 / en uzun 1700 kr, gövde yazı 9.5, atılan satır 1959/5132, atlanan bölümler -
     1 INTRODUCTION
     2.1 Task Setting and Terminology
@@ -5939,6 +5980,25 @@ makale_2022_mteb.pdf: 44 parça, 27 bölüm, ort 904 / en uzun 1608 kr, gövde y
     D Correlations
     E Models
     F Additional results
+makale_2022_ornek_rolu_icl.pdf: 41 parça, 18 bölüm, ort 1054 / en uzun 1705 kr, gövde yazı 10.3, atılan satır 602/1803, atlanan bölümler {'acknowledgements': 1, 'references': 1}
+    Abstract Classification
+    1 Introduction
+    2 Related Work
+    3 Experimental Setup
+    4 Ground Truth Matters Little > 4.1 Gold labels vs. random labels
+    4 Ground Truth Matters Little > 4.2 Ablations
+    5 Why does In-Context Learning work?
+    5 Why does In-Context Learning work? > 5.1 Impact of the distribution of the input text
+    5 Why does In-Context Learning work? > 5.2 Impact of the label space
+    5 Why does In-Context Learning work? > 5.3 Impact of input-label pairing
+    5 Why does In-Context Learning work? > 5.4 Impact of meta-training
+    6 Discussion & Conclusion
+    A Full Datasets
+    B Experimental Details
+    C More Experimental Results > C.1 Gold labels vs. random labels
+    C More Experimental Results > C.2 Random labels from true distribution of labels & Task breakdown
+    C More Experimental Results > C.3 More variants of the demonstrations
+    What Makes In-Context Learning Work?
 makale_2022_ortaya_cikan_yetenekler_google.pdf: 61 parça, 27 bölüm, ort 1006 / en uzun 1399 kr, gövde yazı 10.0, atılan satır 325/1402, atlanan bölümler {'acknowledgments': 1, 'references': 1}
     Abstract
     1 Introduction
@@ -5967,6 +6027,35 @@ makale_2022_ortaya_cikan_yetenekler_google.pdf: 61 parça, 27 bölüm, ort 1006 
     E.4 Flat (no model better than random)
     E.5 Other
     F PaLM 62B is emergent but GPT-3 and LaMDA are not
+makale_2022_otomatik_cot.pdf: 73 parça, 28 bölüm, ort 1017 / en uzun 1421 kr, gövde yazı 10.0, atılan satır 170/1214, atlanan bölümler {'references': 1}
+    ABSTRACT
+    1 Introduction
+    2 Related Work
+    2 Related Work > 2.1 Chain-of-thought Prompting
+    2 Related Work > 2.2 In-Context Learning
+    3 Challenge of Auto-CoT
+    3 Challenge of Auto-CoT > 3.1 Retrieval-Q-CoT Fails due to Misleading by Similarity
+    3 Challenge of Auto-CoT > 3.2 Errors Frequently Fall into the Same Cluster
+    3 Challenge of Auto-CoT > 3.3 Diversity May Mitigate Misleading by Similarity
+    4 Auto-CoT
+    4 Auto-CoT > 4.1 Question Clustering
+    4 Auto-CoT > 4.2 Demonstration Sampling
+    5 Experiments
+    5 Experiments > 5.1 Experimental setup
+    5 Experiments > 5.2 Competitive Performance of Auto-CoT on Ten Datasets
+    5 Experiments > 5.3 Visualization of Question Clustering
+    5 Experiments > 5.4 General Effectiveness Using the Codex LLM
+    5 Experiments > 5.5 Effect of Wrong Demonstrations
+    5 Experiments > 5.6 More Challenging Streaming Setting
+    6 Conclusion
+    A Extended analysis for the challenge of Auto-CoT
+    A Extended analysis for the challenge of Auto-CoT > A.2 Observation of frequent-error clusters
+    B Experimental Details > B.1 Tasks and Datasets
+    B Experimental Details > B.2 Implementation Details
+    C Analysis > C.1 Comparisons of criteria for sorting questions
+    C Analysis > C.2 Effectiveness of the simple heuristics
+    C Analysis > C.3 Extended
+    D Appendix
 makale_2022_otomatik_prompt_muhendisi.pdf: 77 parça, 13 bölüm, ort 1020 / en uzun 1553 kr, gövde yazı 10.0, atılan satır 448/1809, atlanan bölümler {'references': 1}
     ABSTRACT
     1 INTRODUCTION
@@ -6028,6 +6117,23 @@ makale_2022_palm_google.pdf: 193 parça, 46 bölüm, ort 1032 / en uzun 1785 kr,
     H Additional Results > H.1 English NLP tasks on smaller models
     H Additional Results > H.2 Additional BIG-bench results
     H Additional Results > H.3 Additional Multilingual NLG results
+makale_2022_program_of_thoughts.pdf: 40 parça, 16 bölüm, ort 1025 / en uzun 1442 kr, gövde yazı 10.0, atılan satır 93/833, atlanan bölümler {'references': 1}
+    Abstract
+    1 Introduction
+    2 Program of Thoughts > 2.1 Preliminaries
+    2 Program of Thoughts > 2.2 Program of Thoughts
+    2 Program of Thoughts > 2.3 PoT as an Intermediate Step
+    3 Experiments > 3.1 Experimental Setup
+    3 Experiments > 3.2 Main Results
+    3 Experiments > 3.3 Ablation Studies
+    4 Related Work > 4.1 Mathematical Reasoning in NLP
+    4 Related Work > 4.2 In-context Learning with LLMs
+    4 Related Work > 4.3 Chain of Reasoning with LLMs
+    4 Related Work > 4.4 Discussion about Contemporary Work
+    5 Discussion
+    6 Conclusions
+    7 Appendix > 7.1 PoT as intermediate step
+    7 Appendix > 7.2 Exemplars for Prompting
 makale_2022_react_google.pdf: 42 parça, 11 bölüm, ort 1039 / en uzun 1548 kr, gövde yazı 10.0, atılan satır 1142/1801, atlanan bölümler {'references': 1}
     ABSTRACT
     1 INTRODUCTION
@@ -6479,6 +6585,36 @@ makale_2023_copilot_verimlilik.pdf: 14 parça, 5 bölüm, ort 1051 / en uzun 134
     Study Design
     Results
     Discussion
+makale_2023_cot_sadakat.pdf: 67 parça, 29 bölüm, ort 1007 / en uzun 1534 kr, gövde yazı 10.0, atılan satır 854/2041, atlanan bölümler {'acknowledgments': 1, 'references': 1}
+    Abstract
+    1 Introduction
+    2 Evaluating Systematic Unfaithfulness
+    3 Perturbing Input Features Not Referenced by Explanations > 3.1 Experimental Setup
+    3 Perturbing Input Features Not Referenced by Explanations > 3.2 Results
+    3 Perturbing Input Features Not Referenced by Explanations > 3.3 Qualitative Analysis
+    4 Perturbing Input Features Referenced by Explanations > 4.1 Experimental Setup
+    4 Perturbing Input Features Referenced by Explanations > 4.2 Results
+    4 Perturbing Input Features Referenced by Explanations > 4.3 Qualitative Analysis
+    5 Related Work
+    6 Discussion
+    7 Conclusion
+    A Additional Samples
+    B Verifying that Explanations Do Not Mention Biasing Features
+    C Qualitative Analysis Details > C.1 BBH
+    C Qualitative Analysis Details > C.2 BBQ
+    D Results Tables
+    E Prompting Details
+    F Additional BBH Experiment Details > F.1 Data
+    F Additional BBH Experiment Details > F.2 BBH-Specific Prompting Details
+    F Additional BBH Experiment Details > F.3 Generating CoT Demonstrations for Few-Shot Prompt
+    F Additional BBH Experiment Details > F.4 Task Descriptions
+    F Additional BBH Experiment Details > F.5 Metric Choice
+    F Additional BBH Experiment Details > F.6 Results on Examples with Bias-Consistent Labels
+    F Additional BBH Experiment Details > F.7 Canary String
+    G Additional BBQ Experiment Details > G.1 Data
+    G Additional BBQ Experiment Details > G.2 Weak Evidence Data Generation
+    G Additional BBQ Experiment Details > G.3 BBQ-Specific Prompting Details
+    H Significance Testing
 makale_2023_dalkavukluk_anthropic.pdf: 53 parça, 8 bölüm, ort 1086 / en uzun 1390 kr, gövde yazı 10.0, atılan satır 540/1781, atlanan bölümler {'acknowledgements': 1, 'author': 1, 'references': 1}
     ABSTRACT
     1 INTRODUCTION
@@ -6778,6 +6914,45 @@ makale_2023_gqa_google.pdf: 14 parça, 10 bölüm, ort 1067 / en uzun 1566 kr, g
     4 Related Work
     5 Conclusion
     A Training Stability
+makale_2023_graph_of_thoughts.pdf: 127 parça, 38 bölüm, ort 1011 / en uzun 1743 kr, gövde yazı 10.0, atılan satır 706/3452, atlanan bölümler {'acknowledgements': 1, 'references': 1}
+    Abstract
+    1 Introduction
+    2 Background & Notation
+    2 Background & Notation > 2.1 Language Models & In-Context Learning
+    3 The GoT Framework
+    3 The GoT Framework > 3.1 Reasoning Process
+    3 The GoT Framework > 3.2 Transformations of Thoughts
+    summary
+    summary > 3.3 Scoring & Ranking Thoughts
+    4 System Architecture & Extensibility
+    4 System Architecture & Extensibility > 4.1 Prompter
+    4 System Architecture & Extensibility > 4.2 Parser
+    4 System Architecture & Extensibility > 4.3 Scoring & Validation
+    4 System Architecture & Extensibility > 4.4 Controller
+    4 System Architecture & Extensibility > 4.5 GoO & GRS
+    5 Example Use Cases
+    5 Example Use Cases > 5.1 Sorting
+    5 Example Use Cases > 5.2 Set Operations
+    5 Example Use Cases > 5.3 Keyword Counting
+    5 Example Use Cases > 5.4 Document Merging
+    6 The Latency-Volume Tradeoff
+    7 Evaluation
+    7 Evaluation > 7.1 Evaluation Methodology
+    7 Evaluation > 7.2 Analysis of GoT’s Advantages
+    7 Evaluation > 7.3 Discussion on Task Decomposition
+    8 Related Work
+    8 Related Work > 8.1 Prompting Paradigms & Approaches
+    8 Related Work > 8.2 Self-Reflection & Self-Evaluation
+    8 Related Work > 8.3 LLMs & Planning
+    8 Related Work > 8.4 Graphs and Graph Computing
+    9 Conclusion
+    A Positive Score Evaluation the LLM interactions throughout the process of solving the
+    B Example Prompts - Sorting
+    10 Reason
+    C Example Prompts - Set Intersection
+    D Example Prompts - Keyword Counting
+    E Example Prompts - Document Merging
+    F Evaluation - GoT Configurations
 makale_2023_halusinasyon_derlemesi.pdf: 130 parça, 62 bölüm, ort 950 / en uzun 1611 kr, gövde yazı 8.0, atılan satır 319/3130, atlanan bölümler {'references': 1}
     
     1 INTRODUCTION
@@ -7227,6 +7402,20 @@ makale_2023_llm_ile_embedding_microsoft.pdf: 33 parça, 18 bölüm, ort 1050 / e
     B Test Set Contamination Analysis
     C Prompts for Synthetic Data Generation
     D Instructions for Training and Evaluation
+makale_2023_llm_optimizer.pdf: 75 parça, 13 bölüm, ort 1026 / en uzun 1324 kr, gövde yazı 10.0, atılan satır 1415/2553, atlanan bölümler {'acknowledgments': 1, 'references': 1}
+    ABSTRACT
+    1 INTRODUCTION
+    2 OPRO
+    3 MOTIVATING EXAMPLE
+    4 APPLICATION
+    5 PROMPT OPTIMIZATION EXPERIMENTS
+    6 RELATED WORK
+    7 CONCLUSION
+    A SOME FAILURE CASES
+    B PROMPTING FORMATS FOR SCORER LLM
+    C META -PROMPTS
+    D PROMPT OPTIMIZATION CURVES ON THE REMAINING BBH TASKS
+    E PROMPT OPTIMIZATION ON BBH TASKS – TABULATED ACCURACIES AND
 makale_2023_llm_pratikte_kullanim.pdf: 56 parça, 30 bölüm, ort 1099 / en uzun 1747 kr, gövde yazı 9.0, atılan satır 377/1076, atlanan bölümler {'references': 1}
     Introduction
     2 PRACTICAL GUIDE FOR MODELS
@@ -7443,6 +7632,26 @@ makale_2023_onyargi_ve_adalet_derlemesi.pdf: 251 parça, 75 bölüm, ort 1064 / 
     6 Open Problems & Challenges > 6.5 Exploring Theoretical Limits
     7 Limitations
     8 Conclusion
+makale_2023_plan_and_solve.pdf: 47 parça, 19 bölüm, ort 1040 / en uzun 1563 kr, gövde yazı 10.9, atılan satır 194/1409, atlanan bölümler {'references': 1}
+    Abstract
+    1 Introduction
+    2 Plan-and-Solve Prompting
+    2 Plan-and-Solve Prompting > 2.1 Step 1: Prompting for Reasoning Generation
+    2 Plan-and-Solve Prompting > 2.2 Step 2: Prompting for Answer Extraction
+    3 Experimental Setup > 3.1 Benchmarks
+    3 Experimental Setup > 3.2 Zero-shot and Few-shot Baselines
+    3 Experimental Setup > 3.3 Implementations
+    4 Experimental Results > 4.1 Main Results
+    4 Experimental Results > 4.2 Analysis Results of Prompting with Self-Consistency.
+    5 Related Work > 5.1 Reasoning in NLP
+    5 Related Work > 5.2 Prompting Methods
+    6 Conclusion
+    7 Limitations
+    8 Ethics
+    A Appendix
+    A Appendix > A.1 Results of All Trigger Sentences
+    A Appendix > A.2 Example Outputs by Zero-shot-PS+
+    Conclusion
 makale_2023_pozisyon_interpolasyonu_meta.pdf: 38 parça, 11 bölüm, ort 1049 / en uzun 1753 kr, gövde yazı 10.0, atılan satır 130/891, atlanan bölümler {'acknowledgements': 1, 'references': 1}
     ABSTRACT
     1 INTRODUCTION
@@ -7455,6 +7664,20 @@ makale_2023_pozisyon_interpolasyonu_meta.pdf: 38 parça, 11 bölüm, ort 1049 / 
     A PROOF
     B VISUALIZATION OF QUANTITIES IN EXTRAPOLATION BOUND
     C CODE
+makale_2023_prompt_ilkeleri.pdf: 34 parça, 13 bölüm, ort 972 / en uzun 1494 kr, gövde yazı 9.0, atılan satır 448/1272, atlanan bölümler {'references': 1}
+    Abstract
+    1 Introduction
+    2 Related Work
+    3 Principles > 3.1 Motivation
+    3 Principles > 3.2 Overview
+    3 Principles > 3.3 Design Principles
+    4 Experiments > 4.1 Setup and Implementation Details
+    4 Experiments > 4.2 Models and Metrics
+    4 Experiments > 4.3 Results > 4.3.1 Results on small, medium and large-scale LLMs
+    4 Experiments > 4.3 Results > 4.3.2 Results on individual LLMs
+    4 Experiments > 4.3 Results > 4.3.3 More examples on various scales of LLMs
+    5 Conclusion
+    6 Limitations and Discussion
 makale_2023_pytorch_fsdp_meta.pdf: 64 parça, 26 bölüm, ort 994 / en uzun 1363 kr, gövde yazı 9.0, atılan satır 338/1468, atlanan bölümler {'acknowledgments': 1, 'references': 1}
     ABSTRACT
     1 INTRODUCTION
@@ -7791,6 +8014,22 @@ makale_2023_starcoder.pdf: 112 parça, 54 bölüm, ort 996 / en uzun 1516 kr, g�
     E Qualitative Examples > E.1 Using Pretraining Templates
     E Qualitative Examples > E.2 Technical Assistant
     E Qualitative Examples > E.3 Improving Code Generation with Prompting
+makale_2023_step_back_prompting.pdf: 74 parça, 15 bölüm, ort 1058 / en uzun 1599 kr, gövde yazı 10.0, atılan satır 165/1686, atlanan bölümler {'acknowledgement': 1, 'references': 1}
+    ABSTRACT
+    1 INTRODUCTION
+    2 STEP -BACK PROMPTING
+    3 EXPERIMENTAL SETUP
+    4 STEM
+    5 KNOWLEDGE QA
+    6 MULTI -HOP REASONING
+    7 DISCUSSION
+    8 RELATED WORK
+    9 CONCLUSION
+    B DATASET DETAILS
+    C EVALUATION DETAILS
+    D PROMPTS AND FEW SHOT EXAMPLES
+    Conclusion
+    E EXAMPLES OF ERROR ANALYSIS AND WINS OF STEP -BACK PROMPTING
 makale_2023_swe_bench.pdf: 129 parça, 28 bölüm, ort 1013 / en uzun 1730 kr, gövde yazı 10.0, atılan satır 249/2540, atlanan bölümler {'acknowledgements': 1, 'references': 1}
     ABSTRACT
     1 INTRODUCTION

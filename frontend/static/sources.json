@@ -1200,6 +1200,16 @@
   "chapter": null
  },
  {
+  "doc_id": "makale_2021_kalibrasyon_few_shot",
+  "title": "Calibrate Before Use: Improving Few-Shot Performance of Language Models",
+  "type": "makale",
+  "author": "UC Berkeley",
+  "year": 2021,
+  "file": "makale_2021_kalibrasyon_few_shot.pdf",
+  "pages": 15,
+  "chapter": null
+ },
+ {
   "doc_id": "makale_2021_latent_diffusion",
   "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
   "type": "makale",
@@ -1267,6 +1277,16 @@
   "year": 2021,
   "file": "makale_2021_pretrain_prompt_predict_derlemesi.pdf",
   "pages": 46,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2021_prompt_sirasi",
+  "title": "Fantastically Ordered Prompts and Where to Find Them: Overcoming Few-Shot Prompt Order Sensitivity",
+  "type": "makale",
+  "author": "UCL",
+  "year": 2021,
+  "file": "makale_2021_prompt_sirasi.pdf",
+  "pages": 8,
   "chapter": null
  },
  {
@@ -1457,6 +1477,16 @@
   "year": 2022,
   "file": "makale_2022_dalle2_openai.pdf",
   "pages": 27,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_decomposed_prompting",
+  "title": "Decomposed Prompting: A Modular Approach for Solving Complex Tasks",
+  "type": "makale",
+  "author": "Allen Institute for AI",
+  "year": 2022,
+  "file": "makale_2022_decomposed_prompting.pdf",
+  "pages": 69,
   "chapter": null
  },
  {
@@ -1690,6 +1720,16 @@
   "chapter": null
  },
  {
+  "doc_id": "makale_2022_ornek_rolu_icl",
+  "title": "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?",
+  "type": "makale",
+  "author": "University of Washington, Meta",
+  "year": 2022,
+  "file": "makale_2022_ornek_rolu_icl.pdf",
+  "pages": 19,
+  "chapter": null
+ },
+ {
   "doc_id": "makale_2022_ortaya_cikan_yetenekler_google",
   "title": "Emergent Abilities of Large Language Models",
   "type": "makale",
@@ -1697,6 +1737,16 @@
   "year": 2022,
   "file": "makale_2022_ortaya_cikan_yetenekler_google.pdf",
   "pages": 30,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_otomatik_cot",
+  "title": "Automatic Chain of Thought Prompting in Large Language Models",
+  "type": "makale",
+  "author": "Amazon",
+  "year": 2022,
+  "file": "makale_2022_otomatik_cot.pdf",
+  "pages": 25,
   "chapter": null
  },
  {
@@ -1717,6 +1767,16 @@
   "year": 2022,
   "file": "makale_2022_palm_google.pdf",
   "pages": 87,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2022_program_of_thoughts",
+  "title": "Program of Thoughts Prompting: Disentangling Computation from Reasoning for Numerical Reasoning Tasks",
+  "type": "makale",
+  "author": "University of Waterloo",
+  "year": 2022,
+  "file": "makale_2022_program_of_thoughts.pdf",
+  "pages": 20,
   "chapter": null
  },
  {
@@ -1900,6 +1960,16 @@
   "chapter": null
  },
  {
+  "doc_id": "makale_2023_cot_sadakat",
+  "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+  "type": "makale",
+  "author": "NYU, Anthropic",
+  "year": 2023,
+  "file": "makale_2023_cot_sadakat.pdf",
+  "pages": 32,
+  "chapter": null
+ },
+ {
   "doc_id": "makale_2023_dalkavukluk_anthropic",
   "title": "Towards Understanding Sycophancy in Language Models",
   "type": "makale",
@@ -1987,6 +2057,16 @@
   "year": 2023,
   "file": "makale_2023_gqa_google.pdf",
   "pages": 7,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_graph_of_thoughts",
+  "title": "Graph of Thoughts: Solving Elaborate Problems with Large Language Models",
+  "type": "makale",
+  "author": "ETH Zurich",
+  "year": 2023,
+  "file": "makale_2023_graph_of_thoughts.pdf",
+  "pages": 63,
   "chapter": null
  },
  {
@@ -2130,6 +2210,16 @@
   "chapter": null
  },
  {
+  "doc_id": "makale_2023_llm_optimizer",
+  "title": "Large Language Models as Optimizers",
+  "type": "makale",
+  "author": "Google DeepMind",
+  "year": 2023,
+  "file": "makale_2023_llm_optimizer.pdf",
+  "pages": 42,
+  "chapter": null
+ },
+ {
   "doc_id": "makale_2023_llm_pratikte_kullanim",
   "title": "Harnessing the Power of LLMs in Practice: A Survey on ChatGPT and Beyond",
   "type": "makale",
@@ -2200,6 +2290,16 @@
   "chapter": null
  },
  {
+  "doc_id": "makale_2023_plan_and_solve",
+  "title": "Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models",
+  "type": "makale",
+  "author": "Singapore Management University",
+  "year": 2023,
+  "file": "makale_2023_plan_and_solve.pdf",
+  "pages": 24,
+  "chapter": null
+ },
+ {
   "doc_id": "makale_2023_pozisyon_interpolasyonu_meta",
   "title": "Extending Context Window of Large Language Models via Positional Interpolation",
   "type": "makale",
@@ -2207,6 +2307,16 @@
   "year": 2023,
   "file": "makale_2023_pozisyon_interpolasyonu_meta.pdf",
   "pages": 18,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_prompt_ilkeleri",
+  "title": "Principled Instructions Are All You Need for Questioning LLaMA-1/2, and GPT-3.5/4",
+  "type": "makale",
+  "author": "MBZUAI",
+  "year": 2023,
+  "file": "makale_2023_prompt_ilkeleri.pdf",
+  "pages": 19,
   "chapter": null
  },
  {
@@ -2327,6 +2437,16 @@
   "year": 2023,
   "file": "makale_2023_starcoder.pdf",
   "pages": 50,
+  "chapter": null
+ },
+ {
+  "doc_id": "makale_2023_step_back_prompting",
+  "title": "Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models",
+  "type": "makale",
+  "author": "Google DeepMind",
+  "year": 2023,
+  "file": "makale_2023_step_back_prompting.pdf",
+  "pages": 38,
   "chapter": null
  },
  {

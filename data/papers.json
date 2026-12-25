@@ -1545,5 +1545,89 @@
   "title": "Large Language Models for Software Engineering: A Systematic Literature Review",
   "author": "Hou vd.",
   "year": 2023
+ },
+ {
+  "arxiv": "2202.12837",
+  "file": "makale_2022_ornek_rolu_icl",
+  "title": "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?",
+  "author": "University of Washington, Meta",
+  "year": 2022
+ },
+ {
+  "arxiv": "2102.09690",
+  "file": "makale_2021_kalibrasyon_few_shot",
+  "title": "Calibrate Before Use: Improving Few-Shot Performance of Language Models",
+  "author": "UC Berkeley",
+  "year": 2021
+ },
+ {
+  "arxiv": "2104.08786",
+  "file": "makale_2021_prompt_sirasi",
+  "title": "Fantastically Ordered Prompts and Where to Find Them: Overcoming Few-Shot Prompt Order Sensitivity",
+  "author": "UCL",
+  "year": 2021
+ },
+ {
+  "arxiv": "2210.03493",
+  "file": "makale_2022_otomatik_cot",
+  "title": "Automatic Chain of Thought Prompting in Large Language Models",
+  "author": "Amazon",
+  "year": 2022
+ },
+ {
+  "arxiv": "2305.04091",
+  "file": "makale_2023_plan_and_solve",
+  "title": "Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models",
+  "author": "Singapore Management University",
+  "year": 2023
+ },
+ {
+  "arxiv": "2310.06117",
+  "file": "makale_2023_step_back_prompting",
+  "title": "Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models",
+  "author": "Google DeepMind",
+  "year": 2023
+ },
+ {
+  "arxiv": "2210.02406",
+  "file": "makale_2022_decomposed_prompting",
+  "title": "Decomposed Prompting: A Modular Approach for Solving Complex Tasks",
+  "author": "Allen Institute for AI",
+  "year": 2022
+ },
+ {
+  "arxiv": "2211.12588",
+  "file": "makale_2022_program_of_thoughts",
+  "title": "Program of Thoughts Prompting: Disentangling Computation from Reasoning for Numerical Reasoning Tasks",
+  "author": "University of Waterloo",
+  "year": 2022
+ },
+ {
+  "arxiv": "2308.09687",
+  "file": "makale_2023_graph_of_thoughts",
+  "title": "Graph of Thoughts: Solving Elaborate Problems with Large Language Models",
+  "author": "ETH Zurich",
+  "year": 2023
+ },
+ {
+  "arxiv": "2309.03409",
+  "file": "makale_2023_llm_optimizer",
+  "title": "Large Language Models as Optimizers",
+  "author": "Google DeepMind",
+  "year": 2023
+ },
+ {
+  "arxiv": "2305.04388",
+  "file": "makale_2023_cot_sadakat",
+  "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+  "author": "NYU, Anthropic",
+  "year": 2023
+ },
+ {
+  "arxiv": "2312.16171",
+  "file": "makale_2023_prompt_ilkeleri",
+  "title": "Principled Instructions Are All You Need for Questioning LLaMA-1/2, and GPT-3.5/4",
+  "author": "MBZUAI",
+  "year": 2023
  }
 ]

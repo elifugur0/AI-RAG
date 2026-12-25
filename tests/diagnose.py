@@ -3,6 +3,7 @@ import os
 import sys
 from pathlib import Path
 
+
 os.environ["RAG_CACHE"] = "0"
 os.environ["RAG_NO_API"] = "1"
 
@@ -65,6 +66,7 @@ for q in todo:
         prev = byId[q["previous"]]
         text = completeQuestion(text, [{"question": prev["question"], "answer": ""}]) or text
     exp = q["expected"]
+    
 
     dense = denseSearch(text, dataset, topK=300)
     bm = bm25Search(text, topK=300)

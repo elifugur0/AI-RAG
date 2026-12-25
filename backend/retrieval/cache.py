@@ -7,6 +7,7 @@ from datetime import datetime
 import numpy as np
 
 from config import cacheDb, queryModel, cacheEnabled
+from generation.generator import questionLanguage
 
 # benzerlik bunun üstündeyse aday sayılır, sonra gpt'ye aynı soru mu diye sorulur
 candidateThreshold = 0.88
@@ -20,7 +21,6 @@ Dikkat et:
 - Kimin kime ne yaptığı (özne / nesne) değişirse farklı sorudur.
 - Farklı model, yöntem, kavram, sayı veya durum soruluyorsa farklı sorudur
   (ör. "BERT nasıl eğitilir?" ile "GPT nasıl eğitilir?" farklıdır).
-- Aynı soru farklı dilde (Türkçe / İngilizce) sorulmuşsa aynı sorudur.
 - Sadece kelime seçimi, yazım, soru kalıbı farklıysa aynı sorudur.
 
 Soru 1: {q1}
@@ -130,6 +130,9 @@ def lookup(question, vector, version, threshold=candidateThreshold):
 
             # sorudaki sayılar birebir aynı olmalı
             if findNumbers(oldQuestion) != numbers:
+                continue
+            # cevap sorunun dilinde olmalı
+            if questionLanguage(oldQuestion) != questionLanguage(question):
                 continue
             if normalize(oldQuestion) == normalize(question):
                 check = "same text"

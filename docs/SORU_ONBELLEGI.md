@@ -12,8 +12,8 @@ Böylece tekrar eden sorular anında cevaplanır ve API maliyeti düşer.
 | Akışa bağlandığı yer | `backend/retrieval/pipeline.py` → `ask_question()` |
 | Veritabanı dosyası | `data/cache.sqlite3` (ilk soruda kendiliğinden oluşur, git'e eklenmez) |
 | API alanı | `/api/sor` cevabındaki `onbellek` alanı |
-| Arayüz notu | `templates/index.html`: "Bu cevap daha önce sorulan benzer bir sorudan geldi" |
-| Veritabanı görüntüleme | `http://127.0.0.1:5001/db` (`templates/db.html`) |
+| Arayüz notu | `static/js/answer.js`: "Bu cevap daha önce sorulan benzer bir sorudan geldi" |
+| Veritabanı görüntüleme | `http://127.0.0.1:5001/db` (`frontend/db.html`) |
 
 ## Ne kullanıldı?
 

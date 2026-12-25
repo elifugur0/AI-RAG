@@ -83,3 +83,4 @@ for sc, sameNumbers, expected, s1, s2 in scored:
         mark = "✗"
     print(f"  {mark} {why:<11} {s1}  |  {s2}")
 print(f"Doğru karar: {correct}/{len(scored)}")
+

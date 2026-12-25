@@ -1,0 +1,52 @@
+/* renkler ve yazı tipleri */
+:root {
+  --bg: #F3EFE6;
+  --bg-rgb: 243, 239, 230;
+  --surface: #FFFDF8;
+  --surface-rgb: 255, 253, 248;
+  --surface2: #ECE6D8;
+  --ink: #1B1B1B;
+  --muted: #5E584D;
+  --muted2: #4A463F;
+  --text2: #2E2B26;
+  --text-answer: #1B1B1B;
+  --line: #1B1B1B;
+  --dash: #CFC8B8;
+  --accent: #E8461A;
+  --accent-rgb: 232, 70, 26;
+  --accent2: #FFD60A;
+  --accent2-rgb: 255, 214, 10;
+  --accent-text: #1B1B1B;
+  --accent-soft: #1B1B1B;
+  --accent-light: #FFF3B0;
+  --shadow-rgb: 27, 27, 27;
+  --refused: #B83A12;
+  --serif: "Palatino", "Palatino Linotype", "Book Antiqua", serif;
+  --sans: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --display: var(--sans);
+  --column: 820px;
+  --navy: #2b2a78;
+}
+/* genel sayfa */
+html, body { height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--ink);
+  font: 15px/1.55 var(--sans);
+  background: linear-gradient(#2b2a78 0%, #8a4fb0 48%, #ff9a7a 100%) fixed;
+}
+main { flex: 1; overflow: hidden auto; position: relative; z-index: 1; }
+.page { max-width: calc(var(--column) + 48px); margin: 0 auto; padding: 0 24px 32px; display: flex; flex-direction: column; }
+::selection { background: var(--accent2); }
+/* Bootstrap penceresinin renkleri */
+.modal-content { border: 0; border-radius: 24px; color: var(--navy); background: var(--surface); box-shadow: 0 24px 60px rgba(43,26,74,.45); }
+.modal-title { margin: 0; font: 700 18px var(--sans); }
+.modal-header .sub { margin: 6px 0 0; max-width: 60ch; color: var(--muted); font: 12.5px/1.6 var(--sans); }
+@media (max-width: 720px) {
+  .page { padding: 0 14px 24px; }
+}
+.close-button, .close-button:hover { border: 0; border-radius: 999px; background: #ffd23f; color: var(--navy); font: 500 14px var(--sans); }
+.modal-backdrop { --bs-backdrop-bg: #8a4fb0; --bs-backdrop-opacity: .75; }
+.modal-header { border-bottom: 0; }

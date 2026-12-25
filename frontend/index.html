@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG [A1] | Answers from the source</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/favicon.png" type="image/png">
+{% include 'static/html/libraries.html' %}
+
+<link rel="stylesheet" href="/static/css/theme.css">
+<link rel="stylesheet" href="/static/css/header.css">
+<link rel="stylesheet" href="/static/css/city.css">
+<link rel="stylesheet" href="/static/css/chat.css">
+<link rel="stylesheet" href="/static/css/answer.css">
+<link rel="stylesheet" href="/static/css/waiting.css">
+<link rel="stylesheet" href="/static/css/library.css">
+<link rel="stylesheet" href="/static/css/howItWorks.css">
+<link rel="stylesheet" href="/static/css/reader.css">
+</head>
+<body>
+{% include 'static/html/header.html' %}
+
+<div id="cityBg"><span>Blue buildings: retrieved · light beams: cited</span></div>
+{% include 'static/html/city.html' %}
+{% include 'static/html/pdf.html' %}
+
+{% include 'static/html/library.html' %}
+
+{% include 'static/html/howItWorks.html' %}
+
+{% include 'static/html/reader.html' %}
+
+{% include 'static/html/chat.html' %}
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/header.js"></script>
+<script src="/static/js/library.js"></script>
+<script src="/static/js/reader.js"></script>
+<script src="/static/js/answer.js"></script>
+<script src="/static/js/waiting.js"></script>
+<script src="/static/js/chat.js"></script>
+<script type="module" src="/static/js/city.js"></script>
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

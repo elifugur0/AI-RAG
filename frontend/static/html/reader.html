@@ -1,0 +1,26 @@
+<div class="backdrop reader-backdrop" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+  <div class="reader">
+    <div class="reader-head">
+      <div class="texts">
+        <h2 id="readerTitle">Source</h2>
+        <p id="readerSub"></p>
+      </div>
+      <div class="right">
+        <label class="zoom-control" title="Drag to zoom the PDF in or out">
+          ZOOM
+          <input type="range" id="readerZoom" min="100" max="250" step="10" value="100">
+          <output id="readerZoomValue">100%</output>
+        </label>
+        <button type="button" id="readerCompact" aria-pressed="false" title="Hide or show the source title so the PDF gets more room">Hide title</button>
+        <button type="button" id="readerWide" aria-pressed="false" title="Make the PDF panel wider or narrower">Widen</button>
+        <a id="readerNewTab" href="#" target="_blank" rel="noopener">Open in new tab</a>
+        <button type="button" data-close>Close</button>
+      </div>
+    </div>
+    <p id="readerNote" hidden></p>
+    <div class="reader-zoom" id="readerZoomBox">
+      <iframe id="readerFrame" title="PDF reader"></iframe>
+      <div id="readerPages"></div>
+    </div>
+  </div>
+</div>

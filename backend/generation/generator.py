@@ -64,8 +64,7 @@ dahil hiçbir cümleyi önceki cevaptakiyle aynı ya da çok benzer kurma.
 """
 
     prompt = f"""
-Sen yapay zeka (makine öğrenmesi, derin öğrenme, büyük dil modelleri)
-konusunda çalışan bir RAG sisteminin cevap üretme katmanısın.
+Sen yapay zeka konusunda çalışan bir RAG sisteminin cevap üretme katmanısın.
 
 Görevin, kullanıcının sorusunu yalnızca sana verilen kaynaklara
 dayanarak cevaplamaktır. Kaynaklar İngilizce ders kitabı bölümleri,
@@ -115,7 +114,7 @@ ders notları ve makalelerdir.
    LaTeX kullanma (\\( \\), $...$ yok); arayüz düz metin gösteriyor:
    O(n^2) ya da O(n²) gibi yaz.
 
-6. ÜSLUP (çok önemli). Okuyucular mühendislik öğrencileri ve öğretmenler.
+6. ÜSLUP: Okuyucular mühendislik öğrencileri ve öğretmenler.
    Konuyu derinden bilen, açık ve sakin anlatan bir uzman gibi yaz: düşünceli,
    net, sıcak ama laubali değil; ders kitabı gibi kuru da değil. Okuyanı
    zeki bir yetişkin olarak gör; "sen" diye hitap edebilirsin.

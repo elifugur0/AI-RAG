@@ -1,0 +1,354 @@
+article:first-of-type {
+  margin-top: 28px;
+}
+
+.answer p {
+  margin: 0 0 14px;
+}
+
+.answer ul,
+.answer ol {
+  margin: 0 0 14px;
+  padding-left: 24px;
+}
+
+.answer li {
+  margin-bottom: 6px;
+}
+
+.answer button.ref.waiting {
+  opacity: .45;
+  cursor: progress;
+}
+
+details.sources,
+details.steps {
+  margin: 6px 0 0;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.sources > summary::before,
+details.steps > summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform .15s;
+}
+
+details[open].sources > summary::before,
+details[open].steps > summary::before {
+  transform: rotate(45deg);
+}
+
+details.sources > summary:hover,
+details.steps > summary:hover {
+  color: var(--ink);
+}
+
+.source .top {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.source .kind {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.source .heading {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.source .scores {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.source .score {
+  font: 600 11.5px var(--sans);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.source .score.rerank {
+  color: var(--accent-soft);
+}
+
+details.steps p {
+  margin: 0 0 4px;
+}
+
+article {
+  margin: 0 auto 40px;
+  width: 100%;
+  max-width: var(--column);
+  margin-bottom: 34px;
+}
+
+.question {
+  width: fit-content;
+  max-width: 85%;
+  margin: 0 0 14px auto;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--bg);
+  font: 500 14.5px/1.5 var(--sans);
+  padding: 10px 16px;
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+.question::before {
+  content: "› ";
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.acard {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  margin-bottom: 14px;
+}
+
+.acard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 700 11px var(--sans);
+  letter-spacing: .12em;
+}
+
+.acard-head .ok {
+  padding: 2px 8px;
+  background: var(--accent2);
+  color: var(--ink);
+}
+
+.acard-head .no-answer {
+  padding: 2px 8px;
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.acard-body {
+  padding: 16px 20px 14px;
+}
+
+.answer {
+  font: 15px/1.6 var(--serif);
+  color: var(--text-answer);
+}
+
+.answer strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.answer li::marker {
+  color: var(--accent);
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+.answer code {
+  font: 15px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  padding: 2px 6px;
+  background: var(--surface2);
+  border-radius: 0;
+}
+
+.answer button.ref {
+  vertical-align: super;
+  cursor: pointer;
+  font: 700 11px/1 var(--sans);
+  color: var(--ink);
+  background: var(--accent2);
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  padding: 2px 4px;
+  margin-left: 3px;
+}
+
+.answer button.ref:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.citations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 2px;
+}
+
+.citations button {
+  text-align: left;
+  cursor: pointer;
+  border-radius: 0;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 12.5px/1.3 var(--sans);
+  padding: 5px 10px 5px 5px;
+}
+
+.citations button:hover {
+  background: var(--accent-light);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.citations button b,
+.source .no {
+  font: 700 11px/1 var(--sans);
+  color: var(--ink);
+  background: var(--accent2);
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  padding: 3px 5px;
+  margin-right: 8px;
+}
+
+.cache-note,
+.searched {
+  font-size: 13px;
+  margin-top: 8px;
+  font: 12px var(--sans);
+  color: var(--muted);
+}
+
+.refused {
+  font-size: 15.5px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font: 14.5px/1.55 var(--serif);
+}
+
+.refused b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+.refused small {
+  color: var(--muted);
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  font: 12.5px var(--sans);
+}
+
+details.sources > summary,
+details.steps > summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  list-style: none;
+  padding: 4px 0;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font: 600 12px var(--sans);
+  letter-spacing: .06em;
+  color: var(--muted2);
+}
+
+.source {
+  padding: 10px 14px;
+  margin-top: 8px;
+  border-radius: 0;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+.source.highlight {
+  border-color: var(--accent);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+.source .where {
+  white-space: nowrap;
+  font: 600 11.5px var(--sans);
+  color: var(--accent);
+}
+
+.source .doc {
+  font-weight: 500;
+  font-size: 15px;
+  font: 600 13.5px var(--sans);
+}
+
+.source .kind,
+.source .heading {
+  font-family: var(--sans);
+  font-size: 12px;
+}
+
+.source a.pdf {
+  margin-left: auto;
+  text-decoration: none;
+  padding: 3px 10px;
+  border-radius: 0;
+  background: var(--accent2);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font: 700 11px var(--sans);
+}
+
+.source a.pdf:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.source .score,
+.source .score.dense,
+.source .score.rerank {
+  border-radius: 0;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.source .score.dense {
+  color: #1d4ed8 !important;
+}
+
+details.steps div {
+  padding: 4px 0 0 14px;
+  font-size: 14px;
+  color: var(--muted);
+  font: 12.5px/1.6 var(--sans);
+}
+
+.time {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  font: 11px var(--sans);
+}
+
+.error {
+  color: var(--refused);
+  font-size: 15px;
+  font: 14px var(--sans);
+}

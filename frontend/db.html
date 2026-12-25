@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Answer cache</title>
+<link rel="stylesheet" href="/static/css/db.css">
+</head>
+<body>
+<header>
+  <strong>Answer cache</strong>
+  <span style="font-size:14px">SQLite table: <code>questions</code></span>
+  <a href="/">← Back to chat</a>
+</header>
+<main>
+  <div class="info">
+    File: <code>{{ dbPath }}</code> ·
+    Entries: <b>{{ entries|length }}</b> ·
+    Candidate threshold: <b>{{ threshold }}</b> (GPT makes the final call) ·
+    Cache: <b>{{ "on" if enabled else "off" }}</b>
+    {% if entries %}
+    <form method="post" action="/db/clear" style="display:inline; margin-left:12px"
+          onsubmit="return confirm('Delete all entries?')">
+      <button>Delete all</button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% if entries %}
+  <!-- her satır bir kayıtlı soru -->
+  <table>
+    <tr>
+      <th>id</th><th>question</th><th>answer</th><th>sources</th>
+      <th>uses</th><th>date</th><th>version</th><th></th>
+    </tr>
+    {% for e in entries %}
+    <tr>
+      <td class="num">{{ e.id }}</td>
+      <td class="question">{{ e.question }}</td>
+      <td class="answer">
+        <details><summary>{{ e.answer[:90] }}{% if e.answer|length > 90 %}…{% endif %}</summary>
+          <div class="answer-text">{{ e.answer }}</div>
+        </details>
+      </td>
+      <td class="small"><details><summary>{{ e.sources|length }} sources</summary>{{ e.sources|join(", ") }}</details></td>
+      <td class="num">{{ e.uses }}</td>
+      <td>{{ e.created.replace("T", " ") }}</td>
+      <td class="small">{{ e.version }}</td>
+      <td>
+        <form method="post" action="/db/delete/{{ e.id }}" onsubmit="return confirm('Delete entry {{ e.id }}?')">
+          <button>Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div class="empty">No entries yet. Answered questions from the chat page appear here.</div>
+  {% endif %}
+</main>
+</body>
+</html>

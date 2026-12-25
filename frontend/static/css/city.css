@@ -1,0 +1,33 @@
+/* ana sayfa: şehir bütün ekranı kaplıyor */
+body:not(.chat) #page { max-width: none; padding: 0; }
+body:not(.chat) #flow { overflow: hidden; }
+body:not(.chat) .atlas-frame, body:not(.chat) #welcome { position: absolute; inset: 0; }
+#atlasMain { position: absolute; inset: 0; }
+#atlasMain canvas { display: block; }
+.atlas-head { position: absolute; z-index: 2; top: 4px; left: 28px; right: 28px; color: #fff; pointer-events: none; }
+.atlas-head h1 { margin: 4px 0 0; font: 700 clamp(20px, 2.2vw, 28px)/1.2 var(--sans); letter-spacing: -0.02em; }
+.atlas-kicker { font: 600 11px var(--sans); letter-spacing: .12em; }
+.legend, .query-label { display: none; }
+.atlas-hint { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); white-space: nowrap; font: 500 11px var(--sans); color: #2b1a4a; pointer-events: none; }
+.question-slot { position: absolute; z-index: 2; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(680px, calc(100% - 32px)); }
+.examples { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.example { min-height: 36px; padding: 0 16px; border: 1px solid rgba(43,26,74,.18); border-radius: 999px; background: rgba(255,255,255,.55); color: #2b1a4a; font: 500 12.5px var(--sans); }
+.example:hover { background: #fff; }
+.footnote { position: absolute; z-index: 2; right: 20px; top: 92px; margin: 0; font-size: 12px; }
+.footnote button { border: 0; background: none; padding: 0; color: #fff; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+/* sohbette şehir arka planda */
+#cityBg { position: fixed; inset: 0; z-index: 0; display: none; }
+#cityBg span { position: absolute; right: 18px; bottom: 10px; font: 600 11.5px var(--sans); color: #2b1a4a; pointer-events: none; }
+@media (max-width: 1100px) {
+  .question-slot { bottom: 124px; }
+}
+@media (max-width: 720px) {
+  .examples { display: none; }
+  .question-slot { bottom: 34px; }
+}
+/* ana sayfada soru kutusu daha küçük */
+body:not(.chat) .question-slot { width: min(540px, calc(100% - 32px)); }
+body:not(.chat) .question-slot form { padding: 5px 5px 5px 18px; }
+body:not(.chat) .question-slot textarea { height: 36px !important; font-size: 13px; padding: 8px 6px; }
+body:not(.chat) .question-slot form .send { width: 36px; height: 36px; min-width: 36px; padding: 0; }
+body:not(.chat) .question-slot form .send svg { width: 16px; height: 16px; }
